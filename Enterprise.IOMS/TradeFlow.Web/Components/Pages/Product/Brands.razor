@@ -389,51 +389,40 @@
 
     private async Task OpenCreateDialog()
     {
-        var dialog = await DialogService.ShowAsync<BrandDialog>("New Brand",
-            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is CreateBrandDto dto)
+        var parameters = new DialogParameters<BrandDialog>
         {
-            await BrandService.CreateBrandAsync(new CreateBrandDto
-            {
-                Name = dto.Name,
-                BrandCode = dto.BrandCode,
-                Description = dto.Description,
-                LogoUrl = dto.LogoUrl,
-                Status = string.IsNullOrWhiteSpace(dto.Status) ? "Active" : dto.Status,
-                OriginCompany = dto.OriginCompany,
-                OriginCountry = dto.OriginCountry,
-                FoundedYear = dto.FoundedYear
-            });
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CreateBrandDto>(this, async dto =>
+                {
+                    await BrandService.CreateBrandAsync(dto);
+                    await ReloadCountries();
+                    await LoadBrands();
+                }) }
+        };
 
-            Snackbar.Add("Brand created", Severity.Success);
-            await ReloadCountries();
-            await LoadBrands();
-        }
+        await DialogService.ShowAsync<BrandDialog>("New Brand", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
     }
 
     private async Task OpenEditDialog(BrandDto brand)
     {
         var parameters = new DialogParameters<BrandDialog>
         {
-            { x => x.Brand, brand }
+            { x => x.Brand, brand },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CreateBrandDto>(this, async dto =>
+                {
+                    var ok = await BrandService.UpdateBrandAsync(brand.Id, dto);
+                    if (ok)
+                    {
+                        await ReloadCountries();
+                        await LoadBrands();
+                    }
+                }) }
         };
 
-        var dialog = await DialogService.ShowAsync<BrandDialog>("Edit Brand", parameters,
+        await DialogService.ShowAsync<BrandDialog>("Edit Brand", parameters,
             new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is CreateBrandDto dto)
-        {
-            var entity = await BrandService.UpdateBrandAsync(brand.Id, dto);
-            if (entity)
-            {
-                Snackbar.Add("Brand updated", Severity.Success);
-                await ReloadCountries();
-                await LoadBrands();
-            }
-        }
     }
 
     private async Task DeleteBrand(Guid id)

@@ -369,32 +369,36 @@
 
     private async Task OpenCreate()
     {
-        var parameters = new DialogParameters<CustomerDialog> { { x => x.Customer, new CustomerDto() } };
-        var dialog = await DialogService.ShowAsync<CustomerDialog>("New Customer", parameters,
-            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-        if (result != null && !result.Canceled && result.Data is CustomerDto dto)
+        var parameters = new DialogParameters<CustomerDialog>
         {
-            await CustomerService.CreateCustomerAsync(dto);
-            Snackbar.Add("Customer created", Severity.Success);
-            await LoadData();
-        }
+            { x => x.Customer, new CustomerDto() },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CustomerDto>(this, async dto =>
+                {
+                    await CustomerService.CreateCustomerAsync(dto);
+                    await LoadData();
+                }) }
+        };
+        await DialogService.ShowAsync<CustomerDialog>("New Customer", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
     }
 
     private async Task OpenEdit(CustomerDto entity)
     {
         if (entity == null) return;
 
-        var parameters = new DialogParameters<CustomerDialog> { { x => x.Customer, entity } };
-        var dialog = await DialogService.ShowAsync<CustomerDialog>("Edit Customer", parameters,
-            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-        if (result != null && !result.Canceled && result.Data is CustomerDto updated)
+        var parameters = new DialogParameters<CustomerDialog>
         {
-            await CustomerService.UpdateCustomerAsync(updated.Id, updated);
-            Snackbar.Add("Customer updated", Severity.Success);
-            await LoadData();
-        }
+            { x => x.Customer, entity },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CustomerDto>(this, async updated =>
+                {
+                    await CustomerService.UpdateCustomerAsync(updated.Id, updated);
+                    await LoadData();
+                }) }
+        };
+        await DialogService.ShowAsync<CustomerDialog>("Edit Customer", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
     }
 
     private async Task Delete(CustomerDto entity)

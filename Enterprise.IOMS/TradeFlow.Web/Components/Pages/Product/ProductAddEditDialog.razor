@@ -7,13 +7,13 @@
                     <MudText Typo="Typo.subtitle1" Style="font-weight:700;">Basic Information</MudText>
                 </MudItem>
                 <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
-                    <MudTextField @bind-Value="DataModel.Name" Label="Name" Required="true" RequiredError="" ErrorText="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField T="string" @ref="RefProductName" Value="DataModel.Name" ValueChanged="OnNameChanged" Label="Name" Required="true" RequiredError="" ErrorText="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                @*  <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
                     <MudTextField @bind-Value="DataModel.SKU" Label="SKU" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem> *@
                 <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
-                    <MudTextField @bind-Value="this.DataModel.Barcode" Label="Barcode" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Required="true" RequiredError="" />
+                    <MudTextField @bind-Value="this.DataModel.Barcode" Label="Barcode" ReadOnly="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Ena />
                 </MudItem>
 
                 <MudItem xs="12" sm="4" Class="p-4 py-2">
@@ -80,6 +80,7 @@
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="ClearForm">Clear</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -92,14 +93,18 @@
     [Parameter] public ProductDetailsDto DataModel { get; set; }
     [Parameter] public List<CategoryDto> Categories { get; set; } = new();
     [Parameter] public List<BrandDto> Brands { get; set; } = new();
+    [Parameter] public bool StayOpenOnSave { get; set; }
+    [Parameter] public EventCallback<ProductDetailsDto> OnSaved { get; set; }
     private MudForm _form = default!;
     MudTextField<string> RefModel = default!;
+    MudTextField<string> RefProductName = default!;
 
 
     [Parameter] public List<ControlItemsDto> AllCategories { get; set; } = new();
     [Parameter] public List<ControlItemsDto> AllBrands { get; set; } = new();
     private static readonly ControlItemsDto AddNewCategoryOption = new ControlItemsDto { Id = Guid.Empty, Name = "Add New", Text1 = "Add New", Text2 = string.Empty };
     private static readonly ControlItemsDto AddNewBrandOption = new ControlItemsDto { Id = Guid.Empty, Name = "Add New", Text1 = "Add New", Text2 = string.Empty };
+    private bool _suppressNameClear;
 
     protected override async Task OnInitializedAsync()
     {
@@ -115,6 +120,9 @@
         {
             AllBrands.AddRange(brand.Select(b => new ControlItemsDto { Id = b.Id, Name = b.Name, Text1 = b.Description, Text2 = b.LogoUrl }));
         }   
+
+        if (!string.IsNullOrWhiteSpace(DataModel?.Name))
+            _suppressNameClear = true;
 
         if (DataModel is ProductDetailsDto details)
         {
@@ -176,10 +184,10 @@
                 b.Name.Contains(text, StringComparison.OrdinalIgnoreCase));
         }
 
-        
+
         var results = baseResults.OrderBy(x => x.Name).DistinctBy(c => c.Id);
         results = baseResults.Concat(new[] { AddNewBrandOption });
-        
+
         return Task.FromResult(results);
     }
 
@@ -343,6 +351,27 @@
 
     private void Cancel() => MudDialog.Cancel();
 
+    private void OnNameChanged(string value)
+    {
+        DataModel.Name = value;
+        if (_suppressNameClear)
+        {
+            _suppressNameClear = false;
+            return;
+        }
+
+        var name = DataModel.Name;
+        DataModel = new ProductDetailsDto { Name = name };
+        DataModel.CategoryControl = new ControlDto();
+        DataModel.BrandControl = new ControlDto();
+    }
+    private async Task ClearForm()
+    {
+        DataModel = new ProductDetailsDto();
+        await _form.ResetAsync();
+        await RefProductName.FocusAsync();
+    }
+
     private async Task Submit()
     {
         await _form.ValidateAsync();
@@ -354,6 +383,22 @@
         DataModel.BrandName = DataModel.BrandControl.SelectedItem?.Name;
         DataModel.CategoryId = DataModel.CategoryControl.SelectedItem?.Id;
         DataModel.CategoryName = DataModel.CategoryControl.SelectedItem?.Name;
+
+        if (StayOpenOnSave)
+        {
+            if (OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync(DataModel);
+            // if (DataModel.Id == Guid.Empty)
+            // {
+            //     _suppressNameClear = true;
+            //     DataModel = new ProductDetailsDto();
+            //     DataModel.CategoryControl = new ControlDto();
+            //     DataModel.BrandControl = new ControlDto();
+            //     await _form.ResetAsync();
+            //     await RefProductName.FocusAsync();
+            // }         
+            return;
+        }
 
         MudDialog.Close(DialogResult.Ok(DataModel));
     }

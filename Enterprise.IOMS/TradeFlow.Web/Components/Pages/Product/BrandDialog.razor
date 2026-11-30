@@ -1,35 +1,25 @@
-
+﻿@using TradeFlow.Shared.Helpers
 @rendermode InteractiveServer
+@inject ISnackbar Snackbar
+
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
             <MudGrid>
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_name" Label="Name" Required="true" RequiredError="" Variant="Variant.Outlined" Margin="Margin.Normal" />
+                    <MudTextField T="string" Value="Brand.Name" Label="Name" Required="true" RequiredError="" Variant="Variant.Outlined" Margin="Margin.Normal" />
                 </MudItem>
-               @*  <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_brandCode" Label="Brand Code" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Normal" />
-                </MudItem> *@
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_originCompany" Label="Company Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="Brand.OriginCompany" Label="Company Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
-              @*   <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_originCountry" Label="Origin Country" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                </MudItem> *@
                 <MudItem xs="12">
-                    <MudSelect T="string" @bind-Value="_status" Label="Status" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelect T="string" @bind-Value="Brand.Status" Label="Status" Variant="Variant.Outlined" Margin="Margin.Dense">
                         <MudSelectItem Value=@("Active")>Active</MudSelectItem>
                         <MudSelectItem Value=@("Inactive")>Inactive</MudSelectItem>
                     </MudSelect>
                 </MudItem>
-               @*  <MudItem xs="12" sm="6">
-                    <MudNumericField T="int?" @bind-Value="_foundedYear" Label="Founded Year" Min="1900" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                </MudItem>              
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_logoUrl" Label="Logo URL" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                </MudItem> *@
-                <MudItem xs="12">
-                    <RichTextField @bind-Value="_description" Label="Description" Lines="2" Class="mt-3" />
+                    <RichTextField @bind-Value="Brand.Description" Label="Description" Lines="2" Class="mt-3" />
                 </MudItem>
             </MudGrid>
         </MudForm>
@@ -37,61 +27,54 @@
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="ClearForm">Clear</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
     [Parameter] public BrandDto? Brand { get; set; }
-    private MudForm _form = default;
-
-    private string _name = "";
-    private string? _brandCode;
-    private string? _description;
-    private string? _logoUrl;
-    private string _status = "Active";
-    private string? _originCompany;
-    private string? _originCountry;
-    private int? _foundedYear;
+    [Parameter] public bool StayOpenOnSave { get; set; }
+    [Parameter] public EventCallback<CreateBrandDto> OnSaved { get; set; }
+    private MudForm _form = default!;
 
     protected override void OnInitialized()
-    {
-        if (Brand != null)
-        {
-            _name = Brand.Name;
-            _brandCode = Brand.BrandCode;
-            _description = Brand.Description;
-            _logoUrl = Brand.LogoUrl;
-            _status = string.IsNullOrWhiteSpace(Brand.Status) ? "Active" : Brand.Status;
-            _originCompany = Brand.OriginCompany;
-            _originCountry = Brand.OriginCountry;
-            _foundedYear = Brand.FoundedYear;
-        }
+    {       
     }
 
+    private async Task ClearForm()
+    {
+        Brand = new BrandDto(Guid.Empty, "", NumberGenerator.GenerateCode("Bnd"), null, null);
+        await _form.ResetAsync();
+    }
     private void Cancel() => MudDialog.Cancel();
 
     private async Task Submit()
-    {   
+    {
         await _form.ValidateAsync();
-        
         if (!_form.IsValid)
-            return;     
+            return;
 
-        //MudDialog.Close(DialogResult.Ok(new CreateCategoryDto(trimmedName, _description, _parentId)));
-        MudDialog.Close(DialogResult.Ok(new CreateBrandDto
+        var dto = new CreateBrandDto
         {
-            Name = _name,
-            BrandCode = _brandCode,
-            Description = _description,
-            LogoUrl = _logoUrl,
-            Status = _status,
-            OriginCompany = _originCompany,
-            OriginCountry = _originCountry,
-            FoundedYear = _foundedYear
+            Name = Brand.Name,
+            BrandCode = Brand.BrandCode,
+            Description = Brand.Description,
+            LogoUrl = Brand.LogoUrl,
+            Status = Brand.Status,
+            OriginCompany = Brand.OriginCompany,
+            OriginCountry = Brand.OriginCountry,
+            FoundedYear = Brand.FoundedYear
+        };
 
-        }));
-    
+        if (StayOpenOnSave)
+        {
+            if (OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync(dto);
+            Snackbar.Add(Brand == null ? "Brand created" : "Brand updated", Severity.Success);
+            return;
+        }
+
+        MudDialog.Close(DialogResult.Ok(dto));
     }
-
 }

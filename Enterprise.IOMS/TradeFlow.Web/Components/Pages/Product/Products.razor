@@ -436,31 +436,25 @@
         {
             { x => x.DataModel, detailsDto },
             { x => x.Categories, categories.ToList() },
-            { x => x.Brands, brands.ToList() }
+            { x => x.Brands, brands.ToList() },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<ProductDetailsDto>(this, async dto =>
+                {
+                    if (dto.Id == Guid.Empty)
+                        await ProductService.CreateProductAsync(dto);
+                    else
+                        await ProductService.UpdateProductDetailsAsync(dto);
+                    Snackbar.Add(dto.Id == Guid.Empty ? "Product created successfully" : "Product updated successfully", Severity.Success);
+                    await LoadProducts();
+                }) }
         };
 
-        var dialog = await DialogService.ShowAsync<ProductAddEditDialog>("New Product", parameters, new DialogOptions
+        await DialogService.ShowAsync<ProductAddEditDialog>("New Product", parameters, new DialogOptions
         {
             MaxWidth = MaxWidth.Medium,
             FullWidth = true,
             CloseButton = true
         });
-
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is ProductDetailsDto dto)
-        {
-            if (dto.Id == Guid.Empty)
-            {
-                await ProductService.CreateProductAsync(dto);
-            }
-            else
-            {
-                await ProductService.UpdateProductDetailsAsync(dto);
-            }
-            Snackbar.Add(dto.Id == Guid.Empty ? "Product created successfully" : "Product updated successfully", Severity.Success);
-            await LoadProducts();
-        }
     }
 
     private async Task DeleteProduct(Guid id)

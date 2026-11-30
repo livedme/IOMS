@@ -1,4 +1,5 @@
 @using MudBlazor
+@inject ISnackbar Snackbar
 
 <MudDialog>
     <DialogContent>
@@ -10,7 +11,7 @@
                     <MudTextField @bind-Value="Customer.CustomerPhone" Label="Customer Phone" AdornmentAriaLabel="Phone" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6" class="d-flex column-gap-3 flex-column">
-                    <MudTextField @bind-Value="Customer.ContactPersonName" Label="Contact Person Name" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" class="mb-5" />
+                    <MudTextField @bind-Value="Customer.ContactPersonName" Label="Contact Person Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" class="mb-5" />
                     <MudTextField @bind-Value="Customer.ContactPersonEmail" Label="Contact Person Email" InputType="InputType.Email" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" class="mb-5" />
                     <MudTextField @bind-Value="Customer.ContactPersonPhone" Label="Contact Person Phone" AdornmentAriaLabel="Phone" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
@@ -53,33 +54,26 @@
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
         <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="ClearForm">Clear</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
     [Parameter] public CustomerDto Customer { get; set; }
-    private MudForm _form = default;
+    [Parameter] public bool StayOpenOnSave { get; set; }
+    [Parameter] public EventCallback<CustomerDto> OnSaved { get; set; }
+    private MudForm _form = default!;
 
     protected override void OnInitialized()
     {
-        // if (Customer != null)
-        // {
-        //     _customerName = Customer.CustomerName;
-        //     _customerEmail = Customer.CustomerEmail;
-        //     _customerPhone = Customer.CustomerPhone;
-        //     _contactPersonName = Customer.ContactPersonName;
-        //     _contactPersonEmail = Customer.ContactPersonEmail;
-        //     _contactPersonPhone = Customer.ContactPersonPhone;
-        //     _address = Customer.Address;
-        //     _city = Customer.City;
-        //     _zila = Customer.Zila;
-        //     _state = Customer.State;
-        //     _country = Customer.Country;
-        //     _creditLimit = Customer.CreditLimit;
-        //     _paymentTerms = Customer.PaymentTerms;
-        //     _isTaxExempt = Customer.IsTaxExempt;
-        // }
+        Customer ??= new CustomerDto();
+    }
+
+    private async Task ClearForm()
+    {
+        Customer = new CustomerDto();
+        await _form.ResetAsync();
     }
 
     private void Cancel() => MudDialog.Cancel();
@@ -89,6 +83,16 @@
         await _form.ValidateAsync();
         if (!_form.IsValid)
             return;
+
+        if (StayOpenOnSave)
+        {
+            if (OnSaved.HasDelegate)
+                await OnSaved.InvokeAsync(Customer);
+            Snackbar.Add(Customer.Id == Guid.Empty ? "Customer created" : "Customer updated", Severity.Success);
+            
+            return;
+        }
+
         MudDialog.Close(DialogResult.Ok(Customer));
     }
 }

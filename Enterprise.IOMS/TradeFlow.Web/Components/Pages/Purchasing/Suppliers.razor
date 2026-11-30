@@ -268,32 +268,36 @@
 
     private async Task OpenCreate()
     {
-        var parameters = new DialogParameters<SupplierDialog> { { x => x.Supplier, new SupplierDto() } };
-        var dialog = await DialogService.ShowAsync<SupplierDialog>("New Supplier", parameters,
-            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-        if (result != null && !result.Canceled && result.Data is SupplierDto dto)
+        var parameters = new DialogParameters<SupplierDialog>
         {
-            await SupplierService.CreateSupplierAsync(dto);
-            Snackbar.Add("Supplier created", Severity.Success);
-            await LoadData();
-        }
+            { x => x.Supplier, new SupplierDto() },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<SupplierDto>(this, async dto =>
+                {
+                    await SupplierService.CreateSupplierAsync(dto);
+                    await LoadData();
+                }) }
+        };
+        await DialogService.ShowAsync<SupplierDialog>("New Supplier", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
     }
 
     private async Task OpenEdit(SupplierDto entity)
     {
         if (entity == null) return;
 
-        var parameters = new DialogParameters<SupplierDialog> { { x => x.Supplier, entity } };
-        var dialog = await DialogService.ShowAsync<SupplierDialog>("Edit Supplier", parameters,
-            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-        if (result != null && !result.Canceled && result.Data is SupplierDto updated)
+        var parameters = new DialogParameters<SupplierDialog>
         {
-            await SupplierService.UpdateSupplierAsync(updated.Id, updated);
-            Snackbar.Add("Supplier updated", Severity.Success);
-            await LoadData();
-        }
+            { x => x.Supplier, entity },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<SupplierDto>(this, async updated =>
+                {
+                    await SupplierService.UpdateSupplierAsync(updated.Id, updated);
+                    await LoadData();
+                }) }
+        };
+        await DialogService.ShowAsync<SupplierDialog>("Edit Supplier", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
     }
 
     private async Task Delete(SupplierDto supplier)

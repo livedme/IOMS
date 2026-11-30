@@ -351,37 +351,39 @@
     {
         var parameters = new DialogParameters<CategoryDialog>
         {
-            { x => x.AllCategories, _allCategories }
+            { x => x.AllCategories, _allCategories },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CreateCategoryDto>(this, async dto =>
+                {
+                    await CategoryService.CreateCategoryAsync(dto);
+                    await ReloadAll();
+                }) }
         };
-        var dialog = await DialogService.ShowAsync<CategoryDialog>("New Category", parameters,
+        await DialogService.ShowAsync<CategoryDialog>("New Category", parameters,
             new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is CreateCategoryDto dto)
-        {
-            await CategoryService.CreateCategoryAsync(dto);
-            Snackbar.Add("Category created", Severity.Success);
-            await ReloadAll();
-        }
     }
 
     private async Task OpenEditDialog(CategoryDto category)
     {
         var parameters = new DialogParameters<CategoryDialog>
         {
-            { x => x.Category, category },
-            { x => x.AllCategories, _allCategories }
+            { x => x.Category, new CategoryDtoModel(){
+                    Name=category.Name,
+                    Description=category.Description,
+                    Id=category.Id,
+                    ParentCategoryId=category.ParentCategoryId
+                }
+            },
+            { x => x.AllCategories, _allCategories },
+            { x => x.StayOpenOnSave, true },
+            { x => x.OnSaved, EventCallback.Factory.Create<CreateCategoryDto>(this, async dto =>
+                {
+                    await CategoryService.UpdateCategoryAsync(category.Id, dto);
+                    await ReloadAll();
+                }) }
         };
-        var dialog = await DialogService.ShowAsync<CategoryDialog>("Edit Category", parameters,
+        await DialogService.ShowAsync<CategoryDialog>("Edit Category", parameters,
             new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is CreateCategoryDto dto)
-        {
-            await CategoryService.UpdateCategoryAsync(category.Id, dto);
-            Snackbar.Add("Category updated", Severity.Success);
-            await ReloadAll();
-        }
     }
 
     private async Task DeleteCategory(Guid id)
