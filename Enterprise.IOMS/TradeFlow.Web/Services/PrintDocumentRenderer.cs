@@ -12,6 +12,7 @@ public sealed record RenderedDocument(string Html, string Title, string Referenc
 public interface IPrintDocumentRenderer
 {
     Task<RenderedDocument> RenderSalesOrderAsync(SalesOrderDto order);
+    Task<RenderedDocument> RenderDeliveryNoteAsync(SalesOrderDto order);
     Task<RenderedDocument> RenderPurchaseOrderAsync(PurchaseOrderDto order);
     Task<RenderedDocument> RenderQuoteAsync(SalesQuoteDto quote);
     Task<RenderedDocument> RenderSalesReturnAsync(SalesReturnDto salesReturn);
@@ -40,6 +41,14 @@ public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
 
     public Task<RenderedDocument> RenderSalesOrderAsync(SalesOrderDto order) =>
         RenderCoreAsync("Sales Order", order.OrderNumber, order.Status.ToString(), (nameof(PrintDocumentBody.SalesOrder), order));
+
+    public Task<RenderedDocument> RenderDeliveryNoteAsync(SalesOrderDto order) =>
+        RenderCoreAsync("Delivery Note", order.OrderNumber, order.Status.ToString(),
+            (nameof(PrintDocumentBody.SalesOrder), order),
+            new Dictionary<string, object?>
+            {
+                [nameof(PrintDocumentBody.IsDeliveryNote)] = true
+            });
 
     public Task<RenderedDocument> RenderPurchaseOrderAsync(PurchaseOrderDto order) =>
         RenderCoreAsync("Purchase Order", order.OrderNumber, order.Status.ToString(), (nameof(PrintDocumentBody.PurchaseOrder), order));

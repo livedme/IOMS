@@ -40,6 +40,8 @@
 
     @if (SalesOrder is not null)
     {
+        var deliveryItems = SalesOrder.Items.Where(i => i.DeliveryQuantity > 0).ToList();
+
         <div class="doc-info-row doc-sec">
             <div class="doc-info-card">
                 <div class="doc-info-icon">&#128100;</div>
@@ -88,63 +90,114 @@
             </div>
         </div>
 
-        <div class="doc-sec">
-            <div class="doc-sec-title">Order Items (@SalesOrder.Items.Count)</div>
-            <table class="doc-items">
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th class="r">Qty</th>
-                        <th class="r">Unit Price</th>
-                        <th class="r">Discount</th>
-                        <th class="r">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var it in SalesOrder.Items)
-                    {
+        @if (IsDeliveryNote)
+        {
+            <div class="doc-sec">
+                <div class="doc-sec-title">Delivery Items (@deliveryItems.Count)</div>
+                <table class="doc-items">
+                    <thead>
                         <tr>
-                            <td>
-                                <div>@it.ProductName</div>
-                                <div class="sub">@it.ProductSKU</div>
-                            </td>
-                            <td class="r">@it.Quantity</td>
-                            <td class="r">@Money(it.UnitPrice)</td>
-                            <td class="r">@Money(it.TotalDiscount)</td>
-                            <td class="r">@Money(it.LineTotalPrice)</td>
+                            <th>Product</th>
+                            <th class="r">Order Qty</th>
+                            <th class="r">Delivery Qty</th>
+                            <th class="r">Remaining</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        @foreach (var it in deliveryItems)
+                        {
+                            <tr>
+                                <td>
+                                    <div>@it.ProductName</div>
+                                    <div class="sub">@it.ProductSKU</div>
+                                </td>
+                                <td class="r">@it.Quantity</td>
+                                <td class="r">@it.DeliveryQuantity</td>
+                                <td class="r">@(it.Quantity - it.DeliveryQuantity)</td>
+                            </tr>
+                        }
+                        @if (deliveryItems.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="4" class="r">No delivery quantities recorded.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
 
-            <div class="doc-totals">
-                <div class="doc-total-row"><span>Subtotal</span><span>@Money(SalesOrder.SubTotal)</span></div>
-                @if (SalesOrder.DiscountAmount > 0)
+                <div class="doc-totals">
+                    <div class="doc-total-row"><span>Total Ordered</span><span>@deliveryItems.Sum(x => x.Quantity)</span></div>
+                    <div class="doc-total-row doc-grand"><span>Total Delivered</span><span>@deliveryItems.Sum(x => x.DeliveryQuantity)</span></div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(SalesOrder.Notes))
                 {
-                    <div class="doc-total-row"><span>Discount</span><span>-@Money(SalesOrder.DiscountAmount)</span></div>
+                    <div class="doc-notes"><strong>Notes:</strong> @SalesOrder.Notes</div>
                 }
-                @if (SalesOrder.TaxAmount > 0)
-                {
-                    <div class="doc-total-row"><span>Tax</span><span>@Money(SalesOrder.TaxAmount)</span></div>
-                }
-                @if (SalesOrder.LabourCharge > 0)
-                {
-                    <div class="doc-total-row"><span>Labour</span><span>@Money(SalesOrder.LabourCharge)</span></div>
-                }
-                @if (SalesOrder.TruckCharge > 0)
-                {
-                    <div class="doc-total-row"><span>Transport</span><span>@Money(SalesOrder.TruckCharge)</span></div>
-                }
-                <div class="doc-total-row doc-grand"><span>Grand Total</span><span>@Money(SalesOrder.TotalAmount)</span></div>
-                <div class="doc-total-row doc-paid"><span>Paid</span><span>@Money(SalesOrder.PaidAmount)</span></div>
-                <div class="doc-total-row doc-due"><span>Due</span><span>@Money(SalesOrder.DueAmount)</span></div>
             </div>
+        }
+        else
+        {
+            <div class="doc-sec">
+                <div class="doc-sec-title">Order Items (@SalesOrder.Items.Count)</div>
+                <table class="doc-items">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th class="r">Qty</th>
+                            <th class="r">Delivery Qty</th>
+                            <th class="r">Unit Price</th>
+                            <th class="r">Discount</th>
+                            <th class="r">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var it in SalesOrder.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <div>@it.ProductName</div>
+                                    <div class="sub">@it.ProductSKU</div>
+                                </td>
+                                <td class="r">@it.Quantity</td>
+                                <td class="r">@it.DeliveryQuantity</td>
+                                <td class="r">@Money(it.UnitPrice)</td>
+                                <td class="r">@Money(it.TotalDiscount)</td>
+                                <td class="r">@Money(it.LineTotalPrice)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
 
-            @if (!string.IsNullOrWhiteSpace(SalesOrder.Notes))
-            {
-                <div class="doc-notes"><strong>Notes:</strong> @SalesOrder.Notes</div>
-            }
-        </div>
+                <div class="doc-totals">
+                    <div class="doc-total-row"><span>Subtotal</span><span>@Money(SalesOrder.SubTotal)</span></div>
+                    @if (SalesOrder.DiscountAmount > 0)
+                    {
+                        <div class="doc-total-row"><span>Discount</span><span>-@Money(SalesOrder.DiscountAmount)</span></div>
+                    }
+                    @if (SalesOrder.TaxAmount > 0)
+                    {
+                        <div class="doc-total-row"><span>Tax</span><span>@Money(SalesOrder.TaxAmount)</span></div>
+                    }
+                    @if (SalesOrder.LabourCharge > 0)
+                    {
+                        <div class="doc-total-row"><span>Labour</span><span>@Money(SalesOrder.LabourCharge)</span></div>
+                    }
+                    @if (SalesOrder.TruckCharge > 0)
+                    {
+                        <div class="doc-total-row"><span>Transport</span><span>@Money(SalesOrder.TruckCharge)</span></div>
+                    }
+                    <div class="doc-total-row doc-grand"><span>Grand Total</span><span>@Money(SalesOrder.TotalAmount)</span></div>
+                    <div class="doc-total-row doc-paid"><span>Paid</span><span>@Money(SalesOrder.PaidAmount)</span></div>
+                    <div class="doc-total-row doc-due"><span>Due</span><span>@Money(SalesOrder.DueAmount)</span></div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(SalesOrder.Notes))
+                {
+                    <div class="doc-notes"><strong>Notes:</strong> @SalesOrder.Notes</div>
+                }
+            </div>
+        }
     }
     else if (PurchaseOrder is not null)
     {
@@ -1055,6 +1108,7 @@
     [Parameter] public TenantProfileDto? Tenant { get; set; }
 
     [Parameter] public SalesOrderDto? SalesOrder { get; set; }
+    [Parameter] public bool IsDeliveryNote { get; set; }
     [Parameter] public PurchaseOrderDto? PurchaseOrder { get; set; }
     [Parameter] public SalesQuoteDto? Quote { get; set; }
     [Parameter] public SalesReturnDto? SalesReturn { get; set; }

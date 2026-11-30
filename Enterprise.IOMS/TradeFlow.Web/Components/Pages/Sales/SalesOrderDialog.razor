@@ -53,10 +53,10 @@
                 <MudTable Items="@dataModel.ItemsLine" Dense="true" Elevation="0" Class="product-item-list" FixedHeader="true" ContainerClass="border-bottom-0 mud-table-container">
                     <HeaderContent>
                         <MudTh Style="width:auto;">Product</MudTh>
-                        <MudTh Style="width:80px;">Qty</MudTh>
-                        <MudTh Style="width:130px;">Unit Price</MudTh>
-                        <MudTh Style="width:165px;">Discount</MudTh>
-                        <MudTh Class="pe-0" Style="width:150px;">Line Total</MudTh>
+                        <MudTh Class="tbl-txt-right" Style="width:80px;">Qty</MudTh>
+                        <MudTh Class="tbl-txt-right" Style="width:130px;">Unit Price</MudTh>
+                        <MudTh Class="tbl-txt-right" Style="width:165px;">Discount</MudTh>
+                        <MudTh Class="tbl-txt-right" Style="width:150px;">Line Total</MudTh>
                         <MudTh Style="width:70px;" class="text-end">
                             <MudIconButton Icon="@Icons.Material.Outlined.Add" Size="Size.Small" Color="Color.Primary" OnClick="AddNewItem" />
                         </MudTh>
@@ -108,7 +108,7 @@
                                 }
                                 <MudNumericField @bind-Value="dataModel.ProductObj.TotalPrice" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                             </MudTd>
-                            <MudTd Style="width:auto;padding: 6px !important;" class="">
+                            <MudTd Style="width:100px;padding: 6px !important;" class="text-end d-inline-flex justify-content-end">
                                 <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Check" Size="Size.Small" Class="float-start" Color="Color.Primary" OnClick="AddItem" />
                                 <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Close" Size="Size.Small" Class="float-end" Color="Color.Secondary" OnClick="@(() => RemoveEditItem(context))" />
                             </MudTd>
@@ -150,7 +150,7 @@
                                     }
                                     <MudNumericField @bind-Value="dataModel.ProductObj.TotalPrice" Format="N2" Adornment="Adornment.Start" AdornmentText="৳" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                                 </MudTd>
-                                <MudTd Style="width:auto;padding: 6px !important;" class="">
+                                <MudTd Style="width:100px;padding: 6px !important;" class="text-end d-inline-flex justify-content-end">
                                     <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Check" Size="Size.Small" Class="float-start" Color="Color.Primary" OnClick="@(() => SaveEditItem(itemIndex))" />
                                     <MudIconButton Variant="Variant.Text" Icon="@Icons.Material.Outlined.Close" Size="Size.Small" Class="float-end" Color="Color.Secondary" OnClick="CancelEditItem" />
                                 </MudTd>
@@ -164,13 +164,13 @@
                                         <MudChip T="string" Size="Size.Small" Color="Color.Default">@(context.SerialIds?.Count > 0 ? $"{context.SerialIds.Count} serial(s)" : "-")</MudChip>
                                     }
                                 </MudTd>
-                                <MudTd Style="width:auto;">@context.Quantity</MudTd>
-                                <MudTd Style="width:auto;">@context.UnitPrice</MudTd>
-                                <MudTd Style="width:auto;">
+                                <MudTd Class="tbl-txt-right" Style="width:auto;">@context.Quantity</MudTd>
+                                <MudTd Class="tbl-txt-right" Style="width:auto;">@context.UnitPrice</MudTd>
+                                <MudTd Class="tbl-txt-right" Style="width:auto;">
                                     @(context.DiscountType == (int)DiscountType.Percentage ? $"{context.DiscountAmount} %" : $"{context.DiscountAmount}")
                                 </MudTd>
-                                <MudTd Style="width:auto;">@context.TotalPrice</MudTd>
-                                <MudTd Style="width:auto;" class="text-end d-inline-flex justify-content-between">
+                                <MudTd Class="tbl-txt-right" Style="width:auto;">@context.TotalPrice</MudTd>
+                                <MudTd Style="width:100px;" class="text-end d-inline-flex justify-content-end">
                                     <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Info" OnClick="@(() => StartEditItem(itemIndex, context))" />
                                     <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => dataModel.ItemsLine.Remove(context))" />
                                 </MudTd>
@@ -192,7 +192,7 @@
                             <MudNumericField @bind-Value="dataModel.StackQty" Label="Stack Qty" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="pb-1" />
                         </MudItem> *@
                             <MudItem xs="3" Class="pe-2 pt-2">
-                                <MudNumericField @bind-Value="dataModel.SubTotal" ReadOnly="true" Label="Item Amount" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="pb-1" />
+                                <MudNumericField @bind-Value="dataModel.SubTotal"  ReadOnly="true" Label="Item Amount" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="pb-1 ql-align-right" />
                                 <div class="d-flex justify-content-between">
                                     <MudNumericField @ref="RefDiscountAmount" @bind-Value="dataModel.DiscountAmount"  Label="Discount" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="DiscountField pb-1 col-7" />
                                     <MudSelect @bind-Value="dataModel.DiscountType" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="DiscountTypeField pb-1 col-3 mt-2" SelectionOnEnter="true">

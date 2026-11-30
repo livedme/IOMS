@@ -2963,3 +2963,14 @@ body {
 .stock-list td {
     padding: 3px 10px !important;
 }
+
+.mud-input-number-control input {
+    text-align: right;
+    padding-right: 25px !important;
+}
+
+th.tbl-txt-right,
+.tbl-txt-right {
+    text-align: right;
+    padding-right: 26px !important;
+}

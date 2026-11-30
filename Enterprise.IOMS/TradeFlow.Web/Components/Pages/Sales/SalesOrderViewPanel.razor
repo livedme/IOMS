@@ -211,6 +211,9 @@
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.Print"
                                OnClick="PrintDoc">Print</MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+                               StartIcon="@Icons.Material.Filled.LocalShipping"
+                               OnClick="PrintDeliveryNote">Delivery Note</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.Download"
                                OnClick="DownloadPdf">Download PDF</MudButton>
@@ -258,6 +261,20 @@
         catch (Exception ex)
         {
             await JS.InvokeVoidAsync("alert", "Could not print the document: " + ex.Message);
+        }
+    }
+
+    private async Task PrintDeliveryNote()
+    {
+        if (_order is null) return;
+        try
+        {
+            var doc = await PrintRenderer.RenderDeliveryNoteAsync(_order);
+            await JS.InvokeVoidAsync("printHtml", doc.Html, doc.Title, doc.Reference);
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("alert", "Could not print the delivery note: " + ex.Message);
         }
     }
 

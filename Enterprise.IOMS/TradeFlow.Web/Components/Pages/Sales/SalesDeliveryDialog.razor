@@ -28,12 +28,15 @@
     <DialogActions>
         <div class="d-flex gap-2 justify-end mt-4 pb-2">
             <MudButton OnClick="Cancel">Cancel</MudButton>
+            <MudButton Color="Color.Primary" Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Print" OnClick="PrintDelivery">Print</MudButton>
             <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Save">Save</MudButton>
         </div>
     </DialogActions>
 </MudDialog>
 
 @inject ISalesServices SalesService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 @code {
@@ -82,6 +85,38 @@
         catch (Exception ex)
         {
             Snackbar.Add(ex.Message, Severity.Error);
+        }
+    }
+
+    private async Task PrintDelivery()
+    {
+        if (SalesOrderId == Guid.Empty)
+        {
+            Snackbar.Add("Save the sale before printing delivery items", Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            var order = await SalesService.GetSalesOrderById(SalesOrderId);
+            if (order is null)
+            {
+                Snackbar.Add("Sales order not found", Severity.Error);
+                return;
+            }
+
+            var items = order.Items
+                .Select((item, index) => index < _items.Count
+                    ? item with { DeliveryQuantity = Math.Clamp(_items[index].DeliveryQuantity, 0, item.Quantity) }
+                    : item)
+                .ToList();
+
+            var doc = await PrintRenderer.RenderDeliveryNoteAsync(order with { Items = items });
+            await JS.InvokeVoidAsync("printHtml", doc.Html, doc.Title, doc.Reference);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Could not print delivery items: " + ex.Message, Severity.Error);
         }
     }
 
