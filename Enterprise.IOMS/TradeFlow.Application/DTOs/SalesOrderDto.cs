@@ -8,14 +8,14 @@ namespace TradeFlow.Application.DTOs
 
     public record SalesOrderDto(Guid Id, string OrderNumber, Guid CustomerId, CustomerDto Customer, Guid? BranchId, BranchDto? Branch,
         DateTime OrderDate, OrderStatus Status, string Naration, string Chalan, decimal SubTotal, decimal TruckCharge, decimal LabourCharge, decimal TaxAmount,
-        decimal DiscountAmount, DiscountType DiscountType, decimal TotalAmount, decimal PaidAmount, decimal DueAmount, string? Notes, decimal ExchangeRate,
+        decimal DiscountAmount, DiscountType DiscountType, decimal TotalAmount, decimal PaidAmount, decimal DueAmount, string? Notes, string? DeliveryNote, decimal ExchangeRate,
         DateTime? ExpectedDeliveryDate, List<SalesOrderItemDto> Items,int ItemCount = 0);
 
     public record SalesOrderItemDto(Guid Id, Guid OrderId, string OrderNumber, Guid CustomerId, Guid ProductId, string ProductName, 
         string ProductSKU, int Quantity, int ShippedQuantity, int DeliveryQuantity, decimal UnitPrice,
         decimal DiscountAmount, DiscountType DiscountType, decimal TotalDiscount, decimal LineTotalPrice);
 
-    public record CreateSalesOrderDto(Guid CustomerId, Guid? WarehouseId, Guid? BranchId, string? Notes, string? ShippingAddress, DateTime? ExpectedDeliveryDate,
+    public record CreateSalesOrderDto(Guid CustomerId, Guid? WarehouseId, Guid? BranchId, string? Notes, string? DeliveryNote, string? ShippingAddress, DateTime? ExpectedDeliveryDate,
         Guid? CurrencyId, OrderStatus Status, DateTime SalesDate, decimal SubTotal, decimal LabourCharge, decimal TruckCharge, decimal TaxAmount, DiscountType DiscountType,
         decimal DiscountAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount, List<CreateSalesOrderItemDto> Items);
 
@@ -31,6 +31,7 @@ namespace TradeFlow.Application.DTOs
         public Guid? CustomerId { get; set; }
         public Guid? WarehouseId { get; set; }
         public string? Notes { get; set; }
+        public string? DeliveryNote { get; set; }
         public string? ShippingAddress { get; set; }
         public DateTime? ExpectedDeliveryDate { get; set; }
         public Guid? CurrencyId { get; set; }

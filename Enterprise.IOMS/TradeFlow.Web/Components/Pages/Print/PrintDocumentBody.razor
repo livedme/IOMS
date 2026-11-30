@@ -130,9 +130,9 @@
                     <div class="doc-total-row doc-grand"><span>Total Delivered</span><span>@deliveryItems.Sum(x => x.DeliveryQuantity)</span></div>
                 </div>
 
-                @if (!string.IsNullOrWhiteSpace(SalesOrder.Notes))
+                @if (!string.IsNullOrWhiteSpace(SalesOrder.DeliveryNote))
                 {
-                    <div class="doc-notes"><strong>Notes:</strong> @SalesOrder.Notes</div>
+                    <div class="doc-notes"><strong>Note:</strong> @SalesOrder.DeliveryNote</div>
                 }
             </div>
         }

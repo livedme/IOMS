@@ -91,18 +91,20 @@
                         <th style="text-align:right" @onclick="@(() => SortBy(Col.PaidAmount))">Paid @SortIcon(Col.PaidAmount)</th>
                         <th style="text-align:right" @onclick="@(() => SortBy(Col.DueAmount))">Due @SortIcon(Col.DueAmount)</th>
                         <th @onclick="@(() => SortBy(Col.Status))">Status @SortIcon(Col.Status)</th>
+                        <th>Delivery Note</th>
+                        <th>Notes</th>
                         <th style="text-align:right">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @if (!_hasLoadedOnce && _loading)
                     {
-                        <tr><td colspan="12" style="text-align:center; padding:40px; color:#94a3b8;">Loading sales...</td></tr>
+                        <tr><td colspan="14" style="text-align:center; padding:40px; color:#94a3b8;">Loading sales...</td></tr>
                     }
                     else if (pagedResultNew.Items.Count == 0)
                     {
                         <tr>
-                            <td colspan="12" style="text-align:center; padding:40px;">
+                            <td colspan="14" style="text-align:center; padding:40px;">
                                 <MudIcon Icon="@Icons.Material.Filled.SearchOff" Size="Size.Large" Style="color:#94a3b8;" Class="mb-2" />
                                 <div style="color:#64748b;">No sales found — try a different search or filter</div>
                                 <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" Class="mt-2" OnClick="ResetFilters">Clear filters</MudButton>
@@ -133,6 +135,8 @@
                                     </span>
                                 </td>
                                 <td><span class="@GetStatusPill(o.Status)"><span class="tm-dot"></span>@o.Status</span></td>
+                                <td class="tm-dim" title="@o.DeliveryNote">@Truncate(o.DeliveryNote)</td>
+                                <td class="tm-dim" title="@o.Notes">@Truncate(o.Notes)</td>
                                 <td>
                                     <span class="tm-actions" style="justify-content:flex-end">
                                         <button class="tm-act tm-act-view" title="View" @onclick="() => ViewOrder(o.Id)">👁</button>
@@ -496,6 +500,7 @@
                 Naration = order.Naration,
                 Chalan = order.Chalan,
                 Notes = order.Notes,
+                DeliveryNote = order.DeliveryNote,
                 SubTotal = order.SubTotal,
                 LabourCharge = order.LabourCharge,
                 TruckCharge = order.TruckCharge,
@@ -577,6 +582,9 @@
     }
     
     private Task CloseDialog() => Task.CompletedTask;
+
+    private static string Truncate(string? value, int max = 30) =>
+        string.IsNullOrWhiteSpace(value) ? "-" : value.Length <= max ? value : value[..max] + "...";
 
     private async Task DeleteOrder(Guid id)
     {

@@ -29,6 +29,7 @@ public class SalesOrder : BaseEntity
     public Currency? Currency { get; set; }
     public decimal ExchangeRate { get; set; } = 1;
     public string? Notes { get; set; }
+    public string? DeliveryNote { get; set; }
     public string? ShippingAddress { get; set; }
     public DateTime? ExpectedDeliveryDate { get; set; }
     public ICollection<SalesOrderItem> Items { get; set; } = new List<SalesOrderItem>();

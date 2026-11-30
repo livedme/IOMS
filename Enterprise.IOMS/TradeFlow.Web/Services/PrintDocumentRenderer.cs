@@ -43,8 +43,8 @@ public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
         RenderCoreAsync("Sales Order", order.OrderNumber, order.Status.ToString(), (nameof(PrintDocumentBody.SalesOrder), order));
 
     public Task<RenderedDocument> RenderDeliveryNoteAsync(SalesOrderDto order) =>
-        RenderCoreAsync("Delivery Note", order.OrderNumber, order.Status.ToString(),
-            (nameof(PrintDocumentBody.SalesOrder), order),
+        RenderCoreAsync("Chalan No", $"{order.OrderNumber}_1", order.Status.ToString(),
+            (nameof(PrintDocumentBody.SalesOrder), order with { Chalan = $"{order.OrderNumber}_1" }),
             new Dictionary<string, object?>
             {
                 [nameof(PrintDocumentBody.IsDeliveryNote)] = true

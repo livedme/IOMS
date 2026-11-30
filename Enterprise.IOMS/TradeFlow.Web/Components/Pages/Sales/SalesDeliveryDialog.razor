@@ -3,27 +3,32 @@
 
 <MudDialog Class="bg-dialog-sales">
     <DialogContent>
-        <MudTable Items="@_items" Dense="true" Elevation="0" FixedHeader="true" ContainerClass="mud-table-container">
-            <HeaderContent>
-                <MudTh>Product</MudTh>
-                <MudTh Style="width:100px;">Quantity</MudTh>
-                <MudTh Style="width:170px;">Delivery Quantity</MudTh>
-            </HeaderContent>
-            <RowTemplate>
-                <MudTd DataLabel="Product">@GetProductName(context.ProductId)</MudTd>
-                <MudTd DataLabel="Quantity">@context.Quantity</MudTd>
-                <MudTd DataLabel="Delivery Quantity">
-                    <MudNumericField T="int"
-                                     Value="context.DeliveryQuantity"
-                                     ValueChanged="@(value => SetDeliveryQuantity(context, value))"
-                                     Min="0"
-                                     Max="@context.Quantity"
-                                     Variant="Variant.Outlined"
-                                     Margin="Margin.Dense"
-                                     HideSpinButtons="true" />
-                </MudTd>
-            </RowTemplate>
-        </MudTable>
+        <MudCard Class="mt-4">
+            <MudTable Items="@_items" Dense="true" Elevation="0" FixedHeader="true" ContainerClass="mud-table-container">
+                <HeaderContent>
+                    <MudTh>Product</MudTh>
+                    <MudTh Style="width:100px;">Quantity</MudTh>
+                    <MudTh Style="width:170px;">Delivery Quantity</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Product">@GetProductName(context.ProductId)</MudTd>
+                    <MudTd DataLabel="Quantity">@context.Quantity</MudTd>
+                    <MudTd DataLabel="Delivery Quantity">
+                        <MudNumericField T="int"
+                                         Value="context.DeliveryQuantity"
+                                         ValueChanged="@(value => SetDeliveryQuantity(context, value))"
+                                         Min="0"
+                                         Max="@context.Quantity"
+                                         Variant="Variant.Outlined"
+                                         Margin="Margin.Dense"
+                                         HideSpinButtons="true" />
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>
+            <MudItem xs="12" sm="12"  Class="px-2">
+                <MudTextField @bind-Value="_deliveryNote" Label="Delivery Note" Variant="Variant.Outlined" Margin="Margin.Dense" Lines="2" Class="mb-3" />
+            </MudItem>
+        </MudCard>
     </DialogContent>
     <DialogActions>
         <div class="d-flex gap-2 justify-end mt-4 pb-2">
@@ -44,14 +49,18 @@
     [Parameter] public Guid SalesOrderId { get; set; }
     [Parameter] public List<CreateSalesOrderItemDto> Items { get; set; } = new();
     [Parameter] public List<(Guid Id, string Name, string SKU, decimal Price)> Products { get; set; } = new();
+    [Parameter] public string? DeliveryNote { get; set; }
+    [Parameter] public EventCallback<string?> DeliveryNoteChanged { get; set; }
 
     private List<CreateSalesOrderItemDto> _items = new();
+    private string? _deliveryNote;
 
     protected override void OnInitialized()
     {
         _items = Items
             .Select(i => i with { DeliveryQuantity = Math.Clamp(i.DeliveryQuantity, 0, i.Quantity) })
             .ToList();
+        _deliveryNote = DeliveryNote;
     }
 
     private string GetProductName(Guid productId) =>
@@ -78,9 +87,11 @@
                 .Select(i => new SalesOrderItemDeliveryDto(i.Id, Math.Clamp(i.DeliveryQuantity, 0, i.Quantity)))
                 .ToList();
 
-            await SalesService.UpdateSalesOrderItemDelivery(SalesOrderId, deliveries);
+            await SalesService.UpdateSalesOrderItemDelivery(SalesOrderId, deliveries, _deliveryNote);
+            if (DeliveryNoteChanged.HasDelegate)
+                await DeliveryNoteChanged.InvokeAsync(_deliveryNote);
             Snackbar.Add("Delivery quantities saved", Severity.Success);
-            MudDialog.Close(DialogResult.Ok(_items));
+            MudDialog.Close(DialogResult.Ok(new DeliveryDialogResult(_items, _deliveryNote)));
         }
         catch (Exception ex)
         {
@@ -111,7 +122,7 @@
                     : item)
                 .ToList();
 
-            var doc = await PrintRenderer.RenderDeliveryNoteAsync(order with { Items = items });
+            var doc = await PrintRenderer.RenderDeliveryNoteAsync(order with { Items = items, DeliveryNote = _deliveryNote });
             await JS.InvokeVoidAsync("printHtml", doc.Html, doc.Title, doc.Reference);
         }
         catch (Exception ex)
@@ -121,4 +132,6 @@
     }
 
     private void Cancel() => MudDialog.Cancel();
+
+    public sealed record DeliveryDialogResult(List<CreateSalesOrderItemDto> Items, string? DeliveryNote);
 }

@@ -18,7 +18,7 @@
             <div class="d-flex align-items-center gap-2">
                 <MudIcon Icon="@Icons.Material.Filled.Receipt" Color="Color.Primary" />
                 <div>
-                    <div class="so-header-title">Sales Order</div>
+                    <div class="so-header-title">Sales Details</div>
                     @if (_order != null)
                     {
                         <div class="so-header-sub">@_order.OrderNumber</div>
@@ -127,6 +127,7 @@
                             <HeaderContent>
                                 <MudTh>Product</MudTh>
                                 <MudTh Style="text-align:right">Qty</MudTh>
+                                <MudTh Style="text-align:right">Delivery</MudTh>
                                 <MudTh Style="text-align:right">Price</MudTh>
                                 <MudTh Style="text-align:right">Disc.</MudTh>
                                 <MudTh Style="text-align:right">Total</MudTh>
@@ -137,6 +138,7 @@
                                     <div class="so-sm text-muted">@context.ProductSKU</div>
                                 </MudTd>
                                 <MudTd Style="text-align:right">@context.Quantity</MudTd>
+                                <MudTd Style="text-align:right">@context.DeliveryQuantity</MudTd>
                                 <MudTd Style="text-align:right">@context.UnitPrice</MudTd>
                                 <MudTd Style="text-align:right">@context.TotalDiscount</MudTd>
                                 <MudTd Style="text-align:right;font-weight:600;">@context.LineTotalPrice</MudTd>
@@ -197,9 +199,15 @@
                     @if (!string.IsNullOrWhiteSpace(_order.Notes))
                     {
                         <MudDivider Class="my-3" />
-                        <div class="so-lbl mb-1">Notes</div>
-                        <div class="so-val">@_order.Notes</div>
+                        <div class="so-lbl mb-1 text-center">Notes</div>
+                    <div class="so-val text-center">@_order.Notes</div>
                     }
+                    @* @if (!string.IsNullOrWhiteSpace(_order.DeliveryNote))
+                    {
+                        <MudDivider Class="my-3" />
+                        <div class="so-lbl mb-1">Delivery Note</div>
+                        <div class="so-val">@_order.DeliveryNote</div>
+                    } *@
                 }
             </div>
 
@@ -213,7 +221,7 @@
                                OnClick="PrintDoc">Print</MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.LocalShipping"
-                               OnClick="PrintDeliveryNote">Delivery Note</MudButton>
+                               OnClick="PrintDeliveryNote">Print Chalan</MudButton>
                     <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.Download"
                                OnClick="DownloadPdf">Download PDF</MudButton>
@@ -326,6 +334,7 @@
             BranchId = _order.BranchId ?? Guid.Empty,
             BranchName = _order.Branch?.Name,
             Notes = _order.Notes,
+            DeliveryNote = _order.DeliveryNote,
             SalesDate = _order.OrderDate,
             Naration = _order.Naration,
             Chalan = _order.Chalan,

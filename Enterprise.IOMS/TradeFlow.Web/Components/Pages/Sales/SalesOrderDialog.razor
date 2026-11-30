@@ -218,8 +218,10 @@
                                 <MudNumericField @bind-Value="dataModel.PaidAmount" Label="Paid Amount" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="pb-1" />
                                 <MudNumericField @bind-Value="dataModel.DueAmount" ReadOnly="true" Label="Due Amount" Format="N2" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Class="pb-1" />
                             </MudItem>
+                            <MudItem xs="12" sm="12">
+                                <MudTextField @bind-Value="dataModel.Notes" Label="Notes" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                            </MudItem>
                         </MudGrid>
-
                     </MudCardContent>
                 </MudCard>
             </MudForm>
@@ -745,14 +747,21 @@
         {
             { x => x.SalesOrderId, SalesOrderId },
             { x => x.Items, dataModel.ItemsLine },
-            { x => x.Products, Products }
+            { x => x.Products, Products },
+            { x => x.DeliveryNote, dataModel.DeliveryNote },
+            { x => x.DeliveryNoteChanged, EventCallback.Factory.Create<string?>(this, v => dataModel.DeliveryNote = v) }
         };
 
         var dialog = await DialogService.ShowAsync<SalesDeliveryDialog>("Delivery", parameters,
             new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
-        var result = await dialog.Result;
-
-        if (result != null && !result.Canceled && result.Data is List<CreateSalesOrderItemDto> updatedItems)
+                var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is SalesDeliveryDialog.DeliveryDialogResult deliveryResult)
+        {
+            for (var i = 0; i < deliveryResult.Items.Count && i < dataModel.ItemsLine.Count; i++)
+                dataModel.ItemsLine[i] = dataModel.ItemsLine[i] with { DeliveryQuantity = deliveryResult.Items[i].DeliveryQuantity };
+            dataModel.DeliveryNote = deliveryResult.DeliveryNote;
+        }
+        else if (result != null && !result.Canceled && result.Data is List<CreateSalesOrderItemDto> updatedItems)
         {
             for (var i = 0; i < updatedItems.Count && i < dataModel.ItemsLine.Count; i++)
                 dataModel.ItemsLine[i] = dataModel.ItemsLine[i] with { DeliveryQuantity = updatedItems[i].DeliveryQuantity };
@@ -773,7 +782,7 @@
         if (!_form.IsValid)
             return;
 
-        var dto = new CreateSalesOrderDto(dataModel.CustomerDdlControl.SelectedItem.Id, null, dataModel.BranchId, dataModel.Notes, null, null, null,
+        var dto = new CreateSalesOrderDto(dataModel.CustomerDdlControl.SelectedItem.Id, null, dataModel.BranchId, dataModel.Notes, dataModel.DeliveryNote, null, null, null,
             OrderStatus.Sold, dataModel.SalesDate ?? DateTime.Today, dataModel.SubTotal, dataModel.LabourCharge, dataModel.TruckCharge,
             dataModel.TaxAmount, dataModel.DiscountType, dataModel.DiscountAmount, dataModel.TotalAmount, dataModel.PaidAmount, dataModel.DueAmount, dataModel.ItemsLine);
         await OnSubmit.InvokeAsync(dto);
@@ -787,7 +796,7 @@
         if (!_form.IsValid)
             return;
 
-        var dto = new CreateSalesOrderDto(dataModel.CustomerDdlControl.SelectedItem.Id, null, dataModel.BranchId, dataModel.Notes, null, null, null,
+        var dto = new CreateSalesOrderDto(dataModel.CustomerDdlControl.SelectedItem.Id, null, dataModel.BranchId, dataModel.Notes, dataModel.DeliveryNote, null, null, null,
             OrderStatus.Sold, dataModel.SalesDate ?? DateTime.Today, dataModel.SubTotal, dataModel.LabourCharge, dataModel.TruckCharge,
             dataModel.TaxAmount, dataModel.DiscountType, dataModel.DiscountAmount, dataModel.TotalAmount, dataModel.PaidAmount, dataModel.DueAmount, dataModel.ItemsLine);
         await OnSubmitAndPrint.InvokeAsync(dto);

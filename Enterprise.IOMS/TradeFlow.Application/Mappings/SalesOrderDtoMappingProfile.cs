@@ -33,6 +33,7 @@ public class SalesOrderDtoMappingProfile : Profile
                 s.PaidAmount,
                 s.DueAmount,
                 s.Notes,
+                s.DeliveryNote,
                 s.ExchangeRate,
                 s.ExpectedDeliveryDate,
                 ctx.Mapper.Map<List<SalesOrderItemDto>>(s.Items),

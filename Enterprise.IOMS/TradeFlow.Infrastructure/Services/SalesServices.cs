@@ -40,6 +40,7 @@ namespace TradeFlow.Infrastructure.Services
                 WarehouseId = dto.WarehouseId,
                 BranchId = dto.BranchId,
                 Notes = dto.Notes,
+                DeliveryNote = dto.DeliveryNote,
                 ShippingAddress = dto.ShippingAddress,
                 ExpectedDeliveryDate = dto.ExpectedDeliveryDate,
                 CurrencyId = dto.CurrencyId,
@@ -125,6 +126,7 @@ namespace TradeFlow.Infrastructure.Services
             order.CustomerId = dto.CustomerId;
             order.BranchId = dto.BranchId;
             order.Notes = dto.Notes;
+            order.DeliveryNote = dto.DeliveryNote;
             order.OrderDate = dto.SalesDate;
             order.SubTotal = dto.SubTotal;
             order.LabourCharge = dto.LabourCharge;
@@ -164,7 +166,7 @@ namespace TradeFlow.Infrastructure.Services
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateSalesOrderItemDelivery(Guid orderId, List<SalesOrderItemDeliveryDto> items)
+        public async Task UpdateSalesOrderItemDelivery(Guid orderId, List<SalesOrderItemDeliveryDto> items, string? deliveryNote = null)
         {
             await using var _context = await _contextFactory.CreateDbContextAsync();
 
@@ -175,17 +177,24 @@ namespace TradeFlow.Infrastructure.Services
                 .GroupBy(i => i.Id)
                 .ToDictionary(g => g.Key, g => g.First().DeliveryQuantity);
 
-            if (deliveryById.Count == 0)
-                return;
-
             var itemIds = deliveryById.Keys.ToList();
-            var orderItems = await _context.SalesOrderItems
-                .IgnoreQueryFilters()
-                .Where(i => i.SalesOrderId == orderId && itemIds.Contains(i.Id))
-                .ToListAsync();
+            if (itemIds.Count > 0)
+            {
+                var orderItems = await _context.SalesOrderItems
+                    .IgnoreQueryFilters()
+                    .Where(i => i.SalesOrderId == orderId && itemIds.Contains(i.Id))
+                    .ToListAsync();
 
-            foreach (var orderItem in orderItems)
-                orderItem.DeliveryQuantity = Math.Clamp(deliveryById[orderItem.Id], 0, orderItem.Quantity);
+                foreach (var orderItem in orderItems)
+                    orderItem.DeliveryQuantity = Math.Clamp(deliveryById[orderItem.Id], 0, orderItem.Quantity);
+            }
+
+            if (deliveryNote != null)
+            {
+                var order = await _context.SalesOrders.FirstOrDefaultAsync(o => o.Id == orderId);
+                if (order != null)
+                    order.DeliveryNote = deliveryNote;
+            }
 
             await _context.SaveChangesAsync();
         }
@@ -474,6 +483,7 @@ namespace TradeFlow.Infrastructure.Services
                     o.PaidAmount,
                     o.DueAmount,
                     o.Notes,
+                    o.DeliveryNote,
                     o.ExchangeRate,
                     o.ExpectedDeliveryDate,
                     ItemCount = o.Items.Count                    
@@ -506,6 +516,7 @@ namespace TradeFlow.Infrastructure.Services
                     o.PaidAmount,
                     o.DueAmount,
                     o.Notes,
+                    o.DeliveryNote,
                     o.ExchangeRate,
                     o.ExpectedDeliveryDate,
                     new List<SalesOrderItemDto>(),
