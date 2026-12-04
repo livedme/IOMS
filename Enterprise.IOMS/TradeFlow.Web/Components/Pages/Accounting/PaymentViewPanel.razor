@@ -13,7 +13,7 @@
                 <MudIcon Icon="@(_payment.PaymentType == PaymentType.Receipt ? Icons.Material.Filled.SouthWest : Icons.Material.Filled.NorthEast)"
                          Color="@GetTypeColor(_payment.PaymentType)" />
                 <div>
-                    <div class="so-header-title">@(_payment.PaymentType == PaymentType.Receipt ? "Receipt" : "Payment")</div>
+                    <div class="so-header-title">@(_payment.PaymentType == PaymentType.Payment ? "Payment":"Receipt")</div>
                     <div class="so-header-sub">@_payment.PaymentNumber</div>
                 </div>
                 <MudChip T="string" Color="@GetStatusColor(_payment.Status)" Size="Size.Small" Class="ms-1">
@@ -33,13 +33,13 @@
             <div class="so-ref-block mb-3">
                 <div class="d-flex justify-space-between">
                     <div>
-                        <div class="so-lbl">Payment Number</div>
+                        <div class="so-lbl">@(_payment.PaymentType==PaymentType.Payment ? "Payment Number" : "Receipt Number")</div>
                         <div class="so-val-lg">@_payment.PaymentNumber</div>
                     </div>
                     <div class="text-end">
-                        <div class="so-lbl">Payment Date</div>
+                        <div class="so-lbl">@(_payment.PaymentType==PaymentType.Payment ? "Payment Date" : "Receipt Date")</div>
                         <div class="so-val fw-semibold">@_payment.PaymentDate.ToString("dd MMM yyyy")</div>
-                        <div class="so-sm">@_payment.PaymentType</div>
+                        @* <div class="so-sm">@_payment.PaymentType</div> *@
                     </div>
                 </div>
             </div>

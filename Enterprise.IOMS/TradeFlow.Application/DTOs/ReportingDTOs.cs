@@ -127,9 +127,9 @@ public record ProductOrderLineDto(
 
 
 // ── Accounting ──
-public record StatementInvoiceRowDto(Guid Id, string InvoiceNumber, DateTime InvoiceDate, decimal TotalAmount, decimal PaidAmount, bool IsInitialInvoice);
+public record StatementInvoiceRowDto(Guid Id, string InvoiceNumber, DateTime InvoiceDate, decimal TotalAmount, decimal PaidAmount, bool IsInitialInvoice, InvoiceType InvoiceType);
 
-public record StatementPaymentRowDto(Guid Id, string PaymentNumber, DateTime PaymentDate, decimal Amount);
+public record StatementPaymentRowDto(Guid Id, string PaymentNumber, DateTime PaymentDate, decimal Amount, PaymentType PaymentType);
 
 public record CustomerStatementDto(
     List<StatementInvoiceRowDto> Invoices,

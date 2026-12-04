@@ -53,7 +53,7 @@
                 { *@
                     <MudItem xs="6" sm="6">
                         <MudSelect T="Guid?" @bind-Value="paymentModelDto.InvoiceId" Label="Invoice" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
-                            <MudSelectItem T="Guid?" Value="@Guid.Empty">Select No invoice</MudSelectItem>
+                            <MudSelectItem T="Guid?" Value="@Guid.Empty">No Invoice</MudSelectItem>
                             @foreach (var invoice in _invoices)
                             {
                                 <MudSelectItem T="Guid?" Value="@invoice.Id">@invoice.InvoiceNumber</MudSelectItem>

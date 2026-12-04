@@ -185,7 +185,7 @@
                 if (_paymentViewPanel is not null)
                     await _paymentViewPanel.OpenAsync(payment);
             }
-            else if (entry.Type == "Purchase Invoice" && _invoiceViewPanel is not null)
+            else if (entry.Type == "Purchase" && _invoiceViewPanel is not null)
             {
                 await _invoiceViewPanel.OpenAsync(entry.Id);
             }

@@ -175,8 +175,8 @@
             var lines = new List<StatementLine>();
             decimal balance = 0;
 
-            var allTxns = invoices.Select(i => new { Date = i.InvoiceDate, Type = "Invoice", Reference = i.InvoiceNumber, Debit = i.TotalAmount, Credit = 0m, SourceId = i.Id, IsPayment = false })
-                .Concat(payments.Select(p => new { Date = p.PaymentDate, Type = "Payment", Reference = p.PaymentNumber, Debit = 0m, Credit = p.Amount, SourceId = p.Id, IsPayment = true }))
+            var allTxns = invoices.Select(i => new { Date = i.InvoiceDate, Type = i.InvoiceType.ToString(), Reference = i.InvoiceNumber, Debit = i.TotalAmount, Credit = 0m, SourceId = i.Id, IsPayment = false })
+                .Concat(payments.Select(p => new { Date = p.PaymentDate, Type = p.PaymentType.ToString(), Reference = p.PaymentNumber, Debit = 0m, Credit = p.Amount, SourceId = p.Id, IsPayment = true }))
                 .OrderBy(t => t.Date);
 
             foreach (var txn in allTxns)

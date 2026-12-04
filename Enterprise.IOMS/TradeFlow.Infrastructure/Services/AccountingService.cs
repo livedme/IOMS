@@ -402,7 +402,7 @@ public class AccountingService : IAccountingService
 
         var payment = new Payment
         {
-            PaymentNumber = NumberGenerator.GenerateCode("Pay"),
+            PaymentNumber = dto.PaymentType==PaymentType.Payment?NumberGenerator.GenerateCode("Pay"): NumberGenerator.GenerateCode("Rec"),
             PaymentType = dto.PaymentType,
             InvoiceId = dto.InvoiceId,
             CustomerId = dto.CustomerId,
@@ -646,19 +646,19 @@ public class AccountingService : IAccountingService
         var raw = new List<(Guid Id, DateTime Date, int SortOrder, Guid CustomerId, string Type, string Reference, decimal Debit, decimal Credit)>();
 
         foreach (var invoice in await windowInvoices
-            .Select(i => new { i.Id, i.InvoiceDate, CustomerId = i.CustomerId!.Value, i.InvoiceNumber, i.TotalAmount })
+            .Select(i => new { i.Id, i.InvoiceDate, CustomerId = i.CustomerId!.Value, i.InvoiceNumber, i.TotalAmount, i.InvoiceType })
             .ToListAsync())
         {
-            raw.Add((invoice.Id, invoice.InvoiceDate, 0, invoice.CustomerId, "Sales Invoice", invoice.InvoiceNumber, invoice.TotalAmount, 0m));
+            raw.Add((invoice.Id, invoice.InvoiceDate, 0, invoice.CustomerId, invoice.InvoiceType.ToString(), invoice.InvoiceNumber, invoice.TotalAmount, 0m));
         }
 
         foreach (var payment in await windowPayments
-            .Select(p => new { p.Id, p.PaymentDate, CustomerId = p.CustomerId!.Value, p.PaymentNumber, p.InvoiceId, p.Amount })
+            .Select(p => new { p.Id, p.PaymentDate, CustomerId = p.CustomerId!.Value, p.PaymentNumber, p.InvoiceId, p.Amount,p.PaymentType })
             .ToListAsync())
         {
             var direct = !payment.InvoiceId.HasValue;
             raw.Add((payment.Id, payment.PaymentDate, direct ? 3 : 2, payment.CustomerId,
-                direct ? "Direct Payment" : "Payment", payment.PaymentNumber, 0m, payment.Amount));
+                direct ? "Direct Receipt" : payment.PaymentType.ToString(), payment.PaymentNumber, 0m, payment.Amount));
         }
 
         foreach (var credit in await windowCredits
@@ -711,10 +711,12 @@ public class AccountingService : IAccountingService
             .Where(i => i.InvoiceType == InvoiceType.Purchase
                         && i.SupplierId != null
                         && i.Status != InvoiceStatus.Cancelled);
+
         var paymentQuery = context.Payments.AsNoTracking()
             .Where(p => p.SupplierId != null
                         && p.PaymentType == PaymentType.Payment
                         && p.Status == PaymentStatus.Completed);
+
         var debitQuery = context.DebitNotes.AsNoTracking()
             .Where(d => (d.Status == DebitNoteStatus.Approved || d.Status == DebitNoteStatus.Applied)
                         && d.Invoice.InvoiceType == InvoiceType.Purchase
@@ -751,14 +753,14 @@ public class AccountingService : IAccountingService
         var raw = new List<(Guid Id, DateTime Date, int SortOrder, Guid SupplierId, string Type, string Reference, decimal Debit, decimal Credit)>();
 
         foreach (var invoice in await windowInvoices
-            .Select(i => new { i.Id, i.InvoiceDate, SupplierId = i.SupplierId!.Value, i.InvoiceNumber, i.TotalAmount })
+            .Select(i => new { i.Id, i.InvoiceDate, SupplierId = i.SupplierId!.Value, i.InvoiceNumber, i.TotalAmount, i.InvoiceType })
             .ToListAsync())
         {
-            raw.Add((invoice.Id, invoice.InvoiceDate, 0, invoice.SupplierId, "Purchase Invoice", invoice.InvoiceNumber, 0m, invoice.TotalAmount));
+            raw.Add((invoice.Id, invoice.InvoiceDate, 0, invoice.SupplierId, invoice.InvoiceType.ToString(), invoice.InvoiceNumber, 0m, invoice.TotalAmount));
         }
 
         foreach (var payment in await windowPayments
-            .Select(p => new { p.Id, p.PaymentDate, SupplierId = p.SupplierId!.Value, p.PaymentNumber, p.InvoiceId, p.Amount })
+            .Select(p => new { p.Id, p.PaymentDate, SupplierId = p.SupplierId!.Value, p.PaymentNumber, p.InvoiceId, p.Amount,p.PaymentType })
             .ToListAsync())
         {
             var direct = !payment.InvoiceId.HasValue;
@@ -817,14 +819,14 @@ public class AccountingService : IAccountingService
             .Where(i => i.CustomerId == customerId && i.InvoiceDate >= from && i.InvoiceDate < to)
             .OrderBy(i => i.InvoiceDate)
             .AsNoTracking()
-            .Select(i => new StatementInvoiceRowDto(i.Id, i.InvoiceNumber, i.InvoiceDate, i.TotalAmount, i.PaidAmount, i.IsInitialInvoice))
+            .Select(i => new StatementInvoiceRowDto(i.Id, i.InvoiceNumber, i.InvoiceDate, i.TotalAmount, i.PaidAmount, i.IsInitialInvoice,i.InvoiceType))
             .ToListAsync();
 
         var payments = await _context.Payments
             .Where(p => p.CustomerId == customerId && p.PaymentDate >= from && p.PaymentDate < to)
             .OrderBy(p => p.PaymentDate)
             .AsNoTracking()
-            .Select(p => new StatementPaymentRowDto(p.Id, p.PaymentNumber, p.PaymentDate, p.Amount))
+            .Select(p => new StatementPaymentRowDto(p.Id, p.PaymentNumber, p.PaymentDate, p.Amount, p.PaymentType))
             .ToListAsync();
 
         return new CustomerStatementDto(invoices, payments);
@@ -837,14 +839,14 @@ public class AccountingService : IAccountingService
             .Where(i => i.SupplierId == supplierId && i.InvoiceDate >= from && i.InvoiceDate < to)
             .OrderBy(i => i.InvoiceDate)
             .AsNoTracking()
-            .Select(i => new StatementInvoiceRowDto(i.Id, i.InvoiceNumber, i.InvoiceDate, i.TotalAmount, i.PaidAmount, i.IsInitialInvoice))
+            .Select(i => new StatementInvoiceRowDto(i.Id, i.InvoiceNumber, i.InvoiceDate, i.TotalAmount, i.PaidAmount, i.IsInitialInvoice, i.InvoiceType))
             .ToListAsync();
 
         var payments = await _context.Payments
             .Where(p => p.SupplierId == supplierId && p.PaymentDate >= from && p.PaymentDate < to)
             .OrderBy(p => p.PaymentDate)
             .AsNoTracking()
-            .Select(p => new StatementPaymentRowDto(p.Id, p.PaymentNumber, p.PaymentDate, p.Amount))
+            .Select(p => new StatementPaymentRowDto(p.Id, p.PaymentNumber, p.PaymentDate, p.Amount, p.PaymentType))
             .ToListAsync();
 
         return new CustomerStatementDto(invoices, payments);

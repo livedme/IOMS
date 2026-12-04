@@ -7,7 +7,7 @@
         <MudForm @ref="_form">
             <MudGrid>
                 <MudItem xs="12">
-                    <MudTextField Value="createBrandDto.Name" Label="Name" Required="true" RequiredError="" Variant="Variant.Outlined" Margin="Margin.Normal" />
+                    <MudTextField @bind-Value="createBrandDto.Name" Label="Name" Required="true" RequiredError="Name is required" Variant="Variant.Outlined" Margin="Margin.Normal" />
                 </MudItem>
                 <MudItem xs="12">
                     <MudTextField @bind-Value="createBrandDto.OriginCompany" Label="Company Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
@@ -56,26 +56,14 @@
         if (!_form.IsValid)
             return;
 
-        var dto = new CreateBrandDto
-        {
-            Name = createBrandDto.Name,
-            BrandCode = createBrandDto.BrandCode,
-            Description = createBrandDto.Description,
-            LogoUrl = createBrandDto.LogoUrl,
-            Status = createBrandDto.Status,
-            OriginCompany = createBrandDto.OriginCompany,
-            OriginCountry = createBrandDto.OriginCountry,
-            FoundedYear = createBrandDto.FoundedYear
-        };
-
         if (StayOpenOnSave)
         {
             if (OnSaved.HasDelegate)
-                await OnSaved.InvokeAsync(dto);
+                await OnSaved.InvokeAsync(createBrandDto);
             Snackbar.Add(createBrandDto.Id == Guid.Empty ? "Brand created" : "Brand updated", Severity.Success);
             return;
         }
 
-        MudDialog.Close(DialogResult.Ok(dto));
+        MudDialog.Close(DialogResult.Ok(createBrandDto));
     }
 }

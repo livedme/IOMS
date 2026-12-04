@@ -2974,3 +2974,8 @@ th.tbl-txt-right,
     text-align: right;
     padding-right: 26px !important;
 }
+
+/*.mud-input.mud-disabled,*/
+.mud-input-label-inputcontrol.mud-disabled {
+    color: rgba(26,26,46,1) !important;
+}

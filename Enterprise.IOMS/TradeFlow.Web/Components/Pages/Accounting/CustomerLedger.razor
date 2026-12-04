@@ -169,7 +169,7 @@
     {
         try
         {
-            if (entry.Type is "Payment" or "Direct Payment")
+            if (entry.Type is "Receipt" or "Direct Receipt")
             {
                 var payment = await AccountingService.GetPaymentListItemAsync(entry.Id);
                 if (payment is null)
@@ -181,7 +181,7 @@
                 if (_paymentViewPanel is not null)
                     await _paymentViewPanel.OpenAsync(payment);
             }
-            else if (entry.Type == "Sales Invoice" && _invoiceViewPanel is not null)
+            else if (entry.Type == "Sales" && _invoiceViewPanel is not null)
             {
                 await _invoiceViewPanel.OpenAsync(entry.Id);
             }
@@ -282,10 +282,10 @@
 
     private static string TypePill(string type) => type switch
     {
-        "Sales Invoice" => "tm-pill tm-pill-blue",
+        "Sales" => "tm-pill tm-pill-blue",
         "Credit Note" => "tm-pill tm-pill-amber",
-        "Payment" => "tm-pill tm-pill-green",
-        "Direct Payment" => "tm-pill tm-pill-teal",
+        "Receipt" => "tm-pill tm-pill-green",
+        "Direct Receipt" => "tm-pill tm-pill-teal",
         _ => "tm-pill tm-pill-gray"
     };
 

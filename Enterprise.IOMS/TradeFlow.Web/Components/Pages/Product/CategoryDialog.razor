@@ -4,7 +4,7 @@
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
-            <MudTextField Value="CategoryModel.Name" Label="Name" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudTextField @bind-Value="CategoryModel.Name" Label="Name" Required="true" RequiredError="Name is required" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
             <RichTextField @bind-Value="CategoryModel.Description" Label="Description" Lines="2" Class="mt-3" />
             <MudSelect T="Guid?" @bind-Value="CategoryModel.ParentCategoryId" Label="Main Category" Clearable="true" Class="mt-3" Variant="Variant.Outlined" Margin="Margin.Dense">
                 @foreach (var cat in AllCategories.Where(c => CategoryModel == null || c.Id != CategoryModel.Id))

@@ -8,13 +8,13 @@
                     <MudText Typo="Typo.subtitle1" Style="font-weight:700;">Basic Information</MudText>
                 </MudItem>
                 <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
-                    <MudTextField T="string" @ref="RefProductName" Value="DataModel.Name" ValueChanged="OnNameChanged" Label="Name" Required="true" RequiredError="" ErrorText="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @ref="RefProductName" @bind-Value="DataModel.Name" Label="Name" Required="true" RequiredError="" ErrorText="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                @*  <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
                     <MudTextField @bind-Value="DataModel.SKU" Label="SKU" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem> *@
                 <MudItem xs="12" sm="4" Class="p-4 py-2 pt-4">
-                    <MudTextField @bind-Value="this.DataModel.Barcode" Label="Barcode" ReadOnly="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Ena />
+                    <MudTextField @bind-Value="this.DataModel.Barcode" Disabled="true" Label="Barcode" ReadOnly="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Ena />
                 </MudItem>
 
                 <MudItem xs="12" sm="4" Class="p-4 py-2">
@@ -352,20 +352,7 @@
 
     private void Cancel() => MudDialog.Cancel();
 
-    private void OnNameChanged(string value)
-    {
-        DataModel.Name = value;
-        if (_suppressNameClear)
-        {
-            _suppressNameClear = false;
-            return;
-        }
-
-        var name = DataModel.Name;
-        DataModel = new ProductDetailsDto { Name = name };
-        DataModel.CategoryControl = new ControlDto();
-        DataModel.BrandControl = new ControlDto();
-    }
+   
     private async Task ClearForm()
     {
         await _form.ResetAsync();
