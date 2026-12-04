@@ -10,8 +10,8 @@ namespace TradeFlow.Web.Utility;
 /// </summary>
 public static class Taka
 {
-    public const string Sign = "৳";
-
+    //public const string Sign = "৳";
+    public const string Sign = "";
     private const string Mark = "<span class=\"cash-sign\">" + Sign + "</span>";
 
     public static MarkupString HIcon() =>  (MarkupString)(Mark);

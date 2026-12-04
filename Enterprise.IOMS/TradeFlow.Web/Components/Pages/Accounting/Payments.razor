@@ -10,7 +10,7 @@
 <PageTitle>Payments - IOMS</PageTitle>
 
 <div class="tm-page">
-    <TmPageHeader Icon="💳" Title="Payments" Subtitle="Record customer receipts and supplier disbursements">
+    <TmPageHeader Icon="💳" Title="Payments/Receipts" Subtitle="Record customer receipts and supplier disbursements">
         <Actions>
             <button class="tm-reset" @onclick="Load">⟳ Refresh</button>
             <button class="tm-add-btn" @onclick="OpenCreateDialog">+ Record Payment</button>
@@ -18,7 +18,7 @@
     </TmPageHeader>
 
     <div class="tm-stats">
-        <TmStatTile Icon="💳" Number="@_payments.Count" Label="Payments" Tone="blue" />
+        <TmStatTile Icon="💳" Number="@_payments.Count" Label="Total Payments /Receipts" Tone="blue" />
         <TmStatTile Icon="📥" Number="@_receiptCount" Label="Receipts" Tone="green" OnClick="@(() => PickType(PaymentType.Receipt))" />
         <TmStatTile Icon="📤" Number="@_paymentCount" Label="Payments Out" Tone="red" OnClick="@(() => PickType(PaymentType.Payment))" />
         <TmStatTile Icon="💵" Number="@ReceiptTotal" Label="Total Received" Tone="teal" />
