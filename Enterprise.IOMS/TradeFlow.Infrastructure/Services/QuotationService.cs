@@ -232,7 +232,7 @@ public class QuotationService : IQuotationService
 
         var order = new SalesOrder
         {
-            OrderNumber = NumberGenerator.GenerateOrderNumber("SO"),
+            OrderNumber = NumberGenerator.GenerateOrderNumber("S"),
             CustomerId = quote.CustomerId,
             CurrencyId = quote.CurrencyId,
             Notes = $"Converted from quote {quote.QuoteNumber}",

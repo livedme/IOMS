@@ -4,7 +4,7 @@ public static class NumberGenerator
 {
     private static readonly Random _random = new();
 
-    public static string GenerateOrderNumber(string prefix = "SO")
+    public static string GenerateOrderNumber(string prefix = "S")
         => $"{prefix}-{DateTime.UtcNow:yyMMdd}{_random.Next(10, 999999)}";
 
     public static string GenerateInvoiceNumber(string prefix)

@@ -40,7 +40,7 @@ namespace TradeFlow.Infrastructure.Services
                 await using var _context = await _contextFactory.CreateDbContextAsync();
                 var po = new PurchaseOrder
                 {
-                    OrderNumber = NumberGenerator.GenerateOrderNumber("PO"),
+                    OrderNumber = NumberGenerator.GenerateOrderNumber("P"),
                     SupplierId = dto.SupplierId,
                     WarehouseId = dto.WarehouseId,
                     Status = PurchaseOrderStatus.Draft,

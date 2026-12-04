@@ -136,7 +136,7 @@ public class RfqService : IRfqService
 
         var po = new PurchaseOrder
         {
-            OrderNumber = NumberGenerator.GenerateOrderNumber("PO"),
+            OrderNumber = NumberGenerator.GenerateOrderNumber("P"),
             SupplierId = response.SupplierId,
             Status = PurchaseOrderStatus.Draft,
             Notes = $"Created from RFQ {rfq.RfqNumber}"

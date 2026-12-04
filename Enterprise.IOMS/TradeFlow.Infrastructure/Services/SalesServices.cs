@@ -35,7 +35,7 @@ namespace TradeFlow.Infrastructure.Services
 
             var order = new SalesOrder
             {
-                OrderNumber = NumberGenerator.GenerateOrderNumber("SO"),
+                OrderNumber = NumberGenerator.GenerateOrderNumber("S"),
                 CustomerId = dto.CustomerId,
                 WarehouseId = dto.WarehouseId,
                 BranchId = dto.BranchId,

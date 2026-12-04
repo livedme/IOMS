@@ -229,7 +229,7 @@ namespace TradeFlow.Infrastructure.Services
 
             //    _db.Invoices.Add(new Invoice
             //    {
-            //        InvoiceNumber = NumberGenerator.GenerateInvoiceNumber("OB"),
+            //        InvoiceNumber = NumberGenerator.GenerateCode("OB"),
             //        InvoiceType = InvoiceType.Sales,
             //        CustomerId = customer.Id,
             //        InvoiceDate = DateTime.UtcNow,
@@ -253,7 +253,7 @@ namespace TradeFlow.Infrastructure.Services
 
                 _db.Invoices.Add(new Invoice
                 {
-                    InvoiceNumber = NumberGenerator.GenerateInvoiceNumber("COB"),
+                    InvoiceNumber = NumberGenerator.GenerateCode("SInv"),
                     InvoiceType = InvoiceType.Sales,
                     CustomerId = dto.Id,
                     InvoiceDate = DateTime.UtcNow,

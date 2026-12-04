@@ -157,7 +157,7 @@ namespace TradeFlow.Infrastructure.Services
 
             if (dto.SalesOrderId.HasValue)
             {
-                InvoiceNumber = NumberGenerator.GenerateInvoiceNumber("SO");
+                InvoiceNumber = NumberGenerator.GenerateCode("SInv");
                 var so = await _db.SalesOrders.FindAsync(dto.SalesOrderId.Value);
                 if (so != null)
                 {
@@ -167,7 +167,7 @@ namespace TradeFlow.Infrastructure.Services
             }
             else if (dto.PurchaseOrderId.HasValue)
             {
-                InvoiceNumber = NumberGenerator.GenerateInvoiceNumber("PO");
+                InvoiceNumber = NumberGenerator.GenerateCode("PInv");
 
                 var po = await _db.PurchaseOrders.FindAsync(dto.PurchaseOrderId.Value);
                 if (po != null)
