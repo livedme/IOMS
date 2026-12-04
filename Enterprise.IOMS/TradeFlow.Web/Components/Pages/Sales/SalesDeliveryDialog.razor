@@ -4,7 +4,7 @@
 <MudDialog Class="bg-dialog-sales">
     <DialogContent>
         <MudCard Class="mt-4">
-            <MudTable Items="@_items" Dense="true" Elevation="0" FixedHeader="true" ContainerClass="mud-table-container">
+            <MudTable Items="@Items" Dense="true" Elevation="0" FixedHeader="true" ContainerClass="mud-table-container">
                 <HeaderContent>
                     <MudTh>Product</MudTh>
                     <MudTh Style="width:100px;">Quantity</MudTh>
@@ -12,7 +12,7 @@
                 </HeaderContent>
                 <RowTemplate>
                     <MudTd DataLabel="Product">@GetProductName(context.ProductId)</MudTd>
-                    <MudTd DataLabel="Quantity">@context.Quantity</MudTd>
+                    <MudTd DataLabel="Quantity">@(context.Quantity - context.PreviousDeliveryQnty)</MudTd>
                     <MudTd DataLabel="Delivery Quantity">
                         <MudNumericField T="int"
                                          Value="context.DeliveryQuantity"
@@ -52,14 +52,15 @@
     [Parameter] public string? DeliveryNote { get; set; }
     [Parameter] public EventCallback<string?> DeliveryNoteChanged { get; set; }
 
-    private List<CreateSalesOrderItemDto> _items = new();
+    //private List<CreateSalesOrderItemDto> _items = new();
     private string? _deliveryNote;
 
     protected override void OnInitialized()
     {
-        _items = Items
-            .Select(i => i with { DeliveryQuantity = Math.Clamp(i.DeliveryQuantity, 0, i.Quantity) })
-            .ToList();
+        // _items = Items
+        //     .Select(i => i with
+        //         { Quantity = Math.Clamp(i.PreviousDeliveryQnty, 0, i.Quantity) })
+        //     .ToList();
         _deliveryNote = DeliveryNote;
     }
 
@@ -68,9 +69,9 @@
 
     private void SetDeliveryQuantity(CreateSalesOrderItemDto item, int value)
     {
-        var index = _items.IndexOf(item);
+        var index = Items.IndexOf(item);
         if (index >= 0)
-            _items[index] = item with { DeliveryQuantity = Math.Clamp(value, 0, item.Quantity) };
+            Items[index] = item with { DeliveryQuantity = Math.Clamp(value, 0, item.Quantity) };
     }
 
     private async Task Save()
@@ -83,7 +84,7 @@
 
         try
         {
-            var deliveries = _items
+            var deliveries = Items
                 .Select(i => new SalesOrderItemDeliveryDto(i.Id, Math.Clamp(i.DeliveryQuantity, 0, i.Quantity)))
                 .ToList();
 
@@ -91,7 +92,7 @@
             if (DeliveryNoteChanged.HasDelegate)
                 await DeliveryNoteChanged.InvokeAsync(_deliveryNote);
             Snackbar.Add("Delivery quantities saved", Severity.Success);
-            MudDialog.Close(DialogResult.Ok(new DeliveryDialogResult(_items, _deliveryNote)));
+            MudDialog.Close(DialogResult.Ok(new DeliveryDialogResult(Items, _deliveryNote)));
         }
         catch (Exception ex)
         {
@@ -117,8 +118,8 @@
             }
 
             var items = order.Items
-                .Select((item, index) => index < _items.Count
-                    ? item with { DeliveryQuantity = Math.Clamp(_items[index].DeliveryQuantity, 0, item.Quantity) }
+                .Select((item, index) => index < Items.Count
+                    ? item with { DeliveryQuantity = Math.Clamp(Items[index].DeliveryQuantity, 0, item.Quantity) }
                     : item)
                 .ToList();
 

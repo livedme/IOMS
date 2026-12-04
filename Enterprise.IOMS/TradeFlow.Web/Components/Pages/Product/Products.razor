@@ -114,16 +114,16 @@
                         @* <th>SKU</th> *@
                         <th>Barcode</th>
                         <th>Category</th>
-                        <th>Subcategory</th>
+                        @* <th>Subcategory</th> *@
                         <th>Brand / Model</th>
                         <th>Cost Price</th>
                         <th>Selling Price</th>
-                        <th>Wholesale</th>
+                        @* <th>Wholesale</th> *@
                         <th>Last Sales Rate</th>
                         <th>Stock</th>
                         <th>Available</th>
                         <th>Warehouses</th>
-                        <th>Reorder Level</th>
+                        @* <th>Reorder Level</th> *@
                         <th>Warranty</th>
                         <th>Status</th>
                         <th style="text-align:right">Actions</th>
@@ -162,11 +162,11 @@
                                 @* <td class="tm-num">@p.SKU</td> *@
                                 <td class="tm-num">@(string.IsNullOrWhiteSpace(p.Barcode) ? "-" : p.Barcode)</td>
                                 <td class="tm-dim">@(p.ParentCategoryName ?? p.SubCategoryName ?? p.CategoryName ?? "-")</td>
-                                <td class="tm-dim">@(p.ParentCategoryName != null ? (p.SubCategoryName ?? "-") : "-")</td>
+                                @* <td class="tm-dim">@(p.ParentCategoryName != null ? (p.SubCategoryName ?? "-") : "-")</td> *@
                                 <td class="tm-dim">@((p.BrandName ?? "-") + (string.IsNullOrWhiteSpace(p.Model) ? "" : $" ({p.Model})"))</td>
                                 <td class="tm-money">@p.CostPrice.ToString("0.00")</td>
                                 <td class="tm-money">@p.SellingPrice.ToString("0.00")</td>
-                                <td class="tm-money">@p.WholeSellingPrice.ToString("0.00")</td>
+                                @* <td class="tm-money">@p.WholeSellingPrice.ToString("0.00")</td> *@
                                 <td class="tm-money">@(p.LastSalesRate.HasValue ? p.LastSalesRate.Value.ToString("0.00") : "-")</td>
                                 <td class="tm-num">@p.TotalStock</td>
                                 <td class="tm-num">@p.AvailableQuantity</td>
@@ -189,7 +189,7 @@
                                         </div>
                                     }
                                 </td>
-                                <td class="tm-num">@p.ReorderStockLevel</td>
+                                @* <td class="tm-num">@p.ReorderStockLevel</td> *@
                                 <td class="tm-num">@p.WarrantyInMonths</td>
                                 @* <td class="tm-branch">@p.OriginCountry</td> *@
                                 <td><span class="@pill"><span class="tm-dot"></span>@status</span></td>

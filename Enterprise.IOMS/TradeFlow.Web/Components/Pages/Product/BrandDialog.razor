@@ -7,19 +7,19 @@
         <MudForm @ref="_form">
             <MudGrid>
                 <MudItem xs="12">
-                    <MudTextField T="string" Value="Brand.Name" Label="Name" Required="true" RequiredError="" Variant="Variant.Outlined" Margin="Margin.Normal" />
+                    <MudTextField Value="createBrandDto.Name" Label="Name" Required="true" RequiredError="" Variant="Variant.Outlined" Margin="Margin.Normal" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="Brand.OriginCompany" Label="Company Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="createBrandDto.OriginCompany" Label="Company Name" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudSelect T="string" @bind-Value="Brand.Status" Label="Status" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelect T="string" @bind-Value="createBrandDto.Status" Label="Status" Variant="Variant.Outlined" Margin="Margin.Dense">
                         <MudSelectItem Value=@("Active")>Active</MudSelectItem>
                         <MudSelectItem Value=@("Inactive")>Inactive</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12">
-                    <RichTextField @bind-Value="Brand.Description" Label="Description" Lines="2" Class="mt-3" />
+                    <RichTextField @bind-Value="createBrandDto.Description" Label="Description" Lines="2" Class="mt-3" />
                 </MudItem>
             </MudGrid>
         </MudForm>
@@ -33,7 +33,7 @@
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
-    [Parameter] public BrandDto? Brand { get; set; }
+    [Parameter] public CreateBrandDto? createBrandDto { get; set; } = new();
     [Parameter] public bool StayOpenOnSave { get; set; }
     [Parameter] public EventCallback<CreateBrandDto> OnSaved { get; set; }
     private MudForm _form = default!;
@@ -44,7 +44,8 @@
 
     private async Task ClearForm()
     {
-        Brand = new BrandDto(Guid.Empty, "", NumberGenerator.GenerateCode("Bnd"), null, null);
+        createBrandDto = new CreateBrandDto();
+
         await _form.ResetAsync();
     }
     private void Cancel() => MudDialog.Cancel();
@@ -57,21 +58,21 @@
 
         var dto = new CreateBrandDto
         {
-            Name = Brand.Name,
-            BrandCode = Brand.BrandCode,
-            Description = Brand.Description,
-            LogoUrl = Brand.LogoUrl,
-            Status = Brand.Status,
-            OriginCompany = Brand.OriginCompany,
-            OriginCountry = Brand.OriginCountry,
-            FoundedYear = Brand.FoundedYear
+            Name = createBrandDto.Name,
+            BrandCode = createBrandDto.BrandCode,
+            Description = createBrandDto.Description,
+            LogoUrl = createBrandDto.LogoUrl,
+            Status = createBrandDto.Status,
+            OriginCompany = createBrandDto.OriginCompany,
+            OriginCountry = createBrandDto.OriginCountry,
+            FoundedYear = createBrandDto.FoundedYear
         };
 
         if (StayOpenOnSave)
         {
             if (OnSaved.HasDelegate)
                 await OnSaved.InvokeAsync(dto);
-            Snackbar.Add(Brand == null ? "Brand created" : "Brand updated", Severity.Success);
+            Snackbar.Add(createBrandDto.Id == Guid.Empty ? "Brand created" : "Brand updated", Severity.Success);
             return;
         }
 

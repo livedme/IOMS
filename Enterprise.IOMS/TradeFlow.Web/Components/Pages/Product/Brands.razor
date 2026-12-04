@@ -69,13 +69,13 @@
                 <thead>
                     <tr>
                         <th @onclick="@(() => SortBy(Col.Name))">🔧 Brand Name @SortIcon(Col.Name)</th>
-                        @* <th @onclick="@(() => SortBy(Col.BrandCode))">Code @SortIcon(Col.BrandCode)</th> *@
-                        <th @onclick="@(() => SortBy(Col.Status))">Status @SortIcon(Col.Status)</th>
+                        @* <th @onclick="@(() => SortBy(Col.BrandCode))">Code @SortIcon(Col.BrandCode)</th> *@                        
                         <th @onclick="@(() => SortBy(Col.OriginCompany))">Company @SortIcon(Col.OriginCompany)</th>
                         @* <th @onclick="@(() => SortBy(Col.OriginCountry))">Origin Country @SortIcon(Col.OriginCountry)</th>
                         <th @onclick="@(() => SortBy(Col.FoundedYear))">Founded @SortIcon(Col.FoundedYear)</th>
                         <th @onclick="@(() => SortBy(Col.Description))">Description @SortIcon(Col.Description)</th> *@
                         <th style="text-align:right" @onclick="@(() => SortBy(Col.ProductCount))">Products @SortIcon(Col.ProductCount)</th>
+                        <th @onclick="@(() => SortBy(Col.Status))">Status @SortIcon(Col.Status)</th>
                         <th style="text-align:right">Actions</th>
                     </tr>
                 </thead>
@@ -106,13 +106,13 @@
                                 <td>
                                     <span class="tm-veh"><span class="tm-veh-ico" style="background:@icoBg">🔧</span>@b.Name</span>
                                 </td>
-                               @*  <td class="tm-num">@(string.IsNullOrWhiteSpace(b.BrandCode) ? "-" : b.BrandCode)</td> *@
-                                <td><span class="@pill"><span class="tm-dot"></span>@b.Status</span></td>
+                               @*  <td class="tm-num">@(string.IsNullOrWhiteSpace(b.BrandCode) ? "-" : b.BrandCode)</td> *@                                
                                 <td class="tm-dim">@(string.IsNullOrWhiteSpace(b.OriginCompany) ? "-" : b.OriginCompany)</td>
                                @*  <td class="tm-branch">@(string.IsNullOrWhiteSpace(b.OriginCountry) ? "-" : b.OriginCountry)</td>
                                 <td class="tm-num">@(b.FoundedYear?.ToString() ?? "-")</td>
                                 <td class="tm-dim">@(string.IsNullOrWhiteSpace(b.Description) ? "-" : Truncate(b.Description, 60))</td> *@
                                 <td style="text-align:right" class="tm-num">@(b.ProductCount ?? 0)</td>
+                                <td><span class="@pill"><span class="tm-dot"></span>@b.Status</span></td>
                                 <td>
                                     <span class="tm-actions" style="justify-content:flex-end">
                                         <button class="tm-act tm-act-edit" title="Edit" @onclick="() => OpenEditDialog(b)">✎</button>
@@ -388,7 +388,7 @@
     }
 
     private async Task OpenCreateDialog()
-    {
+    { 
         var parameters = new DialogParameters<BrandDialog>
         {
             { x => x.StayOpenOnSave, true },
@@ -408,7 +408,19 @@
     {
         var parameters = new DialogParameters<BrandDialog>
         {
-            { x => x.Brand, brand },
+            { x => x.createBrandDto, new CreateBrandDto
+                {
+                    Id = brand.Id,
+                    Name = brand.Name,
+                    BrandCode = brand.BrandCode,
+                    Description = brand.Description,
+                    LogoUrl = brand.LogoUrl,
+                    Status = brand.Status,
+                    OriginCompany = brand.OriginCompany,
+                    OriginCountry = brand.OriginCountry,
+                    FoundedYear = brand.FoundedYear
+                }
+            },
             { x => x.StayOpenOnSave, true },
             { x => x.OnSaved, EventCallback.Factory.Create<CreateBrandDto>(this, async dto =>
                 {

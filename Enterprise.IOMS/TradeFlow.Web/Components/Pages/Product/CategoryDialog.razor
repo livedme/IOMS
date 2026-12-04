@@ -4,10 +4,10 @@
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
-            <MudTextField Value="Category.Name" Label="Name" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <RichTextField @bind-Value="Category.Description" Label="Description" Lines="2" Class="mt-3" />
-            <MudSelect T="Guid?" @bind-Value="Category.ParentCategoryId" Label="Main Category" Clearable="true" Class="mt-3" Variant="Variant.Outlined" Margin="Margin.Dense">
-                @foreach (var cat in AllCategories.Where(c => Category == null || c.Id != Category.Id))
+            <MudTextField Value="CategoryModel.Name" Label="Name" Required="true" RequiredError="" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <RichTextField @bind-Value="CategoryModel.Description" Label="Description" Lines="2" Class="mt-3" />
+            <MudSelect T="Guid?" @bind-Value="CategoryModel.ParentCategoryId" Label="Main Category" Clearable="true" Class="mt-3" Variant="Variant.Outlined" Margin="Margin.Dense">
+                @foreach (var cat in AllCategories.Where(c => CategoryModel == null || c.Id != CategoryModel.Id))
                 {
                     <MudSelectItem Value="@((Guid?)cat.Id)">@cat.Path</MudSelectItem>
                 }
@@ -24,7 +24,7 @@
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
-    [Parameter] public CategoryDtoModel? Category { get; set; }
+    [Parameter] public CategoryDtoModel? CategoryModel { get; set; } = new();
     [Parameter] public List<CategoryDto> AllCategories { get; set; } = new();
     [Parameter] public bool StayOpenOnSave { get; set; }
     [Parameter] public EventCallback<CreateCategoryDto> OnSaved { get; set; }
@@ -33,8 +33,8 @@
 
     protected override void OnInitialized()
     {
-        if (Category is null)
-            Category = new CategoryDtoModel();
+       // if (Category is null)
+         //   Category = new CategoryDtoModel();
     }
 
     private string? ValidateName(string? name)
@@ -44,7 +44,7 @@
             return "";
 
         var duplicate = AllCategories.Any(c =>
-            !string.Equals(c.Id.ToString(), Category?.Id.ToString(), StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(c.Id.ToString(), CategoryModel?.Id.ToString(), StringComparison.OrdinalIgnoreCase) &&
             string.Equals(c.Name.Trim(), trimmed, StringComparison.OrdinalIgnoreCase));
 
         if (duplicate)
@@ -54,7 +54,7 @@
     }
     private async Task ClearForm()
     {
-        Category = new CategoryDtoModel();
+        CategoryModel = new CategoryDtoModel();
         await _form.ResetAsync();
     }
     private void Cancel() => MudDialog.Cancel();
@@ -65,12 +65,12 @@
         if (!_form.IsValid)
             return;
 
-        var dto = new CreateCategoryDto(Category.Name, Category.Description, Category.ParentCategoryId);
+        var dto = new CreateCategoryDto(CategoryModel.Name, CategoryModel.Description, CategoryModel.ParentCategoryId);
         if (StayOpenOnSave)
         {
             if (OnSaved.HasDelegate)
                 await OnSaved.InvokeAsync(dto);
-            Snackbar.Add(Category == null ? "Category created" : "Category updated", Severity.Success);            
+            Snackbar.Add(CategoryModel == null ? "Category created" : "Category updated", Severity.Success);            
             return;
         }
 

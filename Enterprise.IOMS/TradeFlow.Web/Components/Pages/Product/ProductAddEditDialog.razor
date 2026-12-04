@@ -1,3 +1,4 @@
+@using TradeFlow.Shared.Helpers
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
@@ -367,8 +368,14 @@
     }
     private async Task ClearForm()
     {
-        DataModel = new ProductDetailsDto();
         await _form.ResetAsync();
+        DataModel = new ProductDetailsDto()
+        {
+            Barcode = NumberGenerator.GenerateCode("PRD"),
+            SKU = NumberGenerator.GenerateCode("SKU")
+        };
+
+       
         await RefProductName.FocusAsync();
     }
 

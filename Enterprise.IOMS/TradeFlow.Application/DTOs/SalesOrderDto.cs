@@ -20,7 +20,7 @@ namespace TradeFlow.Application.DTOs
         decimal DiscountAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount, List<CreateSalesOrderItemDto> Items);
 
     public record CreateSalesOrderItemDto(Guid ProductId, int Quantity, decimal UnitPrice, decimal DiscountAmount, DiscountType DiscountType, decimal TotalDiscount, 
-        decimal TotalPrice, Guid? UoMId, List<Guid>? SerialIds = null, Guid Id = default, int DeliveryQuantity = 0);
+        decimal TotalPrice, Guid? UoMId, List<Guid>? SerialIds = null, Guid Id = default, int DeliveryQuantity = 0, int PreviousDeliveryQnty = 0);
 
     public record SalesOrderItemDeliveryDto(Guid Id, int DeliveryQuantity);
 
