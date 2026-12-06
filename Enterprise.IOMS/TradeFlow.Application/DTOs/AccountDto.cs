@@ -31,14 +31,14 @@ namespace TradeFlow.Application.DTOs
     //    Guid? ParentAccountId, string? Description);
 
     public record JournalEntryDto(Guid Id, string JournalNo, DateTime EntryDate, string? Description,
-        TransactionType SourceType, Guid? SourceId, bool IsAutoPosted, bool IsReversed, List<JournalEntryLineDto> Lines);
+        TransactionType SourceType, string? SourceId, bool IsAutoPosted, bool IsReversed, List<JournalEntryLineDto> Lines);
 
     public record JournalEntryLineDto(Guid Id, Guid ChartOfAccountId, string AccountCode, string AccountName,
         decimal Debit, decimal Credit, string? Description, Guid? CustomerId, Guid? SupplierId);
 
     public record CreateJournalEntryDto(DateTime EntryDate, string? Description,
         List<CreateJournalEntryLineDto> Lines, TransactionType SourceType = TransactionType.SalesInvoice,
-        Guid? SourceId = null, JournalStatus Status = JournalStatus.Draft);
+        string? SourceId = null, JournalStatus Status = JournalStatus.Draft);
 
     public record CreateJournalEntryLineDto(Guid ChartOfAccountId, decimal Debit, decimal Credit, string? Description, Guid? CustomerId = null, Guid? SupplierId = null);
 
@@ -48,7 +48,7 @@ namespace TradeFlow.Application.DTOs
         public DateTime? EntryDate { get; set; } = DateTime.Today;
         public string? Description { get; set; }
         public TransactionType SourceType { get; set; } = TransactionType.SalesInvoice; 
-        public Guid? SourceId { get; set; } // Invoice (Sales, Purchase), Payment (Customer, Supplier), Return (Sales, Purchase), Expense, Credit Note, Debit Note
+        public string SourceId { get; set; } // Invoice (Sales, Purchase), Payment (Customer, Supplier), Return (Sales, Purchase), Expense, Credit Note, Debit Note
         public JournalStatus Status { get; set; } = JournalStatus.Draft;
         public JournalLineDtoModels LineObj { get; set; } = new JournalLineDtoModels();
         public List<CreateJournalEntryLineDto> JournalLines { get; set; } = new List<CreateJournalEntryLineDto>();

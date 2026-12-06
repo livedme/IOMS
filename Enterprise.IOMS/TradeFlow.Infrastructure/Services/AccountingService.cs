@@ -61,7 +61,7 @@ public class AccountingService : IAccountingService
         return entry.Id;
     }
 
-    public async Task AutoPostSalesEntry(Guid salesOrderId, decimal amount)
+    public async Task AutoPostSalesEntry(string salesOrderId, decimal amount)
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
@@ -85,7 +85,7 @@ public class AccountingService : IAccountingService
         await _context.SaveChangesAsync();
     }
 
-    public async Task AutoPostPurchaseEntry(Guid purchaseOrderId, decimal amount)
+    public async Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount)
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
@@ -368,7 +368,7 @@ public class AccountingService : IAccountingService
                 EntryDate = DateTime.UtcNow,
                 Description = $"Payment received for {invoice.InvoiceNumber}",
                 SourceType = TransactionType.CustomerPayment,
-                SourceId = payment.Id,
+                SourceId = payment.PaymentNumber.ToString(),
                 IsAutoPosted = true
             };
             je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
@@ -384,7 +384,7 @@ public class AccountingService : IAccountingService
                 EntryDate = DateTime.UtcNow,
                 Description = $"Payment made for {invoice.InvoiceNumber}",
                 SourceType = TransactionType.SupplierPayment,
-                SourceId = payment.Id,
+                SourceId = payment.PaymentNumber,
                 IsAutoPosted = true
             };
             je.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
@@ -455,7 +455,7 @@ public class AccountingService : IAccountingService
             EntryDate = DateTime.UtcNow,
             Description = $"{dto.PaymentType}: {payment.PaymentNumber}",
             SourceType = dto.PaymentType == PaymentType.Receipt ? TransactionType.CustomerPayment : TransactionType.SupplierPayment,
-            SourceId = payment.Id,
+            SourceId = payment.PaymentNumber,
             IsAutoPosted = true
         };
 
@@ -589,24 +589,88 @@ public class AccountingService : IAccountingService
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
-        if (type == TransactionType.SalesInvoice)
+        switch (type)
         {
-            return await _context.Payments
-                .AsNoTracking().
-                Include(x=>x.Invoice!)
-                .Where(p => p.Invoice.InvoiceType == InvoiceType.Sales)
-                .OrderByDescending(p => p.PaymentDate)
-                .Select(p => new { id = p.Invoice.InvoiceNumber, Name = p.Invoice.InvoiceNumber })
-                .ToListAsync();
-        }
-        else
-        {
-            return await _context.Payments
-                .AsNoTracking()
-                //.Where(p => p.PaymentType == type)
-                .OrderByDescending(p => p.PaymentDate)
-                .Select(p => new { id = p.Id, Name = p.PaymentNumber })
-                .ToListAsync();
+            case TransactionType.SalesInvoice:
+                return (await _context.Payments
+                        .AsNoTracking().Include(x => x.Invoice)
+                        .Where(i => i.Invoice != null && i.Invoice.InvoiceType == InvoiceType.Sales)
+                        .OrderByDescending(i => i.PaymentDate)
+                        .Select(i => new { i.Id, i.Invoice.InvoiceNumber })
+                        .ToListAsync())
+                    .Select(x => (x.InvoiceNumber, x.InvoiceNumber))
+                    .ToList();
+
+            case TransactionType.PurchaseInvoice:
+                return (await _context.Payments
+                        .AsNoTracking().Include(x => x.Invoice)
+                        .Where(i => i.Invoice != null && i.Invoice.InvoiceType == InvoiceType.Purchase)
+                        .OrderByDescending(i => i.PaymentDate)
+                        .Select(i => new { i.Id, i.Invoice.InvoiceNumber })
+                        .ToListAsync())
+                    .Select(x => (x.Id.ToString(), x.InvoiceNumber))
+                    .ToList();
+
+            case TransactionType.CustomerPayment:
+                return (await _context.Payments
+                        .AsNoTracking()
+                        .Where(p => p.PaymentType == PaymentType.Receipt && p.Invoice == null)
+                        .OrderByDescending(p => p.PaymentDate)
+                        .Select(p => new { p.Id, p.PaymentNumber })
+                        .ToListAsync())
+                    .Select(x => (x.Id.ToString(), x.PaymentNumber))
+                    .ToList();
+
+            case TransactionType.SupplierPayment:
+                return (await _context.Payments
+                        .AsNoTracking()
+                        .Where(p => p.PaymentType == PaymentType.Payment && p.Invoice == null)
+                        .OrderByDescending(p => p.PaymentDate)
+                        .Select(p => new { p.Id, p.PaymentNumber })
+                        .ToListAsync())
+                    .Select(x => (x.Id.ToString(), x.PaymentNumber))
+                    .ToList();
+
+            //case TransactionType.SalesReturn:
+            //    return (await _context.SalesReturns
+            //            .AsNoTracking()
+            //            .OrderByDescending(r => r.ReturnDate)
+            //            .Select(r => new { r.Id, r.ReturnNumber })
+            //            .ToListAsync())
+            //        .Select(x => (x.Id.ToString(), x.ReturnNumber))
+            //        .ToList();
+
+            //case TransactionType.PurchaseReturn:
+            //    return (await _context.PurchaseReturns
+            //            .AsNoTracking()
+            //            .OrderByDescending(r => r.ReturnDate)
+            //            .Select(r => new { r.Id, r.ReturnNumber })
+            //            .ToListAsync())
+            //        .Select(x => (x.Id.ToString(), x.ReturnNumber))
+            //        .ToList();
+
+            case TransactionType.CreditNote:
+                return (await _context.CreditNotes
+                        .AsNoTracking()
+                        .OrderByDescending(n => n.CreatedAt)
+                        .Select(n => new { n.CreditNoteNumber, n.Id })
+                        .ToListAsync())
+                    .Select(x => (x.CreditNoteNumber, x.CreditNoteNumber))
+                    .ToList();
+
+            case TransactionType.DebitNote:
+                return (await _context.DebitNotes
+                        .AsNoTracking()
+                        .OrderByDescending(n => n.CreatedAt)
+                        .Select(n => new { n.Id, n.DebitNoteNumber })
+                        .ToListAsync())
+                    .Select(x => (x.DebitNoteNumber, x.DebitNoteNumber))
+                    .ToList();
+
+            case TransactionType.Expense:
+            case TransactionType.JournalEntry:
+            default:
+                return new List<(string id, string Name)>();
         }
     }
 

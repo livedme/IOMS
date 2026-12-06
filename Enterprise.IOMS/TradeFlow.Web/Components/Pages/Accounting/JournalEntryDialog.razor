@@ -19,7 +19,7 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="3">
-                    <MudSelect T="Guid?" @bind-Value="dataModel.SourceId" Label="Source No" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelect @bind-Value="dataModel.SourceId" Label="Source No" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
                         @foreach (var source in Sources)
                         {
                             <MudSelectItem Value="@source.Id">@source.Name</MudSelectItem>
@@ -35,7 +35,7 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="9">
-                        <MudTextField @ref="RefDescription" @bind-Value="dataModel.Description" Label="Description" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                        <MudTextField @ref="RefDescription" @bind-Value="dataModel.Description" Label="Note" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                     </MudItem>
                 
                 <MudItem xs="12" sm="8" Class="d-flex align-center justify-end">
@@ -192,8 +192,6 @@
 
 @inject IDialogService DialogService
 @inject IAccountingService AccountingService
-@inject IInvoiceService InvoiceService
-@inject Ipa InvoiceService
 @inject ISnackbar Snackbar
 
 @code {
@@ -208,7 +206,7 @@
     private MudTextField<string>? RefLineDescription;
     private MudButton? CancleButtonRef;
 
-    public List<(Guid Id, string Name)> Sources { get; set; } = new();
+    public List<(string Id, string Name)> Sources { get; set; } = new();
 
     private static readonly ControlItemsDto AddNewAccountOption = new ControlItemsDto(){ Id = Guid.Empty, Name = "Add New" };
 
@@ -236,43 +234,45 @@
 
     private async Task OnSourceTypeSelected(TransactionType type)
     {
-        if (type==TransactionType.SalesInvoice)
-        {
-            //InvoiceService.GetInvoiceByCustomer
-            // Handle sales invoice logic
-        }
-        else if (type == TransactionType.PurchaseInvoice)
-        {
-            // Handle purchase invoice logic
-        }
-        else if (type == TransactionType.CustomerPayment)
-        {
-            // Handle customer payment logic
-        }
-        else if (type == TransactionType.SupplierPayment)
-        {
-            // Handle supplier payment logic
-        }
-        else if (type == TransactionType.SalesReturn)
-        {
-            // Handle sales return logic
-        }
-        else if (type == TransactionType.PurchaseReturn)
-        {
-            // Handle purchase return logic
-        }
-        else if (type == TransactionType.Expense)
-        {
-            // Handle expense logic
-        }
-        else if (type == TransactionType.CreditNote)
-        {
-            // Handle credit note logic
-        }
-        else if (type == TransactionType.DebitNote)
-        {
-            // Handle debit note logic
-        }
+        Sources = await AccountingService.GetPaymentsBySource(type);
+
+        // if (type==TransactionType.SalesInvoice)
+        // {
+        //     InvoiceService.GetInvoiceByCustomer
+        //     Handle sales invoice logic
+        // }
+        // else if (type == TransactionType.PurchaseInvoice)
+        // {
+        //     Handle purchase invoice logic
+        // }
+        // else if (type == TransactionType.CustomerPayment)
+        // {
+        //     Handle customer payment logic
+        // }
+        // else if (type == TransactionType.SupplierPayment)
+        // {
+        //     Handle supplier payment logic
+        // }
+        // else if (type == TransactionType.SalesReturn)
+        // {
+        //     Handle sales return logic
+        // }
+        // else if (type == TransactionType.PurchaseReturn)
+        // {
+        //     Handle purchase return logic
+        // }
+        // else if (type == TransactionType.Expense)
+        // {
+        //     Handle expense logic
+        // }
+        // else if (type == TransactionType.CreditNote)
+        // {
+        //     Handle credit note logic
+        // }
+        // else if (type == TransactionType.DebitNote)
+        // {
+        //     Handle debit note logic
+        // }
     }
 
     private async Task OnAccountChanged()

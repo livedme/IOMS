@@ -244,7 +244,7 @@ namespace TradeFlow.Infrastructure.Services
 
             order.Status = OrderStatus.Sold;
             await _context.SaveChangesAsync();
-            await _accountingService.AutoPostSalesEntry(order.Id, order.TotalAmount);
+            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount);
         }
 
         public async Task CancelOrder(Guid orderId, string reason)

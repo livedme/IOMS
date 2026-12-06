@@ -158,7 +158,7 @@
     {
         _totalPages = Math.Max(1, (int)Math.Ceiling(_allEntries.Count / (double)_pageSize));
         _currentPage = Math.Clamp(_currentPage, 0, _totalPages - 1);
-        _entries = _allEntries.Skip(_currentPage * _pageSize).Take(_pageSize).ToList();
+        _entries = _allEntries.Skip(_currentPage * _pageSize).Take(_pageSize).ToList().OrderByDescending(x=>x.EntryDate).OrderByDescending(x=>x.JournalNumber).ToList();
     }
 
     private async Task OnAccountChanged(ChangeEventArgs e)

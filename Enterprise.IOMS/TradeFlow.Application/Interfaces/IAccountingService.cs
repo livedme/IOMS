@@ -6,8 +6,8 @@ namespace TradeFlow.Application.Interfaces;
 public interface IAccountingService
 {
     Task<Guid> CreateJournalEntry(CreateJournalEntryDto dto);
-    Task AutoPostSalesEntry(Guid salesOrderId, decimal amount);
-    Task AutoPostPurchaseEntry(Guid purchaseOrderId, decimal amount);
+    Task AutoPostSalesEntry(string salesOrderId, decimal amount);
+    Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount);
     Task ReverseJournalEntry(Guid journalEntryId, string reason);
     Task<TrialBalanceDto> GetTrialBalance(DateTime asOfDate);
     Task<ProfitAndLossDto> GetProfitAndLoss(DateTime from, DateTime to);
@@ -31,6 +31,7 @@ public interface IAccountingService
     /// <summary>Most recent payments with their counterparty resolved, for the payments screen.</summary>
     Task<List<PaymentListItemDto>> GetRecentPayments(int count);
     Task<PaymentListItemDto?> GetPaymentListItemAsync(Guid id);
+    Task<List<(string id, string Name)>> GetPaymentsBySource(TransactionType type);
 
     Task<CustomerLedgerDto> GetCustomerLedger(Guid? customerId, DateTime? from, DateTime? to);
     Task<SupplierLedgerDto> GetSupplierLedger(Guid? supplierId, DateTime? from, DateTime? to);
