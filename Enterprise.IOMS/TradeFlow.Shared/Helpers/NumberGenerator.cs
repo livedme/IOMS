@@ -28,8 +28,8 @@ public static class NumberGenerator
     public static string GenerateDebitNoteNumber()
         => $"DBN-{DateTime.UtcNow:yyMMdd}{_random.Next(10, 999999)}";
 
-    public static string GenerateJournalReference()
-        => $"JE-{DateTime.UtcNow:yyMMdd}{_random.Next(10, 999999)}";
+    public static string GenerateJournalNo()
+        => $"JV-{DateTime.UtcNow:yyMMdd}{_random.Next(10, 999999)}";
 
     public static string GenerateAccountCode()
       => $"AC-{DateTime.UtcNow:yyMMdd}{_random.Next(10, 999999)}";

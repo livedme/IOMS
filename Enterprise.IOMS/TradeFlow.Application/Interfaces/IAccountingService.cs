@@ -23,7 +23,7 @@ public interface IAccountingService
 
     /// <summary>
     /// Journal lines for the ledger screen, unfiltered when an argument is null. The page was
-    /// composing this against the context, including the <c>JournalEntry</c> and <c>Account</c>
+    /// composing this against the context, including the <c>JournalEntry</c> and <c>ChartOfAccount</c>
     /// includes the projection needs.
     /// </summary>
     Task<List<GeneralLedgerLineDto>> GetGeneralLedgerLines(Guid? accountId, DateTime? from, DateTime? to);

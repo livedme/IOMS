@@ -339,7 +339,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<JournalEntryLine>()
             .HasOne(l => l.ChartOfAccount)
             .WithMany(a => a.JournalEntryLines)
-            .HasForeignKey(l => l.AccountId)
+            .HasForeignKey(l => l.ChartOfAccountId)
             .OnDelete(DeleteBehavior.Restrict);
 
         // UoM conversions
@@ -642,8 +642,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         builder.Entity<ChartOfAccount>().HasIndex(a => new { a.TenantId, a.Code }).IsUnique();
 
-        builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.Reference });
+        builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.JournalNo });
         builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.EntryDate });
+        builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.SourceType, j.SourceId });
+        builder.Entity<JournalEntryLine>().HasIndex(l => new { l.TenantId, l.ChartOfAccountId });
 
         builder.Entity<Invoice>().HasIndex(i => new { i.TenantId, i.InvoiceNumber }).IsUnique();
         builder.Entity<Invoice>().HasIndex(i => new { i.TenantId, i.DueDate });

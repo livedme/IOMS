@@ -1,22 +1,52 @@
-@using MudBlazor
+﻿@using MudBlazor
 
 <MudDialog Class="bg-dialog-sales">
     <DialogContent>
         <div class="journal-entry-form">
             <MudGrid>
-                <MudItem xs="12" sm="2">
+                <MudItem xs="12" sm="3">
+                    <MudTextField @bind-Value="dataModel.JournalNo" Label="Journal No" ReadOnly="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="3">
                     <MudDatePicker @bind-Date="dataModel.EntryDate" Label="Entry Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
-                <MudItem xs="12" sm="4">
-                    <MudTextField @ref="RefDescription" @bind-Value="dataModel.Description" Label="Description" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <MudItem xs="12" sm="3">
+                    <MudSelect T="TransactionType" Value="dataModel.SourceType" ValueChanged="OnSourceTypeSelected" Label="Source Type" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var type in Enum.GetValues<TransactionType>())
+                        {
+                            <MudSelectItem Value="@type">@FormatSource(type)</MudSelectItem>
+                        }
+                    </MudSelect>
                 </MudItem>
-                <MudItem xs="12" sm="6" Class="d-flex align-center justify-end">
-                    @{ CalculateTotals(); }
-                    <MudText Typo="Typo.body2" Color="@(_isBalanced ? Color.Success : Color.Error)">
+                <MudItem xs="12" sm="3">
+                    <MudSelect T="Guid?" @bind-Value="dataModel.SourceId" Label="Source No" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var source in Sources)
+                        {
+                            <MudSelectItem Value="@source.Id">@source.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="3">
+                    <MudSelect T="JournalStatus" @bind-Value="dataModel.Status" Label="Status" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var type in Enum.GetValues<JournalStatus>())
+                        {
+                            <MudSelectItem Value="@type">@type</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="9">
+                        <MudTextField @ref="RefDescription" @bind-Value="dataModel.Description" Label="Description" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                
+                <MudItem xs="12" sm="8" Class="d-flex align-center justify-end">
+                    @{
+                        CalculateTotals();
+                    }
+                    @* <MudText Typo="Typo.body2" Color="@(_isBalanced ? Color.Success : Color.Error)">
                         Debits: @_totalDebit.ToString("N2") |
                         Credits: @_totalCredit.ToString("N2")
-                        @(_isBalanced ? " ✓ Balanced" : " ✗ Imbalanced")
-                    </MudText>
+                        @(_isBalanced ? "Balanced" : "Imbalanced")
+                    </MudText> *@
                 </MudItem>
             </MudGrid>
 
@@ -26,15 +56,15 @@
                 <HeaderContent>
                     <MudTh Style="width:auto;">Account</MudTh>
                     <MudTh Style="width:auto;">Description</MudTh>
-                    <MudTh Style="width:130px;">Debit</MudTh>
-                    <MudTh Style="width:130px;">Credit</MudTh>
-                    <MudTh Class="pe-0" Style="width:150px;">Net</MudTh>
+                    <MudTh class="tbl-txt-right" Style="width:150px;">Debit</MudTh>
+                    <MudTh class="tbl-txt-right" Style="width:150px;">Credit</MudTh>
+                    <MudTh Class="pe-0 tbl-txt-right" Style="width:150px;">Net</MudTh>
                     <MudTh Style="width:70px;" class="text-end">
                         <MudIconButton Icon="@Icons.Material.Outlined.Add" Size="Size.Small" Color="Color.Primary" OnClick="AddNewItem" />
                     </MudTh>
                 </HeaderContent>
                 <RowTemplate>
-                    @if (context.AccountId == Guid.Empty)
+                    @if (context.ChartOfAccountId == Guid.Empty)
                     {
                         <MudTd Style="width:auto;">
                             <MudAutocomplete T="ControlItemsDto"
@@ -95,12 +125,12 @@
                         }
                         else
                         {
-                            var account = Accounts.FirstOrDefault(a => a.Id == context.AccountId);
+                            var account = Accounts.FirstOrDefault(a => a.Id == context.ChartOfAccountId);
                             <MudTd>@(account != null ? $"{account.Code} - {account.Name}" : "-")</MudTd>
                             <MudTd>@(string.IsNullOrWhiteSpace(context.Description) ? "-" : context.Description)</MudTd>
-                            <MudTd Style="width:auto;">@(context.Debit > 0 ? context.Debit.ToString("N2") : "-")</MudTd>
-                            <MudTd Style="width:auto;">@(context.Credit > 0 ? context.Credit.ToString("N2") : "-")</MudTd>
-                            <MudTd Style="width:auto;">@((context.Debit - context.Credit).ToString("N2"))</MudTd>
+                            <MudTd class="tbl-txt-right" Style="width:auto;">@(context.Debit > 0 ? context.Debit.ToString("N2") : "-")</MudTd>
+                            <MudTd class="tbl-txt-right" Style="width:auto;">@(context.Credit > 0 ? context.Credit.ToString("N2") : "-")</MudTd>
+                            <MudTd class="tbl-txt-right" Style="width:auto;">@((context.Debit - context.Credit).ToString("N2"))</MudTd>
                             <MudTd Style="width:auto;" class="text-end d-inline-flex justify-content-between">
                                 <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Info" OnClick="@(() => StartEditItem(itemIndex, context))" />
                                 <MudIconButton Icon="@Icons.Material.Outlined.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => dataModel.JournalLines.Remove(context))" />
@@ -108,9 +138,16 @@
                         }
                     }
                 </RowTemplate>
+                <FooterContent>
+                    <MudTd></MudTd>
+                    <MudTd class="tbl-txt-right fw-bolder" Style="padding-right:12px !important;">Total</MudTd>
+                    <MudTd class="tbl-txt-right fw-bolder" Style="padding-right:12px !important;">@_totalDebit.ToString("N2")</MudTd>
+                    <MudTd class="tbl-txt-right fw-bolder" Style="padding-right:12px !important;">@_totalCredit.ToString("N2")</MudTd>
+                    <MudTd class="tbl-txt-right fw-bolder" Style="padding-right:12px !important;">@_difference.ToString("N2")</MudTd>
+                </FooterContent>
             </MudTable>
-
-            <MudCard Class="mt-4">
+            
+            @* <MudCard Class="mt-4">
                 <MudCardHeader Class="pb-0 pt-2">
                     <MudText>Balance</MudText>
                     <hr class="border-1" />
@@ -131,7 +168,7 @@
                         </MudItem>
                     </MudGrid>
                 </MudCardContent>
-            </MudCard>
+            </MudCard> *@
             <div class="d-flex gap-2 justify-end mt-4 pb-2">
                 <MudButton @ref="CancleButtonRef" OnClick="Cancel">Cancel</MudButton>
                @*  <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit" Disabled="@(!_isBalanced)">
@@ -147,10 +184,16 @@
         </div>
     </DialogContent>
 </MudDialog>
-
+<style>
+    .journal-entry-form .mud-table-container {
+        height: 170px;
+    }
+</style>
 
 @inject IDialogService DialogService
 @inject IAccountingService AccountingService
+@inject IInvoiceService InvoiceService
+@inject Ipa InvoiceService
 @inject ISnackbar Snackbar
 
 @code {
@@ -165,6 +208,8 @@
     private MudTextField<string>? RefLineDescription;
     private MudButton? CancleButtonRef;
 
+    public List<(Guid Id, string Name)> Sources { get; set; } = new();
+
     private static readonly ControlItemsDto AddNewAccountOption = new ControlItemsDto(){ Id = Guid.Empty, Name = "Add New" };
 
     private int _editingItemIndex = -1;
@@ -174,6 +219,10 @@
     private decimal _difference;
     private bool _isBalanced;
 
+    private static string FormatSource(TransactionType type) =>
+        System.Text.RegularExpressions.Regex.Replace(type.ToString(), "([a-z])([A-Z])", "$1 $2");
+
+
     protected override void OnInitialized()
     {
         if (dataModel.LineObj.AccountDdlControl.SelectedItem == null && Accounts.Count > 0)
@@ -182,6 +231,47 @@
             dataModel.LineObj.AccountDdlControl.SelectedItem = new ControlItemsDto(){ Id = first.Id, Name = $"{first.Code} - {first.Name}", IsSelected = false };
             dataModel.LineObj.AccountDdlControl.SelectedText = $"{first.Code} - {first.Name}";
             dataModel.LineObj.AccountDdlControl.LastSelectedItem = dataModel.LineObj.AccountDdlControl.SelectedItem;
+        }
+    }
+
+    private async Task OnSourceTypeSelected(TransactionType type)
+    {
+        if (type==TransactionType.SalesInvoice)
+        {
+            //InvoiceService.GetInvoiceByCustomer
+            // Handle sales invoice logic
+        }
+        else if (type == TransactionType.PurchaseInvoice)
+        {
+            // Handle purchase invoice logic
+        }
+        else if (type == TransactionType.CustomerPayment)
+        {
+            // Handle customer payment logic
+        }
+        else if (type == TransactionType.SupplierPayment)
+        {
+            // Handle supplier payment logic
+        }
+        else if (type == TransactionType.SalesReturn)
+        {
+            // Handle sales return logic
+        }
+        else if (type == TransactionType.PurchaseReturn)
+        {
+            // Handle purchase return logic
+        }
+        else if (type == TransactionType.Expense)
+        {
+            // Handle expense logic
+        }
+        else if (type == TransactionType.CreditNote)
+        {
+            // Handle credit note logic
+        }
+        else if (type == TransactionType.DebitNote)
+        {
+            // Handle debit note logic
         }
     }
 
@@ -208,7 +298,7 @@
 
                 acc = new ControlItemsDto(){ Id = newAccountId, Name = $"{dto.Code} - {dto.Name}" };
 
-                dataModel.LineObj.AccountId = newAccountId;
+                dataModel.LineObj.ChartOfAccountId = newAccountId;
                 await UpdateControlSelection(dataModel.LineObj.AccountDdlControl, acc);
 
                 StateHasChanged();
@@ -222,7 +312,7 @@
         }
         else
         {
-            dataModel.LineObj.AccountId = acc != null ? (Guid)acc.Id : Guid.Empty;
+            dataModel.LineObj.ChartOfAccountId = acc != null ? (Guid)acc.Id : Guid.Empty;
             await UpdateControlSelection(dataModel.LineObj.AccountDdlControl, acc);
         }
 
@@ -231,6 +321,7 @@
             await RefLineDescription.FocusAsync();
         }
     }
+
 
     private async Task UpdateControlSelection(ControlDto control, ControlItemsDto? selectedItem)
     {
@@ -267,33 +358,37 @@
 
     private async Task StartEditItem(int index, CreateJournalEntryLineDto line)
     {
-        if (dataModel.JournalLines.Any(x => x.AccountId == Guid.Empty)) return;
+        if (dataModel.JournalLines.Any(x => x.ChartOfAccountId == Guid.Empty)) return;
 
         _editingItemIndex = index;
-        var account = Accounts.FirstOrDefault(a => a.Id == line.AccountId);
-        dataModel.LineObj.AccountId = line.AccountId;
+        var account = Accounts.FirstOrDefault(a => a.Id == line.ChartOfAccountId);
+        dataModel.LineObj.ChartOfAccountId = line.ChartOfAccountId;
         dataModel.LineObj.AccountDdlControl.SelectedItem = account != default
             ? new ControlItemsDto(){ Id = account.Id, Name = $"{account.Code} - {account.Name}", IsSelected = false }
             : new ControlItemsDto(){ Id = Guid.Empty, Name = "", IsSelected = false };
         dataModel.LineObj.Description = line.Description;
         dataModel.LineObj.Debit = line.Debit;
         dataModel.LineObj.Credit = line.Credit;
+        dataModel.LineObj.CustomerId = line.CustomerId;
+        dataModel.LineObj.SupplierId = line.SupplierId;
 
         await UpdateControlSelection(dataModel.LineObj.AccountDdlControl, dataModel.LineObj.AccountDdlControl.SelectedItem);
     }
 
     private async Task SaveEditItem(int index)
     {
-        if (dataModel.LineObj.AccountId == Guid.Empty) return;
+        if (dataModel.LineObj.ChartOfAccountId == Guid.Empty) return;
         if (dataModel.LineObj.Debit < 0 || dataModel.LineObj.Credit < 0) return;
         if ((dataModel.LineObj.Debit > 0 && dataModel.LineObj.Credit > 0) ||
             (dataModel.LineObj.Debit == 0 && dataModel.LineObj.Credit == 0)) return;
 
         var updated = new CreateJournalEntryLineDto(
-            dataModel.LineObj.AccountId,
+            dataModel.LineObj.ChartOfAccountId,
             dataModel.LineObj.Debit,
             dataModel.LineObj.Credit,
-            dataModel.LineObj.Description);
+            dataModel.LineObj.Description,
+            dataModel.LineObj.CustomerId,
+            dataModel.LineObj.SupplierId);
 
         dataModel.JournalLines[index] = updated;
         _editingItemIndex = -1;
@@ -325,7 +420,7 @@
         var acc = dataModel.LineObj.AccountDdlControl.SelectedItem;
         if (acc == null) return;
 
-        dataModel.LineObj.AccountId = (Guid)acc.Id;
+        dataModel.LineObj.ChartOfAccountId = (Guid)acc.Id;
         dataModel.LineObj.AccountDdlControl.LastSelectedItem = acc;
         dataModel.LineObj.AccountDdlControl.SelectedText = acc?.Name;
 
@@ -347,17 +442,19 @@
 
     private async Task AddNewItem()
     {
-        var item = dataModel.JournalLines.Where(x => x.AccountId == Guid.Empty).FirstOrDefault();
+        var item = dataModel.JournalLines.Where(x => x.ChartOfAccountId == Guid.Empty).FirstOrDefault();
         if (item != null) return;
         if (_editingItemIndex >= 0) return;
 
         dataModel.LineObj.AccountDdlControl.LastSelectedItem = null;
         dataModel.LineObj.AccountDdlControl.SelectedText = "";
         dataModel.LineObj.AccountDdlControl.SelectedItem = new ControlItemsDto(){ Id = Guid.Empty, Name = "", IsSelected = false };
-        dataModel.LineObj.AccountId = Guid.Empty;
+        dataModel.LineObj.ChartOfAccountId = Guid.Empty;
         dataModel.LineObj.Description = null;
         dataModel.LineObj.Debit = 0;
         dataModel.LineObj.Credit = 0;
+        dataModel.LineObj.CustomerId = null;
+        dataModel.LineObj.SupplierId = null;
 
         dataModel.JournalLines.Insert(0, new CreateJournalEntryLineDto(Guid.Empty, 0, 0, null));
 
@@ -372,11 +469,13 @@
         if ((dataModel.LineObj.Debit > 0 && dataModel.LineObj.Credit > 0) ||
             (dataModel.LineObj.Debit == 0 && dataModel.LineObj.Credit == 0)) return;
 
-        dataModel.JournalLines.Insert(dataModel.JournalLines.Count, new CreateJournalEntryLineDto((Guid)selected.Id, dataModel.LineObj.Debit, dataModel.LineObj.Credit, dataModel.LineObj.Description));
-        dataModel.LineObj.AccountId = Guid.Empty;
+        dataModel.JournalLines.Insert(dataModel.JournalLines.Count, new CreateJournalEntryLineDto((Guid)selected.Id, dataModel.LineObj.Debit, dataModel.LineObj.Credit, dataModel.LineObj.Description, dataModel.LineObj.CustomerId, dataModel.LineObj.SupplierId));
+        dataModel.LineObj.ChartOfAccountId = Guid.Empty;
         dataModel.LineObj.Description = null;
         dataModel.LineObj.Debit = 0;
         dataModel.LineObj.Credit = 0;
+        dataModel.LineObj.CustomerId = null;
+        dataModel.LineObj.SupplierId = null;
         CalculateTotals();
 
         if (Accounts.Count > 0)
@@ -391,22 +490,28 @@
 
     private void CalculateTotals()
     {
-        var committed = dataModel.JournalLines.Where(l => l.AccountId != Guid.Empty).ToList();
+        var committed = dataModel.JournalLines.Where(l => l.ChartOfAccountId != Guid.Empty).ToList();
         _totalDebit = committed.Sum(l => l.Debit);
         _totalCredit = committed.Sum(l => l.Credit);
         _difference = _totalDebit - _totalCredit;
         _isBalanced = committed.Any() && Math.Abs(_difference) < 0.01m;
+        dataModel.Status = _isBalanced ? JournalStatus.Draft : JournalStatus.Imbalanced;
     }
 
     private void ResetForm()
     {
         dataModel.Description = null;
+        dataModel.SourceType = TransactionType.SalesInvoice;
+        dataModel.SourceId = null;
+        dataModel.Status = JournalStatus.Draft;
         dataModel.JournalLines = new List<CreateJournalEntryLineDto>();
         _editingItemIndex = -1;
-        dataModel.LineObj.AccountId = Guid.Empty;
+        dataModel.LineObj.ChartOfAccountId = Guid.Empty;
         dataModel.LineObj.Description = null;
         dataModel.LineObj.Debit = 0;
         dataModel.LineObj.Credit = 0;
+        dataModel.LineObj.CustomerId = null;
+        dataModel.LineObj.SupplierId = null;
         dataModel.LineObj.AccountDdlControl.LastSelectedItem = null;
         dataModel.LineObj.AccountDdlControl.SelectedText = "";
 
@@ -420,6 +525,7 @@
         CalculateTotals();
     }
 
+    
     private async Task Cancel()
     {
         await OnCancel.InvokeAsync();
@@ -432,7 +538,8 @@
         if (!_isBalanced) return;
 
         var dto = new CreateJournalEntryDto(dataModel.EntryDate ?? DateTime.Today, dataModel.Description,
-            dataModel.JournalLines.Where(l => l.AccountId != Guid.Empty).ToList());
+            dataModel.JournalLines.Where(l => l.ChartOfAccountId != Guid.Empty).ToList(),
+            dataModel.SourceType, dataModel.SourceId, dataModel.Status);
         await OnSubmit.InvokeAsync(dto);
         MudDialog.Close(DialogResult.Ok(dto));
     }
@@ -443,7 +550,8 @@
         if (!_isBalanced) return;
 
         var dto = new CreateJournalEntryDto(dataModel.EntryDate ?? DateTime.Today, dataModel.Description,
-            dataModel.JournalLines.Where(l => l.AccountId != Guid.Empty).ToList());
+            dataModel.JournalLines.Where(l => l.ChartOfAccountId != Guid.Empty).ToList(),
+            dataModel.SourceType, dataModel.SourceId, dataModel.Status);
         await OnSubmitAndNew.InvokeAsync(dto);
         ResetForm();
 
@@ -453,3 +561,4 @@
         }
     }
 }
+

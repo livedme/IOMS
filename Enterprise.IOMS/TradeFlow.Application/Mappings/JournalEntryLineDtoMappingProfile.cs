@@ -9,7 +9,15 @@ public class JournalEntryLineDtoMappingProfile : Profile
     public JournalEntryLineDtoMappingProfile()
     {
         CreateMap<JournalEntryLine, JournalEntryLineDto>()
-            .ForMember(d => d.AccountCode, o => o.MapFrom(s => s.ChartOfAccount.Code))
-            .ForMember(d => d.AccountName, o => o.MapFrom(s => s.ChartOfAccount.Name));
+            .ConstructUsing(s => new JournalEntryLineDto(
+                s.Id,
+                s.ChartOfAccountId,
+                s.ChartOfAccount != null ? s.ChartOfAccount.Code : string.Empty,
+                s.ChartOfAccount != null ? s.ChartOfAccount.Name : string.Empty,
+                s.Debit,
+                s.Credit,
+                s.Description,
+                s.CustomerId,
+                s.SupplierId));
     }
 }

@@ -13,6 +13,14 @@ namespace TradeFlow.Domain.Enums
     {
         Draft, Submitted, Approved, PartiallyReceived, Received, Closed, Cancelled
     }
+    public enum TransactionType
+    {
+        SalesInvoice, PurchaseInvoice, CustomerPayment, SupplierPayment, SalesReturn, PurchaseReturn, Expense, CreditNote, DebitNote, JournalEntry
+    }
+    public enum JournalStatus
+    {
+        Draft, Posted, Imbalanced
+    }
     public enum AccountType
     {
         Asset, Liability, Equity, Revenue, Expense

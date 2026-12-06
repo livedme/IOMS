@@ -1,4 +1,4 @@
-@page "/accounting/journals"
+﻿@page "/accounting/journals"
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IAccountingService AccountingService
@@ -8,25 +8,25 @@
 <PageTitle>Journal Entries - IOMS</PageTitle>
 
 <div class="tm-page">
-    <TmPageHeader Icon="📓" Title="Journal Entries" Subtitle="Record double-entry transactions and reverse posted entries">
+    <TmPageHeader Icon="J" Title="Journal Entries" Subtitle="Record double-entry transactions and reverse posted entries">
         <Actions>
-            <button class="tm-reset" @onclick="LoadEntries">⟳ Refresh</button>
+            <button class="tm-reset" @onclick="LoadEntries">Refresh</button>
             <button class="tm-add-btn" @onclick="OpenCreate">+ New Journal Entry</button>
         </Actions>
     </TmPageHeader>
 
     <div class="tm-stats">
-        <TmStatTile Icon="📓" Number="@_totalCount" Label="Entries" Tone="blue" />
-        <TmStatTile Icon="🤖" Number="@_autoCount" Label="Auto Posted" Tone="purple" OnClick="@(() => PickAuto(true))" />
-        <TmStatTile Icon="✍" Number="@(_totalCount - _autoCount)" Label="Manual" Tone="yellow" OnClick="@(() => PickAuto(false))" />
-        <TmStatTile Icon="↩️" Number="@_reversedCount" Label="Reversed" Tone="red" OnClick="@(() => PickReversed())" />
-        <TmStatTile Icon="💰" Number="@_pageDebits" Label="Page Debits" Tone="teal" />
-        <TmStatTile Icon="📅" Label="This Month" Number="@_thisMonthCount" Tone="green" />
+        <TmStatTile Icon="J" Number="@_totalCount" Label="Entries" Tone="blue" />
+        <TmStatTile Icon="A" Number="@_autoCount" Label="Auto Posted" Tone="purple" OnClick="@(() => PickAuto(true))" />
+        <TmStatTile Icon="M" Number="@(_totalCount - _autoCount)" Label="Manual" Tone="yellow" OnClick="@(() => PickAuto(false))" />
+        <TmStatTile Icon="R" Number="@_reversedCount" Label="Reversed" Tone="red" OnClick="@(() => PickReversed())" />
+        <TmStatTile Icon="D" Number="@_pageDebits" Label="Page Debits" Tone="teal" />
+        <TmStatTile Icon="T" Label="This Month" Number="@_thisMonthCount" Tone="green" />
     </div>
 
     <div class="tm-card tm-filters">
         <div class="tm-search">
-            <span>🔍</span>
+            <span>S</span>
             <input placeholder="Search by reference or description..." value="@_search" @oninput="OnSearchInput" />
         </div>
         <div class="tm-select">
@@ -37,32 +37,42 @@
                 <option value="reversed" selected="@(_flag == JournalFlag.Reversed)">Reversed</option>
             </select>
         </div>
+        <div class="tm-select">
+            <select @onchange="OnSourceChanged">
+                <option value="" selected="@(_sourceFilter == null)">All Sources</option>
+                @foreach (var type in Enum.GetValues<TransactionType>())
+                {
+                    <option value="@type" selected="@(_sourceFilter == type)">@FormatSource(type)</option>
+                }
+            </select>
+        </div>
         <button class="tm-reset" @onclick="ResetFilters">Reset</button>
     </div>
 
     <div class="tm-card tm-table-card">
         <div class="tm-table-wrap">
-            <table class="tm-table" style="min-width:1000px">
+            <table class="tm-table" style="min-width:1120px">
                 <thead>
                     <tr>
-                        <th>📓 Reference</th>
-                        <th>📅 Date</th>
+                        <th>Reference</th>
+                        <th>Date</th>
                         <th>Description</th>
+                        <th>Source</th>
                         <th style="text-align:right">Lines</th>
                         <th style="text-align:right">Debit</th>
                         <th style="text-align:right">Credit</th>
-                        <th>Type</th>
+                        <th>Status</th>
                         <th style="text-align:right">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     @if (_loading)
                     {
-                        <tr><td colspan="8"><TmLoading Message="Loading journal entries..." /></td></tr>
+                        <tr><td colspan="9"><TmLoading Message="Loading journal entries..." /></td></tr>
                     }
                     else if (Paged.Count == 0)
                     {
-                        <tr><td colspan="8"><div class="tm-loading">No journal entries found</div></td></tr>
+                        <tr><td colspan="9"><div class="tm-loading">No journal entries found</div></td></tr>
                     }
                     else
                     {
@@ -71,12 +81,13 @@
                             var debit = j.Lines.Sum(l => l.Debit);
                             var credit = j.Lines.Sum(l => l.Credit);
                             <tr>
-                                <td><span class="tm-veh"><span class="tm-veh-ico" style="background:#e0e9ff">📓</span>@j.Reference</span></td>
+                                <td><span class="tm-veh"><span class="tm-veh-ico" style="background:#e0e9ff">J</span>@j.JournalNo</span></td>
                                 <td class="tm-dim">@j.EntryDate.ToString("dd MMM yyyy")</td>
                                 <td class="tm-branch">@(string.IsNullOrWhiteSpace(j.Description) ? "-" : j.Description)</td>
+                                <td><span class="tm-pill tm-pill-blue"><span class="tm-dot"></span>@FormatSource(j.SourceType)</span></td>
                                 <td style="text-align:right" class="tm-num">@j.Lines.Count</td>
-                                <td style="text-align:right" class="tm-money">@debit.ToString("N0")</td>
-                                <td style="text-align:right" class="tm-money">@credit.ToString("N0")</td>
+                                <td style="text-align:right" class="tm-money">@debit.ToString("N2")</td>
+                                <td style="text-align:right" class="tm-money">@credit.ToString("N2")</td>
                                 <td>
                                     @if (j.IsReversed)
                                     {
@@ -88,14 +99,14 @@
                                     }
                                     else
                                     {
-                                        <span class="tm-pill tm-pill-blue"><span class="tm-dot"></span>Manual</span>
+                                        <span class="tm-pill tm-pill-green"><span class="tm-dot"></span>Posted</span>
                                     }
                                 </td>
                                 <td>
                                     <span class="tm-actions" style="justify-content:flex-end">
                                         @if (!j.IsReversed)
                                         {
-                                            <button class="tm-act" style="color:#d97706" title="Reverse Entry" @onclick="() => Reverse(j.Id)">↩</button>
+                                            <button class="tm-act" style="color:#d97706" title="Reverse Entry" @onclick="() => Reverse(j.Id)">Reverse</button>
                                         }
                                     </span>
                                 </td>
@@ -123,6 +134,7 @@
     private PagedResult<JournalEntryDto> _entries = new(new(), 0, 1, 10);
     private string _search = "";
     private JournalFlag _flag = JournalFlag.All;
+    private TransactionType? _sourceFilter;
     private bool _loading = true;
     private int _page = 1;
     private int _pageSize = 10;
@@ -130,7 +142,7 @@
     private int _autoCount;
     private int _reversedCount;
     private int _thisMonthCount;
-    private decimal _pageDebits;
+    private string _pageDebits = "0.00";
     private System.Timers.Timer? _debounce;
 
     private List<JournalEntryDto> Filtered => _entries.Items.Where(j =>
@@ -138,8 +150,9 @@
             || (_flag == JournalFlag.Auto && j.IsAutoPosted)
             || (_flag == JournalFlag.Manual && !j.IsAutoPosted)
             || (_flag == JournalFlag.Reversed && j.IsReversed))
+        && (_sourceFilter == null || j.SourceType == _sourceFilter)
         && (string.IsNullOrWhiteSpace(_search)
-            || j.Reference.Contains(_search, StringComparison.OrdinalIgnoreCase)
+            || j.JournalNo.Contains(_search, StringComparison.OrdinalIgnoreCase)
             || (j.Description?.Contains(_search, StringComparison.OrdinalIgnoreCase) ?? false))).ToList();
 
     private List<JournalEntryDto> Paged => Filtered.Skip((_page - 1) * _pageSize).Take(_pageSize).ToList();
@@ -153,7 +166,7 @@
         {
             _entries = await AccountingService.GetJournalEntries(_search, _page, _pageSize);
             _totalCount = _entries.TotalCount;
-            _pageDebits = _entries.Items.Sum(j => j.Lines.Sum(l => l.Debit));
+            _pageDebits = _entries.Items.Sum(j => j.Lines.Sum(l => l.Debit)).ToString("N2");
             await LoadCountsAsync();
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
@@ -218,6 +231,8 @@
 
     private Task CloseDialog() => Task.CompletedTask;
 
+    private static string FormatSource(TransactionType type) => System.Text.RegularExpressions.Regex.Replace(type.ToString(), "([a-z])([A-Z])", "$1 $2");
+
     private void OnSearchInput(ChangeEventArgs e)
     {
         _search = e.Value?.ToString() ?? "";
@@ -245,6 +260,13 @@
         _page = 1;
     }
 
+    private void OnSourceChanged(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+        _sourceFilter = Enum.TryParse<TransactionType>(value, out var parsed) ? parsed : null;
+        _page = 1;
+    }
+
     private void PickAuto(bool auto) =>
         _flag = _flag == (auto ? JournalFlag.Auto : JournalFlag.Manual)
             ? JournalFlag.All
@@ -257,6 +279,7 @@
     {
         _search = "";
         _flag = JournalFlag.All;
+        _sourceFilter = null;
         _page = 1;
     }
 
@@ -281,3 +304,4 @@
         }
     }
 }
+

@@ -155,70 +155,6 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("TradeFlow.Domain.Entities.Account", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("AccountType")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("CreatedBy")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSystemAccount")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid?>("ParentAccountId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<byte[]>("RowVersion")
-                        .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("rowversion");
-
-                    b.Property<Guid>("TenantId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UpdatedBy")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ParentAccountId");
-
-                    b.HasIndex("TenantId", "Code")
-                        .IsUnique();
-
-                    b.ToTable("Accounts");
-                });
-
             modelBuilder.Entity("TradeFlow.Domain.Entities.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -864,6 +800,70 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.HasIndex("TenantId", "Name");
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("TradeFlow.Domain.Entities.ChartOfAccount", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AccountType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSystemAccount")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("ParentAccountId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ParentAccountId");
+
+                    b.HasIndex("TenantId", "Code")
+                        .IsUnique();
+
+                    b.ToTable("ChartOfAccounts");
                 });
 
             modelBuilder.Entity("TradeFlow.Domain.Entities.CreditNote", b =>
@@ -1786,7 +1786,7 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.Property<bool>("IsReversed")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Reference")
+                    b.Property<string>("JournalNo")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
@@ -1798,6 +1798,15 @@ namespace TradeFlow.Infrastructure.Migrations
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
+
+                    b.Property<Guid?>("SourceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("SourceType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uniqueidentifier");
@@ -1814,7 +1823,9 @@ namespace TradeFlow.Infrastructure.Migrations
 
                     b.HasIndex("TenantId", "EntryDate");
 
-                    b.HasIndex("TenantId", "Reference");
+                    b.HasIndex("TenantId", "JournalNo");
+
+                    b.HasIndex("TenantId", "SourceType", "SourceId");
 
                     b.ToTable("JournalEntries");
                 });
@@ -1825,7 +1836,7 @@ namespace TradeFlow.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("AccountId")
+                    b.Property<Guid>("ChartOfAccountId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
@@ -1838,6 +1849,9 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.Property<decimal>("Credit")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("CustomerId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("Debit")
                         .HasPrecision(18, 2)
@@ -1858,6 +1872,9 @@ namespace TradeFlow.Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion");
 
+                    b.Property<Guid?>("SupplierId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uniqueidentifier");
 
@@ -1869,11 +1886,11 @@ namespace TradeFlow.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AccountId");
+                    b.HasIndex("ChartOfAccountId");
 
                     b.HasIndex("JournalEntryId");
 
-                    b.HasIndex("TenantId");
+                    b.HasIndex("TenantId", "ChartOfAccountId");
 
                     b.ToTable("JournalEntryLines");
                 });
@@ -5108,24 +5125,6 @@ namespace TradeFlow.Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TradeFlow.Domain.Entities.Account", b =>
-                {
-                    b.HasOne("TradeFlow.Domain.Entities.Account", "ParentAccount")
-                        .WithMany("SubAccounts")
-                        .HasForeignKey("ParentAccountId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("TradeFlow.Domain.Entities.Tenant", "Tenant")
-                        .WithMany()
-                        .HasForeignKey("TenantId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("ParentAccount");
-
-                    b.Navigation("Tenant");
-                });
-
             modelBuilder.Entity("TradeFlow.Domain.Entities.ApplicationUser", b =>
                 {
                     b.HasOne("TradeFlow.Domain.Entities.Tenant", "Tenant")
@@ -5261,6 +5260,24 @@ namespace TradeFlow.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("ParentCategory");
+
+                    b.Navigation("Tenant");
+                });
+
+            modelBuilder.Entity("TradeFlow.Domain.Entities.ChartOfAccount", b =>
+                {
+                    b.HasOne("TradeFlow.Domain.Entities.ChartOfAccount", "ParentAccount")
+                        .WithMany("SubAccounts")
+                        .HasForeignKey("ParentAccountId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("TradeFlow.Domain.Entities.Tenant", "Tenant")
+                        .WithMany()
+                        .HasForeignKey("TenantId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ParentAccount");
 
                     b.Navigation("Tenant");
                 });
@@ -5565,9 +5582,9 @@ namespace TradeFlow.Infrastructure.Migrations
 
             modelBuilder.Entity("TradeFlow.Domain.Entities.JournalEntryLine", b =>
                 {
-                    b.HasOne("TradeFlow.Domain.Entities.Account", "Account")
+                    b.HasOne("TradeFlow.Domain.Entities.ChartOfAccount", "ChartOfAccount")
                         .WithMany("JournalEntryLines")
-                        .HasForeignKey("AccountId")
+                        .HasForeignKey("ChartOfAccountId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -5583,7 +5600,7 @@ namespace TradeFlow.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.Navigation("Account");
+                    b.Navigation("ChartOfAccount");
 
                     b.Navigation("JournalEntry");
 
@@ -6548,13 +6565,6 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.Navigation("Tenant");
                 });
 
-            modelBuilder.Entity("TradeFlow.Domain.Entities.Account", b =>
-                {
-                    b.Navigation("JournalEntryLines");
-
-                    b.Navigation("SubAccounts");
-                });
-
             modelBuilder.Entity("TradeFlow.Domain.Entities.ApprovalRequest", b =>
                 {
                     b.Navigation("Steps");
@@ -6580,6 +6590,13 @@ namespace TradeFlow.Infrastructure.Migrations
                     b.Navigation("Products");
 
                     b.Navigation("SubCategories");
+                });
+
+            modelBuilder.Entity("TradeFlow.Domain.Entities.ChartOfAccount", b =>
+                {
+                    b.Navigation("JournalEntryLines");
+
+                    b.Navigation("SubAccounts");
                 });
 
             modelBuilder.Entity("TradeFlow.Domain.Entities.Currency", b =>

@@ -1,10 +1,11 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using TradeFlow.Domain.Entities;
 using TradeFlow.Domain.Enums;
 using TradeFlow.Infrastructure.Data;
 using TradeFlow.Shared.Constants;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
+using TradeFlow.Shared.Helpers;
 
 namespace TradeFlow.Infrastructure.Identity;
 
@@ -999,13 +1000,13 @@ public static class SeedData
 
                 context.JournalEntries.Add(new JournalEntry
                 {
-                    Reference = $"JE-{2026}{i + 1:D4}",
+                    JournalNo = NumberGenerator.GenerateJournalNo(),
                     EntryDate = DateTime.UtcNow.AddDays(-rng.Next(1, 120)),
                     Description = desc,
                     Lines = new List<JournalEntryLine>
                     {
-                        new() { AccountId = debitAcctId, Debit = amount, Credit = 0, Description = desc, TenantId = tenantId, CreatedBy = cb },
-                        new() { AccountId = creditAcctId, Debit = 0, Credit = amount, Description = desc, TenantId = tenantId, CreatedBy = cb }
+                        new() { ChartOfAccountId = debitAcctId, Debit = amount, Credit = 0, Description = desc, TenantId = tenantId, CreatedBy = cb },
+                        new() { ChartOfAccountId = creditAcctId, Debit = 0, Credit = amount, Description = desc, TenantId = tenantId, CreatedBy = cb }
                     },
                     TenantId = tenantId,
                     CreatedBy = cb

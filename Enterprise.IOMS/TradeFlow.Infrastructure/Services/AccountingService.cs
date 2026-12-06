@@ -1,4 +1,4 @@
-using AutoMapper;
+﻿using AutoMapper;
 using TradeFlow.Application.DTOs;
 using TradeFlow.Application.Interfaces;
 using TradeFlow.Domain.Entities;
@@ -34,9 +34,12 @@ public class AccountingService : IAccountingService
 
         var entry = new JournalEntry
         {
-            Reference = NumberGenerator.GenerateJournalReference(),
+            JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = dto.EntryDate,
             Description = dto.Description,
+            SourceType = dto.SourceType,
+            SourceId = dto.SourceId,
+            Status = dto.Status,
             IsAutoPosted = false
         };
 
@@ -44,10 +47,12 @@ public class AccountingService : IAccountingService
         {
             entry.Lines.Add(new JournalEntryLine
             {
-                AccountId = line.AccountId,
+                ChartOfAccountId = line.ChartOfAccountId,
                 Debit = line.Debit,
                 Credit = line.Credit,
-                Description = line.Description
+                Description = line.Description,
+                CustomerId = line.CustomerId,
+                SupplierId = line.SupplierId
             });
         }
 
@@ -65,14 +70,16 @@ public class AccountingService : IAccountingService
 
         var entry = new JournalEntry
         {
-            Reference = NumberGenerator.GenerateJournalReference(),
+            JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = DateTime.UtcNow,
             Description = $"Auto-post: Sales Order approved",
+            SourceType = TransactionType.SalesInvoice,
+            SourceId = salesOrderId,
             IsAutoPosted = true
         };
 
-        entry.Lines.Add(new JournalEntryLine { AccountId = arAccount.Id, Debit = amount, Credit = 0, Description = "Accounts Receivable" });
-        entry.Lines.Add(new JournalEntryLine { AccountId = revenueAccount.Id, Debit = 0, Credit = amount, Description = "Sales Revenue" });
+        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = arAccount.Id, Debit = amount, Credit = 0, Description = "Accounts Receivable" });
+        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = revenueAccount.Id, Debit = 0, Credit = amount, Description = "Sales Revenue" });
 
         _context.JournalEntries.Add(entry);
         await _context.SaveChangesAsync();
@@ -87,14 +94,16 @@ public class AccountingService : IAccountingService
 
         var entry = new JournalEntry
         {
-            Reference = NumberGenerator.GenerateJournalReference(),
+            JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = DateTime.UtcNow,
             Description = $"Auto-post: Goods received",
+            SourceType = TransactionType.PurchaseInvoice,
+            SourceId = purchaseOrderId,
             IsAutoPosted = true
         };
 
-        entry.Lines.Add(new JournalEntryLine { AccountId = inventoryAccount.Id, Debit = amount, Credit = 0, Description = "Inventory" });
-        entry.Lines.Add(new JournalEntryLine { AccountId = apAccount.Id, Debit = 0, Credit = amount, Description = "Accounts Payable" });
+        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = inventoryAccount.Id, Debit = amount, Credit = 0, Description = "Inventory" });
+        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = 0, Credit = amount, Description = "Accounts Payable" });
 
         _context.JournalEntries.Add(entry);
         await _context.SaveChangesAsync();
@@ -114,9 +123,11 @@ public class AccountingService : IAccountingService
 
         var reversal = new JournalEntry
         {
-            Reference = NumberGenerator.GenerateJournalReference(),
+            JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = DateTime.UtcNow,
-            Description = $"Reversal of {original.Reference}: {reason}",
+            Description = $"Reversal of {original.JournalNo}: {reason}",
+            SourceType = original.SourceType,
+            SourceId = original.SourceId,
             IsAutoPosted = true,
             ReversalOfId = original.Id
         };
@@ -125,7 +136,7 @@ public class AccountingService : IAccountingService
         {
             reversal.Lines.Add(new JournalEntryLine
             {
-                AccountId = line.AccountId,
+                ChartOfAccountId = line.ChartOfAccountId,
                 Debit = line.Credit,
                 Credit = line.Debit,
                 Description = $"Reversal: {line.Description}"
@@ -148,7 +159,7 @@ public class AccountingService : IAccountingService
         {
             var journalLines = await _context.JournalEntryLines
                 .Include(l => l.JournalEntry)
-                .Where(l => l.AccountId == account.Id && l.JournalEntry.EntryDate <= asOfDate)
+                .Where(l => l.ChartOfAccountId == account.Id && l.JournalEntry.EntryDate <= asOfDate)
                 .ToListAsync();
 
             var debit = journalLines.Sum(l => l.Debit);
@@ -237,7 +248,7 @@ public class AccountingService : IAccountingService
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
-            query = query.Where(j => j.Reference.Contains(search) || (j.Description != null && j.Description.Contains(search)));
+            query = query.Where(j => j.JournalNo.Contains(search) || (j.Description != null && j.Description.Contains(search)));
 
         var total = await query.CountAsync();
         var items = await query.OrderByDescending(j => j.EntryDate)
@@ -353,13 +364,15 @@ public class AccountingService : IAccountingService
             var arAccount = await GetAccountByCode(AccountCodes.AccountsReceivable, _context);
             var je = new JournalEntry
             {
-                Reference = NumberGenerator.GenerateJournalReference(),
+                JournalNo = NumberGenerator.GenerateJournalNo(),
                 EntryDate = DateTime.UtcNow,
                 Description = $"Payment received for {invoice.InvoiceNumber}",
+                SourceType = TransactionType.CustomerPayment,
+                SourceId = payment.Id,
                 IsAutoPosted = true
             };
-            je.Lines.Add(new JournalEntryLine { AccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { AccountId = arAccount.Id, Debit = 0, Credit = dto.Amount });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = arAccount.Id, Debit = 0, Credit = dto.Amount });
             _context.JournalEntries.Add(je);
         }
         else
@@ -367,13 +380,15 @@ public class AccountingService : IAccountingService
             var apAccount = await GetAccountByCode(AccountCodes.AccountsPayable, _context);
             var je = new JournalEntry
             {
-                Reference = NumberGenerator.GenerateJournalReference(),
+                JournalNo = NumberGenerator.GenerateJournalNo(),
                 EntryDate = DateTime.UtcNow,
                 Description = $"Payment made for {invoice.InvoiceNumber}",
+                SourceType = TransactionType.SupplierPayment,
+                SourceId = payment.Id,
                 IsAutoPosted = true
             };
-            je.Lines.Add(new JournalEntryLine { AccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { AccountId = cashAccount.Id, Debit = 0, Credit = dto.Amount });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = 0, Credit = dto.Amount });
             _context.JournalEntries.Add(je);
         }
 
@@ -436,23 +451,25 @@ public class AccountingService : IAccountingService
         var cashAccount = await GetAccountByCode(AccountCodes.Cash, _context);
         var je = new JournalEntry
         {
-            Reference = NumberGenerator.GenerateJournalReference(),
+            JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = DateTime.UtcNow,
             Description = $"{dto.PaymentType}: {payment.PaymentNumber}",
+            SourceType = dto.PaymentType == PaymentType.Receipt ? TransactionType.CustomerPayment : TransactionType.SupplierPayment,
+            SourceId = payment.Id,
             IsAutoPosted = true
         };
 
         if (dto.PaymentType == PaymentType.Receipt)
         {
             var arAccount = await GetAccountByCode(AccountCodes.AccountsReceivable, _context);
-            je.Lines.Add(new JournalEntryLine { AccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { AccountId = arAccount.Id, Debit = 0, Credit = dto.Amount });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = arAccount.Id, Debit = 0, Credit = dto.Amount });
         }
         else
         {
             var apAccount = await GetAccountByCode(AccountCodes.AccountsPayable, _context);
-            je.Lines.Add(new JournalEntryLine { AccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { AccountId = cashAccount.Id, Debit = 0, Credit = dto.Amount });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
+            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = 0, Credit = dto.Amount });
         }
 
         _context.JournalEntries.Add(je);
@@ -520,7 +537,7 @@ public class AccountingService : IAccountingService
         var query = _context.JournalEntryLines.AsQueryable();
 
         if (accountId.HasValue)
-            query = query.Where(l => l.AccountId == accountId.Value);
+            query = query.Where(l => l.ChartOfAccountId == accountId.Value);
         if (from.HasValue)
             query = query.Where(l => l.JournalEntry.EntryDate >= from.Value);
         if (to.HasValue)
@@ -528,10 +545,10 @@ public class AccountingService : IAccountingService
 
         return await query
             .OrderBy(l => l.JournalEntry.EntryDate)
-            .ThenBy(l => l.JournalEntry.Reference)
+            .ThenBy(l => l.JournalEntry.JournalNo)
             .Select(l => new GeneralLedgerLineDto(
                 l.JournalEntry.EntryDate,
-                l.JournalEntry.Reference,
+                l.JournalEntry.JournalNo,
                 l.ChartOfAccount.Code,
                 l.ChartOfAccount.Name,
                 l.JournalEntry.Description,
@@ -566,6 +583,31 @@ public class AccountingService : IAccountingService
                 p.Invoice != null ? p.Invoice.InvoiceNumber : null,
                 p.Customer != null ? p.Customer.CustomerName : p.Supplier != null ? p.Supplier.SupplierName : ""))
             .ToListAsync();
+    }
+
+    public async Task<List<(string id, string Name)>> GetPaymentsBySource(TransactionType type)
+    {
+        await using var _context = await _dbFactory.CreateDbContextAsync();
+
+        if (type == TransactionType.SalesInvoice)
+        {
+            return await _context.Payments
+                .AsNoTracking().
+                Include(x=>x.Invoice!)
+                .Where(p => p.Invoice.InvoiceType == InvoiceType.Sales)
+                .OrderByDescending(p => p.PaymentDate)
+                .Select(p => new { id = p.Invoice.InvoiceNumber, Name = p.Invoice.InvoiceNumber })
+                .ToListAsync();
+        }
+        else
+        {
+            return await _context.Payments
+                .AsNoTracking()
+                //.Where(p => p.PaymentType == type)
+                .OrderByDescending(p => p.PaymentDate)
+                .Select(p => new { id = p.Id, Name = p.PaymentNumber })
+                .ToListAsync();
+        }
     }
 
     public async Task<PaymentListItemDto?> GetPaymentListItemAsync(Guid id)
@@ -855,7 +897,7 @@ public class AccountingService : IAccountingService
     private static async Task<decimal> GetAccountBalance(Guid accountId, ApplicationDbContext _context)
     {
         var lines = await _context.JournalEntryLines
-            .Where(l => l.AccountId == accountId)
+            .Where(l => l.ChartOfAccountId == accountId)
             .ToListAsync();
 
         var account = await _context.ChartOfAccounts.FindAsync(accountId);
@@ -866,3 +908,4 @@ public class AccountingService : IAccountingService
             : lines.Sum(l => l.Credit - l.Debit);
     }
 }
+
