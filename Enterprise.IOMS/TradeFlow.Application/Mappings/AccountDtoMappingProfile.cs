@@ -9,7 +9,7 @@ public class AccountDtoMappingProfile : Profile
 {
     public AccountDtoMappingProfile()
     {
-        CreateMap<Account, AccountModelDto>()
+        CreateMap<ChartOfAccount, AccountModelDto>()
             .ConstructUsing(s => new AccountModelDto()
             {
                 Id = s.Id,

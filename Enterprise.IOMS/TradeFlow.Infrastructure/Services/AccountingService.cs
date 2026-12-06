@@ -105,7 +105,7 @@ public class AccountingService : IAccountingService
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
         var original = await _context.JournalEntries
-            .Include(j => j.Lines).ThenInclude(l => l.Account)
+            .Include(j => j.Lines).ThenInclude(l => l.ChartOfAccount)
             .FirstOrDefaultAsync(j => j.Id == journalEntryId)
             ?? throw new EntityNotFoundException("JournalEntry", journalEntryId);
 
@@ -141,7 +141,7 @@ public class AccountingService : IAccountingService
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
-        var accounts = await _context.Accounts.ToListAsync();
+        var accounts = await _context.ChartOfAccounts.ToListAsync();
         var lines = new List<TrialBalanceLineDto>();
 
         foreach (var account in accounts)
@@ -168,20 +168,20 @@ public class AccountingService : IAccountingService
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
         var journalLines = await _context.JournalEntryLines
-            .Include(l => l.Account)
+            .Include(l => l.ChartOfAccount)
             .Include(l => l.JournalEntry)
             .Where(l => l.JournalEntry.EntryDate >= from && l.JournalEntry.EntryDate <= to)
             .ToListAsync();
 
         var revenueLines = journalLines
-            .Where(l => l.Account.AccountType == AccountType.Revenue)
-            .GroupBy(l => new { l.Account.Code, l.Account.Name })
+            .Where(l => l.ChartOfAccount.AccountType == AccountType.Revenue)
+            .GroupBy(l => new { l.ChartOfAccount.Code, l.ChartOfAccount.Name })
             .Select(g => new PnlLineDto(g.Key.Code, g.Key.Name, g.Sum(l => l.Credit - l.Debit)))
             .ToList();
 
         var expenseLines = journalLines
-            .Where(l => l.Account.AccountType == AccountType.Expense)
-            .GroupBy(l => new { l.Account.Code, l.Account.Name })
+            .Where(l => l.ChartOfAccount.AccountType == AccountType.Expense)
+            .GroupBy(l => new { l.ChartOfAccount.Code, l.ChartOfAccount.Name })
             .Select(g => new PnlLineDto(g.Key.Code, g.Key.Name, g.Sum(l => l.Debit - l.Credit)))
             .ToList();
 
@@ -197,7 +197,7 @@ public class AccountingService : IAccountingService
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
         var journalLines = await _context.JournalEntryLines
-            .Include(l => l.Account)
+            .Include(l => l.ChartOfAccount)
             .Include(l => l.JournalEntry)
             .Where(l => l.JournalEntry.EntryDate <= asOfDate)
             .ToListAsync();
@@ -210,7 +210,7 @@ public class AccountingService : IAccountingService
             return new BsLineDto(g.Key.Code, g.Key.Name, balance);
         }
 
-        var grouped = journalLines.GroupBy(l => (l.Account.Code, l.Account.Name, l.Account.AccountType));
+        var grouped = journalLines.GroupBy(l => (l.ChartOfAccount.Code, l.ChartOfAccount.Name, l.ChartOfAccount.AccountType));
 
         var assets = grouped.Where(g => g.Key.AccountType == AccountType.Asset)
             .Select(g => new BsLineDto(g.Key.Code, g.Key.Name, g.Sum(l => l.Debit - l.Credit))).ToList();
@@ -220,8 +220,8 @@ public class AccountingService : IAccountingService
             .Select(g => new BsLineDto(g.Key.Code, g.Key.Name, g.Sum(l => l.Credit - l.Debit))).ToList();
 
         // Add retained earnings (revenue - expense) to equity
-        var revenue = journalLines.Where(l => l.Account.AccountType == AccountType.Revenue).Sum(l => l.Credit - l.Debit);
-        var expenses = journalLines.Where(l => l.Account.AccountType == AccountType.Expense).Sum(l => l.Debit - l.Credit);
+        var revenue = journalLines.Where(l => l.ChartOfAccount.AccountType == AccountType.Revenue).Sum(l => l.Credit - l.Debit);
+        var expenses = journalLines.Where(l => l.ChartOfAccount.AccountType == AccountType.Expense).Sum(l => l.Debit - l.Credit);
         equity.Add(new BsLineDto("RE", "Retained Earnings", revenue - expenses));
 
         return new BalanceSheetDto(asOfDate, assets.Sum(a => a.Amount), liabilities.Sum(l => l.Amount),
@@ -233,7 +233,7 @@ public class AccountingService : IAccountingService
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
         var query = _context.JournalEntries
-            .Include(j => j.Lines).ThenInclude(l => l.Account)
+            .Include(j => j.Lines).ThenInclude(l => l.ChartOfAccount)
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(search))
@@ -250,7 +250,7 @@ public class AccountingService : IAccountingService
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
-        var query = _context.Accounts.Include(a => a.ParentAccount).AsQueryable();
+        var query = _context.ChartOfAccounts.Include(a => a.ParentAccount).AsQueryable();
 
         if (type.HasValue) query = query.Where(a => a.AccountType == type.Value);
         if (!string.IsNullOrWhiteSpace(search))
@@ -276,7 +276,7 @@ public class AccountingService : IAccountingService
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
-        var accounts = await _context.Accounts
+        var accounts = await _context.ChartOfAccounts
             .Include(a => a.ParentAccount)
             .OrderBy(a => a.CreatedAt)
             .ToListAsync();
@@ -296,10 +296,10 @@ public class AccountingService : IAccountingService
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
 
-        var exists = await _context.Accounts.AnyAsync(a => a.Code == dto.Code);
+        var exists = await _context.ChartOfAccounts.AnyAsync(a => a.Code == dto.Code);
         if (exists) throw new DomainException($"Account with code {dto.Code} already exists.");
 
-        var account = new Account
+        var account = new ChartOfAccount
         {
             Code = dto.Code,
             Name = dto.Name,
@@ -308,7 +308,7 @@ public class AccountingService : IAccountingService
             Description = dto.Description
         };
 
-        _context.Accounts.Add(account);
+        _context.ChartOfAccounts.Add(account);
         await _context.SaveChangesAsync();
         return account.Id;
     }
@@ -503,9 +503,9 @@ public class AccountingService : IAccountingService
             }).ToList();
     }
 
-    private static async Task<Account> GetAccountByCode(string code, ApplicationDbContext _context)
+    private static async Task<ChartOfAccount> GetAccountByCode(string code, ApplicationDbContext _context)
     {
-        return await _context.Accounts.FirstOrDefaultAsync(a => a.Code == code)
+        return await _context.ChartOfAccounts.FirstOrDefaultAsync(a => a.Code == code)
             ?? throw new DomainException($"System account {code} not found. Please run seed data.");
     }
 
@@ -532,8 +532,8 @@ public class AccountingService : IAccountingService
             .Select(l => new GeneralLedgerLineDto(
                 l.JournalEntry.EntryDate,
                 l.JournalEntry.Reference,
-                l.Account.Code,
-                l.Account.Name,
+                l.ChartOfAccount.Code,
+                l.ChartOfAccount.Name,
                 l.JournalEntry.Description,
                 l.Debit,
                 l.Credit))
@@ -858,7 +858,7 @@ public class AccountingService : IAccountingService
             .Where(l => l.AccountId == accountId)
             .ToListAsync();
 
-        var account = await _context.Accounts.FindAsync(accountId);
+        var account = await _context.ChartOfAccounts.FindAsync(accountId);
         if (account == null) return 0;
 
         return account.AccountType is AccountType.Asset or AccountType.Expense

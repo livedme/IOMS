@@ -103,6 +103,10 @@
                 </tbody>
             </table>
         </div>
+        @* <div class="pagination-footer">
+            <span style="font-weight:600">Total</span>
+            <span class="tm-money" style="font-size:15px;font-weight:700">@FilteredTotal</span>
+        </div> *@
         <TmPager CurrentPage="@(_page - 1)"
                   PageSize="_pageSize"
                   TotalCount="@Filtered.Count"
@@ -150,6 +154,8 @@
             || (p.Reference?.Contains(_search, StringComparison.OrdinalIgnoreCase) ?? false))).ToList();
 
     private List<PaymentListItemDto> Paged => Filtered.Skip((_page - 1) * _pageSize).Take(_pageSize).ToList();
+
+    private string FilteredTotal => Filtered.Sum(p => p.Amount).ToString("N0");
 
     protected override async Task OnInitializedAsync() => await Load();
 

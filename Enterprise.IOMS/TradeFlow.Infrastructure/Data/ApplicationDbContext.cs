@@ -89,7 +89,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<ExchangeRate> ExchangeRates => Set<ExchangeRate>();
 
     // Accounting
-    public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<ChartOfAccount> ChartOfAccounts => Set<ChartOfAccount>();
     public DbSet<JournalEntry> JournalEntries => Set<JournalEntry>();
     public DbSet<JournalEntryLine> JournalEntryLines => Set<JournalEntryLine>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
@@ -309,7 +309,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .OnDelete(DeleteBehavior.SetNull);
 
         // Account hierarchy
-        builder.Entity<Account>()
+        builder.Entity<ChartOfAccount>()
             .HasOne(a => a.ParentAccount)
             .WithMany(a => a.SubAccounts)
             .HasForeignKey(a => a.ParentAccountId)
@@ -337,7 +337,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<JournalEntryLine>()
-            .HasOne(l => l.Account)
+            .HasOne(l => l.ChartOfAccount)
             .WithMany(a => a.JournalEntryLines)
             .HasForeignKey(l => l.AccountId)
             .OnDelete(DeleteBehavior.Restrict);
@@ -640,7 +640,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<PurchaseOrder>().HasIndex(o => new { o.TenantId, o.OrderNumber }).IsUnique();
         builder.Entity<PurchaseOrder>().HasIndex(o => new { o.TenantId, o.Status });
 
-        builder.Entity<Account>().HasIndex(a => new { a.TenantId, a.Code }).IsUnique();
+        builder.Entity<ChartOfAccount>().HasIndex(a => new { a.TenantId, a.Code }).IsUnique();
 
         builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.Reference });
         builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.EntryDate });

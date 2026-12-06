@@ -93,7 +93,7 @@ public static class SeedData
         await SeedUsersAsync(userManager, tenantId);
 
         // Seed Chart of Accounts (ensure every required system account exists)
-        var existingAccountCodes = await context.Accounts.IgnoreQueryFilters()
+        var existingAccountCodes = await context.ChartOfAccounts.IgnoreQueryFilters()
             .Where(a => a.TenantId == tenantId).Select(a => a.Code).ToListAsync();
         var accountDefaults = new (string Code, string Name, AccountType Type)[]
         {
@@ -111,10 +111,10 @@ public static class SeedData
         };
         var missingAccounts = accountDefaults
             .Where(a => !existingAccountCodes.Contains(a.Code, StringComparer.OrdinalIgnoreCase))
-            .Select(a => new Account { Code = a.Code, Name = a.Name, AccountType = a.Type, TenantId = tenantId, IsSystemAccount = true, CreatedBy = "system" })
+            .Select(a => new ChartOfAccount { Code = a.Code, Name = a.Name, AccountType = a.Type, TenantId = tenantId, IsSystemAccount = true, CreatedBy = "system" })
             .ToList();
         if (missingAccounts.Count > 0)
-            context.Accounts.AddRange(missingAccounts);
+            context.ChartOfAccounts.AddRange(missingAccounts);
 
         // Seed default currency
         if (!await context.Currencies.IgnoreQueryFilters().AnyAsync(c => c.TenantId == tenantId))
@@ -979,7 +979,7 @@ public static class SeedData
         // --- Journal Entries (20 with lines) ---
         if (await context.JournalEntries.IgnoreQueryFilters().CountAsync(j => j.TenantId == tenantId) < 20)
         {
-            var accounts = await context.Accounts.IgnoreQueryFilters().Where(a => a.TenantId == tenantId).ToListAsync();
+            var accounts = await context.ChartOfAccounts.IgnoreQueryFilters().Where(a => a.TenantId == tenantId).ToListAsync();
             var cashAcct = accounts.First(a => a.Code == AccountCodes.Cash);
             var arAcct = accounts.First(a => a.Code == AccountCodes.AccountsReceivable);
             var revenueAcct = accounts.First(a => a.Code == AccountCodes.SalesRevenue);
