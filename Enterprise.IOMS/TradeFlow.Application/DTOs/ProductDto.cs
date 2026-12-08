@@ -86,7 +86,7 @@ namespace TradeFlow.Application.DTOs
     /// The minimum a product picker needs. Ten-plus components were fetching the whole Product entity
     /// graph and materialising it in order to bind a dropdown that only ever reads the name.
     /// </summary>
-    public record ProductOptionDto(Guid Id, string Name, string Sku, decimal SellingPrice, decimal CostPrice);
+    public record ProductOptionDto(Guid Id, string Name, string Sku, decimal SellingPrice, decimal CostPrice, string? BrandName, string? Model, string? CategoryName);
 
 
 }

@@ -27,12 +27,9 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="3">
-                    <MudSelect T="JournalStatus" @bind-Value="dataModel.Status" Label="Status" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
-                        @foreach (var type in Enum.GetValues<JournalStatus>())
-                        {
-                            <MudSelectItem Value="@type">@type</MudSelectItem>
-                        }
-                    </MudSelect>
+                    <MudTextField Value="@(_isBalanced ? "Posted" : "Imbalanced")"
+                                  Label="Status" ReadOnly="true" ShrinkLabel="true"
+                                  Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="9">
                         <MudTextField @ref="RefDescription" @bind-Value="dataModel.Description" Label="Note" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
@@ -495,7 +492,7 @@
         _totalCredit = committed.Sum(l => l.Credit);
         _difference = _totalDebit - _totalCredit;
         _isBalanced = committed.Any() && Math.Abs(_difference) < 0.01m;
-        dataModel.Status = _isBalanced ? JournalStatus.Draft : JournalStatus.Imbalanced;
+        dataModel.Status = _isBalanced ? JournalStatus.Posted : JournalStatus.Imbalanced;
     }
 
     private void ResetForm()

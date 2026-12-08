@@ -17,12 +17,14 @@ public class SalesReturnService : ISalesReturnService
     private readonly IMapper _mapper;
     private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IAccountingService _accountingService;
 
-    public SalesReturnService(IMapper mapper, IDbContextFactory<ApplicationDbContext> contextFactory, IHttpContextAccessor httpContextAccessor)
+    public SalesReturnService(IMapper mapper, IDbContextFactory<ApplicationDbContext> contextFactory, IHttpContextAccessor httpContextAccessor, IAccountingService accountingService)
     {
         _mapper = mapper;
         _contextFactory = contextFactory;
         _httpContextAccessor = httpContextAccessor;
+        _accountingService = accountingService;
     }
 
     public async Task<PagedResult<SalesReturnDto>> GetSalesReturns(string? search, SalesReturnStatus? status, int page, int pageSize)
@@ -206,6 +208,7 @@ public class SalesReturnService : ISalesReturnService
         await using var _context = await _contextFactory.CreateDbContextAsync();
         var ret = await _context.SalesReturns
             .Include(r => r.Items)
+            .ThenInclude(i => i.Product)
             .Include(r => r.SalesOrder)
             .FirstOrDefaultAsync(r => r.Id == id)
             ?? throw new EntityNotFoundException("SalesReturn", id);
@@ -235,6 +238,8 @@ public class SalesReturnService : ISalesReturnService
         }
 
         await _context.SaveChangesAsync();
+        var costAmount = ret.Items.Sum(i => i.Quantity * i.Product.CostPrice);
+        await _accountingService.AutoPostSalesReturn(ret.ReturnNumber, ret.TotalAmount, costAmount);
     }
 
     public async Task CompleteSalesReturn(Guid id)

@@ -11,6 +11,9 @@
     <TmPageHeader Icon="J" Title="Journal Entries" Subtitle="Record double-entry transactions and reverse posted entries">
         <Actions>
             <button class="tm-reset" @onclick="LoadEntries">Refresh</button>
+            <input type="date" class="tm-reset" style="padding:8px" @bind="_periodStart" />
+            <input type="date" class="tm-reset" style="padding:8px" @bind="_periodEnd" />
+            <button class="tm-reset" @onclick="ClosePeriod">Close Period</button>
             <button class="tm-add-btn" @onclick="OpenCreate">+ New Journal Entry</button>
         </Actions>
     </TmPageHeader>
@@ -144,6 +147,8 @@
     private int _thisMonthCount;
     private string _pageDebits = "0.00";
     private System.Timers.Timer? _debounce;
+    private DateTime _periodStart = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1);
+    private DateTime _periodEnd = new DateTime(DateTime.UtcNow.Year, DateTime.UtcNow.Month, 1).AddMonths(1).AddDays(-1);
 
     private List<JournalEntryDto> Filtered => _entries.Items.Where(j =>
         (_flag == JournalFlag.All
@@ -185,6 +190,19 @@
             _thisMonthCount = items.Count(j => j.EntryDate.Year == now.Year && j.EntryDate.Month == now.Month);
         }
         catch { }
+    }
+
+    private async Task ClosePeriod()
+    {
+        try
+        {
+            await AccountingService.CloseAccountingPeriod(_periodStart, _periodEnd);
+            Snackbar.Add("Accounting period closed", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
     }
 
     private async Task Reverse(Guid id)

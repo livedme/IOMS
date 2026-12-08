@@ -12,9 +12,36 @@
     <TmPageHeader Icon="📚" Title="Chart of Accounts" Subtitle="Define your ledger structure, account types and hierarchies">
         <Actions>
             <button class="tm-reset" @onclick="LoadAccounts">⟳ Refresh</button>
+            <button class="tm-reset" @onclick="() => _showOpeningBalance = !_showOpeningBalance">Opening Balance</button>
             <button class="tm-add-btn" @onclick="OpenCreate">+ New Account</button>
         </Actions>
     </TmPageHeader>
+
+    @if (_showOpeningBalance)
+    {
+        <div class="tm-card" style="max-width:760px;padding:16px">
+            <MudGrid>
+                <MudItem xs="12" sm="4">
+                    <MudDatePicker @bind-Date="_openingDate" Label="Opening Date" />
+                </MudItem>
+                <MudItem xs="12" sm="5">
+                    <MudSelect T="Guid" @bind-Value="_openingAccountId" Label="Account">
+                        @foreach (var account in _accounts.Where(a => a.IsActive != false && a.IsPostable != false))
+                        {
+                            <MudSelectItem Value="@((Guid)account.Id!)">@($"{account.Code} - {account.Name}")</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="3">
+                    <MudNumericField @bind-Value="_openingAmount" Label="Amount" Format="N2" />
+                </MudItem>
+            </MudGrid>
+            <MudTextField @bind-Value="_openingDescription" Label="Description" Class="mt-2" />
+            <div class="d-flex justify-end mt-3">
+                <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="PostOpeningBalance">Post Opening Balance</MudButton>
+            </div>
+        </div>
+    }
 
     <div class="tm-stats">
         <TmStatTile Icon="📚" Number="@_accounts.Count" Label="Accounts" Tone="blue" />
@@ -44,154 +71,225 @@
 
     <div class="tm-card tm-table-card">
         <div class="tm-table-wrap">
-            <table class="tm-table" style="min-width:950px">
+            <table class="tm-table coa-table">
                 <thead>
                     <tr>
-                        <th>🔢 Code</th>
-                        <th>📚 Account Name</th>
+                        <th>Code</th>
+                        <th>Name</th>
                         <th>Type</th>
-                        @* <th>🌳 Parent</th> *@
+                        <th>Level</th>
+                        <th>Debit</th>
+                        <th>Credit</th>
                         <th style="text-align:right">Balance</th>
-                        <th>🔒 System</th>
                     </tr>
                 </thead>
                 <tbody>
                     @if (_loading)
                     {
-                        <tr><td colspan="6"><TmLoading Message="Loading accounts..." /></td></tr>
+                        <tr><td colspan="4"><TmLoading Message="Loading accounts..." /></td></tr>
                     }
-                    else if (_accountsIncludChilds.Count == 0)
+                    else if (_rows.Count == 0)
                     {
-                        <tr><td colspan="6"><div class="tm-loading">No accounts found</div></td></tr>
+                        <tr><td colspan="4"><div class="tm-loading">No accounts found</div></td></tr>
                     }
                     else
                     {
-                        @foreach (var row in _accountsIncludChilds)
+                        @foreach (var row in _rows)
                         {
-                            <tr class="tm-parent-row">
-                                <td><span class="tm-veh"><span class="tm-veh-ico" style="background:#e0e9ff">🔢</span>@row.Code</span></td>
-                                <td class="tm-branch">@row.Name</td>
-                                <td><span class="@CommonUtility.GetTypePill(row.AccountType)"><span class="tm-dot"></span>@row.AccountType</span></td>
-                                @* <td class="tm-dim">@row.ParentAccountName</td> *@
-                                <td style="text-align:right" class="tm-money">@row.Balance</td>
+                            <tr class="@(row.HasChildren ? "coa-group" : "")">
                                 <td>
-                                    @if (row.IsSystemAccount == true)
+                                    <div class="coa-code" style="padding-left:@(row.Level * 22)px">
+                                        @if (row.HasChildren)
+                                        {
+                                            <button type="button" class="coa-toggle" @onclick="() => Toggle(row)" aria-label="Toggle children">
+                                                <span class="coa-chevron @(row.IsExpanded ? "expanded" : "")">›</span>
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <span class="coa-toggle-spacer"></span>
+                                        }
+                                        <span class="coa-code-text">@row.Account.Code</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @row.Account.Name
+                                </td>
+                                <td>
+                                    @row.Account.AccountType
+                                </td>
+                                <td>
+                                    @if (row.Account.IsPostable == false)
                                     {
-                                        <span class="tm-pill tm-pill-amber"><span class="tm-dot"></span>System</span>
+                                        <span class="coa-postable no">Group</span>
                                     }
                                     else
                                     {
-                                        <span class="tm-dim">-</span>
+                                        <span class="coa-postable yes">Postable</span>
                                     }
+                                </td>  
+                                  <td style="text-align:right">
+                                    <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
                                 </td>
+                                <td style="text-align:right">
+                                    <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
+                                </td>
+                                <td style="text-align:right">
+                                    <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
+                                </td>
+                                <td>
+                                    <button type="button" class="coa-name" title="Edit account" @onclick="() => OpenEdit(row.Account)">Edit</button>
+                                </td>
+
                             </tr>
-
-                            @foreach (var childrow in row.ChildAccounts)
-                            {
-                                <tr class="tm-child-row">
-                                    <td>
-                                        <span class="tm-veh" style="padding-left: 15px;"><span class="tm-veh-ico" style="background:#e0e9ff">🔢</span>@childrow.Code</span>
-                                    </td>
-                                    <td class="tm-branch">@childrow.Name</td>
-                                    <td><span class="@CommonUtility.GetTypePill(childrow.AccountType)"><span class="tm-dot"></span>@childrow.AccountType</span></td>
-                                    @* <td class="tm-dim">@childrow.ParentAccountName</td> *@
-                                    <td style="text-align:right" class="tm-money">@childrow.Balance</td>
-                                    <td>
-                                        @if (childrow.IsSystemAccount == true)
-                                        {
-                                            <span class="tm-pill tm-pill-amber"><span class="tm-dot"></span>System</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="tm-dim">-</span>
-                                        }
-                                    </td>
-                                </tr>                                
-                            }
                         }
-
-
-
-
-                       @*  @foreach (var row in _displayRows)
-                        {
-                            if (row.Type == "GroupHeader")
-                            {
-                                <tr class="tm-group-header">
-                                    <td colspan="6">@row.GroupLabel</td>
-                                </tr>
-                            }
-                            else if (row.Type == "GroupFooter")
-                            {
-                                <tr class="tm-group-footer">
-                                    <td colspan="6">Total Balance: @row.BalanceTotalDisplay</td>
-                                </tr>
-                            }
-                            else
-                            {
-                                <tr class="@(row.Type == "Standalone" ? "" : "tm-child-row")">
-                                    <td><span class="tm-veh"><span class="tm-veh-ico" style="background:#e0e9ff">🔢</span>@row.Code</span></td>
-                                    <td class="tm-branch">@row.AccountName</td>
-                                    <td><span class="@CommonUtility.GetTypePill(row.AccountType)"><span class="tm-dot"></span>@row.AccountType</span></td>
-                                    <td class="tm-dim">@row.ParentAccountName</td>
-                                    <td style="text-align:right" class="tm-money">@row.BalanceDisplay</td>
-                                    <td>
-                                        @if (row.IsSystemAccount)
-                                        {
-                                            <span class="tm-pill tm-pill-amber"><span class="tm-dot"></span>System</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="tm-dim">-</span>
-                                        }
-                                    </td>
-                                </tr>
-                            }
-                        } *@
                     }
                 </tbody>
             </table>
         </div>
-        <TmPager CurrentPage="@(_page - 1)"
-                  PageSize="_pageSize"
-                  TotalCount="@Filtered.Count"
-                  TotalPages="@PageTotal"
-                  ItemLabel="Accounts"
-                  OnGoToPage="GoToPage"
-                  OnPrev="GoPrevPage"
-                  OnNext="GoNextPage"
-                  OnPageSizeChanged="OnPageSizeChanged" />
     </div>
 </div>
 <style>
-    
+    table.coa-table {
+        min-width: 640px;
+    }
+
+        table.coa-table thead th {
+            background: #fff;
+            border-bottom: 1px solid #eceef2;
+            color: #8a94a6;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0;
+            text-transform: none;
+            padding: 14px 16px;
+        }
+
+        table.coa-table tbody td {
+            border-bottom: 1px solid #f1f3f6;
+            padding: 13px 16px;
+            font-size: 14px;
+            color: #1f2733;
+        }
+
+        table.coa-table tbody tr.coa-group {
+            background: #fafbfc;
+        }
+
+        table.coa-table tbody tr:hover {
+            background: #f6f8fb;
+        }
+
+    .coa-code {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .coa-toggle {
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: transparent;
+        padding: 0;
+        border-radius: 5px;
+        color: #3f4a5a;
+        cursor: pointer;
+    }
+
+        .coa-toggle:hover {
+            background: #eef1f5;
+        }
+
+    .coa-toggle-spacer {
+        width: 24px;
+        display: inline-block;
+    }
+
+    .coa-chevron {
+        display: inline-block;
+        font-size: 18px;
+        line-height: 1;
+        transform: rotate(0deg);
+        transition: transform .15s ease;
+    }
+
+        .coa-chevron.expanded {
+            transform: rotate(90deg);
+        }
+
+    .coa-code-text {
+        font-weight: 600;
+        color: #1f2733;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .coa-name {
+        border: none;
+        background: transparent;
+        padding: 0;
+        font-size: 14px;
+        color: #1f2733;
+        text-align: left;
+        cursor: pointer;
+    }
+
+        .coa-name:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+    .coa-postable {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+    }
+
+        .coa-postable.yes {
+            background: #e7f7ee;
+            color: #15803d;
+        }
+
+        .coa-postable.no {
+            background: #eef1f5;
+            color: #6b7280;
+        }
+
+    .coa-balance {
+        font-variant-numeric: tabular-nums;
+    }
+
+        .coa-balance.negative {
+            color: #e5484d;
+        }
 </style>
 
 @code {
     private List<AccountModelDto> _accounts = new();
-    private List<AccountModelDto> _accountsIncludChilds = new();
-    private List<AccountRow> _displayRows = new();
+    private List<CoaRow> _rows = new();
+    private readonly HashSet<Guid> _collapsed = new();
 
     private AccountType? _typeFilter;
     private string _search = "";
     private bool _loading = true;
-    private int _page = 1;
-    private int _pageSize = 10;
+    private bool _showOpeningBalance;
+    private DateTime? _openingDate = DateTime.Today;
+    private Guid _openingAccountId;
+    private decimal _openingAmount;
+    private string? _openingDescription;
 
-    private class AccountRow
+    private class CoaRow
     {
-        public string Type { get; set; } = "Row";
-        public Guid? Id { get; set; }
-        public string Code { get; set; } = string.Empty;
-        public string AccountName { get; set; } = string.Empty;
-        public AccountType AccountType { get; set; }
-        public string ParentAccountName { get; set; } = string.Empty;
+        public AccountModelDto Account { get; set; } = null!;
+        public int Level { get; set; }
+        public bool HasChildren { get; set; }
+        public bool IsExpanded { get; set; }
         public decimal Balance { get; set; }
-        public string BalanceDisplay => Balance.ToString("N0");
-        public bool IsSystemAccount { get; set; }
-        public string GroupLabel { get; set; } = string.Empty;
-        public decimal BalanceTotal { get; set; }
-        public string BalanceTotalDisplay => BalanceTotal.ToString("N0");
     }
 
     private List<AccountModelDto> Filtered => _accounts.Where(a =>
@@ -217,101 +315,112 @@
             {
                 _accounts = await AccountingService.GetChartOfAccounts();
             }
-
-            var _parentAccounts = _accounts.Where(x => x.ParentAccountId == null).ToList();
-
-            foreach (var account in _parentAccounts)
-            {
-                account.ChildAccounts = _accounts.Where(a => a.ParentAccountId == account.Id).OrderBy(a => a.Code).ToList();
-                _accountsIncludChilds.Add(account);
-            }
-            
-
-
-            //BuildDisplayRows();
+            RebuildRows();
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
         finally { _loading = false; }
     }
 
-    private void BuildDisplayRows()
+    private void RebuildRows()
     {
+        _rows = new List<CoaRow>();
         var filtered = Filtered;
-        _displayRows = new List<AccountRow>();
+        var ids = filtered.Where(a => a.Id.HasValue).Select(a => a.Id!.Value).ToHashSet();
 
-        foreach (var parent in filtered.Where(a => a.ParentAccountId == null).OrderBy(a => a.Code))
+        var byParent = filtered
+            .GroupBy(a => a.ParentAccountId ?? Guid.Empty)
+            .ToDictionary(g => g.Key, g => g.OrderBy(a => a.Code).ToList());
+
+        var balances = ComputeAggregateBalances(filtered, byParent);
+
+        var roots = filtered
+            .Where(a => a.ParentAccountId == null || !ids.Contains(a.ParentAccountId.Value))
+            .OrderBy(a => a.Code)
+            .ToList();
+
+        foreach (var root in roots)
+            AddRow(root, 0, byParent, balances);
+    }
+
+    private static Dictionary<Guid, decimal> ComputeAggregateBalances(
+        List<AccountModelDto> accounts,
+        Dictionary<Guid, List<AccountModelDto>> byParent)
+    {
+        var lookup = accounts.Where(a => a.Id.HasValue).ToDictionary(a => a.Id!.Value);
+        var result = new Dictionary<Guid, decimal>();
+        var visiting = new HashSet<Guid>();
+
+        decimal Compute(Guid id)
         {
-            var children = filtered.Where(a => a.ParentAccountId == parent.Id).OrderBy(a => a.Code).ToList();
+            if (result.TryGetValue(id, out var cached)) return cached;
+            if (!visiting.Add(id)) return 0m;
 
-            if (children.Count > 0)
+            var total = lookup.TryGetValue(id, out var account) ? account.Balance ?? 0m : 0m;
+            if (byParent.TryGetValue(id, out var children))
             {
-                // Parent WITH children: group header + children + group footer
-                _displayRows.Add(new AccountRow
-                {
-                    Type = "GroupHeader",
-                    GroupLabel = parent.Name,
-                    Code = parent.Code,
-                    AccountName = parent.Name,
-                    AccountType = parent.AccountType,
-                    ParentAccountName = parent.ParentAccountName ?? "-",
-                    Balance = parent.Balance ?? 0m,
-                    IsSystemAccount = parent.IsSystemAccount ?? false
-                });
-
                 foreach (var child in children)
                 {
-                    _displayRows.Add(new AccountRow
-                    {
-                        Type = "Row",
-                        Id = child.Id,
-                        Code = child.Code,
-                        AccountName = child.Name,
-                        AccountType = child.AccountType,
-                        ParentAccountName = child.ParentAccountName ?? "-",
-                        Balance = child.Balance ?? 0m,
-                        IsSystemAccount = child.IsSystemAccount ?? false
-                    });
+                    if (child.Id.HasValue)
+                        total += Compute(child.Id.Value);
                 }
+            }
 
-                _displayRows.Add(new AccountRow
-                {
-                    Type = "GroupFooter",
-                    BalanceTotal = children.Sum(c => c.Balance ?? 0m)
-                });
-            }
-            else
-            {
-                // Parent WITHOUT children: standalone row (no group wrapper)
-                _displayRows.Add(new AccountRow
-                {
-                    Type = "Standalone",
-                    Id = parent.Id,
-                    Code = parent.Code,
-                    AccountName = parent.Name,
-                    AccountType = parent.AccountType,
-                    ParentAccountName = parent.ParentAccountName ?? "-",
-                    Balance = parent.Balance ?? 0m,
-                    IsSystemAccount = parent.IsSystemAccount ?? false
-                });
-            }
+            visiting.Remove(id);
+            result[id] = total;
+            return total;
         }
 
-        // Add orphaned children (accounts with a parent not in the filtered set)
-        var shownChildIds = _displayRows.Where(r => r.Type == "Row").Select(r => r.Id).ToHashSet();
-        foreach (var orphan in filtered.Where(a => a.ParentAccountId != null && !shownChildIds.Contains(a.Id)).OrderBy(a => a.Code))
+        foreach (var account in accounts)
         {
-            _displayRows.Add(new AccountRow
-            {
-                Type = "Row",
-                Id = orphan.Id,
-                Code = orphan.Code,
-                AccountName = orphan.Name,
-                AccountType = orphan.AccountType,
-                ParentAccountName = orphan.ParentAccountName ?? "-",
-                Balance = orphan.Balance ?? 0m,
-                IsSystemAccount = orphan.IsSystemAccount ?? false
-            });
+            if (account.Id.HasValue)
+                Compute(account.Id.Value);
         }
+
+        return result;
+    }
+
+    private void AddRow(AccountModelDto account, int level,
+        Dictionary<Guid, List<AccountModelDto>> byParent,
+        Dictionary<Guid, decimal> balances)
+    {
+        var hasChildren = account.Id.HasValue
+            && byParent.TryGetValue(account.Id.Value, out var children)
+            && children.Count > 0;
+
+        var expanded = !(account.Id.HasValue && _collapsed.Contains(account.Id.Value));
+
+        _rows.Add(new CoaRow
+        {
+            Account = account,
+            Level = level,
+            HasChildren = hasChildren,
+            IsExpanded = expanded,
+            Balance = account.Id.HasValue && balances.TryGetValue(account.Id.Value, out var balance)
+                ? balance
+                : account.Balance ?? 0m
+        });
+
+        if (hasChildren && expanded)
+        {
+            foreach (var child in byParent[account.Id!.Value])
+                AddRow(child, level + 1, byParent, balances);
+        }
+    }
+
+    private void Toggle(CoaRow row)
+    {
+        if (row.Account.Id is not Guid id) return;
+
+        if (!_collapsed.Remove(id))
+            _collapsed.Add(id);
+
+        RebuildRows();
+    }
+
+    private static string FormatBalance(decimal value)
+    {
+        var text = Math.Abs(value).ToString("N2");
+        return value < 0 ? $"({text})" : text;
     }
 
     private int CountOf(AccountType t) => _accounts.Count(a => a.AccountType == t);
@@ -337,9 +446,68 @@
         }
     }
 
+    private async Task PostOpeningBalance()
+    {
+        if (_openingAccountId == Guid.Empty || _openingAmount == 0)
+        {
+            Snackbar.Add("Select an account and enter a non-zero amount.", Severity.Error);
+            return;
+        }
+        try
+        {
+            await AccountingService.PostOpeningBalance(
+                _openingDate ?? DateTime.Today,
+                _openingAccountId,
+                _openingAmount,
+                _openingDescription);
+            Snackbar.Add("Opening balance posted", Severity.Success);
+            _openingAmount = 0;
+            _openingDescription = null;
+            await LoadAccounts();
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+    }
+
+    private async Task OpenEdit(AccountModelDto account)
+    {
+        var copy = new AccountModelDto
+        {
+            Id = account.Id,
+            Code = account.Code,
+            Name = account.Name,
+            AccountType = account.AccountType,
+            ParentAccountId = account.ParentAccountId,
+            IsActive = account.IsActive,
+            IsSystemAccount = account.IsSystemAccount,
+            IsPostable = account.IsPostable,
+            NormalBalance = account.NormalBalance,
+            IsContraAccount = account.IsContraAccount,
+            CurrencyId = account.CurrencyId,
+            Description = account.Description
+        };
+        var parameters = new DialogParameters<AccountDialog>
+        {
+            { x => x.dataModel, copy }            
+        };
+        var dialog = await DialogService.ShowAsync<AccountDialog>("Edit Account", parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is AccountModelDto dto)
+        {
+            try
+            {
+                await AccountingService.UpdateAccount(dto);
+                Snackbar.Add("Account updated", Severity.Success);
+                await LoadAccounts();
+            }
+            catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        }
+    }
+
     private void OnSearchInput(ChangeEventArgs e)
     {
         _search = e.Value?.ToString() ?? "";
+        RebuildRows();
     }
 
     private async Task OnTypeChanged(ChangeEventArgs e)
@@ -360,26 +528,5 @@
         _search = "";
         _typeFilter = null;
         await LoadAccounts();
-    }
-
-    private int PageTotal => Math.Max(1, (int)Math.Ceiling(Filtered.Count / (double)_pageSize));
-
-    private Task GoToPage(int pageIndex)
-    {
-        _page = Math.Clamp(pageIndex + 1, 1, PageTotal);
-        return Task.CompletedTask;
-    }
-
-    private Task GoPrevPage() => GoToPage(_page - 2);
-
-    private Task GoNextPage() => GoToPage(_page);
-
-    private void OnPageSizeChanged(ChangeEventArgs e)
-    {
-        if (int.TryParse(e.Value?.ToString(), out var size) && size > 0)
-        {
-            _pageSize = size;
-            _page = 1;
-        }
     }
 }

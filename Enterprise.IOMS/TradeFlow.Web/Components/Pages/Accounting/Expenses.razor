@@ -1,0 +1,102 @@
+@page "/accounting/expenses"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IAccountingService AccountingService
+@inject ISnackbar Snackbar
+
+<PageTitle>Expenses - IOMS</PageTitle>
+
+<div class="tm-page">
+    <TmPageHeader Icon="E" Title="Expenses" Subtitle="Record and post business expenses">
+    </TmPageHeader>
+
+    <div class="tm-card" style="max-width:760px">
+        <MudForm @ref="_form" Class="pa-4">
+            <MudGrid>
+                <MudItem xs="12" sm="6">
+                    <MudDatePicker @bind-Date="_expenseDate" Label="Expense Date" Required="true" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudNumericField @bind-Value="_amount" Label="Amount" Min="0" Required="true" Format="N2" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudNumericField @bind-Value="_taxAmount" Label="Input Tax" Min="0" Format="N2" />
+                </MudItem>
+                <MudItem xs="12">
+                    <MudSelect T="Guid" @bind-Value="_expenseAccountId" Label="Expense Account" Required="true">
+                        @foreach (var account in _expenseAccounts)
+                        {
+                            <MudSelectItem Value="@((Guid)account.Id!)">@($"{account.Code} - {account.Name}")</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudSelect T="Guid" @bind-Value="_paymentAccountId" Label="Paid From / Payable Account" Required="true">
+                        @foreach (var account in _paymentAccounts)
+                        {
+                            <MudSelectItem Value="@((Guid)account.Id!)">@($"{account.Code} - {account.Name}")</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_description" Label="Description" Lines="2" />
+                </MudItem>
+            </MudGrid>
+            <div class="d-flex justify-end mt-4">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Record">Post Expense</MudButton>
+            </div>
+        </MudForm>
+    </div>
+</div>
+
+@code {
+    private MudForm _form = default!;
+    private List<AccountModelDto> _accounts = new();
+    private List<AccountModelDto> _expenseAccounts = new();
+    private List<AccountModelDto> _paymentAccounts = new();
+    private DateTime? _expenseDate = DateTime.Today;
+    private decimal _amount;
+    private decimal _taxAmount;
+    private Guid _expenseAccountId;
+    private Guid _paymentAccountId;
+    private string? _description;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _accounts = await AccountingService.GetChartOfAccounts();
+        _expenseAccounts = _accounts.Where(a => a.AccountType == AccountType.Expense && a.IsActive != false && a.IsPostable != false).ToList();
+        _paymentAccounts = _accounts.Where(a => (a.AccountType == AccountType.Asset || a.AccountType == AccountType.Liability) && a.IsActive != false && a.IsPostable != false).ToList();
+        _expenseAccountId = _expenseAccounts.FirstOrDefault()?.Id ?? Guid.Empty;
+        _paymentAccountId = _paymentAccounts.FirstOrDefault()?.Id ?? Guid.Empty;
+    }
+
+    private async Task Record()
+    {
+        await _form.ValidateAsync();
+        if (!_form.IsValid || _amount <= 0 || _taxAmount > _amount)
+        {
+            Snackbar.Add("Enter a valid amount, tax and accounts.", Severity.Error);
+            return;
+        }
+        if (_expenseAccountId == Guid.Empty || _paymentAccountId == Guid.Empty)
+        {
+            Snackbar.Add("Select an expense account and payment account.", Severity.Error);
+            return;
+        }
+
+        try
+        {
+            var number = TradeFlow.Shared.Helpers.NumberGenerator.GenerateCode("EXP");
+            await AccountingService.RecordExpense(number, _expenseDate ?? DateTime.Today,
+                _amount, _taxAmount, _expenseAccountId, _paymentAccountId, null, _description);
+            Snackbar.Add("Expense posted", Severity.Success);
+            _amount = 0;
+            _taxAmount = 0;
+            _description = null;
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+    }
+}

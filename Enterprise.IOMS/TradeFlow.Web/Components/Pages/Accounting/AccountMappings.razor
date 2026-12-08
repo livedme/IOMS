@@ -1,0 +1,90 @@
+@page "/accounting/account-mappings"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IAccountingService AccountingService
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<PageTitle>Account Mappings - IOMS</PageTitle>
+
+<div class="tm-page">
+    <TmPageHeader Icon="M" Title="Account Mappings" Subtitle="Configure accounts used by transaction posting">
+        <Actions>
+            <button class="tm-add-btn" @onclick="NewMapping">+ New Mapping</button>
+        </Actions>
+    </TmPageHeader>
+
+    <div class="tm-card tm-table-card">
+        <div class="tm-table-wrap">
+            <table class="tm-table" style="min-width:900px">
+                <thead>
+                    <tr><th>Transaction</th><th>Mapping Key</th><th>Account</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var mapping in _mappings)
+                    {
+                        <tr>
+                            <td>@Format(mapping.TransactionType)</td>
+                            <td>@mapping.MappingKey</td>
+                            <td>@mapping.AccountCode - @mapping.AccountName</td>
+                            <td>@(mapping.IsActive ? "Active" : "Inactive")</td>
+                            <td>
+                                <button class="tm-act" @onclick="() => Edit(mapping)">Edit</button>
+                                <button class="tm-act" @onclick="() => Delete(mapping)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<AccountMappingDto> _mappings = new();
+
+    protected override async Task OnInitializedAsync() => await Load();
+
+    private async Task Load() => _mappings = await AccountingService.GetAccountMappings();
+
+    private Task NewMapping() => OpenDialog(null);
+
+    private Task Edit(AccountMappingDto mapping) => OpenDialog(mapping);
+
+    private async Task OpenDialog(AccountMappingDto? mapping)
+    {
+        var parameters = new DialogParameters<AccountMappingDialog>
+        {
+            { x => x.Mapping, mapping }
+        };
+        var dialog = await DialogService.ShowAsync<AccountMappingDialog>(
+            mapping == null ? "New Account Mapping" : "Edit Account Mapping",
+            parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true });
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is SaveAccountMappingDto dto)
+        {
+            try
+            {
+                await AccountingService.SaveAccountMapping(dto);
+                Snackbar.Add("Account mapping saved", Severity.Success);
+                await Load();
+            }
+            catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        }
+    }
+
+    private async Task Delete(AccountMappingDto mapping)
+    {
+        try
+        {
+            await AccountingService.DeleteAccountMapping(mapping.Id);
+            Snackbar.Add("Account mapping deleted", Severity.Success);
+            await Load();
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+    }
+
+    private static string Format(TransactionType type) =>
+        System.Text.RegularExpressions.Regex.Replace(type.ToString(), "([a-z])([A-Z])", "$1 $2");
+}

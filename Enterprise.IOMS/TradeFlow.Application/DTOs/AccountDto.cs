@@ -17,10 +17,30 @@ namespace TradeFlow.Application.DTOs
         public string? ParentAccountName { get; set; }
         public bool? IsActive { get; set; }
         public bool? IsSystemAccount { get; set; }
+        public bool? IsPostable { get; set; }
+        public NormalBalance NormalBalance { get; set; }
+        public bool? IsContraAccount { get; set; }
+        public Guid? CurrencyId { get; set; }
         public decimal? Balance { get; set; }
         public string? Description { get; set; }
         public List<AccountModelDto> ChildAccounts { get; set; } = new List<AccountModelDto>();
     }
+
+    public record AccountMappingDto(
+        Guid Id,
+        TransactionType TransactionType,
+        string MappingKey,
+        Guid ChartOfAccountId,
+        string AccountCode,
+        string AccountName,
+        bool IsActive);
+
+    public record SaveAccountMappingDto(
+        Guid? Id,
+        TransactionType TransactionType,
+        string MappingKey,
+        Guid ChartOfAccountId,
+        bool IsActive);
 
     //Accounting
     //public record AccountDto(Guid Id, string Code, string Name, AccountType AccountType,

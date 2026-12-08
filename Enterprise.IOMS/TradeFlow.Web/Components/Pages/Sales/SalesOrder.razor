@@ -219,7 +219,7 @@
     private SalesOrderDto? _editingOrder;
     private SalesOrderViewPanel? _salesOrderViewPanel;
     private CreateSalesOrderDtoModels _editModel = new();    
-    private List<(Guid Id, string Name, string SKU, decimal Price)> _drawerProducts = new();
+    private List<(Guid Id, string Name, string SKU, decimal Price, string Brand, string Model, string Category)> _drawerProducts = new();
 
     protected override async Task OnInitializedAsync()
     {
@@ -230,7 +230,7 @@
             _customers = customers.Items;
 
             var products = await ProductService.GetProductsAsync(new ProductPagedRequest());
-            _drawerProducts = products.Items.OrderBy(p => p.Name).ToList().Select(p => (p.Id, p.Name, p.SKU, p.SellingPrice)).ToList();
+            _drawerProducts = products.Items.OrderBy(p => p.Name).ToList().Select(p => (p.Id, p.Name, p.SKU, p.SellingPrice, p.BrandName, p.Model, p.CategoryName)).ToList();
 
         }
         catch { }

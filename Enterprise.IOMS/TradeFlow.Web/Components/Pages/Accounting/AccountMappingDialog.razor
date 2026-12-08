@@ -1,0 +1,82 @@
+@using MudBlazor
+@inject IAccountingService AccountingService
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form" Class="gap-3">
+            <MudSelect T="TransactionType" @bind-Value="_transactionType" Label="Transaction" Required="true" RequiredError="Transaction is required" Variant="Variant.Outlined" Margin="Margin.Dense">
+                @foreach (var type in Enum.GetValues<TransactionType>())
+                {
+                    <MudSelectItem Value="@type">@Format(type)</MudSelectItem>
+                }
+            </MudSelect>
+            <MudTextField @bind-Value="_mappingKey" Label="Mapping Key" Required="true" RequiredError="Mapping key is required" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudSelect T="Guid" @bind-Value="_accountId" Label="Chart of Account" Required="true" RequiredError="Chart of account is required" Variant="Variant.Outlined" Margin="Margin.Dense">
+                @foreach (var account in _accounts)
+                {
+                    <MudSelectItem Value="@((Guid)account.Id!)">@($"{account.Code} - {account.Name}")</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSwitch @bind-Value="_isActive" Label="Active" Color="Color.Primary" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+    </DialogActions>
+</MudDialog>
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public AccountMappingDto? Mapping { get; set; }
+
+    private MudForm _form = default!;
+    private List<AccountModelDto> _accounts = new();
+    private TransactionType _transactionType = TransactionType.SalesInvoice;
+    private string _mappingKey = "";
+    private Guid _accountId;
+    private bool _isActive = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var accounts = await AccountingService.GetChartOfAccounts();
+        _accounts = accounts
+            .Where(a => a.IsActive != false && a.IsPostable != false)
+            .ToList();
+
+        if (Mapping != null)
+        {
+            _transactionType = Mapping.TransactionType;
+            _mappingKey = Mapping.MappingKey;
+            _accountId = Mapping.ChartOfAccountId;
+            _isActive = Mapping.IsActive;
+        }
+        else
+        {
+            _accountId = _accounts.FirstOrDefault()?.Id ?? Guid.Empty;
+        }
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+
+        if (!_form.IsValid)
+            return;
+
+        var result = new SaveAccountMappingDto(
+            Mapping?.Id,
+            _transactionType,
+            _mappingKey.Trim(),
+            _accountId,
+            _isActive);
+
+        MudDialog.Close(DialogResult.Ok(result));
+    }
+
+    private static string Format(TransactionType type) =>
+        System.Text.RegularExpressions.Regex.Replace(type.ToString(), "([a-z])([A-Z])", "$1 $2");
+}

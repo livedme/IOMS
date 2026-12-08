@@ -210,8 +210,10 @@ namespace TradeFlow.Infrastructure.Services
 
             return await _db.Products
                 .AsNoTracking()
+                .Include(p => p.Brand)
+                .Include(p => p.Category)
                 .OrderBy(p => p.Name)
-                .Select(p => new ProductOptionDto(p.Id, p.Name, p.SKU, p.SellingPrice, p.CostPrice))
+                .Select(p => new ProductOptionDto(p.Id, p.Name, p.SKU, p.SellingPrice, p.CostPrice, p.Brand.Name, p.Model, p.Category.Name))
                 .ToListAsync();
         }
 

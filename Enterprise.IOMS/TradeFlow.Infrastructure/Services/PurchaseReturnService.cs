@@ -17,12 +17,14 @@ public class PurchaseReturnService : IPurchaseReturnService
     private readonly IMapper _mapper;
     private readonly IDbContextFactory<ApplicationDbContext> _contextFactory;
     private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IAccountingService _accountingService;
 
-    public PurchaseReturnService(IMapper mapper, IDbContextFactory<ApplicationDbContext> contextFactory, IHttpContextAccessor httpContextAccessor)
+    public PurchaseReturnService(IMapper mapper, IDbContextFactory<ApplicationDbContext> contextFactory, IHttpContextAccessor httpContextAccessor, IAccountingService accountingService)
     {
         _mapper = mapper;
         _contextFactory = contextFactory;
         _httpContextAccessor = httpContextAccessor;
+        _accountingService = accountingService;
     }
 
     public async Task<PagedResult<PurchaseReturnDto>> GetPurchaseReturns(string? search, PurchaseReturnStatus? status, int page, int pageSize)
@@ -232,6 +234,7 @@ public class PurchaseReturnService : IPurchaseReturnService
         }
 
         await _context.SaveChangesAsync();
+        await _accountingService.AutoPostPurchaseReturn(ret.ReturnNumber, ret.TotalAmount);
     }
 
     public async Task CompletePurchaseReturn(Guid id)

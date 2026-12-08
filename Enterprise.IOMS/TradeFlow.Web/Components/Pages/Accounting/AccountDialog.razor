@@ -1,24 +1,49 @@
 @using MudBlazor
+@using TradeFlow.Shared.Helpers
 @inject IAccountingService AccountingService
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form" Class="gap-3">
-            <MudTextField @bind-Value="dataModel.Code" Disabled="true" Label="Account Code" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudTextField @bind-Value="dataModel.Name" Label="Account Name" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-            <MudSelect @bind-Value="dataModel.AccountType" Label="Account Type" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense">
-                @foreach (var type in Enum.GetValues<AccountType>())
-                {
-                    <MudSelectItem Value="@type">@type</MudSelectItem>
-                }
-            </MudSelect>
-            <MudSelect T="Guid?" @bind-Value="dataModel.ParentAccountId" Label="Main Account (Parent)" Variant="Variant.Outlined" Margin="Margin.Dense">
-                @foreach (var parent in _availableParents)
-                {
-                    <MudSelectItem T="Guid?" Value="@parent.Id">@($"{parent.Code} - {parent.Name}")</MudSelectItem>
-                }
-            </MudSelect>
-            <RichTextField @bind-Value="dataModel.Description" Label="Description" Lines="2" Class="mt-3" />
+            <MudGrid>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="dataModel.Code" Disabled="@(dataModel.Id != Guid.Empty && (dataModel.IsSystemAccount == true))" Label="Account Code" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="dataModel.Name" Label="Account Name" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudSelect @bind-Value="dataModel.AccountType" Label="Account Type" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var type in Enum.GetValues<AccountType>())
+                        {
+                            <MudSelectItem Value="@type">@type</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
 
+                <MudItem xs="12" sm="6">
+                    <MudSelect T="NormalBalance" @bind-Value="dataModel.NormalBalance" Label="Normal Balance" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem Value="NormalBalance.Debit">Debit</MudSelectItem>
+                        <MudSelectItem Value="NormalBalance.Credit">Credit</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudSwitch @bind-Value="dataModel.IsPostable" Label="Postable" Color="Color.Primary" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudSwitch @bind-Value="dataModel.IsActive" Label="Active" Color="Color.Primary" />
+                </MudItem>
+                <MudItem xs="12">
+                    <MudSelect T="Guid?" @bind-Value="dataModel.ParentAccountId" Label="Main Account (Parent)" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var parent in _availableParents)
+                        {
+                            <MudSelectItem T="Guid?" Value="@parent.Id">@($"{parent.Code} - {parent.Name}")</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <RichTextField @bind-Value="dataModel.Description" Label="Description" Lines="2" Class="mt-3" />
+                </MudItem>
+            </MudGrid>
         </MudForm>
     </DialogContent>
     <DialogActions>
@@ -30,14 +55,23 @@
     [CascadingParameter]
     private IMudDialogInstance MudDialog { get; set; } = default!;
     [Parameter]
-    public AccountModelDto dataModel { get; set; } = new();
+    public AccountModelDto dataModel { get; set; } = new()
+    {
+        Code = NumberGenerator.GenerateAccountCode()
+    };
 
     private MudForm _form = default!;
     private List<AccountModelDto> _availableParents = new();
 
     protected override async Task OnInitializedAsync()
     {
-        _availableParents = await AccountingService.GetChartOfAccounts();
+        var accounts = await AccountingService.GetChartOfAccounts();
+        _availableParents = accounts
+            .Where(a => a.Id != dataModel.Id)
+            .Where(a => a.IsActive != false)
+            .Where(a => a.AccountType == dataModel.AccountType)
+            .ToList();
+        dataModel.NormalBalance = dataModel.NormalBalance;
     }
 
     private async Task Cancel() => MudDialog.Cancel();
@@ -47,6 +81,7 @@
 
         if (!_form.IsValid)
             return;
+
         MudDialog.Close(DialogResult.Ok(dataModel));
     }
 }

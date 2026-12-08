@@ -90,6 +90,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     // Accounting
     public DbSet<ChartOfAccount> ChartOfAccounts => Set<ChartOfAccount>();
+    public DbSet<AccountMapping> AccountMappings => Set<AccountMapping>();
+    public DbSet<AccountingPeriod> AccountingPeriods => Set<AccountingPeriod>();
+    public DbSet<Expense> Expenses => Set<Expense>();
     public DbSet<JournalEntry> JournalEntries => Set<JournalEntry>();
     public DbSet<JournalEntryLine> JournalEntryLines => Set<JournalEntryLine>();
     public DbSet<Invoice> Invoices => Set<Invoice>();
@@ -313,6 +316,30 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             .HasOne(a => a.ParentAccount)
             .WithMany(a => a.SubAccounts)
             .HasForeignKey(a => a.ParentAccountId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<AccountMapping>()
+            .HasOne(m => m.ChartOfAccount)
+            .WithMany()
+            .HasForeignKey(m => m.ChartOfAccountId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<AccountMapping>().HasIndex(m =>
+            new { m.TenantId, m.TransactionType, m.MappingKey }).IsUnique();
+
+        builder.Entity<AccountingPeriod>().HasIndex(p =>
+            new { p.TenantId, p.StartDate, p.EndDate });
+
+        builder.Entity<Expense>()
+            .HasOne(e => e.ExpenseAccount)
+            .WithMany()
+            .HasForeignKey(e => e.ExpenseAccountId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<Expense>()
+            .HasOne(e => e.PaymentAccount)
+            .WithMany()
+            .HasForeignKey(e => e.PaymentAccountId)
             .OnDelete(DeleteBehavior.Restrict);
 
         // Sales order items
@@ -644,7 +671,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.JournalNo });
         builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.EntryDate });
-        builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.SourceType, j.SourceId });
+        builder.Entity<JournalEntry>().HasIndex(j => new { j.TenantId, j.SourceType, j.SourceId }).IsUnique();
         builder.Entity<JournalEntryLine>().HasIndex(l => new { l.TenantId, l.ChartOfAccountId });
 
         builder.Entity<Invoice>().HasIndex(i => new { i.TenantId, i.InvoiceNumber }).IsUnique();

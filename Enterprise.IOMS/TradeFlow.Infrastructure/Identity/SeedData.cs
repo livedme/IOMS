@@ -103,19 +103,75 @@ public static class SeedData
             (AccountCodes.Inventory, "Inventory", AccountType.Asset),
             (AccountCodes.AccountsPayable, "Accounts Payable", AccountType.Liability),
             (AccountCodes.OwnersEquity, "Owner's Equity", AccountType.Equity),
+            (AccountCodes.RetainedEarnings, "Retained Earnings", AccountType.Equity),
             (AccountCodes.SalesRevenue, "Sales Revenue", AccountType.Revenue),
             (AccountCodes.SalesReturns, "Sales Returns", AccountType.Revenue),
             (AccountCodes.CostOfGoodsSold, "Cost of Goods Sold", AccountType.Expense),
             (AccountCodes.OperatingExpenses, "Operating Expenses", AccountType.Expense),
             (AccountCodes.InventoryAdjustment, "Inventory Adjustment", AccountType.Expense),
             (AccountCodes.ExchangeGainLoss, "Exchange Gain/Loss", AccountType.Expense),
+            (AccountCodes.InputTax, "Input Tax", AccountType.Asset),
+            (AccountCodes.OutputTax, "Output Tax Payable", AccountType.Liability),
         };
         var missingAccounts = accountDefaults
             .Where(a => !existingAccountCodes.Contains(a.Code, StringComparer.OrdinalIgnoreCase))
-            .Select(a => new ChartOfAccount { Code = a.Code, Name = a.Name, AccountType = a.Type, TenantId = tenantId, IsSystemAccount = true, CreatedBy = "system" })
+            .Select(a => new ChartOfAccount
+            {
+                Code = a.Code,
+                Name = a.Name,
+                AccountType = a.Type,
+                NormalBalance = a.Type is AccountType.Asset or AccountType.Expense ? NormalBalance.Debit : NormalBalance.Credit,
+                IsPostable = true,
+                TenantId = tenantId,
+                IsSystemAccount = true,
+                CreatedBy = "system"
+            })
             .ToList();
         if (missingAccounts.Count > 0)
             context.ChartOfAccounts.AddRange(missingAccounts);
+
+        if (missingAccounts.Count > 0)
+            await context.SaveChangesAsync();
+
+        var mappingDefaults = new[]
+        {
+            (TransactionType.SalesInvoice, "AR", AccountCodes.AccountsReceivable),
+            (TransactionType.SalesInvoice, "Revenue", AccountCodes.SalesRevenue),
+            (TransactionType.SalesInvoice, "COGS", AccountCodes.CostOfGoodsSold),
+            (TransactionType.PurchaseInvoice, "Inventory", AccountCodes.Inventory),
+            (TransactionType.PurchaseInvoice, "AP", AccountCodes.AccountsPayable),
+            (TransactionType.CustomerPayment, "Cash", AccountCodes.Cash),
+            (TransactionType.CustomerPayment, "AR", AccountCodes.AccountsReceivable),
+            (TransactionType.SupplierPayment, "Cash", AccountCodes.Cash),
+            (TransactionType.SupplierPayment, "AP", AccountCodes.AccountsPayable),
+            (TransactionType.Expense, "Expense", AccountCodes.OperatingExpenses),
+            (TransactionType.SalesReturn, "SalesReturns", AccountCodes.SalesReturns),
+            (TransactionType.PurchaseReturn, "Inventory", AccountCodes.Inventory)
+        };
+        foreach (var mapping in mappingDefaults)
+        {
+            var account = await context.ChartOfAccounts.IgnoreQueryFilters()
+                .FirstOrDefaultAsync(a => a.TenantId == tenantId && a.Code == mapping.Item3);
+            if (account == null)
+                continue;
+            var exists = await context.AccountMappings.IgnoreQueryFilters()
+                .AnyAsync(m => m.TenantId == tenantId
+                    && m.TransactionType == mapping.Item1
+                    && m.MappingKey == mapping.Item2);
+            if (!exists)
+            {
+                context.AccountMappings.Add(new AccountMapping
+                {
+                    TransactionType = mapping.Item1,
+                    MappingKey = mapping.Item2,
+                    ChartOfAccountId = account.Id,
+                    TenantId = tenantId,
+                    IsActive = true,
+                    CreatedBy = "system"
+                });
+            }
+        }
+        await context.SaveChangesAsync();
 
         // Seed default currency
         if (!await context.Currencies.IgnoreQueryFilters().AnyAsync(c => c.TenantId == tenantId))
@@ -1003,6 +1059,8 @@ public static class SeedData
                     JournalNo = NumberGenerator.GenerateJournalNo(),
                     EntryDate = DateTime.UtcNow.AddDays(-rng.Next(1, 120)),
                     Description = desc,
+                    Status = JournalStatus.Posted,
+                    IsAutoPosted = false,
                     Lines = new List<JournalEntryLine>
                     {
                         new() { ChartOfAccountId = debitAcctId, Debit = amount, Credit = 0, Description = desc, TenantId = tenantId, CreatedBy = cb },

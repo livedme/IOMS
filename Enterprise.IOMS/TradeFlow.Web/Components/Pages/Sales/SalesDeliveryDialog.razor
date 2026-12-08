@@ -48,7 +48,7 @@
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
     [Parameter] public Guid SalesOrderId { get; set; }
     [Parameter] public List<CreateSalesOrderItemDto> Items { get; set; } = new();
-    [Parameter] public List<(Guid Id, string Name, string SKU, decimal Price)> Products { get; set; } = new();
+    [Parameter] public List<(Guid Id, string Name, string SKU, decimal Price, string Brand, string Model, string Category)> Products { get; set; } = new();
     [Parameter] public string? DeliveryNote { get; set; }
     [Parameter] public EventCallback<string?> DeliveryNoteChanged { get; set; }
 

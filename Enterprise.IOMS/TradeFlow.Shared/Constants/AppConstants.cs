@@ -90,6 +90,9 @@ public static class AccountCodes
     public const string InventoryAdjustment = "5200";
     public const string ExchangeGainLoss = "6000";
     public const string SalesReturns = "4100";
+    public const string RetainedEarnings = "3100";
+    public const string InputTax = "1300";
+    public const string OutputTax = "2200";
 }
 
 public static class DocumentTypes

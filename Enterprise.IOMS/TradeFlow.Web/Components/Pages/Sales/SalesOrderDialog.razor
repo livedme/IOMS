@@ -257,7 +257,7 @@
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
     [Parameter] public Guid SalesOrderId { get; set; }
     [Parameter] public List<CustomerDto> Customers { get; set; } = new();
-    [Parameter] public List<(Guid Id, string Name, string SKU, decimal Price)> Products { get; set; } = new();
+    [Parameter] public List<(Guid Id, string Name, string SKU, decimal Price, string BrandName, string Model, string Category)> Products { get; set; } = new();
     [Parameter] public CreateSalesOrderDtoModels dataModel { get; set; } = new CreateSalesOrderDtoModels();
     [Parameter] public EventCallback<CreateSalesOrderDto> OnSubmit { get; set; }
     [Parameter] public EventCallback<CreateSalesOrderDto> OnSubmitAndPrint { get; set; }
@@ -607,7 +607,7 @@
                 Snackbar.Add("Product created successfully", Severity.Success);
 
                 var latestProducts = await ProductService.GetProductOptionsAsync();
-                Products = latestProducts.Select(p => (p.Id, p.Name, p.Sku, p.SellingPrice)).ToList();
+                Products = latestProducts.Select(p => (p.Id, p.Name, p.Sku, p.SellingPrice, p.BrandName, p.Model, p.CategoryName)).ToList();
 
                 prod = new ControlItemsDto() { Id = newProductId, Name = dto.Name, IsSelected = false };
 
@@ -680,20 +680,31 @@
 
         if (string.IsNullOrWhiteSpace(text))
         {
-            baseResults = Products.Where(c => c.Id != Guid.Empty).Select(c => new ControlItemsDto() { Id = c.Id, Name = c.Name, IsSelected = false });
+            baseResults = Products.Where(c => c.Id != Guid.Empty).Select(c => new ControlItemsDto() { Id = c.Id, Name = GetDisplayName(c.Name, c.BrandName, c.Model), IsSelected = false });
         }
         else
         {
             baseResults = Products.Where(c =>
                 c.Id != Guid.Empty &&
                 (c.Name.Contains(text, StringComparison.OrdinalIgnoreCase)))
-                .Select(c => new ControlItemsDto() { Id = c.Id, Name = c.Name, IsSelected = false });
+                .Select(c => new ControlItemsDto() { Id = c.Id, Name = GetDisplayName(c.Name, c.BrandName, c.Model),    IsSelected = false });
         }
 
         //var results = new[] { AddNewCustomerOption }.Concat(baseResults).DistinctBy(c => c.Id);
         var results = baseResults.Append(AddNewCustomerOption).DistinctBy(c => c.Id);
 
         return Task.FromResult(results);
+    }
+    public string GetDisplayName(string name, string brandName, string model)
+    {
+        if (string.IsNullOrEmpty(brandName) && string.IsNullOrEmpty(model))
+            return name;
+        else if (string.IsNullOrEmpty(brandName))
+            return $"{name} ({model})";
+        else if (string.IsNullOrEmpty(model))
+            return $"{name} ({brandName})";
+        else
+            return $"{name} ({brandName} - {model})";
     }
 
     private async Task ToggleSerial(Guid id, bool selected)

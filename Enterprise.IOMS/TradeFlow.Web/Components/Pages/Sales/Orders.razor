@@ -569,7 +569,7 @@
         var parameters = new DialogParameters<SalesOrderDialog>
         {
             { x => x.Customers, customers },
-            { x => x.Products, products.Select(p => (p.Id, p.Name, p.Sku, p.SellingPrice)).ToList() }
+            { x => x.Products, products.Select(p => (p.Id, p.Name, p.Sku, p.SellingPrice, p.BrandName, p.Model, p.CategoryName)).ToList() }
         };
 
         var dialog = await DialogService.ShowAsync<SalesOrderDialog>("New Sales Order", parameters,

@@ -20,6 +20,8 @@ public class AccountDtoMappingProfile : Profile
                 ParentAccountName = s.ParentAccount != null ? s.ParentAccount.Name : null,
                 IsActive = s.IsActive,
                 IsSystemAccount = s.IsSystemAccount,
+                NormalBalance = s.NormalBalance,
+                CurrencyId = s.CurrencyId,
                 Description = s.Description,
                 Balance = 0
             })

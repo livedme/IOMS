@@ -12,10 +12,12 @@ namespace TradeFlow.Infrastructure.Services;
 public class CreditDebitNoteService : ICreditDebitNoteService
 {
     private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+    private readonly IAccountingService _accountingService;
 
-    public CreditDebitNoteService(IDbContextFactory<ApplicationDbContext> dbFactory)
+    public CreditDebitNoteService(IDbContextFactory<ApplicationDbContext> dbFactory, IAccountingService accountingService)
     {
         _dbFactory = dbFactory;
+        _accountingService = accountingService;
     }
 
     public async Task<List<CreditNoteDto>> GetCreditNotesForCustomer(Guid customerId)
@@ -117,6 +119,7 @@ public class CreditDebitNoteService : ICreditDebitNoteService
         cn.Status = CreditNoteStatus.Approved;
         cn.Invoice.PaidAmount += cn.Amount;
         await _context.SaveChangesAsync();
+        await _accountingService.AutoPostCreditNote(cn.CreditNoteNumber, cn.Amount);
     }
 
     public async Task<PagedResult<DebitNoteDto>> GetDebitNotes(string? search, int page, int pageSize)
@@ -170,5 +173,6 @@ public class CreditDebitNoteService : ICreditDebitNoteService
         dn.Status = DebitNoteStatus.Approved;
         dn.Invoice.PaidAmount += dn.Amount;
         await _context.SaveChangesAsync();
+        await _accountingService.AutoPostDebitNote(dn.DebitNoteNumber, dn.Amount);
     }
 }

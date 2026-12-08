@@ -205,9 +205,13 @@ namespace TradeFlow.Infrastructure.Services
 
             var order = await _context.SalesOrders
                 .Include(o => o.Items)
+                .ThenInclude(i => i.Product)
                 .Include(o => o.Branch)
                 .FirstOrDefaultAsync(o => o.Id == orderId)
                 ?? throw new EntityNotFoundException("SalesOrder", orderId);
+
+            if (order.Status == OrderStatus.Sold)
+                throw new DomainException("Sales order is already sold and auto-posted.");
 
             //if (order.Status != OrderStatus.Pending)
                // throw new DomainException($"Order cannot be approved. Current status: {order.Status}");
@@ -244,7 +248,8 @@ namespace TradeFlow.Infrastructure.Services
 
             order.Status = OrderStatus.Sold;
             await _context.SaveChangesAsync();
-            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount);
+            var costAmount = order.Items.Sum(i => i.Quantity * i.Product.CostPrice);
+            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount, costAmount, order.TaxAmount);
         }
 
         public async Task CancelOrder(Guid orderId, string reason)

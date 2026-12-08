@@ -6,8 +6,20 @@ namespace TradeFlow.Application.Interfaces;
 public interface IAccountingService
 {
     Task<Guid> CreateJournalEntry(CreateJournalEntryDto dto);
-    Task AutoPostSalesEntry(string salesOrderId, decimal amount);
-    Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount);
+    Task AutoPostSalesEntry(string salesOrderId, decimal amount, decimal costAmount, decimal taxAmount = 0);
+    Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount, decimal taxAmount = 0);
+    Task AutoPostSalesReturn(string returnNumber, decimal amount, decimal costAmount);
+    Task AutoPostPurchaseReturn(string returnNumber, decimal amount);
+    Task AutoPostCreditNote(string creditNoteNumber, decimal amount);
+    Task AutoPostDebitNote(string debitNoteNumber, decimal amount);
+    Task<Guid> RecordExpense(string expenseNumber, DateTime expenseDate, decimal amount, decimal taxAmount,
+        Guid expenseAccountId, Guid paymentAccountId, Guid? supplierId, string? description);
+    Task CloseAccountingPeriod(DateTime startDate, DateTime endDate);
+    Task<List<AccountMappingDto>> GetAccountMappings();
+    Task<Guid> SaveAccountMapping(SaveAccountMappingDto dto);
+    Task DeleteAccountMapping(Guid id);
+    Task<Guid> PostOpeningBalance(DateTime openingDate, Guid accountId, decimal amount,
+        string? description);
     Task ReverseJournalEntry(Guid journalEntryId, string reason);
     Task<TrialBalanceDto> GetTrialBalance(DateTime asOfDate);
     Task<ProfitAndLossDto> GetProfitAndLoss(DateTime from, DateTime to);
@@ -16,6 +28,7 @@ public interface IAccountingService
     Task<PagedResult<AccountModelDto>> GetAccounts(string? search, AccountType? type, int page, int pageSize);
     Task<List<AccountModelDto>> GetChartOfAccounts();
     Task<Guid> CreateAccount(AccountModelDto dto);
+    Task UpdateAccount(AccountModelDto dto);
     Task RecordPayment(CreatePaymentDto dto);
     Task RecordPayment(RecordPaymentDto dto);
     Task<List<AgingReportDto>> GetArAging();

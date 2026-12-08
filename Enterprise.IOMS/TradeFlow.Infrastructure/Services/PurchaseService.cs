@@ -249,7 +249,11 @@ namespace TradeFlow.Infrastructure.Services
                 : po.Status;
 
             await _context.SaveChangesAsync();
-            await _accountingService.AutoPostPurchaseEntry(po.OrderNumber, lines.Sum(l => l.ReceivedQuantity * (po.Items.First(i => i.Id == l.PurchaseOrderItemId).UnitPrice)));
+            var receiptAmount = lines.Sum(l => l.ReceivedQuantity *
+                po.Items.First(i => i.Id == l.PurchaseOrderItemId).UnitPrice);
+            var receiptSource = $"{po.OrderNumber}-GRN-{Guid.NewGuid():N}";
+            await _accountingService.AutoPostPurchaseEntry(receiptSource, receiptAmount,
+                po.Items.Where(i => i.ReceivedQuantity > 0).Sum(i => i.TaxAmount));
         }
 
         public async Task<PurchaseOrderDto?> GetPurchaseOrderById(Guid id)

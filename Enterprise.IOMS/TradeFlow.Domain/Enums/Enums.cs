@@ -22,8 +22,12 @@ namespace TradeFlow.Domain.Enums
         Draft, Posted, Imbalanced
     }
     public enum AccountType
+    { 
+        None, Asset, Liability, Equity, Revenue, Expense
+    }
+    public enum NormalBalance
     {
-        Asset, Liability, Equity, Revenue, Expense
+        Debit, Credit
     }
     public enum StockTransferType
     {  
