@@ -16,7 +16,6 @@ public class ChartOfAccount : BaseEntity
     public bool IsSystemAccount { get; set; }
     public Guid? CurrencyId { get; set; }
     public Currency? Currency { get; set; }
-
     public ICollection<ChartOfAccount> SubAccounts { get; set; } = new List<ChartOfAccount>();
     public ICollection<JournalEntryLine> JournalEntryLines { get; set; } = new List<JournalEntryLine>();
 }

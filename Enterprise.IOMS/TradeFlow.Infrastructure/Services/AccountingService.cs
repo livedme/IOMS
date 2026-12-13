@@ -334,7 +334,9 @@ public class AccountingService : IAccountingService
         {
             var balance = await GetAccountBalance(account.Id, _context);
             var dto = _mapper.Map<AccountModelDto>(account);
-            dto.Balance = balance;
+            dto.Balance = balance.Balance;
+            dto.Debit = balance.Debit;
+            dto.Credit = balance.Credit;
             dtos.Add(dto);
         }
 
@@ -355,7 +357,9 @@ public class AccountingService : IAccountingService
         {
             var balance = await GetAccountBalance(account.Id, _context);            
             var dto = _mapper.Map<AccountModelDto>(account);
-            dto.Balance = balance;
+            dto.Balance = balance.Balance;
+            dto.Debit = balance.Debit;
+            dto.Credit = balance.Credit;
             dtos.Add(dto);
         }
         return dtos;
@@ -412,8 +416,8 @@ public class AccountingService : IAccountingService
         {
             var parent = await _context.ChartOfAccounts.FindAsync(dto.ParentAccountId.Value)
                 ?? throw new DomainException("Parent account was not found.");
-            if (parent.AccountType != dto.AccountType)
-                throw new DomainException("Parent and child accounts must have the same account type.");
+            //if (parent.AccountType != dto.AccountType)
+             //   throw new DomainException("Parent and child accounts must have the same account type.");
             if (await AccountHierarchyCreatesCycle(dto.Id.Value, dto.ParentAccountId.Value, _context))
                 throw new DomainException("The selected parent would create a circular hierarchy.");
         }
@@ -1400,7 +1404,7 @@ public class AccountingService : IAccountingService
         return new CustomerStatementDto(invoices, payments);
     }
 
-    private static async Task<decimal> GetAccountBalance(Guid accountId, ApplicationDbContext _context)
+    private static async Task<( decimal Debit, decimal Credit, decimal Balance )> GetAccountBalance(Guid accountId, ApplicationDbContext _context)
     {
         var lines = await _context.JournalEntryLines
             .Include(l => l.JournalEntry)
@@ -1409,7 +1413,7 @@ public class AccountingService : IAccountingService
             .ToListAsync();
 
         var account = await _context.ChartOfAccounts.FindAsync(accountId);
-        if (account == null) return 0;
+        if (account == null) return (0, 0, 0);
 
         var normalBalance = account.AccountType is AccountType.Asset or AccountType.Expense
             ? NormalBalance.Debit
@@ -1419,8 +1423,8 @@ public class AccountingService : IAccountingService
         //        ? NormalBalance.Credit
         //        : NormalBalance.Debit;
         return normalBalance == NormalBalance.Debit
-            ? lines.Sum(l => l.Debit - l.Credit)
-            : lines.Sum(l => l.Credit - l.Debit);
+            ? (lines.Sum(l => l.Debit), lines.Sum(l => l.Credit), lines.Sum(l => l.Debit - l.Credit) )
+            : (lines.Sum(l => l.Debit), lines.Sum(l => l.Credit), lines.Sum(l => l.Credit - l.Debit));
     }
 }
 

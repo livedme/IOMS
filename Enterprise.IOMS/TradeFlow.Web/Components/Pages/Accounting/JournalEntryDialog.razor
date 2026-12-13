@@ -337,12 +337,12 @@
 
         if (string.IsNullOrWhiteSpace(text))
         {
-            baseResults = Accounts.Where(a => a.IsActive==true).Select(a => new ControlItemsDto(){ Id = a.Id, Name = $"{a.Code} - {a.Name}", IsSelected = false });
+            baseResults = Accounts.Where(a => a.IsActive == true && a.IsPostable == true).Select(a => new ControlItemsDto() { Id = a.Id, Name = $"{a.Code} - {a.Name}", IsSelected = false });
         }
         else
         {
             baseResults = Accounts.Where(a =>
-                a.IsActive==true &&
+                a.IsActive==true &&  a.IsPostable == true &&
                 (a.Name.Contains(text, StringComparison.OrdinalIgnoreCase) ||
                  a.Code.Contains(text, StringComparison.OrdinalIgnoreCase)))
                 .Select(a => new ControlItemsDto(){ Id = a.Id, Name = $"{a.Code} - {a.Name}", IsSelected = false });

@@ -75,11 +75,11 @@
                 <thead>
                     <tr>
                         <th>Code</th>
-                        <th>Name</th>
+                        <th>Account Name</th>
                         <th>Type</th>
-                        <th>Level</th>
-                        <th>Debit</th>
-                        <th>Credit</th>
+                        @* <th>Level</th> *@
+                        <th style="text-align:right">Debit</th>
+                        <th style="text-align:right">Credit</th>
                         <th style="text-align:right">Balance</th>
                     </tr>
                 </thead>
@@ -109,6 +109,7 @@
                                         {
                                             <span class="coa-toggle-spacer"></span>
                                         }
+                                        <span class="coa-icon">@(row.Account.IsPostable == false ? "📁" : "📄")</span>
                                         <span class="coa-code-text">@row.Account.Code</span>
                                     </div>
                                 </td>
@@ -116,9 +117,16 @@
                                     @row.Account.Name
                                 </td>
                                 <td>
-                                    @row.Account.AccountType
+                                     @if (row.Account.IsPostable == false)
+                                    {
+                                        <span class="coa-postable no">Group</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="coa-postable yes">@row.Account.AccountType</span>
+                                    }                                    
                                 </td>
-                                <td>
+                                @* <td>
                                     @if (row.Account.IsPostable == false)
                                     {
                                         <span class="coa-postable no">Group</span>
@@ -127,18 +135,18 @@
                                     {
                                         <span class="coa-postable yes">Postable</span>
                                     }
-                                </td>  
+                                </td>   *@
                                   <td style="text-align:right">
-                                    <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
+                                    <span class="coa-balance @(row.Debit < 0 ? "negative" : "")">@FormatBalance(row.Debit)</span>
                                 </td>
                                 <td style="text-align:right">
-                                    <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
+                                    <span class="coa-balance @(row.Credit < 0 ? "negative" : "")">@FormatBalance(row.Credit)</span>
                                 </td>
                                 <td style="text-align:right">
                                     <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
                                 </td>
                                 <td>
-                                    <button type="button" class="coa-name" title="Edit account" @onclick="() => OpenEdit(row.Account)">Edit</button>
+                                    <button type="button" class="coa-name" title="Edit account" @onclick="() => OpenEdit(row.Account)">✎</button>
                                 </td>
 
                             </tr>
@@ -167,7 +175,7 @@
 
         table.coa-table tbody td {
             border-bottom: 1px solid #f1f3f6;
-            padding: 13px 16px;
+            padding: 7px 16px;
             font-size: 14px;
             color: #1f2733;
         }
@@ -227,6 +235,12 @@
         font-variant-numeric: tabular-nums;
     }
 
+    .coa-icon {
+        font-size: 14px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
     .coa-name {
         border: none;
         background: transparent;
@@ -246,7 +260,7 @@
         display: inline-block;
         font-size: 12px;
         font-weight: 600;
-        padding: 2px 10px;
+        /* padding: 2px 10px; */
         border-radius: 999px;
     }
 
@@ -290,6 +304,8 @@
         public bool HasChildren { get; set; }
         public bool IsExpanded { get; set; }
         public decimal Balance { get; set; }
+        public decimal Debit { get; set; }
+        public decimal Credit { get; set; } 
     }
 
     private List<AccountModelDto> Filtered => _accounts.Where(a =>
@@ -379,9 +395,7 @@
         return result;
     }
 
-    private void AddRow(AccountModelDto account, int level,
-        Dictionary<Guid, List<AccountModelDto>> byParent,
-        Dictionary<Guid, decimal> balances)
+    private void AddRow(AccountModelDto account, int level, Dictionary<Guid, List<AccountModelDto>> byParent, Dictionary<Guid, decimal> balances)
     {
         var hasChildren = account.Id.HasValue
             && byParent.TryGetValue(account.Id.Value, out var children)
@@ -390,15 +404,17 @@
         var expanded = !(account.Id.HasValue && _collapsed.Contains(account.Id.Value));
 
         _rows.Add(new CoaRow
-        {
-            Account = account,
-            Level = level,
-            HasChildren = hasChildren,
-            IsExpanded = expanded,
-            Balance = account.Id.HasValue && balances.TryGetValue(account.Id.Value, out var balance)
-                ? balance
-                : account.Balance ?? 0m
-        });
+            {
+                Account = account,
+                Level = level,
+                HasChildren = hasChildren,
+                IsExpanded = expanded,                
+                Balance = account.Id.HasValue && balances.TryGetValue(account.Id.Value, out var balance)
+                    ? balance
+                    : account.Balance ?? 0m,
+                Debit = account.Debit ?? 0m,
+                Credit = account.Credit ?? 0m
+            });
 
         if (hasChildren && expanded)
         {

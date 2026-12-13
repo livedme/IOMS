@@ -21,6 +21,8 @@ namespace TradeFlow.Application.DTOs
         public NormalBalance NormalBalance { get; set; }
         public bool? IsContraAccount { get; set; }
         public Guid? CurrencyId { get; set; }
+        public decimal? Debit { get; set; }
+        public decimal? Credit { get; set; }
         public decimal? Balance { get; set; }
         public string? Description { get; set; }
         public List<AccountModelDto> ChildAccounts { get; set; } = new List<AccountModelDto>();

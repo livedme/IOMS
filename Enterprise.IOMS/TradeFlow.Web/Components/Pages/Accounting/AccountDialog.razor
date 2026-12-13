@@ -67,9 +67,8 @@
     {
         var accounts = await AccountingService.GetChartOfAccounts();
         _availableParents = accounts
-            .Where(a => a.Id != dataModel.Id)
-            .Where(a => a.IsActive != false)
-            .Where(a => a.AccountType == dataModel.AccountType)
+            .Where(a => a.Id != dataModel.Id)            
+            //.Where(a => a.AccountType == dataModel.AccountType)
             .ToList();
         dataModel.NormalBalance = dataModel.NormalBalance;
     }
