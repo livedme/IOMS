@@ -252,8 +252,15 @@ namespace TradeFlow.Infrastructure.Services
             var receiptAmount = lines.Sum(l => l.ReceivedQuantity *
                 po.Items.First(i => i.Id == l.PurchaseOrderItemId).UnitPrice);
             var receiptSource = $"{po.OrderNumber}-GRN-{Guid.NewGuid():N}";
-            await _accountingService.AutoPostPurchaseEntry(receiptSource, receiptAmount,
-                po.Items.Where(i => i.ReceivedQuantity > 0).Sum(i => i.TaxAmount));
+            var receiptTax = po.Items.Where(i => i.ReceivedQuantity > 0).Sum(i => i.TaxAmount);
+            var receiptRatio = po.SubTotal > 0 ? Math.Clamp(receiptAmount / po.SubTotal, 0m, 1m) : 0m;
+            var orderDiscount = po.DiscountType == DiscountType.Percentage
+                ? Math.Round(po.SubTotal * (po.DiscountAmount / 100m), 2)
+                : po.DiscountAmount;
+            var receiptDiscount = Math.Round(orderDiscount * receiptRatio, 2);
+            var receiptFreight = Math.Round((po.TruckCharge + po.LabourCharge) * receiptRatio, 2);
+            await _accountingService.AutoPostPurchaseEntry(receiptSource, receiptAmount, receiptTax,
+                receiptDiscount, receiptFreight);
         }
 
         public async Task<PurchaseOrderDto?> GetPurchaseOrderById(Guid id)

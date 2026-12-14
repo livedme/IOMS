@@ -1,15 +1,22 @@
 @using MudBlazor
+@using TradeFlow.Application.Accounting
 @inject IAccountingService AccountingService
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form" Class="gap-3">
-            <MudSelect T="TransactionType" @bind-Value="_transactionType" Label="Transaction" Required="true" RequiredError="Transaction is required" Variant="Variant.Outlined" Margin="Margin.Dense">
+            <MudSelect T="TransactionType" @bind-Value="SelectedTransactionType" Label="Transaction" Required="true" RequiredError="Transaction is required" Variant="Variant.Outlined" Margin="Margin.Dense">
                 @foreach (var type in Enum.GetValues<TransactionType>())
                 {
                     <MudSelectItem Value="@type">@Format(type)</MudSelectItem>
                 }
             </MudSelect>
-            <MudTextField @bind-Value="_mappingKey" Label="Mapping Key" Required="true" RequiredError="Mapping key is required" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            <MudAutocomplete T="string" @bind-Value="_mappingKey" Label="Mapping Key"
+                             SearchFunc="SearchMappingKeys" ResetValueOnEmptyText="false"
+                             CoerceText="false" CoerceValue="false"
+                             Required="true" RequiredError="Mapping key is required"
+                             HelperText="@MappingKeyHint" ShrinkLabel="true"
+                             Variant="Variant.Outlined" Margin="Margin.Dense"
+                             Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.ArrowDropDown" />
             <MudSelect T="Guid" @bind-Value="_accountId" Label="Chart of Account" Required="true" RequiredError="Chart of account is required" Variant="Variant.Outlined" Margin="Margin.Dense">
                 @foreach (var account in _accounts)
                 {
@@ -33,10 +40,36 @@
 
     private MudForm _form = default!;
     private List<AccountModelDto> _accounts = new();
+    private IReadOnlyList<AccountMappingDefinition> _definitions = Array.Empty<AccountMappingDefinition>();
     private TransactionType _transactionType = TransactionType.SalesInvoice;
     private string _mappingKey = "";
     private Guid _accountId;
     private bool _isActive = true;
+
+    private TransactionType SelectedTransactionType
+    {
+        get => _transactionType;
+        set
+        {
+            if (_transactionType == value)
+                return;
+
+            _transactionType = value;
+            _definitions = AccountMappingCatalogue.For(value);
+
+            if (Mapping == null)
+                _mappingKey = _definitions.FirstOrDefault()?.MappingKey ?? "";
+        }
+    }
+
+    private AccountMappingDefinition? SelectedDefinition =>
+        AccountMappingCatalogue.Find(_transactionType, _mappingKey);
+
+    private string MappingKeyHint => SelectedDefinition is { } definition
+        ? $"Suggested: {definition.DefaultAccountName} ({definition.AccountType}){(definition.IsRequired ? " · Required" : "")}"
+        : string.IsNullOrWhiteSpace(_mappingKey)
+            ? $"{_definitions.Count} catalogue key(s) available"
+            : "Custom key (not in the catalogue)";
 
     protected override async Task OnInitializedAsync()
     {
@@ -56,9 +89,26 @@
         {
             _accountId = _accounts.FirstOrDefault()?.Id ?? Guid.Empty;
         }
+
+        _definitions = AccountMappingCatalogue.For(_transactionType);
+
+        if (Mapping == null)
+            _mappingKey = _definitions.FirstOrDefault()?.MappingKey ?? "";
     }
 
     private void Cancel() => MudDialog.Cancel();
+
+    private Task<IEnumerable<string>> SearchMappingKeys(string value, CancellationToken token)
+    {
+        var matches = string.IsNullOrWhiteSpace(value)
+            ? _definitions.Select(d => d.MappingKey)
+            : _definitions
+                .Where(d => d.MappingKey.Contains(value, StringComparison.OrdinalIgnoreCase) ||
+                            d.DefaultAccountName.Contains(value, StringComparison.OrdinalIgnoreCase))
+                .Select(d => d.MappingKey);
+
+        return Task.FromResult(matches.Take(50));
+    }
 
     private async Task Submit()
     {

@@ -109,6 +109,9 @@ namespace TradeFlow.Infrastructure.Services
 
             await _invoiceService.GenerateInvoiceFromSalesOrderAsync(order.Id);
 
+            if (order.Status is OrderStatus.Sold or OrderStatus.Delivered)
+                await PostSalesOrderAccountingAsync(_context, order);
+
             return order.Id;
         }
 
@@ -122,6 +125,14 @@ namespace TradeFlow.Infrastructure.Services
             var order = await _context.SalesOrders
                 .FirstOrDefaultAsync(o => o.Id == id)
                 ?? throw new EntityNotFoundException("SalesOrder", id);
+
+            var existingJournalId = await _context.JournalEntries
+                .Where(j => j.SourceType == TransactionType.SalesInvoice
+                    && j.SourceId == order.OrderNumber
+                    && !j.IsReversed
+                    && j.ReversalOfId == null)
+                .Select(j => (Guid?)j.Id)
+                .FirstOrDefaultAsync();
 
             order.CustomerId = dto.CustomerId;
             order.BranchId = dto.BranchId;
@@ -164,6 +175,18 @@ namespace TradeFlow.Infrastructure.Services
             }
 
             await _context.SaveChangesAsync();
+
+            if (order.Status is OrderStatus.Sold or OrderStatus.Delivered)
+            {
+                if (existingJournalId.HasValue)
+                    await _accountingService.ReverseJournalEntry(existingJournalId.Value, "Sales order updated");
+
+                var updatedItems = await _context.SalesOrderItems
+                    .AsNoTracking()
+                    .Where(i => i.SalesOrderId == id)
+                    .ToListAsync();
+                await PostSalesOrderAccountingAsync(_context, order, updatedItems);
+            }
         }
 
         public async Task UpdateSalesOrderItemDelivery(Guid orderId, List<SalesOrderItemDeliveryDto> items, string? deliveryNote = null)
@@ -249,7 +272,12 @@ namespace TradeFlow.Infrastructure.Services
             order.Status = OrderStatus.Sold;
             await _context.SaveChangesAsync();
             var costAmount = order.Items.Sum(i => i.Quantity * i.Product.CostPrice);
-            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount, costAmount, order.TaxAmount);
+            var discountAmount = order.DiscountType == DiscountType.Percentage
+                ? Math.Round(order.SubTotal * (order.DiscountAmount / 100m), 2)
+                : order.DiscountAmount;
+            var freightRevenue = order.TruckCharge + order.LabourCharge;
+            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount, costAmount,
+                order.TaxAmount, discountAmount, freightRevenue);
         }
 
         public async Task CancelOrder(Guid orderId, string reason)
@@ -563,6 +591,29 @@ namespace TradeFlow.Infrastructure.Services
             }
 
             return query;
+        }
+
+        private async Task PostSalesOrderAccountingAsync(ApplicationDbContext context, SalesOrder order,
+            IEnumerable<SalesOrderItem>? items = null)
+        {
+            if (order.Status is not (OrderStatus.Sold or OrderStatus.Delivered))
+                return;
+
+            var orderItems = items?.ToList() ?? order.Items.ToList();
+            var productIds = orderItems.Select(i => i.ProductId).Distinct().ToList();
+            var costPrices = productIds.Count == 0
+                ? new Dictionary<Guid, decimal>()
+                : await context.Products
+                    .Where(p => productIds.Contains(p.Id))
+                    .ToDictionaryAsync(p => p.Id, p => p.CostPrice);
+            var costAmount = orderItems.Sum(i => i.Quantity * costPrices.GetValueOrDefault(i.ProductId));
+            var discountAmount = order.DiscountType == DiscountType.Percentage
+                ? Math.Round(order.SubTotal * (order.DiscountAmount / 100m), 2)
+                : order.DiscountAmount;
+            var freightRevenue = order.TruckCharge + order.LabourCharge;
+
+            await _accountingService.AutoPostSalesEntry(order.OrderNumber, order.TotalAmount, costAmount,
+                order.TaxAmount, discountAmount, freightRevenue);
         }
 
         private static async Task<TaxCalculationResult> CalculateItemTax(Guid productId, Guid customerId, decimal amount, ApplicationDbContext _context)

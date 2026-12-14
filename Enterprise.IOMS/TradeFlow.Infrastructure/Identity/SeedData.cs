@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using TradeFlow.Application.Accounting;
 using TradeFlow.Domain.Entities;
 using TradeFlow.Domain.Enums;
 using TradeFlow.Infrastructure.Data;
@@ -133,43 +134,39 @@ public static class SeedData
         if (missingAccounts.Count > 0)
             await context.SaveChangesAsync();
 
-        var mappingDefaults = new[]
+        var tenantAccounts = await context.ChartOfAccounts.IgnoreQueryFilters()
+            .Where(a => a.TenantId == tenantId)
+            .Select(a => new { a.Code, a.Id })
+            .ToListAsync();
+        var accountByCode = tenantAccounts
+            .GroupBy(a => a.Code, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First().Id, StringComparer.OrdinalIgnoreCase);
+
+        var existingMappings = await context.AccountMappings.IgnoreQueryFilters()
+            .Where(m => m.TenantId == tenantId)
+            .Select(m => new { m.TransactionType, m.MappingKey })
+            .ToListAsync();
+        var existingMappingKeys = existingMappings
+            .Select(m => (m.TransactionType, Key: m.MappingKey.ToUpperInvariant()))
+            .ToHashSet();
+
+        foreach (var definition in AccountMappingCatalogue.All)
         {
-            (TransactionType.SalesInvoice, "AR", AccountCodes.AccountsReceivable),
-            (TransactionType.SalesInvoice, "Revenue", AccountCodes.SalesRevenue),
-            (TransactionType.SalesInvoice, "COGS", AccountCodes.CostOfGoodsSold),
-            (TransactionType.PurchaseInvoice, "Inventory", AccountCodes.Inventory),
-            (TransactionType.PurchaseInvoice, "AP", AccountCodes.AccountsPayable),
-            (TransactionType.CustomerPayment, "Cash", AccountCodes.Cash),
-            (TransactionType.CustomerPayment, "AR", AccountCodes.AccountsReceivable),
-            (TransactionType.SupplierPayment, "Cash", AccountCodes.Cash),
-            (TransactionType.SupplierPayment, "AP", AccountCodes.AccountsPayable),
-            (TransactionType.Expense, "Expense", AccountCodes.OperatingExpenses),
-            (TransactionType.SalesReturn, "SalesReturns", AccountCodes.SalesReturns),
-            (TransactionType.PurchaseReturn, "Inventory", AccountCodes.Inventory)
-        };
-        foreach (var mapping in mappingDefaults)
-        {
-            var account = await context.ChartOfAccounts.IgnoreQueryFilters()
-                .FirstOrDefaultAsync(a => a.TenantId == tenantId && a.Code == mapping.Item3);
-            if (account == null)
+            if (existingMappingKeys.Contains((definition.TransactionType, definition.MappingKey.ToUpperInvariant())))
                 continue;
-            var exists = await context.AccountMappings.IgnoreQueryFilters()
-                .AnyAsync(m => m.TenantId == tenantId
-                    && m.TransactionType == mapping.Item1
-                    && m.MappingKey == mapping.Item2);
-            if (!exists)
+
+            if (!accountByCode.TryGetValue(AccountMappingCatalogue.DefaultAccountCode(definition), out var accountId))
+                continue;
+
+            context.AccountMappings.Add(new AccountMapping
             {
-                context.AccountMappings.Add(new AccountMapping
-                {
-                    TransactionType = mapping.Item1,
-                    MappingKey = mapping.Item2,
-                    ChartOfAccountId = account.Id,
-                    TenantId = tenantId,
-                    IsActive = true,
-                    CreatedBy = "system"
-                });
-            }
+                TransactionType = definition.TransactionType,
+                MappingKey = definition.MappingKey,
+                ChartOfAccountId = accountId,
+                TenantId = tenantId,
+                IsActive = true,
+                CreatedBy = "system"
+            });
         }
         await context.SaveChangesAsync();
 

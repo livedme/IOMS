@@ -6,8 +6,10 @@ namespace TradeFlow.Application.Interfaces;
 public interface IAccountingService
 {
     Task<Guid> CreateJournalEntry(CreateJournalEntryDto dto);
-    Task AutoPostSalesEntry(string salesOrderId, decimal amount, decimal costAmount, decimal taxAmount = 0);
-    Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount, decimal taxAmount = 0);
+    Task AutoPostSalesEntry(string salesOrderId, decimal amount, decimal costAmount, decimal taxAmount = 0,
+        decimal discountAmount = 0, decimal freightRevenue = 0);
+    Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount, decimal taxAmount = 0,
+        decimal discountAmount = 0, decimal freightExpense = 0);
     Task AutoPostSalesReturn(string returnNumber, decimal amount, decimal costAmount);
     Task AutoPostPurchaseReturn(string returnNumber, decimal amount);
     Task AutoPostCreditNote(string creditNoteNumber, decimal amount);
