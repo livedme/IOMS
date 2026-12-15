@@ -156,8 +156,9 @@ public class AccountingService : IAccountingService
         await using var _context = await _dbFactory.CreateDbContextAsync();
         await EnsurePeriodOpen(DateTime.UtcNow, _context);
         if (await _context.JournalEntries.AnyAsync(j =>
-            j.SourceType == TransactionType.PurchaseInvoice && j.SourceId == purchaseOrderId))
-            throw new DomainException($"Purchase receipt {purchaseOrderId} is already auto-posted.");
+            j.SourceType == TransactionType.PurchaseInvoice && j.SourceId == purchaseOrderId
+            && !j.IsReversed && j.ReversalOfId == null))
+            throw new DomainException($"Purchase order {purchaseOrderId} is already auto-posted.");
 
         var inventoryAccount = await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice,
             AccountCodes.Inventory, AccountMappingKeys.Inventory);
@@ -175,11 +176,11 @@ public class AccountingService : IAccountingService
             throw new DomainException("Tax amount cannot exceed purchase amount.");
 
         var discountAccount = discountAmount > 0
-            ? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice, AccountCodes.OperatingExpenses,
-                AccountMappingKeys.PurchaseDiscount, AccountMappingKeys.PurchaseReturn, AccountMappingKeys.LegacyExpense)
+            ? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice, AccountCodes.PurchaseDiscountReceived,
+                AccountMappingKeys.PurchaseDiscount, AccountMappingKeys.SupplierPaymentDiscount, AccountMappingKeys.LegacyExpense)
             : null;
         var freightAccount = freightExpense > 0
-            ? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice, AccountCodes.Inventory,
+            ? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice, AccountCodes.FreightInward,
                 AccountMappingKeys.PurchaseFreight, AccountMappingKeys.Inventory)
             : null;
 
@@ -187,7 +188,7 @@ public class AccountingService : IAccountingService
         {
             JournalNo = NumberGenerator.GenerateJournalNo(),
             EntryDate = DateTime.UtcNow,
-            Description = $"Auto-post: Goods received",
+            Description = $"Auto-post: Purchase order saved",
             SourceType = TransactionType.PurchaseInvoice,
             SourceId = purchaseOrderId,
             Status = JournalStatus.Posted,
@@ -206,6 +207,55 @@ public class AccountingService : IAccountingService
         if (discountAccount != null)
             entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = discountAccount.Id, Debit = 0, Credit = discountAmount, Description = "Purchase Discount" });
         entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = 0, Credit = amount + freightExpense - discountAmount, Description = "Accounts Payable" });
+
+        _context.JournalEntries.Add(entry);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task AutoPostPurchasePayment(string purchaseOrderNumber, decimal amount,
+        PaymentMethod paymentMethod = PaymentMethod.Cash)
+    {
+        await using var _context = await _dbFactory.CreateDbContextAsync();
+        await EnsurePeriodOpen(DateTime.UtcNow, _context);
+        if (amount <= 0) throw new DomainException("Purchase payment amount must be positive.");
+
+        var sourceId = $"{purchaseOrderNumber}-INITIAL-PAYMENT";
+        if (await _context.JournalEntries.AnyAsync(j =>
+            j.SourceType == TransactionType.SupplierPayment && j.SourceId == sourceId
+            && !j.IsReversed && j.ReversalOfId == null))
+            throw new DomainException($"Initial payment for purchase order {purchaseOrderNumber} is already posted.");
+
+        var apAccount = await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+            AccountCodes.AccountsPayable, AccountMappingKeys.SupplierPaymentAp,
+            AccountMappingKeys.AccountsPayable, AccountMappingKeys.LegacyAp);
+        var paymentAccount = await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+            PaymentAccountFallbackCode(PaymentType.Payment, paymentMethod),
+            PaymentAccountMappingKeys(PaymentType.Payment, paymentMethod));
+
+        var entry = new JournalEntry
+        {
+            JournalNo = NumberGenerator.GenerateJournalNo(),
+            EntryDate = DateTime.UtcNow,
+            Description = $"Auto-post: Initial payment for purchase order {purchaseOrderNumber}",
+            SourceType = TransactionType.SupplierPayment,
+            SourceId = sourceId,
+            Status = JournalStatus.Posted,
+            IsAutoPosted = true
+        };
+        entry.Lines.Add(new JournalEntryLine
+        {
+            ChartOfAccountId = apAccount.Id,
+            Debit = amount,
+            Credit = 0,
+            Description = "Accounts payable settlement"
+        });
+        entry.Lines.Add(new JournalEntryLine
+        {
+            ChartOfAccountId = paymentAccount.Id,
+            Debit = 0,
+            Credit = amount,
+            Description = "Payment made"
+        });
 
         _context.JournalEntries.Add(entry);
         await _context.SaveChangesAsync();
@@ -532,12 +582,16 @@ public class AccountingService : IAccountingService
         await _context.SaveChangesAsync();
     }
 
-    public async Task AutoPostPurchaseReturn(string returnNumber, decimal amount)
+    public async Task AutoPostPurchaseReturn(string returnNumber, decimal amount, decimal taxAmount = 0)
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();
         await EnsurePeriodOpen(DateTime.UtcNow, _context);
-        if (await _context.JournalEntries.AnyAsync(j => j.SourceType == TransactionType.PurchaseReturn && j.SourceId == returnNumber))
+        if (await _context.JournalEntries.AnyAsync(j =>
+            j.SourceType == TransactionType.PurchaseReturn && j.SourceId == returnNumber
+            && !j.IsReversed && j.ReversalOfId == null))
             throw new DomainException($"Purchase return {returnNumber} is already posted.");
+        if (amount <= 0) throw new DomainException("Purchase return amount must be positive.");
+        if (taxAmount < 0) throw new DomainException("Purchase return tax cannot be negative.");
 
         var ap = await FindMappedAccount(_context, TransactionType.PurchaseReturn, AccountMappingKeys.PurchaseReturnAp)
             ?? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice,
@@ -545,6 +599,12 @@ public class AccountingService : IAccountingService
         var inventory = await FindMappedAccount(_context, TransactionType.PurchaseReturn, AccountMappingKeys.PurchaseReturnInventory)
             ?? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice,
                 AccountCodes.Inventory, AccountMappingKeys.Inventory);
+        var inputTax = taxAmount > 0
+            ? await FindMappedAccount(_context, TransactionType.PurchaseReturn, AccountMappingKeys.PurchaseReturnTax)
+                ?? await ResolveMappedAccount(_context, TransactionType.PurchaseInvoice,
+                    AccountCodes.InputTax, AccountMappingKeys.PurchaseTax, AccountMappingKeys.InputVat)
+            : null;
+
         var entry = new JournalEntry
         {
             JournalNo = NumberGenerator.GenerateJournalNo(), EntryDate = DateTime.UtcNow,
@@ -552,8 +612,10 @@ public class AccountingService : IAccountingService
             SourceType = TransactionType.PurchaseReturn, SourceId = returnNumber,
             Status = JournalStatus.Posted, IsAutoPosted = true
         };
-        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = ap.Id, Debit = amount, Credit = 0, Description = "Accounts payable reversal" });
+        entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = ap.Id, Debit = amount + taxAmount, Credit = 0, Description = "Accounts payable reversal" });
         entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = inventory.Id, Debit = 0, Credit = amount, Description = "Inventory returned" });
+        if (taxAmount > 0 && inputTax != null)
+            entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = inputTax.Id, Debit = 0, Credit = taxAmount, Description = "Input tax reversal" });
         _context.JournalEntries.Add(entry);
         await _context.SaveChangesAsync();
     }
@@ -794,7 +856,7 @@ public class AccountingService : IAccountingService
             ? TransactionType.CustomerPayment
             : TransactionType.SupplierPayment;
         var cashAccount = await ResolveMappedAccount(_context, paymentTransactionType,
-            AccountCodes.Cash, PaymentAccountMappingKeys(paymentType, dto.Method));
+            PaymentAccountFallbackCode(paymentType, dto.Method), PaymentAccountMappingKeys(paymentType, dto.Method));
 
         if (invoice.InvoiceType == InvoiceType.Sales)
         {
@@ -844,26 +906,47 @@ public class AccountingService : IAccountingService
         await EnsurePeriodOpen(dto.PaymentDate, _context);
 
         if (dto.Amount <= 0) throw new DomainException("Payment amount must be positive.");
+        if (dto.DiscountAmount < 0 || dto.FeeAmount < 0 || dto.WithholdingTaxAmount < 0 || dto.RoundingAdjustment < 0)
+            throw new DomainException("Payment adjustments cannot be negative.");
 
-        //     public Guid Id { get; set; }
-        //public Guid? InvoiceId { get; set; }
-        //public PaymentType PaymentType { get; set; }
-        //public DateTime? PaymentDate { get; set; }
-        //public ControlItemsDto? SelectedParty { get; set; }
-        //public PaymentMethod Method { get; set; }
-        //public string? PaymentMediaName { get; set; } // for credit card, check and bank transfer
-        //public string? AccountName { get; set; }
-        //public string? AccountNumber { get; set; }
-        //public string? CheckOrCardNumber { get; set; }
-        //public string? Reference { get; set; }
-        //public decimal Amount { get; set; }
-        //public string? Notes { get; set; }
+        var isSupplierPayment = dto.PaymentType == PaymentType.Payment;
+        if (!isSupplierPayment && (dto.DiscountAmount > 0 || dto.FeeAmount > 0 ||
+            dto.WithholdingTaxAmount > 0 || dto.RoundingAdjustment > 0))
+            throw new DomainException("Payment adjustments are only supported for supplier payments.");
+
+        var invoiceId = dto.InvoiceId.HasValue && dto.InvoiceId.Value != Guid.Empty ? dto.InvoiceId : null;
+        if (!invoiceId.HasValue && (dto.DiscountAmount > 0 || dto.WithholdingTaxAmount > 0))
+            throw new DomainException("Discounts and withholding tax require an invoice.");
+
+        Invoice? invoice = null;
+        if (invoiceId.HasValue)
+        {
+            invoice = await _context.Invoices.FindAsync(invoiceId.Value)
+                ?? throw new EntityNotFoundException("Invoice", invoiceId.Value);
+            var expectedType = isSupplierPayment ? InvoiceType.Purchase : InvoiceType.Sales;
+            if (invoice.InvoiceType != expectedType)
+                throw new DomainException("The selected invoice does not match the payment type.");
+
+            var appliedAmount = dto.Amount + (isSupplierPayment
+                ? dto.DiscountAmount + dto.WithholdingTaxAmount
+                : 0);
+            if (appliedAmount > invoice.BalanceDue)
+                throw new DomainException("Payment and adjustments exceed the invoice balance due.");
+
+            invoice.PaidAmount += appliedAmount;
+            if (invoice.BalanceDue <= 0)
+                invoice.Status = InvoiceStatus.Paid;
+            else if (invoice.PaidAmount > 0)
+                invoice.Status = InvoiceStatus.PartiallyPaid;
+        }
 
         var payment = new Payment
         {
-            PaymentNumber = dto.PaymentType==PaymentType.Payment?NumberGenerator.GenerateCode("Pay"): NumberGenerator.GenerateCode("Rec"),
+            PaymentNumber = dto.PaymentType == PaymentType.Payment
+                ? NumberGenerator.GenerateCode("Pay")
+                : NumberGenerator.GenerateCode("Rec"),
             PaymentType = dto.PaymentType,
-            InvoiceId = dto.InvoiceId,
+            InvoiceId = invoiceId,
             CustomerId = dto.CustomerId,
             SupplierId = dto.SupplierId,
             Amount = dto.Amount,
@@ -876,56 +959,116 @@ public class AccountingService : IAccountingService
             Reference = dto.Reference,
             Notes = dto.Notes
         };
-
-        if (dto.InvoiceId.HasValue)
-        {
-            var invoice = await _context.Invoices.FindAsync(dto.InvoiceId.Value);
-            if (invoice != null)
-            {
-                invoice.PaidAmount += dto.Amount;
-                if (invoice.BalanceDue <= 0)
-                    invoice.Status = InvoiceStatus.Paid;
-                else if (invoice.PaidAmount > 0)
-                    invoice.Status = InvoiceStatus.PartiallyPaid;
-            }
-        }
-
         _context.Payments.Add(payment);
 
-        var paymentTransactionType = dto.PaymentType == PaymentType.Receipt
-            ? TransactionType.CustomerPayment
-            : TransactionType.SupplierPayment;
-        var cashAccount = await ResolveMappedAccount(_context, paymentTransactionType,
-            AccountCodes.Cash, PaymentAccountMappingKeys(dto.PaymentType, dto.PaymentMethod));
-        var je = new JournalEntry
+        var paymentTransactionType = isSupplierPayment
+            ? TransactionType.SupplierPayment
+            : TransactionType.CustomerPayment;
+        var paymentAccount = await ResolveMappedAccount(_context, paymentTransactionType,
+            PaymentAccountFallbackCode(dto.PaymentType, dto.PaymentMethod),
+            PaymentAccountMappingKeys(dto.PaymentType, dto.PaymentMethod));
+
+        var entry = new JournalEntry
         {
             JournalNo = NumberGenerator.GenerateJournalNo(),
-            EntryDate = DateTime.UtcNow,
+            EntryDate = dto.PaymentDate,
             Description = $"{dto.PaymentType}: {payment.PaymentNumber}",
-            SourceType = dto.PaymentType == PaymentType.Receipt ? TransactionType.CustomerPayment : TransactionType.SupplierPayment,
+            SourceType = paymentTransactionType,
             SourceId = payment.PaymentNumber,
             Status = JournalStatus.Posted,
             IsAutoPosted = true
         };
 
-        if (dto.PaymentType == PaymentType.Receipt)
+        if (isSupplierPayment)
         {
-            var arAccount = await ResolveMappedAccount(_context, TransactionType.CustomerPayment,
-                AccountCodes.AccountsReceivable, AccountMappingKeys.CustomerPaymentAr,
-                AccountMappingKeys.AccountsReceivable, AccountMappingKeys.LegacyAr);
-            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = arAccount.Id, Debit = 0, Credit = dto.Amount });
+            var discountAccount = dto.DiscountAmount > 0
+                ? await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.PurchaseDiscountReceived, AccountMappingKeys.SupplierPaymentDiscount,
+                    AccountMappingKeys.PurchaseDiscount, AccountMappingKeys.LegacyExpense)
+                : null;
+            var withholdingAccount = dto.WithholdingTaxAmount > 0
+                ? await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.WithholdingTaxPayable, AccountMappingKeys.SupplierPaymentWithholdingTax,
+                    AccountMappingKeys.WithholdingTaxPayable)
+                : null;
+            var feeAccount = dto.FeeAmount > 0
+                ? await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.BankCharges, AccountMappingKeys.SupplierPaymentFee,
+                    AccountMappingKeys.BankCharges, AccountMappingKeys.ExpenseBankCharges)
+                : null;
+            var roundingAccount = dto.RoundingAdjustment > 0
+                ? await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.PurchaseRoundingAdjustment, AccountMappingKeys.SupplierPaymentRounding,
+                    AccountMappingKeys.PurchaseRounding, AccountMappingKeys.LegacyExpense)
+                : null;
+
+            if (invoiceId.HasValue)
+            {
+                var apAccount = await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.AccountsPayable, AccountMappingKeys.SupplierPaymentAp,
+                    AccountMappingKeys.AccountsPayable, AccountMappingKeys.LegacyAp);
+                entry.Lines.Add(new JournalEntryLine
+                {
+                    ChartOfAccountId = apAccount.Id,
+                    Debit = dto.Amount + dto.DiscountAmount + dto.WithholdingTaxAmount,
+                    Credit = 0,
+                    Description = "Accounts payable settlement"
+                });
+            }
+            else
+            {
+                var advanceAccount = await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
+                    AccountCodes.SupplierAdvance, AccountMappingKeys.SupplierAdvance);
+                entry.Lines.Add(new JournalEntryLine
+                {
+                    ChartOfAccountId = advanceAccount.Id,
+                    Debit = dto.Amount,
+                    Credit = 0,
+                    Description = "Supplier advance"
+                });
+            }
+
+            entry.Lines.Add(new JournalEntryLine
+            {
+                ChartOfAccountId = paymentAccount.Id,
+                Debit = 0,
+                Credit = dto.Amount,
+                Description = "Payment settlement"
+            });
+            if (discountAccount != null)
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = discountAccount.Id, Debit = 0, Credit = dto.DiscountAmount, Description = "Purchase discount received" });
+            if (withholdingAccount != null)
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = withholdingAccount.Id, Debit = 0, Credit = dto.WithholdingTaxAmount, Description = "Withholding tax payable" });
+            if (feeAccount != null)
+            {
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = feeAccount.Id, Debit = dto.FeeAmount, Credit = 0, Description = "Payment processing fee" });
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = paymentAccount.Id, Debit = 0, Credit = dto.FeeAmount, Description = "Payment processing fee" });
+            }
+            if (roundingAccount != null)
+            {
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = roundingAccount.Id, Debit = dto.RoundingAdjustment, Credit = 0, Description = "Purchase rounding adjustment" });
+                entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = paymentAccount.Id, Debit = 0, Credit = dto.RoundingAdjustment, Description = "Purchase rounding adjustment" });
+            }
         }
         else
         {
-            var apAccount = await ResolveMappedAccount(_context, TransactionType.SupplierPayment,
-                AccountCodes.AccountsPayable, AccountMappingKeys.SupplierPaymentAp,
-                AccountMappingKeys.AccountsPayable, AccountMappingKeys.LegacyAp);
-            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = apAccount.Id, Debit = dto.Amount, Credit = 0 });
-            je.Lines.Add(new JournalEntryLine { ChartOfAccountId = cashAccount.Id, Debit = 0, Credit = dto.Amount });
+            var receiptAccount = invoiceId.HasValue
+                ? await ResolveMappedAccount(_context, TransactionType.CustomerPayment,
+                    AccountCodes.AccountsReceivable, AccountMappingKeys.CustomerPaymentAr,
+                    AccountMappingKeys.AccountsReceivable, AccountMappingKeys.LegacyAr)
+                : await ResolveMappedAccount(_context, TransactionType.CustomerPayment,
+                    AccountCodes.CustomerAdvance, AccountMappingKeys.CustomerAdvance);
+            entry.Lines.Add(new JournalEntryLine { ChartOfAccountId = paymentAccount.Id, Debit = dto.Amount, Credit = 0, Description = "Payment received" });
+            entry.Lines.Add(new JournalEntryLine
+            {
+                ChartOfAccountId = receiptAccount.Id,
+                Debit = 0,
+                Credit = dto.Amount,
+                Description = invoiceId.HasValue ? "Accounts receivable settlement" : "Customer advance"
+            });
         }
 
-        _context.JournalEntries.Add(je);
+        _context.JournalEntries.Add(entry);
         await _context.SaveChangesAsync();
     }
 
@@ -1009,16 +1152,29 @@ public class AccountingService : IAccountingService
                 : AccountMappingKeys.SupplierPaymentCash,
             PaymentMethod.Bkash or PaymentMethod.Nagad => isReceipt
                 ? AccountMappingKeys.CustomerPaymentMobile
-                : AccountMappingKeys.SupplierPaymentBank,
+                : AccountMappingKeys.SupplierPaymentMobile,
             _ => isReceipt
                 ? AccountMappingKeys.CustomerPaymentBank
                 : AccountMappingKeys.SupplierPaymentBank
         };
 
-        return isReceipt
-            ? [specificKey, AccountMappingKeys.CustomerPaymentCash, AccountMappingKeys.CashDefault, AccountMappingKeys.LegacyCash]
-            : [specificKey, AccountMappingKeys.SupplierPaymentCash, AccountMappingKeys.CashDefault, AccountMappingKeys.LegacyCash];
+        return paymentMethod switch
+        {
+            PaymentMethod.Cash => [specificKey, AccountMappingKeys.CashDefault, AccountMappingKeys.LegacyCash],
+            PaymentMethod.Bkash or PaymentMethod.Nagad => isReceipt
+                ? [specificKey, AccountMappingKeys.CustomerPaymentMobile, AccountMappingKeys.BankDefault]
+                : [specificKey, AccountMappingKeys.SupplierPaymentMobile, AccountMappingKeys.BankDefault],
+            _ => [specificKey, isReceipt ? AccountMappingKeys.CustomerPaymentBank : AccountMappingKeys.SupplierPaymentBank, AccountMappingKeys.BankDefault]
+        };
     }
+
+    private static string PaymentAccountFallbackCode(PaymentType paymentType, PaymentMethod paymentMethod)
+        => paymentMethod switch
+        {
+            PaymentMethod.Cash => AccountCodes.Cash,
+            PaymentMethod.Bkash or PaymentMethod.Nagad => AccountCodes.MobileWallet,
+            _ => AccountCodes.Bank
+        };
 
     private static async Task<ChartOfAccount> ResolveMappedAccount(ApplicationDbContext context,
         TransactionType transactionType, string fallbackCode, params string[] mappingKeys)

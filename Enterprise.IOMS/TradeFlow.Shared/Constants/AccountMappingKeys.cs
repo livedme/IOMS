@@ -54,10 +54,12 @@ public static class AccountMappingKeys
     // Supplier payments
     public const string SupplierPaymentCash = "SUPPLIER_PAYMENT_CASH";
     public const string SupplierPaymentBank = "SUPPLIER_PAYMENT_BANK";
+    public const string SupplierPaymentMobile = "SUPPLIER_PAYMENT_MOBILE";
     public const string SupplierPaymentAp = "SUPPLIER_PAYMENT_AP";
     public const string SupplierPaymentDiscount = "SUPPLIER_PAYMENT_DISCOUNT";
     public const string SupplierPaymentFee = "SUPPLIER_PAYMENT_FEE";
     public const string SupplierPaymentRounding = "SUPPLIER_PAYMENT_ROUNDING";
+    public const string SupplierPaymentWithholdingTax = "SUPPLIER_PAYMENT_WITHHOLDING_TAX";
 
     // Expenses
     public const string ExpenseDefault = "EXPENSE_DEFAULT";

@@ -129,6 +129,7 @@
                                 <MudTh Style="text-align:right">Qty</MudTh>
                                 <MudTh Style="text-align:right">Delivery</MudTh>
                                 <MudTh Style="text-align:right">Price</MudTh>
+                                <MudTh Style="text-align:right">Purchase Price</MudTh>
                                 <MudTh Style="text-align:right">Disc.</MudTh>
                                 <MudTh Style="text-align:right">Total</MudTh>
                             </HeaderContent>
@@ -140,6 +141,7 @@
                                 <MudTd Style="text-align:right">@context.Quantity</MudTd>
                                 <MudTd Style="text-align:right">@context.DeliveryQuantity</MudTd>
                                 <MudTd Style="text-align:right">@context.UnitPrice</MudTd>
+                                <MudTd Style="text-align:right">@Taka.H(context.PurchasePrice)</MudTd>
                                 <MudTd Style="text-align:right">@context.TotalDiscount</MudTd>
                                 <MudTd Style="text-align:right;font-weight:600;">@context.LineTotalPrice</MudTd>
                             </RowTemplate>

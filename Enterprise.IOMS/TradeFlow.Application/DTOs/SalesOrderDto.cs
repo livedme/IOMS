@@ -12,7 +12,7 @@ namespace TradeFlow.Application.DTOs
         DateTime? ExpectedDeliveryDate, List<SalesOrderItemDto> Items,int ItemCount = 0);
 
     public record SalesOrderItemDto(Guid Id, Guid OrderId, string OrderNumber, Guid CustomerId, Guid ProductId, string ProductName, 
-        string ProductSKU, int Quantity, int ShippedQuantity, int DeliveryQuantity, decimal UnitPrice,
+        string ProductSKU, int Quantity, int ShippedQuantity, int DeliveryQuantity, decimal UnitPrice, decimal PurchasePrice,
         decimal DiscountAmount, DiscountType DiscountType, decimal TotalDiscount, decimal LineTotalPrice);
 
     public record CreateSalesOrderDto(Guid CustomerId, Guid? WarehouseId, Guid? BranchId, string? Notes, string? DeliveryNote, string? ShippingAddress, DateTime? ExpectedDeliveryDate,

@@ -71,6 +71,21 @@
                 <MudItem xs="12" sm="6">
                     <MudNumericField @bind-Value="paymentModelDto.Amount" Label="Amount" Min="0.01m" Required="true" Format="N2" Adornment="Adornment.Start" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
+                @if (paymentModelDto.PaymentType == PaymentType.Payment)
+                {
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField @bind-Value="paymentModelDto.DiscountAmount" Label="Purchase Discount" Min="0m" Format="N2" Adornment="Adornment.Start" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField @bind-Value="paymentModelDto.WithholdingTaxAmount" Label="Withholding Tax" Min="0m" Format="N2" Adornment="Adornment.Start" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField @bind-Value="paymentModelDto.FeeAmount" Label="Bank / Processing Fee" Min="0m" Format="N2" Adornment="Adornment.Start" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudNumericField @bind-Value="paymentModelDto.RoundingAdjustment" Label="Rounding Adjustment" Min="0m" Format="N2" Adornment="Adornment.Start" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                }
                 <MudItem xs="12" sm="6">
                     <MudSelect @bind-Value="paymentModelDto.Method" Label="Payment Method" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
                         @foreach (PaymentMethod m in Enum.GetValues<PaymentMethod>())
@@ -218,7 +233,9 @@
                 paymentModelDto.PaymentType,
                 paymentModelDto.PaymentType == PaymentType.Receipt ? (Guid)paymentModelDto.SelectedParty!.Id : null,
                 paymentModelDto.PaymentType == PaymentType.Payment ? (Guid)paymentModelDto.SelectedParty!.Id : null,
-                null,
+                paymentModelDto.InvoiceId.HasValue && paymentModelDto.InvoiceId.Value != Guid.Empty
+                    ? paymentModelDto.InvoiceId
+                    : null,
                 paymentModelDto.Amount,
                 paymentModelDto.Method,
                 paymentModelDto.PaymentMediaName,
@@ -226,7 +243,12 @@
                 paymentModelDto.AccountNumber,
                 paymentModelDto.CheckOrCardNumber,
                 paymentModelDto.Reference,
-                paymentModelDto.PaymentDate ?? DateTime.Today,paymentModelDto.Notes);
+                paymentModelDto.PaymentDate ?? DateTime.Today,
+                paymentModelDto.Notes,
+                paymentModelDto.DiscountAmount,
+                paymentModelDto.FeeAmount,
+                paymentModelDto.WithholdingTaxAmount,
+                paymentModelDto.RoundingAdjustment);
 
             await AccountingService.RecordPayment(dto);
             Snackbar.Add("Payment recorded successfully", Severity.Success);

@@ -35,110 +35,119 @@ namespace TradeFlow.Infrastructure.Services
 
         public async Task<Guid> CreatePurchaseOrder(PurchaseOrderDtoModels dto)
         {
-            try
+            await using var _context = await _contextFactory.CreateDbContextAsync();
+            var po = new PurchaseOrder
             {
-                await using var _context = await _contextFactory.CreateDbContextAsync();
-                var po = new PurchaseOrder
-                {
-                    OrderNumber = NumberGenerator.GenerateOrderNumber("P"),
-                    SupplierId = dto.SupplierId,
-                    WarehouseId = dto.WarehouseId,
-                    Status = PurchaseOrderStatus.Draft,
-                    PurchaseDate = DateTime.UtcNow,
-                    SubTotal = dto.SubTotal,
-                    DiscountAmount = dto.DiscountAmount,
-                    DiscountType = dto.DiscountType,
-                    TotalDiscount = dto.TotalDiscount,
-                    TaxAmount = dto.TaxAmount,
-                    TotalAmount = dto.TotalAmount,
-                    PaidAmount = dto.PaidAmount,
-                    DueAmount = dto.DueAmount,
-                    Notes = dto.Notes,
-                    ExchangeRate = 0,
-                    ExpectedDeliveryDate = DateTime.Today
-                };
+                OrderNumber = NumberGenerator.GenerateOrderNumber("P"),
+                SupplierId = dto.SupplierId,
+                WarehouseId = dto.WarehouseId,
+                Status = PurchaseOrderStatus.Draft,
+                PurchaseDate = DateTime.UtcNow,
+                SubTotal = dto.SubTotal,
+                DiscountAmount = dto.DiscountAmount,
+                DiscountType = dto.DiscountType,
+                TotalDiscount = dto.TotalDiscount,
+                TaxAmount = dto.TaxAmount,
+                TotalAmount = dto.TotalAmount,
+                PaidAmount = dto.PaidAmount,
+                DueAmount = dto.DueAmount,
+                Notes = dto.Notes,
+                ExchangeRate = 0,
+                ExpectedDeliveryDate = DateTime.Today
+            };
 
-                foreach (var item in dto.ItemsLine)
+            if (po.PaidAmount < 0 || po.PaidAmount > po.TotalAmount)
+                throw new DomainException("Paid amount must be between zero and the purchase total.");
+
+            foreach (var item in dto.ItemsLine)
+            {
+                po.Items.Add(new PurchaseOrderItem
                 {
-                    po.Items.Add(new PurchaseOrderItem
+                    ProductId = item.ProductId,
+                    Quantity = item.Quantity,
+                    UnitPrice = item.UnitPrice,
+                    DiscountAmount = item.DiscountAmount,
+                    DiscountType = item.DiscountType,
+                    TotalDiscount = item.TotalDiscount,
+                    LineTotal = item.TotalPrice,
+                    UoMId = item.UoMId
+                });
+            }
+
+            _context.PurchaseOrders.Add(po);
+            await _context.SaveChangesAsync();
+
+            foreach (var item in dto.ItemsLine.Where(i => i.Serials != null && i.Serials.Count > 0))
+            {
+                foreach (var entry in item.Serials!)
+                {
+                    _context.ProductSerials.Add(new ProductSerial
                     {
                         ProductId = item.ProductId,
-                        Quantity = item.Quantity,
-                        UnitPrice = item.UnitPrice,
-                        DiscountAmount = item.DiscountAmount,
-                        DiscountType = item.DiscountType,
-                        TotalDiscount = item.TotalDiscount,
-                        LineTotal = item.TotalPrice,
-                        UoMId = item.UoMId
+                        SerialNumber = entry.SerialNumber,
+                        Barcode = entry.Barcode ?? entry.SerialNumber,
+                        Status = ProductSerialStatus.Available,
+                        WarehouseId = dto.WarehouseId,
+                        SupplierId = dto.SupplierId,
+                        PurchaseDate = DateTime.UtcNow,
+                        WarrantyStartDate = entry.WarrantyStartDate,
+                        WarrantyEndDate = entry.WarrantyEndDate,
+                        BinLocation = entry.BinLocation
                     });
                 }
-
-                //po.SubTotal = po.Items.Sum(i => i.LineTotal);
-                //po.TotalAmount = po.SubTotal + po.TaxAmount;
-
-                _context.PurchaseOrders.Add(po);
-                await _context.SaveChangesAsync();
-
-                // Create ProductSerial records for items that have serial entries
-                foreach (var item in dto.ItemsLine.Where(i => i.Serials != null && i.Serials.Count > 0))
-                {
-                    foreach (var entry in item.Serials!)
-                    {
-                        _context.ProductSerials.Add(new ProductSerial
-                        {
-                            ProductId = item.ProductId,
-                            SerialNumber = entry.SerialNumber,
-                            Barcode = entry.Barcode ?? entry.SerialNumber,
-                            Status = ProductSerialStatus.Available,
-                            WarehouseId = dto.WarehouseId,
-                            SupplierId = dto.SupplierId,
-                            PurchaseDate = DateTime.UtcNow,
-                            WarrantyStartDate = entry.WarrantyStartDate,
-                            WarrantyEndDate = entry.WarrantyEndDate,
-                            BinLocation = entry.BinLocation
-                        });
-                    }
-                }
-                await _context.SaveChangesAsync();
-
-                await _invoiceService.GenerateInvoiceFromPurchaseOrderAsync(po.Id);
-
-                return po.Id;
-
-            }catch(Exception ex)
-            {
-                return Guid.Empty;
             }
+            await _context.SaveChangesAsync();
+
+            await _invoiceService.GenerateInvoiceFromPurchaseOrderAsync(po.Id);
+            await PostPurchaseOrderAccountingAsync(po);
+            await PostPurchaseOrderPaymentAsync(po);
+
+            return po.Id;
         }
 
         public async Task UpdatePurchaseOrder(Guid id, PurchaseOrderDtoModels dto)
         {
             await using var _context = await _contextFactory.CreateDbContextAsync();
-            // Clear stale tracked entities from previous operations in the same Blazor circuit scope
             _context.ChangeTracker.Clear();
 
             var po = await _context.PurchaseOrders
                 .FirstOrDefaultAsync(p => p.Id == id)
                 ?? throw new EntityNotFoundException("PurchaseOrder", id);
 
+            var existingJournalId = await _context.JournalEntries
+                .Where(j => j.SourceType == TransactionType.PurchaseInvoice
+                    && j.SourceId == po.OrderNumber
+                    && !j.IsReversed
+                    && j.ReversalOfId == null)
+                .Select(j => (Guid?)j.Id)
+                .FirstOrDefaultAsync();
+
+            var initialPaymentSourceId = InitialPaymentSourceId(po.OrderNumber);
+            var existingPaymentJournalId = await _context.JournalEntries
+                .Where(j => j.SourceType == TransactionType.SupplierPayment
+                    && j.SourceId == initialPaymentSourceId
+                    && !j.IsReversed
+                    && j.ReversalOfId == null)
+                .Select(j => (Guid?)j.Id)
+                .FirstOrDefaultAsync();
+
             po.SupplierId = dto.SupplierId;
-            po.WarehouseId = dto.WarehouseId;            
+            po.WarehouseId = dto.WarehouseId;
             po.Status = PurchaseOrderStatus.Draft;
             po.PurchaseDate = DateTime.UtcNow;
             po.SubTotal = dto.SubTotal;
             po.DiscountAmount = dto.DiscountAmount;
             po.DiscountType = dto.DiscountType;
             po.TotalDiscount = dto.TotalDiscount;
-                po.TaxAmount = dto.TaxAmount;          
-                po.TotalAmount = dto.TotalAmount;
-                po.PaidAmount = dto.PaidAmount;
-                po.DueAmount = dto.DueAmount;
-                po.Notes = dto.Notes;
+            po.TaxAmount = dto.TaxAmount;
+            po.TotalAmount = dto.TotalAmount;
+            po.PaidAmount = dto.PaidAmount;
+            po.DueAmount = dto.DueAmount;
+            po.Notes = dto.Notes;
 
-            //po.ExpectedDeliveryDate = dto.ExpectedDeliveryDate;
+            if (po.PaidAmount < 0 || po.PaidAmount > po.TotalAmount)
+                throw new DomainException("Paid amount must be between zero and the purchase total.");
 
-            // Load old items (IgnoreQueryFilters bypasses TenantId/IsDeleted global filter)
-            // then RemoveRange so EF Core tracks them as Deleted with correct RowVersion
             var oldItems = await _context.PurchaseOrderItems
                 .IgnoreQueryFilters()
                 .Where(i => i.PurchaseOrderId == id)
@@ -161,10 +170,15 @@ namespace TradeFlow.Infrastructure.Services
                 });
             }
 
-            // po.SubTotal = dto.ItemsLine.Sum(i => i.TotalPrice);
-            //po.TotalAmount = po.SubTotal + po.TaxAmount;
-
             await _context.SaveChangesAsync();
+
+            if (existingJournalId.HasValue)
+                await _accountingService.ReverseJournalEntry(existingJournalId.Value, "Purchase order updated");
+            if (existingPaymentJournalId.HasValue)
+                await _accountingService.ReverseJournalEntry(existingPaymentJournalId.Value, "Purchase order updated");
+
+            await PostPurchaseOrderAccountingAsync(po);
+            await PostPurchaseOrderPaymentAsync(po);
         }
 
         public async Task ApprovePurchaseOrder(Guid poId)
@@ -249,19 +263,28 @@ namespace TradeFlow.Infrastructure.Services
                 : po.Status;
 
             await _context.SaveChangesAsync();
-            var receiptAmount = lines.Sum(l => l.ReceivedQuantity *
-                po.Items.First(i => i.Id == l.PurchaseOrderItemId).UnitPrice);
-            var receiptSource = $"{po.OrderNumber}-GRN-{Guid.NewGuid():N}";
-            var receiptTax = po.Items.Where(i => i.ReceivedQuantity > 0).Sum(i => i.TaxAmount);
-            var receiptRatio = po.SubTotal > 0 ? Math.Clamp(receiptAmount / po.SubTotal, 0m, 1m) : 0m;
-            var orderDiscount = po.DiscountType == DiscountType.Percentage
+        }
+
+        private async Task PostPurchaseOrderAccountingAsync(PurchaseOrder po)
+        {
+            var discountAmount = po.DiscountType == DiscountType.Percentage
                 ? Math.Round(po.SubTotal * (po.DiscountAmount / 100m), 2)
                 : po.DiscountAmount;
-            var receiptDiscount = Math.Round(orderDiscount * receiptRatio, 2);
-            var receiptFreight = Math.Round((po.TruckCharge + po.LabourCharge) * receiptRatio, 2);
-            await _accountingService.AutoPostPurchaseEntry(receiptSource, receiptAmount, receiptTax,
-                receiptDiscount, receiptFreight);
+            var freightExpense = po.TruckCharge + po.LabourCharge;
+
+            await _accountingService.AutoPostPurchaseEntry(po.OrderNumber, po.TotalAmount, po.TaxAmount,
+                discountAmount, freightExpense);
         }
+
+        private async Task PostPurchaseOrderPaymentAsync(PurchaseOrder po)
+        {
+            if (po.PaidAmount <= 0)
+                return;
+
+            await _accountingService.AutoPostPurchasePayment(po.OrderNumber, po.PaidAmount, PaymentMethod.Cash);
+        }
+
+        private static string InitialPaymentSourceId(string orderNumber) => $"{orderNumber}-INITIAL-PAYMENT";
 
         public async Task<PurchaseOrderDto?> GetPurchaseOrderById(Guid id)
         {

@@ -80,19 +80,42 @@ public static class AuthorizationPolicies
 public static class AccountCodes
 {
     public const string Cash = "1000";
+    public const string Bank = "1010";
+    public const string MobileWallet = "1020";
     public const string AccountsReceivable = "1100";
     public const string Inventory = "1200";
+    public const string StockInTransit = "1210";
+    public const string FreightInward = "1220";
+    public const string SuspenseAccount = "1290";
+    public const string InputTax = "1300";
+    public const string WithholdingTaxReceivable = "1310";
+    public const string SupplierAdvance = "1400";
+    public const string FixedAssets = "1500";
+    public const string AccumulatedDepreciation = "1510";
     public const string AccountsPayable = "2000";
+    public const string CustomerAdvance = "2100";
+    public const string OutputTax = "2200";
+    public const string WithholdingTaxPayable = "2210";
+    public const string Grni = "2300";
+    public const string AccruedExpenses = "2310";
     public const string OwnersEquity = "3000";
+    public const string RetainedEarnings = "3100";
+    public const string OpeningBalanceEquity = "3200";
     public const string SalesRevenue = "4000";
+    public const string FreightRevenue = "4010";
+    public const string SalesReturns = "4100";
+    public const string OtherIncome = "4200";
+    public const string PurchaseDiscountReceived = "4210";
+    public const string PurchaseReturns = "4220";
     public const string CostOfGoodsSold = "5000";
     public const string OperatingExpenses = "5100";
     public const string InventoryAdjustment = "5200";
+    public const string BankCharges = "5300";
+    public const string TaxExpense = "5400";
+    public const string PurchaseRoundingAdjustment = "5410";
+    public const string DepreciationExpense = "5500";
+    public const string InterestExpense = "5600";
     public const string ExchangeGainLoss = "6000";
-    public const string SalesReturns = "4100";
-    public const string RetainedEarnings = "3100";
-    public const string InputTax = "1300";
-    public const string OutputTax = "2200";
 }
 
 public static class DocumentTypes

@@ -1,0 +1,168 @@
+@if (_open)
+{
+    <div class="so-backdrop" @onclick="Close"></div>
+
+    <div class="so-side-panel @(_animateIn ? "so-panel-open" : "")">
+
+        <div class="so-header">
+            <div class="d-flex align-items-center gap-2">
+                <MudIcon Icon="@Icons.Material.Filled.MenuBook" Color="Color.Primary" />
+                <div>
+                    <div class="so-header-title">Journal Details</div>
+                    @if (_entry != null)
+                    {
+                        <div class="so-header-sub">@_entry.JournalNo</div>
+                    }
+                </div>
+                @if (_entry != null)
+                {
+                    <MudChip T="string" Color="@GetStatusColor(_entry)" Size="Size.Small" Class="ms-1">
+                        @GetStatusText(_entry)</MudChip>
+                }
+            </div>
+            <div class="d-flex gap-1">
+                <MudTooltip Text="Close panel">
+                    <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small" OnClick="Close" />
+                </MudTooltip>
+            </div>
+        </div>
+
+        <div class="so-body">
+            @if (_entry != null)
+            {
+                <MudGrid Spacing="2" Class="mb-3">
+                    <MudItem xs="6">
+                        <div class="so-info-card">
+                            <div class="so-info-icon">
+                                <MudIcon Icon="@Icons.Material.Filled.SwapHoriz" Size="Size.Small" Style="color:#fff;" />
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="so-lbl">Source</div>
+                                <div class="so-val fw-bold text-truncate">@FormatSource(_entry.SourceType)</div>
+                                @if (!string.IsNullOrWhiteSpace(_entry.SourceId))
+                                {
+                                    <div class="so-sm text-truncate">@_entry.SourceId</div>
+                                }
+                            </div>
+                        </div>
+                    </MudItem>
+                    <MudItem xs="6">
+                        <div class="so-info-card">
+                            <div class="so-info-icon">
+                                <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Style="color:#fff;" />
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="so-lbl">Status</div>
+                                <div class="so-val fw-bold">@GetStatusText(_entry)</div>
+                                <div class="so-sm">@(_entry.IsAutoPosted ? "Generated automatically" : "Posted manually")</div>
+                            </div>
+                        </div>
+                    </MudItem>
+                </MudGrid>
+
+                <MudDivider Class="mb-3" />
+
+                <div class="so-ref-block mb-3">
+                    <div class="d-flex justify-space-between">
+                        <div>
+                            <div class="so-lbl">Journal Number</div>
+                            <div class="so-val-lg">@_entry.JournalNo</div>
+                        </div>
+                        <div class="text-end">
+                            <div class="so-lbl">Entry Date</div>
+                            <div class="so-val fw-semibold">@_entry.EntryDate.ToString("dd MMM yyyy")</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="so-lbl mb-1">Description</div>
+                <div class="so-val mb-3">@(string.IsNullOrWhiteSpace(_entry.Description) ? "—" : _entry.Description)</div>
+
+                <MudDivider Class="mb-3" />
+
+                <div class="so-section-lbl mb-2">Journal Lines (@_entry.Lines.Count)</div>
+                <div class="so-items-wrapper">
+                    <MudTable Items="@_entry.Lines" Dense="true" Hover="true" Elevation="0" Class="so-items-table">
+                        <HeaderContent>
+                            <MudTh>Account</MudTh>
+                            <MudTh Style="text-align:right">Debit</MudTh>
+                            <MudTh Style="text-align:right">Credit</MudTh>
+                            <MudTh>Description</MudTh>
+                        </HeaderContent>
+                        <RowTemplate>
+                            <MudTd>
+                                <div class="so-val fw-semibold" style="line-height:1.2;">@context.AccountName</div>
+                                <div class="so-sm text-muted">@context.AccountCode</div>
+                            </MudTd>
+                            <MudTd Style="text-align:right">@Taka.H(context.Debit)</MudTd>
+                            <MudTd Style="text-align:right">@Taka.H(context.Credit)</MudTd>
+                            <MudTd>@(string.IsNullOrWhiteSpace(context.Description) ? "—" : context.Description)</MudTd>
+                        </RowTemplate>
+                    </MudTable>
+                </div>
+
+                <MudDivider Class="my-3" />
+
+                <div class="so-totals-box">
+                    <div class="so-total-row">
+                        <span>Total Debit</span>
+                        <span>@Taka.H(TotalDebit)</span>
+                    </div>
+                    <div class="so-total-row">
+                        <span>Total Credit</span>
+                        <span>@Taka.H(TotalCredit)</span>
+                    </div>
+                    <div class="so-total-row so-grand-total">
+                        <span>Difference</span>
+                        <span>@Taka.H(Math.Abs(TotalDebit - TotalCredit))</span>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (_entry != null)
+        {
+            <div class="so-footer">
+                <MudButton Variant="Variant.Text" OnClick="Close" Size="Size.Small">Close</MudButton>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private bool _open;
+    private bool _animateIn;
+    private JournalEntryDto? _entry;
+
+    private decimal TotalDebit => _entry?.Lines.Sum(l => l.Debit) ?? 0m;
+    private decimal TotalCredit => _entry?.Lines.Sum(l => l.Credit) ?? 0m;
+
+    public async Task OpenAsync(JournalEntryDto entry)
+    {
+        _entry = entry;
+        _open = true;
+        _animateIn = false;
+        StateHasChanged();
+
+        await Task.Delay(20);
+        _animateIn = true;
+        StateHasChanged();
+    }
+
+    public void Close()
+    {
+        _open = false;
+        _animateIn = false;
+        _entry = null;
+        StateHasChanged();
+    }
+
+    private static string GetStatusText(JournalEntryDto entry) =>
+        entry.IsReversed ? "Reversed" : entry.IsAutoPosted ? "Auto Posted" : "Posted";
+
+    private static Color GetStatusColor(JournalEntryDto entry) =>
+        entry.IsReversed ? Color.Error : entry.IsAutoPosted ? Color.Info : Color.Success;
+
+    private static string FormatSource(TransactionType type) =>
+        System.Text.RegularExpressions.Regex.Replace(type.ToString(), "([a-z])([A-Z])", "$1 $2");
+}

@@ -10,8 +10,10 @@ public interface IAccountingService
         decimal discountAmount = 0, decimal freightRevenue = 0);
     Task AutoPostPurchaseEntry(string purchaseOrderId, decimal amount, decimal taxAmount = 0,
         decimal discountAmount = 0, decimal freightExpense = 0);
+    Task AutoPostPurchasePayment(string purchaseOrderNumber, decimal amount,
+        PaymentMethod paymentMethod = PaymentMethod.Cash);
     Task AutoPostSalesReturn(string returnNumber, decimal amount, decimal costAmount);
-    Task AutoPostPurchaseReturn(string returnNumber, decimal amount);
+    Task AutoPostPurchaseReturn(string returnNumber, decimal amount, decimal taxAmount = 0);
     Task AutoPostCreditNote(string creditNoteNumber, decimal amount);
     Task AutoPostDebitNote(string debitNoteNumber, decimal amount);
     Task<Guid> RecordExpense(string expenseNumber, DateTime expenseDate, decimal amount, decimal taxAmount,

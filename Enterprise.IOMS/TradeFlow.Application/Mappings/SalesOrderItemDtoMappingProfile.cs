@@ -22,6 +22,7 @@ public class SalesOrderItemDtoMappingProfile : Profile
                 s.ShippedQuantity,
                 s.DeliveryQuantity,
                 s.UnitPrice,
+                s.Product != null ? s.Product.CostPrice : 0m,
                 s.DiscountAmount,
                 s.DiscountType,
                 s.TotalDiscount,

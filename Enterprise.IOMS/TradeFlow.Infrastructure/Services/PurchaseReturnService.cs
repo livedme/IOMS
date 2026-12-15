@@ -174,7 +174,9 @@ public class PurchaseReturnService : IPurchaseReturnService
     public async Task<Guid> CreatePurchaseReturn(PurchaseReturnDto dto)
     {
         await using var _context = await _contextFactory.CreateDbContextAsync();
-        var po = await _context.PurchaseOrders.FindAsync(dto.PurchaseOrderId)
+        var po = await _context.PurchaseOrders
+            .Include(p => p.Items)
+            .FirstOrDefaultAsync(p => p.Id == dto.PurchaseOrderId)
             ?? throw new EntityNotFoundException("PurchaseOrder", dto.PurchaseOrderId);
 
         var ret = new PurchaseReturn
@@ -185,7 +187,7 @@ public class PurchaseReturnService : IPurchaseReturnService
             Status = PurchaseReturnStatus.Draft
         };
 
-        var items= dto.ItemsLine.Where(i => i.IsSelected).ToList();
+        var items = dto.ItemsLine.Where(i => i.IsSelected).ToList();
 
         foreach (var item in items)
         {
@@ -201,6 +203,11 @@ public class PurchaseReturnService : IPurchaseReturnService
         ret.TotalAmount = ret.Items.Sum(i => i.LineTotal);
         _context.PurchaseReturns.Add(ret);
         await _context.SaveChangesAsync();
+
+        if (ret.TotalAmount > 0 && !await HasActivePurchaseReturnJournalAsync(_context, ret.ReturnNumber))
+            await _accountingService.AutoPostPurchaseReturn(ret.ReturnNumber, ret.TotalAmount,
+                CalculateReturnTax(po, ret.Items));
+
         return ret.Id;
     }
 
@@ -208,6 +215,7 @@ public class PurchaseReturnService : IPurchaseReturnService
     {
         await using var _context = await _contextFactory.CreateDbContextAsync();
         var ret = await _context.PurchaseReturns
+            .Include(r => r.PurchaseOrder).ThenInclude(p => p.Items)
             .Include(r => r.Items)
             .FirstOrDefaultAsync(r => r.Id == id)
             ?? throw new EntityNotFoundException("PurchaseReturn", id);
@@ -233,8 +241,29 @@ public class PurchaseReturnService : IPurchaseReturnService
             }
         }
 
+        var returnTax = CalculateReturnTax(ret.PurchaseOrder, ret.Items);
+
         await _context.SaveChangesAsync();
-        await _accountingService.AutoPostPurchaseReturn(ret.ReturnNumber, ret.TotalAmount);
+        if (ret.TotalAmount > 0 && !await HasActivePurchaseReturnJournalAsync(_context, ret.ReturnNumber))
+            await _accountingService.AutoPostPurchaseReturn(ret.ReturnNumber, ret.TotalAmount, returnTax);
+    }
+
+    private static decimal CalculateReturnTax(PurchaseOrder? po, IEnumerable<PurchaseReturnItem> items)
+    {
+        return items.Sum(item =>
+        {
+            var poItem = po?.Items.FirstOrDefault(i => i.ProductId == item.ProductId);
+            return poItem is { Quantity: > 0 }
+                ? Math.Round(poItem.TaxAmount * item.Quantity / poItem.Quantity, 2)
+                : 0m;
+        });
+    }
+
+    private static Task<bool> HasActivePurchaseReturnJournalAsync(ApplicationDbContext context, string returnNumber)
+    {
+        return context.JournalEntries.AnyAsync(j =>
+            j.SourceType == TransactionType.PurchaseReturn && j.SourceId == returnNumber
+            && !j.IsReversed && j.ReversalOfId == null);
     }
 
     public async Task CompletePurchaseReturn(Guid id)

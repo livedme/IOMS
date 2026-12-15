@@ -512,7 +512,7 @@
         var parameters = new DialogParameters<PurchaseOrderDialog>
         {
             { x => x.Suppliers, suppliers.Where(s => s.IsActive).ToList() },
-            { x => x.Products, productDtos.Select(p => (p.Id, p.Name, p.SKU, p.CostPrice)).ToList() },
+            { x => x.Products, productDtos.Select(p => (p.Id, p.Name, p.SKU, p.CostPrice,p.BrandName,p.Model,p.CategoryName)).ToList() },
             { x => x.WareHouses, wareHouse.Select(p => (p.Id, p.Name)).ToList() },
             {x=>x.dataModel, dataModel }
         };

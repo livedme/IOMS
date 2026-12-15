@@ -20,7 +20,11 @@ namespace TradeFlow.Application.DTOs
         public string? AccountNumber { get; set; }        
         public string? CheckOrCardNumber { get; set; }
         public string? Reference { get; set; }        
-        public decimal Amount { get; set; }        
+        public decimal Amount { get; set; }
+        public decimal DiscountAmount { get; set; }
+        public decimal FeeAmount { get; set; }
+        public decimal WithholdingTaxAmount { get; set; }
+        public decimal RoundingAdjustment { get; set; }
         public string? Notes { get; set; }
     }
 
@@ -33,7 +37,9 @@ namespace TradeFlow.Application.DTOs
     public record RecordPaymentDto(PaymentType PaymentType, Guid? CustomerId, Guid? SupplierId,
         Guid? InvoiceId, decimal Amount, PaymentMethod PaymentMethod, string PaymentMediaName,
         string AccountName, string AccountNumber, string CheckOrCardNumber,
-        string? Reference, DateTime PaymentDate, string Notes);
+        string? Reference, DateTime PaymentDate, string Notes,
+        decimal DiscountAmount = 0, decimal FeeAmount = 0,
+        decimal WithholdingTaxAmount = 0, decimal RoundingAdjustment = 0);
 
 
     //PaymentMethod = dto.PaymentMediaName,
