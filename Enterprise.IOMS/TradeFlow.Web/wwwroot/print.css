@@ -234,6 +234,32 @@
     text-align: right;
 }
 
+.doc-info-row.doc-kpi {
+    gap: 8px;
+}
+
+.doc-info-row.doc-kpi .doc-info-card {
+    padding: 7px 10px;
+    gap: 7px;
+    border-radius: 8px;
+    flex: 1 1 130px;
+}
+
+.doc-info-row.doc-kpi .doc-info-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+}
+
+.doc-info-row.doc-kpi .doc-lbl {
+    font-size: 8.5px;
+    margin-bottom: 1px;
+}
+
+.doc-info-row.doc-kpi .doc-val-lg {
+    font-size: 12.5px;
+}
+
 .doc-info-icon {
     width: 30px;
     height: 30px;

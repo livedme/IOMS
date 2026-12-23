@@ -24,6 +24,8 @@ public interface IPrintDocumentRenderer
     Task<RenderedDocument> RenderSupplierAsync(SupplierDto supplier, IEnumerable<PurchaseOrderDto>? orders = null);
     Task<RenderedDocument> RenderCustomerLedgerAsync(CustomerLedgerDto ledger, string customerName = "All Customers");
     Task<RenderedDocument> RenderSupplierLedgerAsync(SupplierLedgerDto ledger, string supplierName = "All Suppliers");
+    Task<RenderedDocument> RenderDailySalesSummaryAsync(DailySalesReportDto report, string reference);
+    Task<RenderedDocument> RenderDailySalesOrdersAsync(DailySalesReportDto report, string reference);
 }
 
 public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
@@ -110,6 +112,20 @@ public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
                 [nameof(PrintDocumentBody.LedgerSupplierName)] = name
             });
     }
+
+    public Task<RenderedDocument> RenderDailySalesSummaryAsync(DailySalesReportDto report, string reference) =>
+        RenderDailySalesSectionAsync("Daily Sales Report", report, reference, "summary");
+
+    public Task<RenderedDocument> RenderDailySalesOrdersAsync(DailySalesReportDto report, string reference) =>
+        RenderDailySalesSectionAsync("Daily Sales Report", report, reference, "orders");
+
+    private Task<RenderedDocument> RenderDailySalesSectionAsync(string title, DailySalesReportDto report, string reference, string section) =>
+        RenderCoreAsync(title, string.IsNullOrWhiteSpace(reference) ? "—" : reference, "",
+            (nameof(PrintDocumentBody.DailySalesReport), report),
+            new Dictionary<string, object?>
+            {
+                [nameof(PrintDocumentBody.DailySalesSection)] = section
+            });
 
     private async Task<RenderedDocument> RenderCoreAsync(string title, string reference, string statusText, (string Key, object? Value) document, Dictionary<string, object?>? extraParameters = null)
     {
