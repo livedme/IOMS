@@ -230,3 +230,112 @@ public record BsLineDto(string AccountCode, string AccountName, decimal Amount);
 // AR/AP Aging
 public record AgingReportDto(string EntityName, Guid EntityId, decimal Current,
     decimal Days1to30, decimal Days31to60, decimal Days61to90, decimal Days90Plus, decimal Total);
+
+// ── Stock report ──
+public record StockReportRowDto(string ProductName, string SKU, string WarehouseName,
+    int Quantity, int Reserved, int Available, decimal UnitCost, decimal StockValue);
+
+// ── Product ledger ──
+public record ProductLedgerRowDto(Guid Id, DateTime Date, string Type, string Reference,
+    string? Notes, string? FromWarehouse, string? ToWarehouse, int Quantity, int RunningBalance);
+
+public record ProductLedgerDto(Guid ProductId, string ProductName, string SKU, string? Unit,
+    decimal CostPrice, decimal SellingPrice, int OpeningBalance, int ClosingBalance,
+    List<ProductLedgerRowDto> Rows);
+
+// ── Daily purchase report ──
+public record DailyPurchaseSummaryDto(DateTime Date, int OrderCount, int TotalQuantity,
+    decimal SubTotal, decimal TaxAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount);
+
+public record PurchaseReportDetailDto(Guid Id, string OrderNumber, DateTime PurchaseDate,
+    string SupplierName, PurchaseOrderStatus Status, int TotalQuantity, decimal SubTotal,
+    decimal TaxAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount);
+
+public record DailyPurchaseReportDto(List<DailyPurchaseSummaryDto> Daily,
+    List<PurchaseReportDetailDto> Orders, decimal TotalQuantity, decimal TotalAmount,
+    decimal TotalPaid, decimal TotalDue);
+
+// ── Daily sales report ──
+public record DailySalesSummaryDto(DateTime Date, int OrderCount, int TotalQuantity,
+    decimal SubTotal, decimal TaxAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount);
+
+public record SalesReportDetailDto(Guid Id, string OrderNumber, DateTime OrderDate,
+    string CustomerName, OrderStatus Status, int TotalQuantity, decimal SubTotal,
+    decimal TaxAmount, decimal TotalAmount, decimal PaidAmount, decimal DueAmount);
+
+public record DailySalesReportDto(List<DailySalesSummaryDto> Daily,
+    List<SalesReportDetailDto> Orders, decimal TotalQuantity, decimal TotalAmount,
+    decimal TotalPaid, decimal TotalDue);
+
+// ── Store change report ──
+public record StoreChangeRowDto(Guid Id, string TransferNumber, DateTime TransferDate,
+    string FromWarehouse, string? ToWarehouse, string? ToBranch, int ItemCount,
+    int TotalQuantity, StockTransferStatus Status, string? Notes);
+
+public record StoreChangeReportDto(List<StoreChangeRowDto> Rows, int TotalTransfers, int TotalQuantity);
+
+// ── Party details ──
+public record PartyDetailRowDto(Guid Id, string Name, string PartyType, string? ContactPerson,
+    string? Phone, string? Email, string? Address, string? City, string? State,
+    string? Country, string? PaymentTerms, bool IsActive);
+
+// ── Inventory monitoring ──
+public record InventoryMonitoringRowDto(Guid ProductId, string ProductName, string SKU,
+    int OnHand, int Reserved, int Available, int ReorderLevel, int Shortfall, string Status);
+
+// ── Customer due and advance ──
+public record CustomerDueAdvanceRowDto(Guid CustomerId, string CustomerName, string? Phone,
+    decimal Invoiced, decimal Received, decimal Due, decimal Advance);
+
+public record CustomerDueAdvanceReportDto(List<CustomerDueAdvanceRowDto> Rows,
+    decimal TotalDue, decimal TotalAdvance);
+
+// ── Fast / slow moving products ──
+public record ProductSalesRankDto(Guid ProductId, string ProductName, string SKU,
+    int UnitsSold, decimal Revenue, decimal CostValue, decimal GrossProfit);
+
+public record FastSlowSaleReportDto(List<ProductSalesRankDto> Rows);
+
+// ── Cash book ──
+public record CashBookAccountDto(Guid Id, string Code, string Name);
+
+public record CashBookLineDto(Guid Id, DateTime Date, string JournalNo, string AccountCode,
+    string AccountName, string? Description, decimal Debit, decimal Credit, decimal RunningBalance);
+
+public record CashBookDto(Guid? AccountId, string AccountName, DateTime From, DateTime To,
+    decimal OpeningBalance, decimal TotalReceipts, decimal TotalPayments, decimal ClosingBalance,
+    List<CashBookLineDto> Lines);
+
+// ── Ledger book ──
+public record LedgerBookRowDto(Guid AccountId, string AccountCode, string AccountName,
+    AccountType AccountType, decimal OpeningBalance, decimal TotalDebit, decimal TotalCredit,
+    decimal ClosingBalance);
+
+public record LedgerBookDto(DateTime? From, DateTime? To, List<LedgerBookRowDto> Accounts);
+
+// ── Cash sale / due sale ──
+public record CashDueSaleRowDto(Guid OrderId, string OrderNumber, DateTime OrderDate,
+    string CustomerName, string SaleType, decimal TotalAmount, decimal PaidAmount,
+    decimal DueAmount, OrderStatus Status);
+
+public record CashDueSaleReportDto(List<CashDueSaleRowDto> Rows, decimal CashSalesTotal,
+    decimal DueSalesTotal, decimal TotalSales, decimal TotalCollected, decimal TotalOutstanding);
+
+// ── Sundry debtors / creditors ──
+public record SundryDebtorRowDto(Guid CustomerId, string CustomerName, string? Phone,
+    string? Email, string? Address, int InvoiceCount, decimal Invoiced, decimal Paid,
+    decimal Outstanding);
+
+public record SundryCreditorRowDto(Guid SupplierId, string SupplierName, string? Phone,
+    string? Email, string? Address, int InvoiceCount, decimal Billed, decimal Paid,
+    decimal Outstanding);
+
+// ── Daily trading statement ──
+public record DailyTradingRowDto(DateTime Date, decimal Sales, decimal SalesReturns,
+    decimal NetSales, decimal Purchases, decimal PurchaseReturns, decimal CostOfGoods,
+    decimal GrossProfit, decimal Expenses, decimal NetProfit);
+
+public record DailyTradingStatementDto(DateTime From, DateTime To,
+    List<DailyTradingRowDto> Rows, decimal TotalSales, decimal TotalNetSales,
+    decimal TotalCostOfGoods, decimal TotalGrossProfit, decimal TotalExpenses,
+    decimal TotalNetProfit);

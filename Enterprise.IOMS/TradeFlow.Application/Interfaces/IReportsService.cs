@@ -32,4 +32,24 @@ public interface IReportsService
     /// threshold plus one, matching what the page computed inline.
     /// </summary>
     Task<List<DeadStockItemDto>> GetDeadStockAsync(int daysThreshold);
+
+    // ── Inventory reports ──
+    Task<List<StockReportRowDto>> GetStockReportAsync(Guid? warehouseId);
+    Task<ProductLedgerDto?> GetProductLedgerAsync(Guid productId, DateTime? from, DateTime? to);
+    Task<DailyPurchaseReportDto> GetDailyPurchaseReportAsync(DateTime from, DateTime to);
+    Task<DailySalesReportDto> GetDailySalesReportAsync(DateTime from, DateTime to);
+    Task<StoreChangeReportDto> GetStoreChangeReportAsync(DateTime from, DateTime to);
+    Task<List<PartyDetailRowDto>> GetPartyDetailsAsync(string? partyType);
+    Task<List<InventoryMonitoringRowDto>> GetInventoryMonitoringAsync();
+    Task<CustomerDueAdvanceReportDto> GetCustomerDueAdvanceReportAsync();
+    Task<FastSlowSaleReportDto> GetFastSlowSaleReportAsync(DateTime from, DateTime to);
+
+    // ── Account reports ──
+    Task<List<CashBookAccountDto>> GetCashAccountsAsync();
+    Task<CashBookDto> GetCashBookAsync(Guid? accountId, DateTime from, DateTime to);
+    Task<LedgerBookDto> GetLedgerBookAsync(DateTime? from, DateTime? to);
+    Task<CashDueSaleReportDto> GetCashDueSaleReportAsync(DateTime from, DateTime to);
+    Task<List<SundryDebtorRowDto>> GetSundryDebtorsAsync(DateTime asOfDate);
+    Task<List<SundryCreditorRowDto>> GetSundryCreditorsAsync(DateTime asOfDate);
+    Task<DailyTradingStatementDto> GetDailyTradingStatementAsync(DateTime from, DateTime to);
 }

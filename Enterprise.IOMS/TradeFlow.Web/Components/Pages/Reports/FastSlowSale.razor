@@ -1,0 +1,108 @@
+@page "/reports/fast-slow-sale"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Fast &amp; Slow Moving Products - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Fast &amp; Slow Moving Products</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_from" Label="From Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_to" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_report != null)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.Inventory2" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Products Sold</MudText>
+                <MudText Typo="Typo.h5"><strong>@_report.Rows.Count.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-info);">
+                <MudIcon Icon="@Icons.Material.Filled.Inventory" Color="Color.Info" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Units Sold</MudText>
+                <MudText Typo="Typo.h5"><strong>@_report.Rows.Sum(r => r.UnitsSold).ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+                <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Revenue</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_report.Rows.Sum(r => r.Revenue))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-tertiary);">
+                <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Color="Color.Tertiary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Gross Profit</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_report.Rows.Sum(r => r.GrossProfit))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-2">
+            Products are ranked by units sold (fastest movers first).
+        </MudText>
+        <MudTable Items="_report.Rows" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+            <HeaderContent>
+                <MudTh>#</MudTh>
+                <MudTh>Product</MudTh>
+                <MudTh>SKU</MudTh>
+                <MudTh Style="text-align:right">Units Sold</MudTh>
+                <MudTh Style="text-align:right">Revenue</MudTh>
+                <MudTh Style="text-align:right">Cost</MudTh>
+                <MudTh Style="text-align:right">Gross Profit</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@(_report.Rows.IndexOf(context) + 1)</MudTd>
+                <MudTd>@context.ProductName</MudTd>
+                <MudTd>@context.SKU</MudTd>
+                <MudTd Style="text-align:right">@context.UnitsSold.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.Revenue)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.CostValue)</MudTd>
+                <MudTd Style="text-align:right">
+                    <MudText Color="@(context.GrossProfit >= 0 ? Color.Success : Color.Error)">@Taka.H(context.GrossProfit)</MudText>
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent><MudText>No sales found for the selected period.</MudText></NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private DateTime? _from = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private DateTime? _to = DateTime.Today;
+    private FastSlowSaleReportDto? _report;
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try
+        {
+            _report = await ReportsService.GetFastSlowSaleReportAsync(
+                _from ?? DateTime.Today, _to ?? DateTime.Today);
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

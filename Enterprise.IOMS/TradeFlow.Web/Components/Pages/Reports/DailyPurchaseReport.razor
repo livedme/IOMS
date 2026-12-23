@@ -1,0 +1,141 @@
+@page "/reports/daily-purchase"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Daily Purchase Report - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Daily Purchase Report</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_from" Label="From Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_to" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_report != null)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Purchase Orders</MudText>
+                <MudText Typo="Typo.h5"><strong>@_report.Orders.Count.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-info);">
+                <MudIcon Icon="@Icons.Material.Filled.Inventory" Color="Color.Info" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Quantity</MudText>
+                <MudText Typo="Typo.h5"><strong>@_report.TotalQuantity.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-dark);">
+                <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Color="Color.Dark" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Amount</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_report.TotalAmount)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-error);">
+                <MudIcon Icon="@Icons.Material.Filled.Warning" Color="Color.Error" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Due Amount</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_report.TotalDue)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4 mb-4">
+        <MudText Typo="Typo.h6" Class="mb-2">Daily Summary</MudText>
+        <MudTable Items="_report.Daily" Dense="true" Hover="true" Striped="true" Elevation="0">
+            <HeaderContent>
+                <MudTh>Date</MudTh>
+                <MudTh Style="text-align:right">Orders</MudTh>
+                <MudTh Style="text-align:right">Quantity</MudTh>
+                <MudTh Style="text-align:right">Sub Total</MudTh>
+                <MudTh Style="text-align:right">Tax</MudTh>
+                <MudTh Style="text-align:right">Total</MudTh>
+                <MudTh Style="text-align:right">Paid</MudTh>
+                <MudTh Style="text-align:right">Due</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.Date.ToString("dd MMM yyyy")</MudTd>
+                <MudTd Style="text-align:right">@context.OrderCount</MudTd>
+                <MudTd Style="text-align:right">@context.TotalQuantity.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.SubTotal)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.TaxAmount)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.TotalAmount)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.PaidAmount)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.DueAmount)</MudTd>
+            </RowTemplate>
+            <FooterContent>
+                <MudTd><strong>Total</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@_report.Daily.Sum(d => d.OrderCount)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@_report.TotalQuantity.ToString("N0")</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.Daily.Sum(d => d.SubTotal))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.Daily.Sum(d => d.TaxAmount))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalAmount)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalPaid)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalDue)</strong></MudTd>
+            </FooterContent>
+        </MudTable>
+    </MudPaper>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h6" Class="mb-2">Purchase Orders</MudText>
+        <MudTable Items="_report.Orders" Dense="true" Hover="true" Striped="true" Elevation="0">
+            <HeaderContent>
+                <MudTh>Order #</MudTh>
+                <MudTh>Date</MudTh>
+                <MudTh>Supplier</MudTh>
+                <MudTh>Status</MudTh>
+                <MudTh Style="text-align:right">Quantity</MudTh>
+                <MudTh Style="text-align:right">Total</MudTh>
+                <MudTh Style="text-align:right">Paid</MudTh>
+                <MudTh Style="text-align:right">Due</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.OrderNumber</MudTd>
+                <MudTd>@context.PurchaseDate.ToString("dd MMM yyyy")</MudTd>
+                <MudTd>@context.SupplierName</MudTd>
+                <MudTd><MudChip T="string" Size="Size.Small">@context.Status</MudChip></MudTd>
+                <MudTd Style="text-align:right">@context.TotalQuantity.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.TotalAmount)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.PaidAmount)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.DueAmount)</MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private DateTime? _from = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private DateTime? _to = DateTime.Today;
+    private DailyPurchaseReportDto? _report;
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try
+        {
+            _report = await ReportsService.GetDailyPurchaseReportAsync(
+                _from ?? DateTime.Today, _to ?? DateTime.Today);
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

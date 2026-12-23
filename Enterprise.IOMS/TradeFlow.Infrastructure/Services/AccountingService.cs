@@ -421,7 +421,7 @@ public class AccountingService : IAccountingService
 
         var query = _context.ChartOfAccounts.Include(a => a.ParentAccount).AsQueryable();
 
-        if (type.HasValue) query = query.Where(a => a.AccountType == type.Value);
+        if (type.HasValue) query = query.Where(a => a.AccountType == type.Value || a.AccountType == AccountType.Group);
         if (!string.IsNullOrWhiteSpace(search))
             query = query.Where(a => a.Code.Contains(search) || a.Name.Contains(search));
 

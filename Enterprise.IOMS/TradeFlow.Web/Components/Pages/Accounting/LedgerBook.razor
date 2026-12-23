@@ -1,0 +1,106 @@
+@page "/accounting/ledger-book"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Ledger Book - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Ledger Book</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_from" Label="From Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true" />
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudDatePicker @bind-Date="_to" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true" />
+        </MudItem>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_book != null)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.MenuBook" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Accounts</MudText>
+                <MudText Typo="Typo.h5"><strong>@_book.Accounts.Count.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-info);">
+                <MudIcon Icon="@Icons.Material.Filled.SouthWest" Color="Color.Info" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Debit</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.Accounts.Sum(a => a.TotalDebit))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-warning);">
+                <MudIcon Icon="@Icons.Material.Filled.NorthEast" Color="Color.Warning" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Credit</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.Accounts.Sum(a => a.TotalCredit))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+                <MudIcon Icon="@Icons.Material.Filled.AccountBalance" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Net Closing</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.Accounts.Sum(a => a.ClosingBalance))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudTable Items="_book.Accounts" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+            <HeaderContent>
+                <MudTh>Code</MudTh>
+                <MudTh>Account</MudTh>
+                <MudTh>Type</MudTh>
+                <MudTh Style="text-align:right">Opening</MudTh>
+                <MudTh Style="text-align:right">Debit</MudTh>
+                <MudTh Style="text-align:right">Credit</MudTh>
+                <MudTh Style="text-align:right">Closing</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.AccountCode</MudTd>
+                <MudTd>@context.AccountName</MudTd>
+                <MudTd><MudChip T="string" Size="Size.Small">@context.AccountType</MudChip></MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.OpeningBalance)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.TotalDebit)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.TotalCredit)</MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(context.ClosingBalance)</strong></MudTd>
+            </RowTemplate>
+            <FooterContent>
+                <MudTd ColSpan="3"><strong>Total</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.Accounts.Sum(a => a.OpeningBalance))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.Accounts.Sum(a => a.TotalDebit))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.Accounts.Sum(a => a.TotalCredit))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.Accounts.Sum(a => a.ClosingBalance))</strong></MudTd>
+            </FooterContent>
+            <NoRecordsContent><MudText>No ledger accounts found.</MudText></NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private LedgerBookDto? _book;
+    private DateTime? _from = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private DateTime? _to = DateTime.Today;
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try { _book = await ReportsService.GetLedgerBookAsync(_from, _to); }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

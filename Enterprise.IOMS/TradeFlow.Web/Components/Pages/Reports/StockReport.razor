@@ -1,0 +1,124 @@
+@page "/reports/stock"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject IWarehousesService WarehousesService
+@inject ISnackbar Snackbar
+
+<PageTitle>Stock Report - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Stock Report</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudSelect @bind-Value="_warehouseId" Label="Warehouse" Clearable="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                @foreach (var w in _warehouses)
+                {
+                    <MudSelectItem Value="@w.Id">@w.Name</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_loaded)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.Inventory2" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Stock Lines</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Count.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-info);">
+                <MudIcon Icon="@Icons.Material.Filled.Summarize" Color="Color.Info" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Quantity</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Sum(r => r.Quantity).ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-warning);">
+                <MudIcon Icon="@Icons.Material.Filled.Lock" Color="Color.Warning" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Reserved</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Sum(r => r.Reserved).ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+                <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Stock Value</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_rows.Sum(r => r.StockValue))</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudTable Items="_rows" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+            <HeaderContent>
+                <MudTh>Product</MudTh>
+                <MudTh>SKU</MudTh>
+                <MudTh>Warehouse</MudTh>
+                <MudTh Style="text-align:right">Quantity</MudTh>
+                <MudTh Style="text-align:right">Reserved</MudTh>
+                <MudTh Style="text-align:right">Available</MudTh>
+                <MudTh Style="text-align:right">Unit Cost</MudTh>
+                <MudTh Style="text-align:right">Stock Value</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.ProductName</MudTd>
+                <MudTd>@context.SKU</MudTd>
+                <MudTd>@context.WarehouseName</MudTd>
+                <MudTd Style="text-align:right">@context.Quantity.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@context.Reserved.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@context.Available.ToString("N0")</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.UnitCost)</MudTd>
+                <MudTd Style="text-align:right">@Taka.H(context.StockValue)</MudTd>
+            </RowTemplate>
+            <FooterContent>
+                <MudTd ColSpan="3"><strong>Total</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@_rows.Sum(r => r.Quantity).ToString("N0")</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@_rows.Sum(r => r.Reserved).ToString("N0")</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@_rows.Sum(r => r.Available).ToString("N0")</strong></MudTd>
+                <MudTd></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_rows.Sum(r => r.StockValue))</strong></MudTd>
+            </FooterContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private List<WarehouseDto> _warehouses = new();
+    private List<StockReportRowDto> _rows = new();
+    private Guid? _warehouseId;
+    private bool _loading;
+    private bool _loaded;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _warehouses = await WarehousesService.GetActiveWarehousesAsync();
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try
+        {
+            _rows = await ReportsService.GetStockReportAsync(_warehouseId);
+            _loaded = true;
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

@@ -23,7 +23,7 @@ namespace TradeFlow.Domain.Enums
     }
     public enum AccountType
     { 
-        None, Asset, Liability, Equity, Revenue, Expense
+        Group, Asset, Liability, Equity, Revenue, Expense
     }
     public enum NormalBalance
     {

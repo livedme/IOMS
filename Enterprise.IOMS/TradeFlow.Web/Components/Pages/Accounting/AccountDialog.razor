@@ -36,7 +36,7 @@
                     <MudSelect T="Guid?" @bind-Value="dataModel.ParentAccountId" Label="Main Account (Parent)" Variant="Variant.Outlined" Margin="Margin.Dense">
                         @foreach (var parent in _availableParents)
                         {
-                            <MudSelectItem T="Guid?" Value="@parent.Id">@($"{parent.Code} - {parent.Name}")</MudSelectItem>
+                            <MudSelectItem T="Guid?" Value="@parent.Id">@($"{parent.Name} ({parent.Code})")</MudSelectItem>
                         }
                     </MudSelect>
                 </MudItem>
@@ -68,8 +68,9 @@
         var accounts = await AccountingService.GetChartOfAccounts();
         _availableParents = accounts
             .Where(a => a.Id != dataModel.Id)            
-            //.Where(a => a.AccountType == dataModel.AccountType)
+            .Where(a => a.AccountType == AccountType.Group)
             .ToList();
+
         dataModel.NormalBalance = dataModel.NormalBalance;
     }
 
@@ -80,6 +81,12 @@
 
         if (!_form.IsValid)
             return;
+
+        if (dataModel.AccountType == AccountType.Group)
+        {
+            dataModel.NormalBalance = NormalBalance.Debit;
+            dataModel.IsPostable = false;
+        }
 
         MudDialog.Close(DialogResult.Ok(dataModel));
     }

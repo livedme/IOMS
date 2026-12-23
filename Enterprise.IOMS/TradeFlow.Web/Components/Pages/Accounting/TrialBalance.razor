@@ -86,8 +86,8 @@
                 <MudTd><strong>@context.AccountCode</strong></MudTd>
                 <MudTd>@context.AccountName</MudTd>
                 <MudTd>@context.AccountType</MudTd>
-                <MudTd Style="text-align:right">@(context.Debit > 0 ? Taka.H(context.Debit) : "")</MudTd>
-                <MudTd Style="text-align:right">@(context.Credit > 0 ? Taka.H(context.Credit) : "")</MudTd>
+                <MudTd Style="text-align:right">@(context.Debit > 0 ? context.Debit : "")</MudTd>
+                <MudTd Style="text-align:right">@(context.Credit > 0 ? context.Credit : "")</MudTd>
             </RowTemplate>
             <FooterContent>
                 <MudTd ColSpan="3"><strong>Totals</strong></MudTd>

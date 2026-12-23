@@ -1,0 +1,99 @@
+@page "/reports/inventory-monitoring"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Inventory Monitoring - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Inventory Monitoring</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Refresh" Disabled="_loading">Refresh</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+<MudGrid Class="mb-4">
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+            <MudIcon Icon="@Icons.Material.Filled.Inventory2" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+            <div><MudText Typo="Typo.body2" Color="Color.Secondary">Monitored Products</MudText>
+            <MudText Typo="Typo.h5"><strong>@_rows.Count.ToString("N0")</strong></MudText></div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-error);">
+            <MudIcon Icon="@Icons.Material.Filled.ProductionQuantityLimits" Color="Color.Error" Size="Size.Large" Class="mr-3" />
+            <div><MudText Typo="Typo.body2" Color="Color.Secondary">Out of Stock</MudText>
+            <MudText Typo="Typo.h5"><strong>@_rows.Count(r => r.Status == "Out of Stock").ToString("N0")</strong></MudText></div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-warning);">
+            <MudIcon Icon="@Icons.Material.Filled.Warning" Color="Color.Warning" Size="Size.Large" Class="mr-3" />
+            <div><MudText Typo="Typo.body2" Color="Color.Secondary">Low Stock</MudText>
+            <MudText Typo="Typo.h5"><strong>@_rows.Count(r => r.Status == "Low Stock").ToString("N0")</strong></MudText></div>
+        </MudPaper>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="3">
+        <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+            <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+            <div><MudText Typo="Typo.body2" Color="Color.Secondary">Healthy</MudText>
+            <MudText Typo="Typo.h5"><strong>@_rows.Count(r => r.Status == "OK").ToString("N0")</strong></MudText></div>
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+<MudPaper Elevation="2" Class="pa-4">
+    <MudTable Items="_rows" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+        <HeaderContent>
+            <MudTh>Product</MudTh>
+            <MudTh>SKU</MudTh>
+            <MudTh Style="text-align:right">On Hand</MudTh>
+            <MudTh Style="text-align:right">Reserved</MudTh>
+            <MudTh Style="text-align:right">Available</MudTh>
+            <MudTh Style="text-align:right">Reorder Level</MudTh>
+            <MudTh Style="text-align:right">Shortfall</MudTh>
+            <MudTh>Status</MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd>@context.ProductName</MudTd>
+            <MudTd>@context.SKU</MudTd>
+            <MudTd Style="text-align:right">@context.OnHand.ToString("N0")</MudTd>
+            <MudTd Style="text-align:right">@context.Reserved.ToString("N0")</MudTd>
+            <MudTd Style="text-align:right">@context.Available.ToString("N0")</MudTd>
+            <MudTd Style="text-align:right">@context.ReorderLevel.ToString("N0")</MudTd>
+            <MudTd Style="text-align:right">
+                <MudText Color="@(context.Shortfall > 0 ? Color.Error : Color.Default)">
+                    <strong>@context.Shortfall.ToString("N0")</strong>
+                </MudText>
+            </MudTd>
+            <MudTd>
+                <MudChip T="string" Size="Size.Small"
+                         Color="@(context.Status == "Out of Stock" ? Color.Error : context.Status == "Low Stock" ? Color.Warning : Color.Success)">
+                    @context.Status
+                </MudChip>
+            </MudTd>
+        </RowTemplate>
+        <NoRecordsContent><MudText>No products found for monitoring.</MudText></NoRecordsContent>
+    </MudTable>
+</MudPaper>
+
+@code {
+    private List<InventoryMonitoringRowDto> _rows = new();
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try { _rows = await ReportsService.GetInventoryMonitoringAsync(); }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

@@ -1,0 +1,110 @@
+@page "/reports/party-details"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Party Details Report - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Party Details Report</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudSelect T="string" @bind-Value="_partyType" Label="Party Type" Variant="Variant.Outlined" Margin="Margin.Dense">
+                <MudSelectItem T="string" Value="@("All")">All Parties</MudSelectItem>
+                <MudSelectItem T="string" Value="@("Customer")">Customers</MudSelectItem>
+                <MudSelectItem T="string" Value="@("Supplier")">Suppliers</MudSelectItem>
+            </MudSelect>
+        </MudItem>
+        <MudItem xs="12" sm="4" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_loaded)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.People" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Parties</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Count.ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+                <MudIcon Icon="@Icons.Material.Filled.VerifiedUser" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Active</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Count(r => r.IsActive).ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-error);">
+                <MudIcon Icon="@Icons.Material.Filled.PersonOff" Color="Color.Error" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Inactive</MudText>
+                <MudText Typo="Typo.h5"><strong>@_rows.Count(r => !r.IsActive).ToString("N0")</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudTable Items="_rows" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+            <HeaderContent>
+                <MudTh>Name</MudTh>
+                <MudTh>Type</MudTh>
+                <MudTh>Contact Person</MudTh>
+                <MudTh>Phone</MudTh>
+                <MudTh>Email</MudTh>
+                <MudTh>Address</MudTh>
+                <MudTh>City</MudTh>
+                <MudTh>State</MudTh>
+                <MudTh>Country</MudTh>
+                <MudTh>Payment Terms</MudTh>
+                <MudTh>Status</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.Name</MudTd>
+                <MudTd><MudChip T="string" Size="Size.Small">@context.PartyType</MudChip></MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.ContactPerson) ? "-" : context.ContactPerson)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.Phone) ? "-" : context.Phone)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.Email) ? "-" : context.Email)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.Address) ? "-" : context.Address)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.City) ? "-" : context.City)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.State) ? "-" : context.State)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.Country) ? "-" : context.Country)</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.PaymentTerms) ? "-" : context.PaymentTerms)</MudTd>
+                <MudTd>
+                    <MudChip T="string" Size="Size.Small" Color="@(context.IsActive ? Color.Success : Color.Error)">
+                        @(context.IsActive ? "Active" : "Inactive")
+                    </MudChip>
+                </MudTd>
+            </RowTemplate>
+            <NoRecordsContent><MudText>No parties found.</MudText></NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private List<PartyDetailRowDto> _rows = new();
+    private string _partyType = "All";
+    private bool _loading;
+    private bool _loaded;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try
+        {
+            var filter = _partyType == "All" ? null : _partyType;
+            _rows = await ReportsService.GetPartyDetailsAsync(filter);
+            _loaded = true;
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}

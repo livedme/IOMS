@@ -1,0 +1,129 @@
+@page "/accounting/cash-book"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject IReportsService ReportsService
+@inject ISnackbar Snackbar
+
+<PageTitle>Cash Book - IOMS</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">Cash Book</MudText>
+
+<MudPaper Class="pa-4 mb-4" Elevation="2">
+    <MudGrid>
+        <MudItem xs="12" sm="4">
+            <MudSelect T="Guid?" @bind-Value="_accountId" Label="Cash / Bank Account" Clearable="true"
+                       Variant="Variant.Outlined" Margin="Margin.Dense" Placeholder="All Cash &amp; Bank Accounts">
+                @foreach (var a in _accounts)
+                {
+                    <MudSelectItem T="Guid?" Value="@((Guid?)a.Id)">@a.Code - @a.Name</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+        <MudItem xs="12" sm="3">
+            <MudDatePicker @bind-Date="_from" Label="From Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="3">
+            <MudDatePicker @bind-Date="_to" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" sm="2" Class="d-flex align-end">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
+                       StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_book != null)
+{
+    <MudGrid Class="mb-4">
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-primary);">
+                <MudIcon Icon="@Icons.Material.Filled.AccountBalanceWallet" Color="Color.Primary" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Opening Balance</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.OpeningBalance)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-success);">
+                <MudIcon Icon="@Icons.Material.Filled.ArrowDownward" Color="Color.Success" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Receipts</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.TotalReceipts)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-error);">
+                <MudIcon Icon="@Icons.Material.Filled.ArrowUpward" Color="Color.Error" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Total Payments</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.TotalPayments)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="12" sm="6" md="3">
+            <MudPaper Class="pa-4 d-flex align-center" Elevation="3" Style="border-left:4px solid var(--mud-palette-info);">
+                <MudIcon Icon="@Icons.Material.Filled.Savings" Color="Color.Info" Size="Size.Large" Class="mr-3" />
+                <div><MudText Typo="Typo.body2" Color="Color.Secondary">Closing Balance</MudText>
+                <MudText Typo="Typo.h5"><strong>@Taka.Ho(_book.ClosingBalance)</strong></MudText></div>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h6" Class="mb-2">@_book.AccountName</MudText>
+        <MudText Typo="Typo.caption" Color="Color.Secondary" Class="d-block mb-3">
+            @_book.From.ToString("dd MMM yyyy") to @_book.To.ToString("dd MMM yyyy")
+        </MudText>
+        <MudTable Items="_book.Lines" Dense="true" Hover="true" Striped="true" Elevation="0" Loading="_loading">
+            <HeaderContent>
+                <MudTh>Date</MudTh>
+                <MudTh>Journal #</MudTh>
+                <MudTh>Account</MudTh>
+                <MudTh>Description</MudTh>
+                <MudTh Style="text-align:right">Receipt (Dr)</MudTh>
+                <MudTh Style="text-align:right">Payment (Cr)</MudTh>
+                <MudTh Style="text-align:right">Balance</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>@context.Date.ToString("dd MMM yyyy")</MudTd>
+                <MudTd>@context.JournalNo</MudTd>
+                <MudTd>@context.AccountCode - @context.AccountName</MudTd>
+                <MudTd>@(string.IsNullOrWhiteSpace(context.Description) ? "-" : context.Description)</MudTd>
+                <MudTd Style="text-align:right">@(context.Debit > 0 ? Taka.Text(context.Debit) : "-")</MudTd>
+                <MudTd Style="text-align:right">@(context.Credit > 0 ? Taka.Text(context.Credit) : "-")</MudTd>
+                <MudTd Style="text-align:right"><strong>@context.RunningBalance.ToString("N2")</strong></MudTd>
+            </RowTemplate>
+            <FooterContent>
+                <MudTd ColSpan="4"><strong>Total</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.TotalReceipts)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.TotalPayments)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_book.ClosingBalance)</strong></MudTd>
+            </FooterContent>
+            <NoRecordsContent><MudText>No cash book entries found for the selected period.</MudText></NoRecordsContent>
+        </MudTable>
+    </MudPaper>
+}
+
+@code {
+    private List<CashBookAccountDto> _accounts = new();
+    private CashBookDto? _book;
+    private Guid? _accountId;
+    private DateTime? _from = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private DateTime? _to = DateTime.Today;
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _accounts = await ReportsService.GetCashAccountsAsync(); }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        await LoadData();
+    }
+
+    private async Task LoadData()
+    {
+        _loading = true;
+        try
+        {
+            _book = await ReportsService.GetCashBookAsync(
+                _accountId, _from ?? DateTime.Today, _to ?? DateTime.Today);
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
+        finally { _loading = false; }
+    }
+}
