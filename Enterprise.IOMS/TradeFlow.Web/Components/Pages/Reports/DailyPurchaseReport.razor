@@ -2,11 +2,15 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Daily Purchase Report - IOMS</PageTitle>
 
-<MudText Typo="Typo.h4" Class="mb-4">Daily Purchase Report</MudText>
+<div class="d-flex align-center justify-space-between mb-4">
+    <MudText Typo="Typo.h4">Daily Purchase Report</MudText>
+</div>
 
 <MudPaper Class="pa-4 mb-4" Elevation="2">
     <MudGrid>
@@ -57,7 +61,12 @@
     </MudGrid>
 
     <MudPaper Elevation="2" Class="pa-4 mb-4">
-        <MudText Typo="Typo.h6" Class="mb-2">Daily Summary</MudText>
+        <div class="d-flex justify-content-between">
+            <MudText Typo="Typo.h6" Class="mb-2">Daily Summary</MudText>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="@(() => DownloadPdf("summary"))" Disabled="@(_report is null || _loading || _downloadingPdf)">PDF</MudButton>
+        </div>
         <MudTable Items="_report.Daily" Dense="true" Hover="true" Striped="true" Elevation="0">
             <HeaderContent>
                 <MudTh>Date</MudTh>
@@ -93,7 +102,12 @@
     </MudPaper>
 
     <MudPaper Elevation="2" Class="pa-4">
-        <MudText Typo="Typo.h6" Class="mb-2">Purchase Orders</MudText>
+        <div class="d-flex justify-content-between">
+            <MudText Typo="Typo.h6" Class="mb-2">Purchase Orders</MudText>
+            <MudButton Variant="Variant.Outlined" Color="Color.Secondary"
+                       StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="@(() => DownloadPdf("orders"))" Disabled="@(_report is null || _loading || _downloadingPdf)">PDF</MudButton>
+        </div>
         <MudTable Items="_report.Orders" Dense="true" Hover="true" Striped="true" Elevation="0">
             <HeaderContent>
                 <MudTh>Order #</MudTh>
@@ -115,6 +129,16 @@
                 <MudTd Style="text-align:right">@Taka.H(context.PaidAmount)</MudTd>
                 <MudTd Style="text-align:right">@Taka.H(context.DueAmount)</MudTd>
             </RowTemplate>
+            <FooterContent>
+                <MudTd></MudTd>
+                <MudTd Style="text-align:right"></MudTd>
+                <MudTd Style="text-align:right"></MudTd>
+                <MudTd Style="text-align:right"><strong>Total</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.Orders.Sum(d => d.TotalQuantity))</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalAmount)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalPaid)</strong></MudTd>
+                <MudTd Style="text-align:right"><strong>@Taka.H(_report.TotalDue)</strong></MudTd>
+            </FooterContent>
         </MudTable>
     </MudPaper>
 }
@@ -124,6 +148,7 @@
     private DateTime? _to = DateTime.Today;
     private DailyPurchaseReportDto? _report;
     private bool _loading;
+    private bool _downloadingPdf;
 
     protected override async Task OnInitializedAsync() => await LoadData();
 
@@ -137,5 +162,23 @@
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
         finally { _loading = false; }
+    }
+
+    private async Task DownloadPdf(string section)
+    {
+        if (_report is null || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var from = _from ?? DateTime.Today;
+            var to = _to ?? DateTime.Today;
+            var reference = $"{from:dd MMM yyyy} - {to:dd MMM yyyy}";
+            var doc = section == "orders"
+                ? await PrintRenderer.RenderDailyPurchaseOrdersAsync(_report, reference)
+                : await PrintRenderer.RenderDailyPurchaseSummaryAsync(_report, reference);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
     }
 }

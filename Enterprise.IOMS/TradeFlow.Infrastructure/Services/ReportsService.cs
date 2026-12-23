@@ -355,7 +355,7 @@ namespace TradeFlow.Infrastructure.Services
             var orders = await read.PurchaseOrders.AsNoTracking()
                 .Where(o => o.PurchaseDate >= fromDate && o.PurchaseDate < toExclusive
                             && o.Status != PurchaseOrderStatus.Cancelled)
-                .OrderBy(o => o.PurchaseDate)
+                .OrderByDescending(o => o.PurchaseDate)
                 .Select(o => new PurchaseReportDetailDto(
                     o.Id, o.OrderNumber, o.PurchaseDate, o.Supplier.SupplierName, o.Status,
                     o.Items.Sum(i => i.Quantity), o.SubTotal, o.TaxAmount, o.TotalAmount,
