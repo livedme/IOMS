@@ -308,12 +308,44 @@
         public decimal Credit { get; set; } 
     }
 
-    private List<AccountModelDto> Filtered => _accounts.Where(a =>
-        (_typeFilter == null || a.AccountType == _typeFilter.Value)
-        && (string.IsNullOrWhiteSpace(_search)
-            || a.Code.Contains(_search, StringComparison.OrdinalIgnoreCase)
-            || a.Name.Contains(_search, StringComparison.OrdinalIgnoreCase)
-            || (a.ParentAccountName?.Contains(_search, StringComparison.OrdinalIgnoreCase) ?? false))).ToList();
+    private List<AccountModelDto> Filtered
+    {
+        get
+        {
+            IEnumerable<AccountModelDto> source = _accounts;
+
+            if (_typeFilter.HasValue)
+            {
+                var byId = _accounts.Where(a => a.Id.HasValue).ToDictionary(a => a.Id!.Value);
+                var includedIds = new HashSet<Guid>();
+
+                foreach (var account in _accounts.Where(a => a.AccountType == _typeFilter.Value))
+                {
+                    if (account.Id.HasValue)
+                        includedIds.Add(account.Id.Value);
+
+                    var parentId = account.ParentAccountId;
+                    while (parentId.HasValue && byId.TryGetValue(parentId.Value, out var parent))
+                    {
+                        includedIds.Add(parentId.Value);
+                        parentId = parent.ParentAccountId;
+                    }
+                }
+
+                source = _accounts.Where(a => a.Id.HasValue && includedIds.Contains(a.Id.Value));
+            }
+
+            if (!string.IsNullOrWhiteSpace(_search))
+            {
+                source = source.Where(a =>
+                    a.Code.Contains(_search, StringComparison.OrdinalIgnoreCase)
+                    || a.Name.Contains(_search, StringComparison.OrdinalIgnoreCase)
+                    || (a.ParentAccountName?.Contains(_search, StringComparison.OrdinalIgnoreCase) ?? false));
+            }
+
+            return source.ToList();
+        }
+    }
 
     protected override async Task OnInitializedAsync() => await LoadAccounts();
 
@@ -322,15 +354,7 @@
         _loading = true;
         try
         {
-            if (_typeFilter.HasValue)
-            {
-                var result = await AccountingService.GetAccounts(null, _typeFilter, 1, 500);
-                _accounts = result.Items;
-            }
-            else
-            {
-                _accounts = await AccountingService.GetChartOfAccounts();
-            }
+            _accounts = await AccountingService.GetChartOfAccounts();
             RebuildRows();
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
