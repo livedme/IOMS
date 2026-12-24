@@ -4,6 +4,8 @@
 
 @inject ILandedCostService LandedCostService
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 
@@ -19,9 +21,11 @@
                 <MudSelectItem Value="@("StandardCost")">Standard Cost</MudSelectItem>
             </MudSelect>
         </MudItem>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Calculate">Calculate</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_rows.Count == 0 || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -105,6 +109,7 @@
     private List<CostingRow> _rows = new();
     private string _costingMethod = "WeightedAverage";
     private bool _loading;
+    private bool _downloadingPdf;
 
     // Chart data
     private string[] _topCostLabels = [];
@@ -113,6 +118,46 @@
     private double[] _costBreakdownData = [];
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (_rows.Count == 0 || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Product"), new("SKU"), new("Qty", true), new("Unit Cost", true),
+                new("Inventory Value", true), new("Landed Cost", true), new("Effective Cost", true)
+            };
+            var rows = _rows.Select(r => (IReadOnlyList<string>)new List<string>
+            {
+                r.ProductName, r.SKU, r.TotalQty.ToString("N0"), Taka.Text(r.UnitCost),
+                Taka.Text(r.TotalValue), Taka.Text(r.LandedCost), Taka.Text(r.EffectiveCost)
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", _rows.Sum(r => r.TotalQty).ToString("N0"), "",
+                Taka.Text(_rows.Sum(r => r.TotalValue)), Taka.Text(_rows.Sum(r => r.LandedCost)), ""
+            };
+            var model = new ReportDocumentModel("Inventory Costing", $"Method: {_costingMethod}",
+                new List<ReportKpi>
+                {
+                    new("Products", _rows.Count.ToString("N0")),
+                    new("Inventory Value", Taka.Text(_rows.Sum(r => r.TotalValue))),
+                    new("Total Landed Cost", Taka.Text(_rows.Sum(r => r.LandedCost))),
+                    new("Effective Value", Taka.Text(_rows.Sum(r => r.TotalValue + r.LandedCost)))
+                },
+                new List<ReportSection>
+                {
+                    new("Product Costing", cols, rows, total, "No inventory cost data found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

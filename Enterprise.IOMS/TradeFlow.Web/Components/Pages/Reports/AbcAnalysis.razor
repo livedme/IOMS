@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>ABC Analysis</PageTitle>
@@ -15,9 +17,11 @@
         <MudItem xs="12" sm="3">
             <MudNumericField @bind-Value="_bPercent" Label="B Class %" Min="1" Max="100" />
         </MudItem>
-        <MudItem xs="12" sm="3" Class="d-flex align-end">
+        <MudItem xs="12" sm="3" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Analytics">Analyze</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(!_loaded || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -119,6 +123,7 @@
     private int _bPercent = 15;
     private bool _loading;
     private bool _loaded;
+    private bool _downloadingPdf;
 
     // Chart data
     private string[] _classLabels = { "Class A", "Class B", "Class C" };
@@ -129,6 +134,44 @@
     private List<ChartSeries<double>> _paretoSeries = new();
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (!_loaded || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Product"), new("SKU"), new("Revenue", true), new("% of Total", true),
+                new("Cumulative %", true), new("Class")
+            };
+            var rows = _allItems.Select(i => (IReadOnlyList<string>)new List<string>
+            {
+                i.ProductName, i.SKU, Taka.Text(i.Revenue), $"{i.RevenuePercent:F1}%",
+                $"{i.CumulativePercent:F1}%", i.Class
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", Taka.Text(_allItems.Sum(i => i.Revenue)), "100.0%", "", ""
+            };
+            var model = new ReportDocumentModel("ABC Analysis", $"A {_aPercent}% · B {_bPercent}%",
+                new List<ReportKpi>
+                {
+                    new("Class A", $"{_aItems.Count} items · {Taka.Text(_aItems.Sum(i => i.Revenue))}"),
+                    new("Class B", $"{_bItems.Count} items · {Taka.Text(_bItems.Sum(i => i.Revenue))}"),
+                    new("Class C", $"{_cItems.Count} items · {Taka.Text(_cItems.Sum(i => i.Revenue))}")
+                },
+                new List<ReportSection>
+                {
+                    new("Product Classification", cols, rows, total, "No product revenue found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

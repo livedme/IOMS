@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Customer Due &amp; Advance - IOMS</PageTitle>
@@ -10,9 +12,11 @@
 
 <MudPaper Class="pa-4 mb-4" Elevation="2">
     <MudGrid>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Refresh" Disabled="_loading">Refresh</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_report is null || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -80,8 +84,48 @@
 @code {
     private CustomerDueAdvanceReportDto? _report;
     private bool _loading;
+    private bool _downloadingPdf;
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (_report is null || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var r = _report;
+            var cols = new List<ReportColumn>
+            {
+                new("Customer"), new("Phone"), new("Invoiced", true), new("Received", true),
+                new("Due", true), new("Advance", true)
+            };
+            var rows = r.Rows.Select(c => (IReadOnlyList<string>)new List<string>
+            {
+                c.CustomerName, string.IsNullOrWhiteSpace(c.Phone) ? "-" : c.Phone,
+                Taka.Text(c.Invoiced), Taka.Text(c.Received), Taka.Text(c.Due), Taka.Text(c.Advance)
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", Taka.Text(r.Rows.Sum(x => x.Invoiced)), Taka.Text(r.Rows.Sum(x => x.Received)),
+                Taka.Text(r.TotalDue), Taka.Text(r.TotalAdvance)
+            };
+            var model = new ReportDocumentModel("Customer Due & Advance", $"As of {DateTime.Today:dd MMM yyyy}",
+                new List<ReportKpi>
+                {
+                    new("Customers", r.Rows.Count.ToString("N0")), new("Total Due", Taka.Text(r.TotalDue)),
+                    new("Total Advance", Taka.Text(r.TotalAdvance))
+                },
+                new List<ReportSection>
+                {
+                    new("Customer Balances", cols, rows, total, "No customer balances found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

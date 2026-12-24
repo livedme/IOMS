@@ -19,7 +19,14 @@
         <div class="tm-table-wrap">
             <table class="tm-table" style="min-width:1100px">
                 <thead>
-                    <tr><th>Transaction</th><th>Mapping Key</th><th>Default Role</th><th>Account</th><th>Status</th><th>Actions</th></tr>
+                    <tr>
+                        <th>Transaction</th>
+                        <th>Mapping Key</th>
+                        <th>Default Role</th>
+                        <th>Account</th>
+                        <th>Status</th>
+                        <th style="text-align:right">Actions</th>
+                    </tr>
                 </thead>
                 <tbody>
                     @foreach (var mapping in _mappings)
@@ -30,10 +37,16 @@
                             <td>@FormatDefinition(mapping)</td>
                             <td>@mapping.AccountCode - @mapping.AccountName</td>
                             <td>@(mapping.IsActive ? "Active" : "Inactive")</td>
-                            <td>
+
+                            <td class="tm-actions float-end">
+                                <button type="button" class="tm-act tm-act-edit" title="Edit account" @onclick="() => Edit(mapping)">✎</button>
+                                <button type="button" class="tm-act tm-act-del" title="Delete account" @onclick="() => Delete(mapping)">🗑</button>
+                            </td>
+
+                           @*  <td>
                                 <button class="tm-act" @onclick="() => Edit(mapping)">Edit</button>
                                 <button class="tm-act" @onclick="() => Delete(mapping)">Delete</button>
-                            </td>
+                            </td> *@
                         </tr>
                     }
                 </tbody>

@@ -33,6 +33,7 @@ public interface IAccountingService
     Task<List<AccountModelDto>> GetChartOfAccounts();
     Task<Guid> CreateAccount(AccountModelDto dto);
     Task UpdateAccount(AccountModelDto dto);
+    Task DeleteAccount(Guid id);
     Task RecordPayment(CreatePaymentDto dto);
     Task RecordPayment(RecordPaymentDto dto);
     Task<List<AgingReportDto>> GetArAging();

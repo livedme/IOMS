@@ -2,6 +2,9 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
+@inject ISnackbar Snackbar
 
 <PageTitle>Tax Reports - IOMS</PageTitle>
 
@@ -15,7 +18,11 @@
         <MudDatePicker @bind-Date="_toDate" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense"/>
     </MudItem>
     <MudItem xs="12" md="2">
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Load" Class="mt-3">Generate</MudButton>
+            <div class="d-flex ga-2">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Load" Class="mt-3">Generate</MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                           OnClick="DownloadPdf" Class="mt-3" Disabled="@(_report is null || _loading || _downloadingPdf)">PDF</MudButton>
+            </div>
     </MudItem>
 </MudGrid>
 
@@ -96,7 +103,53 @@
     private DateTime? _toDate = DateTime.Today;
     private decimal _outputTax, _inputTax, _netTax;
     private List<TaxRateRow> _taxByRate = new();
+    private TaxReportDto? _report;
     private bool _loading = true;
+    private bool _downloadingPdf;
+
+    private async Task DownloadPdf()
+    {
+        if (_report is null || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var r = _report;
+            var rateCols = new List<ReportColumn> { new("Tax Name"), new("Rate %", true) };
+            var rateRows = r.TaxRates.Select(t => (IReadOnlyList<string>)new List<string>
+            {
+                t.TaxName, $"{t.Rate:F2}%"
+            }).ToList();
+            var periodCols = new List<ReportColumn>
+            {
+                new("Period"), new("Output Tax", true), new("Input Tax", true), new("Net Tax", true)
+            };
+            var periodRows = r.Periods.Select(p => (IReadOnlyList<string>)new List<string>
+            {
+                p.Period.ToString("MMM yyyy"), Taka.Text(p.OutputTax), Taka.Text(p.InputTax),
+                Taka.Text(p.OutputTax - p.InputTax)
+            }).ToList();
+            var periodTotal = new List<string>
+            {
+                "Total", Taka.Text(r.OutputTax), Taka.Text(r.InputTax), Taka.Text(r.NetTax)
+            };
+            var model = new ReportDocumentModel("Tax Report",
+                $"{(_fromDate ?? DateTime.Today):dd MMM yyyy} - {(_toDate ?? DateTime.Today):dd MMM yyyy}",
+                new List<ReportKpi>
+                {
+                    new("Output Tax", Taka.Text(r.OutputTax)), new("Input Tax", Taka.Text(r.InputTax)),
+                    new("Net Tax", Taka.Text(r.NetTax))
+                },
+                new List<ReportSection>
+                {
+                    new("Tax Rates", rateCols, rateRows, null, "No tax rates configured."),
+                    new("Tax by Period", periodCols, periodRows, periodTotal, "No tax transactions found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     // Chart data
     private List<ChartSeries<double>> _taxComparisonSeries = new();
@@ -115,6 +168,7 @@
         var to = _toDate ?? DateTime.Today;
 
         var report = await ReportsService.GetTaxReportAsync(from, to);
+        _report = report;
 
         _outputTax = report.OutputTax;
         _inputTax = report.InputTax;

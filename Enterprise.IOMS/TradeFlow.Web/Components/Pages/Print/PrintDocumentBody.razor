@@ -1345,6 +1345,67 @@
             </div>
         </div>
     }
+    else if (Report is not null)
+    {
+        @if (Report.Kpis.Count > 0)
+        {
+            <div class="doc-info-row doc-sec doc-kpi">
+                @foreach (var kpi in Report.Kpis)
+                {
+                    <div class="doc-info-card">
+                        <div>
+                            <div class="doc-lbl">@kpi.Label</div>
+                            <div class="doc-val doc-val-lg">@kpi.Value</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        @foreach (var section in Report.Sections)
+        {
+            <div class="doc-sec">
+                <div class="doc-sec-title">@section.Title</div>
+                <table class="doc-items">
+                    <thead>
+                        <tr>
+                            @foreach (var col in section.Columns)
+                            {
+                                <th class="@(col.Right ? "r" : null)">@col.Header</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (section.Rows.Count == 0)
+                        {
+                            <tr><td colspan="@section.Columns.Count" style="text-align:center;">@section.EmptyText</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var row in section.Rows)
+                            {
+                                <tr>
+                                    @for (var i = 0; i < section.Columns.Count; i++)
+                                    {
+                                        <td class="@(section.Columns[i].Right ? "r" : null)">@(i < row.Count ? row[i] : "")</td>
+                                    }
+                                </tr>
+                            }
+                            @if (section.TotalRow is not null)
+                            {
+                                <tr class="ledger-total-row">
+                                    @for (var i = 0; i < section.Columns.Count; i++)
+                                    {
+                                        <td class="@(section.Columns[i].Right ? "r" : null)">@(i < section.TotalRow.Count ? section.TotalRow[i] : "")</td>
+                                    }
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
     else if (SupplierLedger is not null)
     {
         @if (!IsIndividualSupplierLedger)
@@ -1470,6 +1531,7 @@
 
     [Parameter] public DailyPurchaseReportDto? DailyPurchaseReport { get; set; }
     [Parameter] public string? DailyPurchaseSection { get; set; }
+    [Parameter] public ReportDocumentModel? Report { get; set; }
 
     private bool ShowDailyPurchaseSummary =>
         string.IsNullOrEmpty(DailyPurchaseSection) || DailyPurchaseSection == "summary";

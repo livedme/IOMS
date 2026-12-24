@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Sundry Creditors - IOMS</PageTitle>
@@ -13,9 +15,11 @@
         <MudItem xs="12" sm="4">
             <MudDatePicker @bind-Date="_asOfDate" Label="As Of Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
         </MudItem>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_rows.Count == 0 || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -88,8 +92,51 @@
     private List<SundryCreditorRowDto> _rows = new();
     private DateTime? _asOfDate = DateTime.Today;
     private bool _loading;
+    private bool _downloadingPdf;
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (_rows.Count == 0 || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Supplier"), new("Phone"), new("Email"), new("Address"), new("Invoices", true),
+                new("Billed", true), new("Paid", true), new("Outstanding", true)
+            };
+            static string OrDash(string? value) => string.IsNullOrWhiteSpace(value) ? "-" : value;
+            var rows = _rows.Select(r => (IReadOnlyList<string>)new List<string>
+            {
+                r.SupplierName, OrDash(r.Phone), OrDash(r.Email), OrDash(r.Address), r.InvoiceCount.ToString(),
+                Taka.Text(r.Billed), Taka.Text(r.Paid), Taka.Text(r.Outstanding)
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", "", "", _rows.Sum(r => r.InvoiceCount).ToString(),
+                Taka.Text(_rows.Sum(r => r.Billed)), Taka.Text(_rows.Sum(r => r.Paid)), Taka.Text(_rows.Sum(r => r.Outstanding))
+            };
+            var reference = $"As of {(_asOfDate ?? DateTime.Today):dd MMM yyyy}";
+            var model = new ReportDocumentModel("Sundry Creditors", reference,
+                new List<ReportKpi>
+                {
+                    new("Creditors", _rows.Count.ToString("N0")),
+                    new("Total Billed", Taka.Text(_rows.Sum(r => r.Billed))),
+                    new("Total Paid", Taka.Text(_rows.Sum(r => r.Paid))),
+                    new("Total Outstanding", Taka.Text(_rows.Sum(r => r.Outstanding)))
+                },
+                new List<ReportSection>
+                {
+                    new("Creditors", cols, rows, total, "No outstanding supplier invoices found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

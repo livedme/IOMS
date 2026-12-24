@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Inventory Monitoring - IOMS</PageTitle>
@@ -10,9 +12,11 @@
 
 <MudPaper Class="pa-4 mb-4" Elevation="2">
     <MudGrid>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Refresh" Disabled="_loading">Refresh</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_rows.Count == 0 || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -86,8 +90,49 @@
 @code {
     private List<InventoryMonitoringRowDto> _rows = new();
     private bool _loading;
+    private bool _downloadingPdf;
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (_rows.Count == 0 || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Product"), new("SKU"), new("On Hand", true), new("Reserved", true),
+                new("Available", true), new("Reorder Level", true), new("Shortfall", true), new("Status")
+            };
+            var rows = _rows.Select(r => (IReadOnlyList<string>)new List<string>
+            {
+                r.ProductName, r.SKU ?? "", r.OnHand.ToString("N0"), r.Reserved.ToString("N0"),
+                r.Available.ToString("N0"), r.ReorderLevel.ToString("N0"), r.Shortfall.ToString("N0"), r.Status
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", _rows.Sum(r => r.OnHand).ToString("N0"), _rows.Sum(r => r.Reserved).ToString("N0"),
+                _rows.Sum(r => r.Available).ToString("N0"), "", _rows.Sum(r => r.Shortfall).ToString("N0"), ""
+            };
+            var model = new ReportDocumentModel("Inventory Monitoring", $"As of {DateTime.Today:dd MMM yyyy}",
+                new List<ReportKpi>
+                {
+                    new("Monitored Products", _rows.Count.ToString("N0")),
+                    new("Out of Stock", _rows.Count(r => r.Status == "Out of Stock").ToString("N0")),
+                    new("Low Stock", _rows.Count(r => r.Status == "Low Stock").ToString("N0")),
+                    new("Healthy", _rows.Count(r => r.Status == "OK").ToString("N0"))
+                },
+                new List<ReportSection>
+                {
+                    new("Stock Monitoring", cols, rows, total, "No products found for monitoring.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

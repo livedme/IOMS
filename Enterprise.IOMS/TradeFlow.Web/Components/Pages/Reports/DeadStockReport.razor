@@ -3,6 +3,8 @@
 @attribute [Authorize]
 
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 
@@ -14,9 +16,11 @@
         <MudItem xs="12" sm="4">
             <MudNumericField @bind-Value="_daysThreshold" Label="Days Since Last Movement" Min="30" />
         </MudItem>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Refresh">Generate Report</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(!_items.Any() || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -112,6 +116,7 @@
     private List<DeadStockItemDto> _items = new();
     private int _daysThreshold = 90;
     private bool _loading;
+    private bool _downloadingPdf;
 
     // Chart data
     private string[] _whLabels = [];
@@ -122,6 +127,44 @@
     private List<ChartSeries<double>> _topDeadSeries = new();
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (!_items.Any() || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Product"), new("SKU"), new("Warehouse"), new("Quantity", true), new("Value", true),
+                new("Last Movement"), new("Days Idle", true)
+            };
+            var rows = _items.Select(i => (IReadOnlyList<string>)new List<string>
+            {
+                i.ProductName, i.SKU, i.WarehouseName, i.Quantity.ToString("N0"), Taka.Text(i.Value),
+                i.LastMovementDate?.ToString("dd MMM yyyy") ?? "Never", i.DaysSinceLastMovement.ToString()
+            }).ToList();
+            var total = new List<string>
+            {
+                "Total", "", "", _items.Sum(i => i.Quantity).ToString("N0"), Taka.Text(_items.Sum(i => i.Value)), "", ""
+            };
+            var model = new ReportDocumentModel("Dead Stock Report", $"Idle for {_daysThreshold}+ days",
+                new List<ReportKpi>
+                {
+                    new("Dead Stock Items", _items.Count.ToString("N0")),
+                    new("Total Quantity", _items.Sum(i => i.Quantity).ToString("N0")),
+                    new("Total Value Locked", Taka.Text(_items.Sum(i => i.Value)))
+                },
+                new List<ReportSection>
+                {
+                    new("Dead Stock Items", cols, rows, total, "No dead stock items found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {

@@ -28,6 +28,7 @@ public interface IPrintDocumentRenderer
     Task<RenderedDocument> RenderDailySalesOrdersAsync(DailySalesReportDto report, string reference);
     Task<RenderedDocument> RenderDailyPurchaseSummaryAsync(DailyPurchaseReportDto report, string reference);
     Task<RenderedDocument> RenderDailyPurchaseOrdersAsync(DailyPurchaseReportDto report, string reference);
+    Task<RenderedDocument> RenderReportAsync(ReportDocumentModel model);
 }
 
 public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
@@ -142,6 +143,10 @@ public sealed class PrintDocumentRenderer : IPrintDocumentRenderer
             {
                 [nameof(PrintDocumentBody.DailyPurchaseSection)] = section
             });
+
+    public Task<RenderedDocument> RenderReportAsync(ReportDocumentModel model) =>
+        RenderCoreAsync(model.Title, string.IsNullOrWhiteSpace(model.Reference) ? "—" : model.Reference, "",
+            (nameof(PrintDocumentBody.Report), model));
 
     private async Task<RenderedDocument> RenderCoreAsync(string title, string reference, string statusText, (string Key, object? Value) document, Dictionary<string, object?>? extraParameters = null)
     {

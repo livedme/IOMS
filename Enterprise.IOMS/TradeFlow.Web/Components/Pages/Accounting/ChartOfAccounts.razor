@@ -81,6 +81,7 @@
                         <th style="text-align:right">Debit</th>
                         <th style="text-align:right">Credit</th>
                         <th style="text-align:right">Balance</th>
+                        <th style="text-align:right">Actions</th>                        
                     </tr>
                 </thead>
                 <tbody>
@@ -145,8 +146,14 @@
                                 <td style="text-align:right">
                                     <span class="coa-balance @(row.Balance < 0 ? "negative" : "")">@FormatBalance(row.Balance)</span>
                                 </td>
-                                <td>
-                                    <button type="button" class="coa-name" title="Edit account" @onclick="() => OpenEdit(row.Account)">✎</button>
+                                @* <span class="tm-actions" style="justify-content:flex-end">
+                                    <button class="tm-act tm-act-edit" title="Edit" @onclick="() => OpenEdit(w)">✎</button>
+                                    <button class="tm-act tm-act-del" title="Delete" @onclick="() => DeleteWarehouse(w)">🗑</button>
+                                </span> *@
+
+                                <td class="tm-actions float-end">
+                                    <button type="button" class="tm-act tm-act-edit" title="Edit account" @onclick="() => OpenEdit(row.Account)">✎</button>
+                                    <button type="button" class="tm-act tm-act-del" title="Delete account" @onclick="() => DeleteAccount(row.Account)">🗑</button>
                                 </td>
 
                             </tr>
@@ -254,6 +261,24 @@
         .coa-name:hover {
             color: #2563eb;
             text-decoration: underline;
+        }
+
+    .coa-actions {
+        white-space: nowrap;
+    }
+
+    .coa-delete {
+        border: none;
+        background: transparent;
+        padding: 0;
+        margin-left: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        opacity: .55;
+    }
+
+        .coa-delete:hover {
+            opacity: 1;
         }
 
     .coa-postable {
@@ -542,6 +567,23 @@
             }
             catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
         }
+    }
+
+    private async Task DeleteAccount(AccountModelDto account)
+    {
+        if (account.Id is not Guid id) return;
+
+        var confirm = await DialogService.ShowMessageBoxAsync("Delete Account",
+            $"Delete account '{account.Code} - {account.Name}'? This cannot be undone.", "Delete", "Cancel");
+        if (confirm != true) return;
+
+        try
+        {
+            await AccountingService.DeleteAccount(id);
+            Snackbar.Add("Account deleted", Severity.Success);
+            await LoadAccounts();
+        }
+        catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
     }
 
     private void OnSearchInput(ChangeEventArgs e)

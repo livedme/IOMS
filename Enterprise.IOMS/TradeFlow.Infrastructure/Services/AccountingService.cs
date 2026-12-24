@@ -546,6 +546,27 @@ public class AccountingService : IAccountingService
         await _context.SaveChangesAsync();
     }
 
+    public async Task DeleteAccount(Guid id)
+    {
+        await using var _context = await _dbFactory.CreateDbContextAsync();
+        var account = await _context.ChartOfAccounts.FindAsync(id)
+            ?? throw new EntityNotFoundException("ChartOfAccount", id);
+
+        if (account.IsSystemAccount)
+            throw new DomainException("System accounts cannot be deleted.");
+        if (await _context.ChartOfAccounts.AnyAsync(a => a.ParentAccountId == id))
+            throw new DomainException("This account has sub-accounts and cannot be deleted.");
+        if (await _context.JournalEntryLines.AnyAsync(l => l.ChartOfAccountId == id))
+            throw new DomainException("This account has journal entries and cannot be deleted.");
+        if (await _context.AccountMappings.AnyAsync(m => m.ChartOfAccountId == id))
+            throw new DomainException("This account is used in account mappings and cannot be deleted.");
+        if (await _context.Expenses.AnyAsync(e => e.ExpenseAccountId == id || e.PaymentAccountId == id))
+            throw new DomainException("This account is used by expenses and cannot be deleted.");
+
+        _context.ChartOfAccounts.Remove(account);
+        await _context.SaveChangesAsync();
+    }
+
     public async Task AutoPostSalesReturn(string returnNumber, decimal amount, decimal costAmount)
     {
         await using var _context = await _dbFactory.CreateDbContextAsync();

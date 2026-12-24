@@ -3,6 +3,8 @@
 @attribute [Authorize]
 @inject IReportsService ReportsService
 @inject IProductService ProductService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Product Ledger - IOMS</PageTitle>
@@ -25,9 +27,11 @@
         <MudItem xs="12" sm="3">
             <MudDatePicker @bind-Date="_to" Label="To Date" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
         </MudItem>
-        <MudItem xs="12" sm="2" Class="d-flex align-end">
+        <MudItem xs="12" sm="3" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadLedger"
                        StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_ledger is null || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -103,6 +107,47 @@
     private DateTime? _from = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
     private DateTime? _to = DateTime.Today;
     private bool _loading;
+    private bool _downloadingPdf;
+
+    private async Task DownloadPdf()
+    {
+        if (_ledger is null || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var l = _ledger;
+            var cols = new List<ReportColumn>
+            {
+                new("Date"), new("Type"), new("Reference"), new("From"), new("To"),
+                new("Quantity", true), new("Running Balance", true)
+            };
+            var rows = l.Rows.Select(r => (IReadOnlyList<string>)new List<string>
+            {
+                r.Date.ToString("dd MMM yyyy"), r.Type, r.Reference, r.FromWarehouse ?? "", r.ToWarehouse ?? "",
+                r.Quantity.ToString("N0"), r.RunningBalance.ToString("N0")
+            }).ToList();
+            var total = new List<string>
+            {
+                "Closing", "", "", "", "", "", l.ClosingBalance.ToString("N0")
+            };
+            var model = new ReportDocumentModel("Product Ledger",
+                $"{l.ProductName} ({l.SKU}) · {(_from ?? DateTime.Today):dd MMM yyyy} - {(_to ?? DateTime.Today):dd MMM yyyy}",
+                new List<ReportKpi>
+                {
+                    new("Product", l.ProductName), new("SKU", l.SKU),
+                    new("Opening Balance", l.OpeningBalance.ToString("N0")),
+                    new("Closing Balance", l.ClosingBalance.ToString("N0"))
+                },
+                new List<ReportSection>
+                {
+                    new("Stock Movements", cols, rows, total, "No stock movements found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     protected override async Task OnInitializedAsync()
     {

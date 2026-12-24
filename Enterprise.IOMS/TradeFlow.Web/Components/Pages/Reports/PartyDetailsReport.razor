@@ -2,6 +2,8 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject IReportsService ReportsService
+@inject IPrintDocumentRenderer PrintRenderer
+@inject IJSRuntime JS
 @inject ISnackbar Snackbar
 
 <PageTitle>Party Details Report - IOMS</PageTitle>
@@ -17,9 +19,11 @@
                 <MudSelectItem T="string" Value="@("Supplier")">Suppliers</MudSelectItem>
             </MudSelect>
         </MudItem>
-        <MudItem xs="12" sm="4" Class="d-flex align-end">
+        <MudItem xs="12" sm="4" Class="d-flex align-end ga-2">
             <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="LoadData"
                        StartIcon="@Icons.Material.Filled.Assessment" Disabled="_loading">Generate</MudButton>
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="DownloadPdf" Disabled="@(_rows.Count == 0 || _loading || _downloadingPdf)">PDF</MudButton>
         </MudItem>
     </MudGrid>
 </MudPaper>
@@ -92,8 +96,45 @@
     private string _partyType = "All";
     private bool _loading;
     private bool _loaded;
+    private bool _downloadingPdf;
 
     protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task DownloadPdf()
+    {
+        if (_rows.Count == 0 || _loading || _downloadingPdf) return;
+        _downloadingPdf = true;
+        try
+        {
+            var cols = new List<ReportColumn>
+            {
+                new("Name"), new("Type"), new("Contact Person"), new("Phone"), new("Email"),
+                new("Address"), new("City"), new("State"), new("Country"), new("Payment Terms"), new("Status")
+            };
+            static string OrDash(string? value) => string.IsNullOrWhiteSpace(value) ? "-" : value;
+            var rows = _rows.Select(r => (IReadOnlyList<string>)new List<string>
+            {
+                r.Name, r.PartyType, OrDash(r.ContactPerson), OrDash(r.Phone), OrDash(r.Email),
+                OrDash(r.Address), OrDash(r.City), OrDash(r.State), OrDash(r.Country), OrDash(r.PaymentTerms),
+                r.IsActive ? "Active" : "Inactive"
+            }).ToList();
+            var model = new ReportDocumentModel("Party Details Report", _partyType == "All" ? "All Parties" : _partyType,
+                new List<ReportKpi>
+                {
+                    new("Total Parties", _rows.Count.ToString("N0")),
+                    new("Active", _rows.Count(r => r.IsActive).ToString("N0")),
+                    new("Inactive", _rows.Count(r => !r.IsActive).ToString("N0"))
+                },
+                new List<ReportSection>
+                {
+                    new("Parties", cols, rows, null, "No parties found.")
+                });
+            var doc = await PrintRenderer.RenderReportAsync(model);
+            await JS.InvokeVoidAsync("downloadFile", doc.Html, doc.FileName + ".pdf", doc.Title, doc.Reference);
+        }
+        catch (Exception ex) { Snackbar.Add($"Could not generate the PDF: {ex.Message}", Severity.Error); }
+        finally { _downloadingPdf = false; }
+    }
 
     private async Task LoadData()
     {
