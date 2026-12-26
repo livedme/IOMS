@@ -213,17 +213,23 @@ namespace TradeFlow.Infrastructure.Services
         {
             await using var read = await _dbFactory.CreateDbContextAsync();
 
-            return await read.SalesOrderItems
+            var rows = await read.SalesOrderItems
                 .AsNoTracking()
                 .GroupBy(i => new { i.ProductId, i.Product.Name, i.Product.SKU })
-                .Select(g => new ProductRevenueRowDto(
+                .Select(g => new
+                {
                     g.Key.ProductId,
                     g.Key.Name,
                     g.Key.SKU,
-                    g.Sum(i => i.LineTotalPrice),
-                    g.Sum(i => i.Quantity)))
+                    Revenue = g.Sum(i => i.LineTotalPrice),
+                    Quantity = g.Sum(i => i.Quantity)
+                })
                 .OrderByDescending(x => x.Revenue)
                 .ToListAsync();
+
+            return rows
+                .Select(x => new ProductRevenueRowDto(x.ProductId, x.Name, x.SKU, x.Revenue, x.Quantity))
+                .ToList();
         }
 
         public async Task<List<DeadStockItemDto>> GetDeadStockAsync(int daysThreshold)
