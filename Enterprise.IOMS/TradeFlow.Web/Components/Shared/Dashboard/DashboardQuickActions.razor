@@ -1,4 +1,5 @@
 @inject NavigationManager Nav
+@inject AppLocalizer Localizer
 
 @* Quick action buttons — rendered in the page header, right of the title. *@
 <div class="tm-quick-head">
@@ -8,7 +9,7 @@
             <span class="tm-quick-ico" style="background:@a.Color;">
                 <MudIcon Icon="@a.Icon" Size="Size.Small" Style="color:#fff;" />
             </span>
-            @a.Label
+            @Localizer[a.Label]
         </button>
     }
 </div>

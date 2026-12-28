@@ -6,24 +6,26 @@ using TradeFlow.Infrastructure;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.RateLimiting;
 using MudBlazor.Services;
+using System.Globalization;
 using System.Threading.RateLimiting;
 using TradeFlow.Shared.Constants;
 using TradeFlow.Web.Components;
 using TradeFlow.Web.Components.Account;
+using TradeFlow.Web.Localization;
 using TradeFlow.Web.Middleware;
 using TradeFlow.Web.Services;
-using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Force BDT (৳) as the currency symbol app-wide so every ToString("C") / Format="C"
-// renders ৳ instead of inheriting the server culture's $ symbol.
-var appCulture = (CultureInfo)CultureInfo.GetCultureInfo("en-US").Clone();
-appCulture.NumberFormat.CurrencySymbol = "৳";
-CultureInfo.DefaultThreadCurrentCulture = appCulture;
-CultureInfo.DefaultThreadCurrentUICulture = appCulture;
+CultureInfo.DefaultThreadCurrentCulture = SupportedCultures.Default;
+CultureInfo.DefaultThreadCurrentUICulture = SupportedCultures.Default;
+
+builder.Services.AddLocalization();
+builder.Services.AddSingleton<AppLocalizer>();
+builder.Services.AddScoped<TenantCultureService>();
 
 // Add MudBlazor
 builder.Services.AddMudServices();
@@ -125,10 +127,10 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 //Apply pending migrations and seed roles, users, and reference data (idempotent).
-using (var seedScope = app.Services.CreateScope())
-{
-    await TradeFlow.Infrastructure.Identity.SeedData.UpdateCOASeed(seedScope.ServiceProvider);
-}
+//using (var seedScope = app.Services.CreateScope())
+//{
+//    await TradeFlow.Infrastructure.Identity.SeedData.UpdateCOASeed(seedScope.ServiceProvider);
+//}
 
 // Behind IIS / Nginx / a cloud load balancer the app sees the proxy's scheme and IP,
 // not the client's. Without this, UseHttpsRedirection 307-redirects the SignalR
@@ -138,6 +140,21 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
 });
+
+var localizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture(SupportedCultures.English),
+    SupportedCultures = SupportedCultures.All,
+    SupportedUICultures = SupportedCultures.All,
+    RequestCultureProviders = new IRequestCultureProvider[]
+    {
+        new TenantRequestCultureProvider(),
+        new CookieRequestCultureProvider()
+    }
+};
+app.UseAuthentication();
+app.UseRequestLocalization(localizationOptions);
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -163,6 +180,35 @@ app.UseAntiforgery();
 // Gate every server-rendered page behind the Avancer license check. Invalid, expired,
 // and inactive licenses are stopped here with a C#-rendered banner page.
 app.UseMiddleware<LicenseMiddleware>();
+
+app.MapGet("/culture/set", (string? culture, string? redirect, string? returnUrl, HttpContext context) =>
+{
+    if (!SupportedCultures.IsSupported(culture))
+    {
+        return Results.BadRequest("Unsupported culture.");
+    }
+
+    CultureCookieHelper.Write(context, culture);
+
+    var target = FirstLocalUrl(redirect, returnUrl);
+    return Results.LocalRedirect(target);
+});
+
+static string FirstLocalUrl(params string?[] candidates)
+{
+    foreach (var candidate in candidates)
+    {
+        if (!string.IsNullOrWhiteSpace(candidate)
+            && candidate.StartsWith('/')
+            && !candidate.StartsWith("//", StringComparison.Ordinal)
+            && !candidate.StartsWith("/\\", StringComparison.Ordinal))
+        {
+            return candidate;
+        }
+    }
+
+    return "/";
+}
 
 app.MapStaticAssets();
 

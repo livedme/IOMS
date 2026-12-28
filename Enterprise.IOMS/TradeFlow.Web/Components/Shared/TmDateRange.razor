@@ -1,6 +1,6 @@
 <div class="tm-daterange">
     <MudSelect T="string"
-               Label="Range"
+               Label="@(Localizer["Range"])"
                Value="_preset"
                ValueChanged="OnPresetChanged"
                Variant="Variant.Outlined"
@@ -10,13 +10,13 @@
                Style="min-width:175px">
         @foreach (var p in GetPresets())
         {
-            <MudSelectItem Value="@p.Label">@p.Label</MudSelectItem>
+            <MudSelectItem Value="@p.Label">@Localizer[p.Label]</MudSelectItem>
         }
-        <MudSelectItem Value="@CustomLabel">@CustomLabel</MudSelectItem>
+        <MudSelectItem Value="@CustomLabel">@Localizer[CustomLabel]</MudSelectItem>
     </MudSelect>
 
     <MudDatePicker Date="FromInternal"
-                   Label="From"
+                   Label="@(Localizer["From"])"
                    Variant="Variant.Outlined"
                    Margin="Margin.Dense"
                    ShrinkLabel="true"
@@ -26,7 +26,7 @@
                    Adornment="Adornment.End"
                    DateChanged="OnFromChanged" />
     <MudDatePicker Date="ToInternal"
-                   Label="To"
+                   Label="@(Localizer["To"])"
                    Variant="Variant.Outlined"
                    Margin="Margin.Dense"
                    ShrinkLabel="true"
@@ -38,6 +38,7 @@
 </div>
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     private const string CustomLabel = "Custom";
 
     /// <summary>Inclusive start of the range. Null means no lower bound.</summary>

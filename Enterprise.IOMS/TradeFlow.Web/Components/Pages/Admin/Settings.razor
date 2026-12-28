@@ -1,0 +1,534 @@
+@page "/admin/settings"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.Administrator)]
+
+@inject ITenantService TenantService
+@inject ISystemMaintenanceService MaintenanceService
+@inject TenantCultureService CultureService
+@inject NavigationManager NavigationManager
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject AppLocalizer Localizer
+
+<PageTitle>@Localizer["System Settings"] - IOMS</PageTitle>
+
+<MudStack Row="true" Class="align-center mb-4">
+    <MudText Typo="Typo.h4">@Localizer["System Settings"]</MudText>
+    <MudSpacer />
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Refresh"
+               OnClick="LoadAsync" Disabled="_loading || _saving">
+        @Localizer["Refresh"]
+    </MudButton>
+</MudStack>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Class="mb-4" />
+}
+else
+{
+    @if (!string.IsNullOrWhiteSpace(_loadError))
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-4">@_loadError</MudAlert>
+    }
+
+    <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" Class="mt-2">
+        <MudTabPanel Text="@Localizer["General"]" Icon="@Icons.Material.Outlined.Settings">
+            <div class="pt-4">
+                <MudGrid>
+                    <MudItem xs="12" md="8">
+                        <MudPaper Class="pa-5">
+                            <MudText Typo="Typo.h6" Class="mb-1">@Localizer["Workspace defaults"]</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
+                                @Localizer["These defaults apply to everyone in this workspace."]
+                            </MudText>
+
+                            @if (_tenant is null)
+                            {
+                                <MudAlert Severity="Severity.Warning">
+                                    @Localizer["Your company profile could not be found."]
+                                </MudAlert>
+                            }
+                            else
+                            {
+                                <MudStack Spacing="3">
+                                    <MudSelect T="string" Label="@Localizer["Default language"]" @bind-Value="_defaultCulture"
+                                               Variant="Variant.Outlined" Margin="Margin.Dense" Dense="true">
+                                        <MudSelectItem T="string" Value="@SupportedCultures.English">English (en-US)</MudSelectItem>
+                                        <MudSelectItem T="string" Value="@SupportedCultures.Bengali">বাংলা (bn-BD)</MudSelectItem>
+                                    </MudSelect>
+
+                                    <MudSelect T="string" Label="@Localizer["Time zone"]" @bind-Value="_defaultTimeZone"
+                                               Variant="Variant.Outlined" Margin="Margin.Dense" Dense="true">
+                                        @foreach (var zone in _timeZones)
+                                        {
+                                            <MudSelectItem T="string" Value="@zone">@zone</MudSelectItem>
+                                        }
+                                    </MudSelect>
+
+                                    <MudTextField T="string" Label="@Localizer["Currency code"]" @bind-Value="_defaultCurrency"
+                                                  Placeholder="BDT" MaxLength="3" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                                </MudStack>
+                            }
+                        </MudPaper>
+                    </MudItem>
+                </MudGrid>
+
+                <MudStack Row="true" Justify="Justify.FlexEnd" Class="mt-4">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Save"
+                               OnClick="SaveAsync" Disabled="_saving || _clearing || _tenant is null">
+                        @Localizer["Save"]
+                    </MudButton>
+                </MudStack>
+            </div>
+        </MudTabPanel>
+
+
+        <MudTabPanel Text="@Localizer["Default Features"]" Icon="@Icons.Material.Outlined.Checklist">
+            <div class="pt-4">
+                <MudText Typo="Typo.h6" Class="mb-1">@Localizer["Default Features"]</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
+                    @Localizer["Default workspace setup items that can be created for this workspace."]
+                </MudText>
+
+                @if (_featuresLoading)
+                {
+                    <MudProgressLinear Indeterminate="true" Class="mb-4" />
+                }
+                else if (!string.IsNullOrWhiteSpace(_featuresError))
+                {
+                    <MudAlert Severity="Severity.Error" Class="mb-4">@_featuresError</MudAlert>
+                }
+                else
+                {
+                    <MudGrid>
+                        @foreach (var feature in _defaultFeatures)
+                        {
+                            <MudItem xs="12" md="6">
+                                <MudPaper Class="pa-4 d-flex flex-column" Style="height:100%;min-height:170px;">
+                                    <MudStack Row="true" Class="align-center mb-2">
+                                        <MudIcon Icon="@GetFeatureIcon(feature.Key)" Color="Color.Primary" />
+                                        <MudText Typo="Typo.subtitle1" Class="ml-2">@Localizer[feature.Name]</MudText>
+                                        <MudSpacer />
+                                        <MudChip T="string" Size="Size.Small"
+                                                 Color="@(feature.IsConfigured ? Color.Success : Color.Default)">
+                                            @(feature.IsConfigured
+                                                ? Localizer.Format("Installed ({0})", feature.ExistingCount)
+                                                : Localizer["Not installed"])
+                                        </MudChip>
+                                    </MudStack>
+                                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+                                        @Localizer[feature.Description]
+                                    </MudText>
+                                    <MudSpacer />
+                                    <div>
+                                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                                                   StartIcon="@Icons.Material.Outlined.AddCircleOutline"
+                                                   OnClick="() => SetupDefaultFeatureAsync(feature)"
+                                                   Disabled="_settingUpFeatureKey is not null || _clearing || _saving">
+                                            @(_settingUpFeatureKey == feature.Key
+                                                ? Localizer["Setting up..."]
+                                                : Localizer["Setup"])
+                                        </MudButton>
+                                    </div>
+                                </MudPaper>
+                            </MudItem>
+                        }
+                    </MudGrid>
+                }
+            </div>
+        </MudTabPanel>
+   
+    
+        <MudTabPanel Text="@Localizer["Clear Data"]" Icon="@Icons.Material.Outlined.Build">
+            <div class="pt-4">
+                <MudPaper Class="pa-4" Style="border:1px solid var(--mud-palette-error);">
+                    <MudText Typo="Typo.h6" Color="Color.Error" Class="mb-1">@Localizer["Clear Data"]</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+                        @Localizer["Select the data tables to delete. User and tenant tables are always preserved."]
+                    </MudText>
+
+                    @if (_tablesLoading)
+                    {
+                        <MudProgressLinear Indeterminate="true" Class="mb-4" />
+                    }
+                    else if (!string.IsNullOrWhiteSpace(_tablesError))
+                    {
+                        <MudAlert Severity="Severity.Error" Class="mb-4">@_tablesError</MudAlert>
+                    }
+                    else
+                    {
+                         <div class="tm-card tm-table-card">
+                            <div class="tm-table-wrap row" style="max-height:clamp(220px, calc(100vh - 380px), 70vh);overflow-y:auto;">
+                                @foreach (var _table in _tables)
+                                {
+                                    <div class="col-md-3 d-flex align-items-center justify-content-between">
+                                        <span class="d-flex">
+                                            <MudCheckBox T="bool?" Value="@(IsSelected(_table.TableName))"                                             ValueChanged="@(v => ToggleTable(_table.TableName, v))" Dense="true" />                                        
+                                            <span>@_table.TableName</span>
+                                        </span>
+                                        <span style="text-align:right;">@_table.RowCount.ToString("N0")</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                       @*  <div class="tm-card tm-table-card">
+                            <div class="tm-table-wrap" style="max-height:clamp(220px, calc(100vh - 380px), 70vh);overflow-y:auto;">
+                            <table class="tm-table" style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th style="width:48px;">
+                                            <MudCheckBox T="bool?" Value="@GetSelectAllState()" ValueChanged="@OnSelectAllChanged"
+                                                         TriState="true" Dense="true" />
+                                        </th>
+                                        <th>@Localizer["Table"]</th>
+                                        <th style="text-align:right;">@Localizer["Rows"]</th>
+                                        <th style="width:48px;"></th>
+                                        <th>@Localizer["Table"]</th>
+                                        <th style="text-align:right;">@Localizer["Rows"]</th>
+                                        <th style="width:48px;"></th>
+                                        <th>@Localizer["Table"]</th>
+                                        <th style="text-align:right;">@Localizer["Rows"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var group in _tables.Chunk(3))
+                                    {
+                                        <tr>
+                                            @foreach (var item in group)
+                                            {
+                                                <td>
+                                                    <MudCheckBox T="bool?" Value="@(IsSelected(item.TableName))"
+                                                                 ValueChanged="@(v => ToggleTable(item.TableName, v))" Dense="true" />
+                                                </td>
+                                                <td>@item.TableName</td>
+                                                <td style="text-align:right;">@item.RowCount.ToString("N0")</td>
+                                            }
+                                            @for (var i = group.Length; i < 3; i++)
+                                            {
+                                                <td></td>
+                                                <td></td>
+                                                <td></td>
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            </div>
+                        </div> *@
+
+                        <MudStack Row="true" Justify="Justify.SpaceBetween" Class="align-center mt-4">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                @Localizer.Format("{0} table(s) selected", _selectedTables.Count)
+                            </MudText>
+                            <MudButton Variant="Variant.Filled" Color="Color.Error"
+                                       StartIcon="@Icons.Material.Outlined.DeleteSweep"
+                                       OnClick="ClearSelectedDataAsync"
+                                       Disabled="_clearing || _tablesLoading || _selectedTables.Count == 0">
+                                @Localizer["Delete Selected Data"]
+                            </MudButton>
+                        </MudStack>
+                    }
+                </MudPaper>
+            </div>
+        </MudTabPanel>
+    </MudTabs>
+}
+
+@code {
+    private TenantProfileDto? _tenant;
+    private List<string> _timeZones = [];
+    private string _defaultCulture = SupportedCultures.English;
+    private string _defaultTimeZone = "Asia/Dhaka";
+    private string _defaultCurrency = "BDT";
+    private string? _loadError;
+    private bool _loading = true;
+    private bool _saving;
+    private bool _clearing;
+    private int _activeTab;
+    private List<DefaultFeatureDto> _defaultFeatures = [];
+    private bool _featuresLoading = true;
+    private string? _featuresError;
+    private string? _settingUpFeatureKey;
+    private List<ClearableTableDto> _tables = [];
+    private bool _tablesLoading = true;
+    private string? _tablesError;
+    private readonly HashSet<string> _selectedTables = new(StringComparer.OrdinalIgnoreCase);
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+        await LoadFeaturesAsync();
+        await LoadTablesAsync();
+
+        var saved = NavigationManager.ToAbsoluteUri(NavigationManager.Uri).Query
+            .Contains("saved=true", StringComparison.OrdinalIgnoreCase);
+        if (saved)
+        {
+            Snackbar.Add(Localizer["Settings saved"], Severity.Success);
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _loadError = null;
+
+        try
+        {
+            _timeZones = BuildTimeZones();
+            _tenant = await TenantService.GetCurrentTenantAsync();
+
+            if (_tenant is not null)
+            {
+                _defaultCulture = SupportedCultures.Normalize(_tenant.DefaultCulture);
+                _defaultTimeZone = _tenant.DefaultTimeZone;
+                _defaultCurrency = _tenant.DefaultCurrencyCode;
+                EnsureTimeZoneOption(_defaultTimeZone);
+            }
+        }
+        catch (Exception ex)
+        {
+            _loadError = ex.Message;
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_saving || _tenant is null)
+            return;
+
+        _saving = true;
+        try
+        {
+            var currency = _defaultCurrency.Trim().ToUpperInvariant();
+            if (!IsValidCurrency(currency))
+            {
+                Snackbar.Add(Localizer["Enter a valid 3-letter currency code."], Severity.Warning);
+                return;
+            }
+
+            var dto = ToUpdateDto(_tenant, _defaultCulture, _defaultTimeZone, currency);
+            _tenant = await TenantService.UpdateCurrentTenantAsync(dto);
+            CultureService.Invalidate(_tenant.Id);
+
+            var effectiveCulture = await CultureService.ResolveCultureAsync(_tenant.Id);
+            if (!string.Equals(effectiveCulture, Localizer.CurrentCultureName, StringComparison.OrdinalIgnoreCase))
+            {
+                NavigationManager.NavigateTo("/admin/settings?saved=true", forceLoad: true);
+                return;
+            }
+
+            Snackbar.Add(Localizer["Settings saved"], Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+
+    private async Task LoadFeaturesAsync()
+    {
+        _featuresLoading = true;
+        _featuresError = null;
+
+        try
+        {
+            _defaultFeatures = (await MaintenanceService.GetDefaultFeaturesAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            _featuresError = ex.Message;
+        }
+        finally
+        {
+            _featuresLoading = false;
+        }
+    }
+
+    private async Task SetupDefaultFeatureAsync(DefaultFeatureDto feature)
+    {
+        if (_settingUpFeatureKey is not null || _clearing || _saving)
+            return;
+
+        _settingUpFeatureKey = feature.Key;
+        try
+        {
+            var added = await MaintenanceService.SetupDefaultFeatureAsync(feature.Key);
+            var message = added > 0
+                ? Localizer.Format("Created {0} default record(s).", added)
+                : Localizer["Default feature already exists."];
+            Snackbar.Add(message, Severity.Success);
+            await LoadFeaturesAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _settingUpFeatureKey = null;
+        }
+    }
+
+    private static string GetFeatureIcon(string key) => key switch
+    {
+        "chart-of-accounts" => Icons.Material.Outlined.AccountTree,
+        "currencies" => Icons.Material.Outlined.AttachMoney,
+        "units-of-measure" => Icons.Material.Outlined.Straighten,
+        "warehouses" => Icons.Material.Outlined.Warehouse,
+        "categories" => Icons.Material.Outlined.Category,
+        "taxes" => Icons.Material.Outlined.Receipt,
+        _ => Icons.Material.Outlined.Extension
+    };
+
+    private async Task LoadTablesAsync()
+    {
+        _tablesLoading = true;
+        _tablesError = null;
+
+        try
+        {
+            _tables = (await MaintenanceService.GetClearableTablesAsync()).ToList();
+            _selectedTables.RemoveWhere(name => !_tables.Any(t => string.Equals(t.TableName, name, StringComparison.OrdinalIgnoreCase)));
+        }
+        catch (Exception ex)
+        {
+            _tablesError = ex.Message;
+        }
+        finally
+        {
+            _tablesLoading = false;
+        }
+    }
+
+    private bool IsSelected(string tableName) => _selectedTables.Contains(tableName);
+
+    private void ToggleTable(string tableName, bool? selected)
+    {
+        if (selected == true)
+            _selectedTables.Add(tableName);
+        else
+            _selectedTables.Remove(tableName);
+    }
+
+    private bool? GetSelectAllState()
+    {
+        if (_tables.Count == 0 || _selectedTables.Count == 0)
+            return false;
+        return _selectedTables.Count >= _tables.Count ? true : null;
+    }
+
+    private void OnSelectAllChanged(bool? value)
+    {
+        _selectedTables.Clear();
+        if (value == true)
+        {
+            foreach (var table in _tables)
+                _selectedTables.Add(table.TableName);
+        }
+    }
+
+    private async Task ClearSelectedDataAsync()
+    {
+        if (_clearing || _selectedTables.Count == 0)
+            return;
+
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            Localizer["Clear Data"],
+            Localizer.Format("This will permanently delete all records from the {0} selected table(s). This action cannot be undone. Continue?", _selectedTables.Count),
+            Localizer["Delete Selected Data"],
+            Localizer["Cancel"]);
+
+        if (confirmed != true)
+            return;
+
+        _clearing = true;
+        try
+        {
+            await MaintenanceService.ClearSelectedTablesAsync(_selectedTables.ToList());
+            Snackbar.Add(Localizer["Selected data cleared."], Severity.Success);
+            _selectedTables.Clear();
+            await LoadTablesAsync();
+            await LoadFeaturesAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _clearing = false;
+        }
+    }
+
+    private static UpdateTenantProfileDto ToUpdateDto(
+        TenantProfileDto tenant,
+        string defaultCulture,
+        string defaultTimeZone,
+        string defaultCurrencyCode) => new()
+    {
+        CompanyName = tenant.CompanyName,
+        LegalName = tenant.LegalName,
+        Industry = tenant.Industry,
+        Website = tenant.Website,
+        CountryCode = tenant.CountryCode,
+        PrimaryContactEmail = tenant.PrimaryContactEmail,
+        PrimaryContactPhone = tenant.PrimaryContactPhone,
+        BillingEmail = tenant.BillingEmail,
+        Address = tenant.Address,
+        City = tenant.City,
+        State = tenant.State,
+        Country = tenant.Country,
+        DefaultCurrencyCode = defaultCurrencyCode,
+        DefaultTimeZone = defaultTimeZone,
+        DefaultCulture = defaultCulture
+    };
+
+    private static bool IsValidCurrency(string value) =>
+        value.Length == 3 && value.All(char.IsLetter);
+
+    private static List<string> BuildTimeZones()
+    {
+        var zones = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            "Asia/Dhaka",
+            "Asia/Kolkata",
+            "Asia/Dubai",
+            "Asia/Singapore",
+            "UTC",
+            "Europe/London",
+            "America/New_York"
+        };
+
+        try
+        {
+            foreach (var zone in TimeZoneInfo.GetSystemTimeZones())
+            {
+                zones.Add(zone.Id);
+            }
+        }
+        catch
+        {
+            // Keep the curated fallback list when the platform cannot enumerate time zones.
+        }
+
+        return zones.OrderBy(zone => zone, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    private void EnsureTimeZoneOption(string zone)
+    {
+        if (string.IsNullOrWhiteSpace(zone) || _timeZones.Contains(zone, StringComparer.OrdinalIgnoreCase))
+            return;
+
+        _timeZones.Insert(0, zone);
+    }
+}

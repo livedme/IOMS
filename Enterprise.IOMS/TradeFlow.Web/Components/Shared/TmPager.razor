@@ -1,9 +1,9 @@
 @* Shared pagination footer used by every list page. CurrentPage is zero-based. *@
 <div class="pagination-footer">
-    <span>Showing @GetShowingText()</span>
+    <span>@Localizer["Showing"] @GetShowingText()</span>
     <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
         <div style="display:flex; align-items:center; gap:6px;">
-            <span style="font-size:12px;">Rows per page:</span>
+            <span style="font-size:12px;">@Localizer["Rows per page:"]</span>
             <select class="rows-select" value="@PageSize" @onchange="OnPageSizeChanged">
                 <option value="10">10</option>
                 <option value="25">25</option>
@@ -12,10 +12,10 @@
             </select>
         </div>
         <div style="display:flex; align-items:center; gap:4px;">
-            <button class="page-btn" title="First page" @onclick="() => OnGoToPage.InvokeAsync(0)" disabled="@(CurrentPage == 0)">
+            <button class="page-btn" title="@(Localizer["First page"])" @onclick="() => OnGoToPage.InvokeAsync(0)" disabled="@(CurrentPage == 0)">
                 <MudIcon Icon="@Icons.Material.Filled.FirstPage" Size="Size.Small" />
             </button>
-            <button class="page-btn" title="Previous page" @onclick="() => OnPrev.InvokeAsync()" disabled="@(CurrentPage == 0)">
+            <button class="page-btn" title="@(Localizer["Previous page"])" @onclick="() => OnPrev.InvokeAsync()" disabled="@(CurrentPage == 0)">
                 <MudIcon Icon="@Icons.Material.Filled.ChevronLeft" Size="Size.Small" />
             </button>
             @{
@@ -26,10 +26,10 @@
                     <button class="page-btn @(pageIndex == CurrentPage ? "active" : "")" @onclick="() => OnGoToPage.InvokeAsync(pageIndex)">@(pageIndex + 1)</button>
                 }
             }
-            <button class="page-btn" title="Next page" @onclick="() => OnNext.InvokeAsync()" disabled="@(CurrentPage >= TotalPages - 1)">
+            <button class="page-btn" title="@(Localizer["Next page"])" @onclick="() => OnNext.InvokeAsync()" disabled="@(CurrentPage >= TotalPages - 1)">
                 <MudIcon Icon="@Icons.Material.Filled.ChevronRight" Size="Size.Small" />
             </button>
-            <button class="page-btn" title="Last page" @onclick="() => OnGoToPage.InvokeAsync(TotalPages - 1)" disabled="@(CurrentPage >= TotalPages - 1 || TotalPages <= 1)">
+            <button class="page-btn" title="@(Localizer["Last page"])" @onclick="() => OnGoToPage.InvokeAsync(TotalPages - 1)" disabled="@(CurrentPage >= TotalPages - 1 || TotalPages <= 1)">
                 <MudIcon Icon="@Icons.Material.Filled.LastPage" Size="Size.Small" />
             </button>
         </div>
@@ -37,6 +37,7 @@
 </div>
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     [Parameter] public int CurrentPage { get; set; }
     [Parameter] public int PageSize { get; set; } = 10;
     [Parameter] public int TotalCount { get; set; }
@@ -62,10 +63,11 @@
 
     private string GetShowingText()
     {
-        if (TotalCount == 0) return $"0 {ItemLabel}";
+        var itemLabel = Localizer[ItemLabel];
+        if (TotalCount == 0) return Localizer.Format("0 {0}", itemLabel);
         var page = Math.Clamp(CurrentPage, 0, Math.Max(0, TotalPages - 1));
         var start = page * PageSize + 1;
         var end = Math.Min(start + PageSize - 1, TotalCount);
-        return $"{start} to {end} of {TotalCount} {ItemLabel}";
+        return Localizer.Format("{0} to {1} of {2} {3}", start, end, TotalCount, itemLabel);
     }
 }

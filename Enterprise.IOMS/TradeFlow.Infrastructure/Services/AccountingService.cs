@@ -749,9 +749,13 @@ public class AccountingService : IAccountingService
         if (!account.IsActive || !account.IsPostable)
             throw new DomainException("Mapped accounts must be active and postable.");
 
-        var duplicate = await _context.AccountMappings.AnyAsync(m =>
-            m.Id != dto.Id && m.TransactionType == dto.TransactionType && m.MappingKey == dto.MappingKey);
-        if (duplicate)
+        var mappingKey = dto.MappingKey.Trim();
+        var duplicateQuery = _context.AccountMappings.IgnoreQueryFilters().Where(m =>
+            m.TransactionType == dto.TransactionType &&
+            m.MappingKey.Trim().ToUpper() == mappingKey.ToUpper());
+        if (dto.Id is { } existingId)
+            duplicateQuery = duplicateQuery.Where(m => m.Id != existingId);
+        if (await duplicateQuery.AnyAsync())
             throw new DomainException("This transaction mapping already exists.");
 
         AccountMapping mapping;
@@ -767,10 +771,17 @@ public class AccountingService : IAccountingService
         }
 
         mapping.TransactionType = dto.TransactionType;
-        mapping.MappingKey = dto.MappingKey.Trim();
+        mapping.MappingKey = mappingKey;
         mapping.ChartOfAccountId = dto.ChartOfAccountId;
         mapping.IsActive = dto.IsActive;
-        await _context.SaveChangesAsync();
+        try
+        {
+            await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateException ex) when (ex.InnerException?.Message.Contains("duplicate key", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            throw new DomainException("This transaction mapping already exists.");
+        }
         return mapping.Id;
     }
 

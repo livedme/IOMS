@@ -145,6 +145,7 @@ public static class DependencyInjection
         services.AddScoped<IExchangeRateService, ExchangeRateService>();
         services.AddScoped<INotificationTemplateService, NotificationTemplateService>();
         services.AddScoped<ITenantService, TenantService>();
+        services.AddScoped<ISystemMaintenanceService, SystemMaintenanceService>();
         services.AddScoped<IUserManagementService, UserManagementService>();
         services.AddScoped<IReportsService, ReportsService>();
         services.AddSingleton<ISharedNumberGenerator, SharedNumberGenerator>();

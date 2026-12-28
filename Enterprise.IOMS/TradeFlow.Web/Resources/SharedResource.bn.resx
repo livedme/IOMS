@@ -1,0 +1,4935 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="(auto-generated)" xml:space="preserve">
+    <value>(স্বয়ংক্রিয়ভাবে তৈরি)</value>
+  </data>
+  <data name="(optional)" xml:space="preserve">
+    <value>(ঐচ্ছিক)</value>
+  </data>
+  <data name="{0} to {1} of {2} {3}" xml:space="preserve">
+    <value>{0} থেকে {1}, মোট {2} {3}</value>
+  </data>
+  <data name="+ New Return" xml:space="preserve">
+    <value>+ নতুন ফেরত</value>
+  </data>
+  <data name="0 {0}" xml:space="preserve">
+    <value>0 {0}</value>
+  </data>
+  <data name="1-30 Days" xml:space="preserve">
+    <value>১-৩০ দিন</value>
+  </data>
+  <data name="31-60 Days" xml:space="preserve">
+    <value>৩১-৬০ দিন</value>
+  </data>
+  <data name="61-90 Days" xml:space="preserve">
+    <value>৬১-৯০ দিন</value>
+  </data>
+  <data name="90+ Days" xml:space="preserve">
+    <value>৯০+ দিন</value>
+  </data>
+  <data name="ABC Analysis" xml:space="preserve">
+    <value>ABC বিশ্লেষণ</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>প্রবেশ প্রত্যাখ্যাত</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>অ্যাকাউন্ট</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>অ্যাকাউন্ট কোড</value>
+  </data>
+  <data name="Account Mappings" xml:space="preserve">
+    <value>অ্যাকাউন্ট ম্যাপিং</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>অ্যাকাউন্টের নাম</value>
+  </data>
+  <data name="Account Number" xml:space="preserve">
+    <value>অ্যাকাউন্ট নম্বর</value>
+  </data>
+  <data name="Account Type" xml:space="preserve">
+    <value>অ্যাকাউন্টের ধরন</value>
+  </data>
+  <data name="Accounting" xml:space="preserve">
+    <value>হিসাবরক্ষণ</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>কার্যক্রম</value>
+  </data>
+  <data name="Activated" xml:space="preserve">
+    <value>সক্রিয় করা হয়েছে</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>সক্রিয়</value>
+  </data>
+  <data name="Active Only" xml:space="preserve">
+    <value>শুধু সক্রিয়</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>যোগ করুন</value>
+  </data>
+  <data name="Add Branch" xml:space="preserve">
+    <value>শাখা যোগ করুন</value>
+  </data>
+  <data name="Add Currency" xml:space="preserve">
+    <value>মুদ্রা যোগ করুন</value>
+  </data>
+  <data name="Add Customer" xml:space="preserve">
+    <value>গ্রাহক যোগ করুন</value>
+  </data>
+  <data name="Add Item" xml:space="preserve">
+    <value>আইটেম যোগ করুন</value>
+  </data>
+  <data name="Add Jurisdiction" xml:space="preserve">
+    <value>এখতিয়ার যোগ করুন</value>
+  </data>
+  <data name="Add Product" xml:space="preserve">
+    <value>পণ্য যোগ করুন</value>
+  </data>
+  <data name="Add user" xml:space="preserve">
+    <value>ব্যবহারকারী যোগ করুন</value>
+  </data>
+  <data name="Add Warehouse" xml:space="preserve">
+    <value>গুদাম যোগ করুন</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>ঠিকানা</value>
+  </data>
+  <data name="Adjustment" xml:space="preserve">
+    <value>সমন্বয়</value>
+  </data>
+  <data name="Admin Settings" xml:space="preserve">
+    <value>অ্যাডমিন সেটিংস</value>
+  </data>
+  <data name="Aging Buckets" xml:space="preserve">
+    <value>এজিং বাকেট</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>সব</value>
+  </data>
+  <data name="All Branches" xml:space="preserve">
+    <value>সব শাখা</value>
+  </data>
+  <data name="All Brands" xml:space="preserve">
+    <value>সব ব্র্যান্ড</value>
+  </data>
+  <data name="All Categories" xml:space="preserve">
+    <value>সব ক্যাটাগরি</value>
+  </data>
+  <data name="All Cities" xml:space="preserve">
+    <value>সব শহর</value>
+  </data>
+  <data name="All Customers" xml:space="preserve">
+    <value>সব গ্রাহক</value>
+  </data>
+  <data name="All Orders" xml:space="preserve">
+    <value>সব আদেশ</value>
+  </data>
+  <data name="All Parties" xml:space="preserve">
+    <value>সব পার্টি</value>
+  </data>
+  <data name="All Products" xml:space="preserve">
+    <value>সব পণ্য</value>
+  </data>
+  <data name="All Status" xml:space="preserve">
+    <value>সব অবস্থা</value>
+  </data>
+  <data name="All Statuses" xml:space="preserve">
+    <value>সব অবস্থা</value>
+  </data>
+  <data name="All Stores" xml:space="preserve">
+    <value>সব স্টোর</value>
+  </data>
+  <data name="All Suppliers" xml:space="preserve">
+    <value>সব সরবরাহকারী</value>
+  </data>
+  <data name="All Time" xml:space="preserve">
+    <value>সব সময়</value>
+  </data>
+  <data name="All Types" xml:space="preserve">
+    <value>সব ধরন</value>
+  </data>
+  <data name="All Warehouses" xml:space="preserve">
+    <value>সব গুদাম</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>ইতিমধ্যে অ্যাকাউন্ট আছে?</value>
+  </data>
+  <data name="Alternate Phone" xml:space="preserve">
+    <value>বিকল্প ফোন</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>পরিমাণ</value>
+  </data>
+  <data name="Amount Due" xml:space="preserve">
+    <value>বকেয়া পরিমাণ</value>
+  </data>
+  <data name="An unhandled error has occurred." xml:space="preserve">
+    <value>একটি অপ্রত্যাশিত ত্রুটি ঘটেছে।</value>
+  </data>
+  <data name="AP Aging" xml:space="preserve">
+    <value>AP এজিং</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>প্রয়োগ করুন</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>অনুমোদন</value>
+  </data>
+  <data name="Approve Order" xml:space="preserve">
+    <value>আদেশ অনুমোদন করুন</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>অনুমোদিত</value>
+  </data>
+  <data name="AR Aging" xml:space="preserve">
+    <value>AR এজিং</value>
+  </data>
+  <data name="Are you sure?" xml:space="preserve">
+    <value>আপনি কি নিশ্চিত?</value>
+  </data>
+  <data name="Area" xml:space="preserve">
+    <value>এলাকা</value>
+  </data>
+  <data name="Ascending" xml:space="preserve">
+    <value>আরোহী</value>
+  </data>
+  <data name="at or below reorder level" xml:space="preserve">
+    <value>পুনর্বিন্যাস স্তরে বা নিচে</value>
+  </data>
+  <data name="Audit Log" xml:space="preserve">
+    <value>অডিট লগ</value>
+  </data>
+  <data name="Audit Logs" xml:space="preserve">
+    <value>অডিট লগ</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>উপলব্ধ</value>
+  </data>
+  <data name="Available to Sell" xml:space="preserve">
+    <value>বিক্রির জন্য উপলব্ধ</value>
+  </data>
+  <data name="avg" xml:space="preserve">
+    <value>গড়</value>
+  </data>
+  <data name="Avg / order" xml:space="preserve">
+    <value>গড় / আদেশ</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>পিছনে</value>
+  </data>
+  <data name="Back to list" xml:space="preserve">
+    <value>তালিকায় ফিরুন</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>স্থিতি</value>
+  </data>
+  <data name="Balance Due" xml:space="preserve">
+    <value>বকেয়া স্থিতি</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>ব্যালেন্স শিট</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>ব্যাংক</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>ব্যাংকের নাম</value>
+  </data>
+  <data name="Bank Reconciliation" xml:space="preserve">
+    <value>ব্যাংক সমন্বয়</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>বারকোড</value>
+  </data>
+  <data name="Better insights. Higher sales. Happier customers." xml:space="preserve">
+    <value>আরও ভালো তথ্য। বেশি বিক্রয়। সন্তুষ্ট গ্রাহক।</value>
+  </data>
+  <data name="Bill Date" xml:space="preserve">
+    <value>বিলের তারিখ</value>
+  </data>
+  <data name="Billing email" xml:space="preserve">
+    <value>বিলিং ইমেইল</value>
+  </data>
+  <data name="Bin Location" xml:space="preserve">
+    <value>বিন অবস্থান</value>
+  </data>
+  <data name="Branch" xml:space="preserve">
+    <value>শাখা</value>
+  </data>
+  <data name="Branch Code" xml:space="preserve">
+    <value>শাখা কোড</value>
+  </data>
+  <data name="Branch Name" xml:space="preserve">
+    <value>শাখার নাম</value>
+  </data>
+  <data name="Branches" xml:space="preserve">
+    <value>শাখা</value>
+  </data>
+  <data name="Branches/Stores" xml:space="preserve">
+    <value>শাখা/স্টোর</value>
+  </data>
+  <data name="Brand" xml:space="preserve">
+    <value>ব্র্যান্ড</value>
+  </data>
+  <data name="Brand Management" xml:space="preserve">
+    <value>ব্র্যান্ড ব্যবস্থাপনা</value>
+  </data>
+  <data name="Brand Name" xml:space="preserve">
+    <value>ব্র্যান্ডের নাম</value>
+  </data>
+  <data name="Brands" xml:space="preserve">
+    <value>ব্র্যান্ড</value>
+  </data>
+  <data name="Build, assemble and disassemble product kits" xml:space="preserve">
+    <value>পণ্য কিট তৈরি, একত্র ও বিচ্ছিন্ন করুন</value>
+  </data>
+  <data name="Building" xml:space="preserve">
+    <value>ভবন</value>
+  </data>
+  <data name="Business info" xml:space="preserve">
+    <value>ব্যবসার তথ্য</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Cancel Order" xml:space="preserve">
+    <value>আদেশ বাতিল করুন</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>কার্ড</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>নগদ</value>
+  </data>
+  <data name="Cash &amp; Due Sale" xml:space="preserve">
+    <value>নগদ ও বকেয়া বিক্রয়</value>
+  </data>
+  <data name="Cash Book" xml:space="preserve">
+    <value>ক্যাশ বুক</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>ক্যাটাগরি</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>ক্যাটাগরি</value>
+  </data>
+  <data name="Category Management" xml:space="preserve">
+    <value>ক্যাটাগরি ব্যবস্থাপনা</value>
+  </data>
+  <data name="Category Name" xml:space="preserve">
+    <value>ক্যাটাগরির নাম</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>চ্যানেল</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>হিসাবের তালিকা</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>চেক</value>
+  </data>
+  <data name="Cheque" xml:space="preserve">
+    <value>চেক</value>
+  </data>
+  <data name="Cheque No" xml:space="preserve">
+    <value>চেক নম্বর</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>শহর</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>মুছুন</value>
+  </data>
+  <data name="Clear filters" xml:space="preserve">
+    <value>ফিল্টার মুছুন</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>বন্ধ</value>
+  </data>
+  <data name="Closing" xml:space="preserve">
+    <value>সমাপ্তি</value>
+  </data>
+  <data name="Closing Balance" xml:space="preserve">
+    <value>সমাপ্তি স্থিতি</value>
+  </data>
+  <data name="Closing Stock" xml:space="preserve">
+    <value>সমাপ্তি স্টক</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>কোড</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>মন্তব্য</value>
+  </data>
+  <data name="Committed to open orders" xml:space="preserve">
+    <value>চলমান আদেশের জন্য নির্ধারিত</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>কোম্পানি</value>
+  </data>
+  <data name="Company code" xml:space="preserve">
+    <value>কোম্পানি কোড</value>
+  </data>
+  <data name="Company name" xml:space="preserve">
+    <value>কোম্পানির নাম</value>
+  </data>
+  <data name="Company Profile" xml:space="preserve">
+    <value>কোম্পানি প্রোফাইল</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>সম্পন্ন করুন</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>সম্পন্ন</value>
+  </data>
+  <data name="Completed sales awaiting packing, dispatch and delivery" xml:space="preserve">
+    <value>প্যাকিং, ডিসপ্যাচ ও ডেলিভারির অপেক্ষায় থাকা সম্পন্ন বিক্রয়</value>
+  </data>
+  <data name="Configure accounts used by transaction posting" xml:space="preserve">
+    <value>লেনদেন পোস্টিংয়ে ব্যবহৃত অ্যাকাউন্ট কনফিগার করুন</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>নিশ্চিত করুন</value>
+  </data>
+  <data name="Confirm Order" xml:space="preserve">
+    <value>আদেশ নিশ্চিত করুন</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>পাসওয়ার্ড নিশ্চিত করুন</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>যোগাযোগ</value>
+  </data>
+  <data name="Contact Number" xml:space="preserve">
+    <value>যোগাযোগ নম্বর</value>
+  </data>
+  <data name="Contact Person" xml:space="preserve">
+    <value>যোগাযোগ ব্যক্তি</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>চালিয়ে যান</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>রূপান্তর</value>
+  </data>
+  <data name="Convert to Order" xml:space="preserve">
+    <value>আদেশে রূপান্তর</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>ব্যয়</value>
+  </data>
+  <data name="Cost Price" xml:space="preserve">
+    <value>ক্রয় মূল্য</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>দেশ</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>তৈরি করুন</value>
+  </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>অ্যাকাউন্ট তৈরি করুন</value>
+  </data>
+  <data name="Create workspace" xml:space="preserve">
+    <value>ওয়ার্কস্পেস তৈরি করুন</value>
+  </data>
+  <data name="Create your workspace" xml:space="preserve">
+    <value>আপনার ওয়ার্কস্পেস তৈরি করুন</value>
+  </data>
+  <data name="Create, track and convert customer quotations into orders" xml:space="preserve">
+    <value>গ্রাহক মূল্যপ্রস্তাব তৈরি, ট্র্যাক ও আদেশে রূপান্তর করুন</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>তৈরি হয়েছে</value>
+  </data>
+  <data name="Created At" xml:space="preserve">
+    <value>তৈরির সময়</value>
+  </data>
+  <data name="Created By" xml:space="preserve">
+    <value>তৈরি করেছেন</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>ক্রেডিট</value>
+  </data>
+  <data name="Credit Limit" xml:space="preserve">
+    <value>ক্রেডিট সীমা</value>
+  </data>
+  <data name="Credit Notes" xml:space="preserve">
+    <value>ক্রেডিট নোট</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>বর্তমান</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>কাস্টম</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>গ্রাহক</value>
+  </data>
+  <data name="Customer Code" xml:space="preserve">
+    <value>গ্রাহক কোড</value>
+  </data>
+  <data name="Customer Due &amp; Advance" xml:space="preserve">
+    <value>গ্রাহক বকেয়া ও অগ্রিম</value>
+  </data>
+  <data name="Customer Ledger" xml:space="preserve">
+    <value>গ্রাহক লেজার</value>
+  </data>
+  <data name="Customer Management" xml:space="preserve">
+    <value>গ্রাহক ব্যবস্থাপনা</value>
+  </data>
+  <data name="Customer Name" xml:space="preserve">
+    <value>গ্রাহকের নাম</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>গ্রাহক</value>
+  </data>
+  <data name="Daily Purchase" xml:space="preserve">
+    <value>দৈনিক ক্রয়</value>
+  </data>
+  <data name="Daily Sales" xml:space="preserve">
+    <value>দৈনিক বিক্রয়</value>
+  </data>
+  <data name="Daily Summary" xml:space="preserve">
+    <value>দৈনিক সারসংক্ষেপ</value>
+  </data>
+  <data name="Daily Trading" xml:space="preserve">
+    <value>দৈনিক ট্রেডিং</value>
+  </data>
+  <data name="Damaged Quantity" xml:space="preserve">
+    <value>ক্ষতিগ্রস্ত পরিমাণ</value>
+  </data>
+  <data name="Dark Mode" xml:space="preserve">
+    <value>ডার্ক মোড</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>ড্যাশবোর্ড</value>
+  </data>
+  <data name="Dashboard - IOMS" xml:space="preserve">
+    <value>ড্যাশবোর্ড - IOMS</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>তারিখ</value>
+  </data>
+  <data name="Date range" xml:space="preserve">
+    <value>তারিখের পরিসীমা</value>
+  </data>
+  <data name="Date Range" xml:space="preserve">
+    <value>তারিখের পরিসীমা</value>
+  </data>
+  <data name="Dead Stock" xml:space="preserve">
+    <value>ডেড স্টক</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>ডেবিট</value>
+  </data>
+  <data name="Debit Notes" xml:space="preserve">
+    <value>ডেবিট নোট</value>
+  </data>
+  <data name="Define cost components and allocate them across purchase orders" xml:space="preserve">
+    <value>ক্রয় আদেশের মধ্যে ব্যয়ের উপাদান নির্ধারণ ও বিতরণ করুন</value>
+  </data>
+  <data name="Define your ledger structure, account types and hierarchies" xml:space="preserve">
+    <value>আপনার লেজার কাঠামো, অ্যাকাউন্টের ধরন ও ক্রম নির্ধারণ করুন</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>মুছে ফেলুন</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>মুছে ফেলা হয়েছে</value>
+  </data>
+  <data name="Deliver" xml:space="preserve">
+    <value>বিতরণ করুন</value>
+  </data>
+  <data name="Delivered" xml:space="preserve">
+    <value>বিতরণ করা হয়েছে</value>
+  </data>
+  <data name="Descending" xml:space="preserve">
+    <value>অবরোহী</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>বিবরণ</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>বিবরণ</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>উন্নয়ন</value>
+  </data>
+  <data name="Direct Payment" xml:space="preserve">
+    <value>সরাসরি পেমেন্ট</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>ছাড়</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>ডাউনলোড</value>
+  </data>
+  <data name="Download PDF" xml:space="preserve">
+    <value>PDF ডাউনলোড</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>খসড়া</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>বকেয়া</value>
+  </data>
+  <data name="Due Amount" xml:space="preserve">
+    <value>বকেয়া পরিমাণ</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>নির্ধারিত তারিখ</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>সম্পাদনা</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>ইমেইল</value>
+  </data>
+  <data name="Email address" xml:space="preserve">
+    <value>ইমেইল ঠিকানা</value>
+  </data>
+  <data name="Email Address" xml:space="preserve">
+    <value>ইমেইল ঠিকানা</value>
+  </data>
+  <data name="End Date" xml:space="preserve">
+    <value>শেষ তারিখ</value>
+  </data>
+  <data name="Enterprise" xml:space="preserve">
+    <value>এন্টারপ্রাইজ</value>
+  </data>
+  <data name="Enterprise Inventory &amp; Order Management" xml:space="preserve">
+    <value>এন্টারপ্রাইজ ইনভেন্টরি ও অর্ডার ম্যানেজমেন্ট</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>ত্রুটি</value>
+  </data>
+  <data name="Event Type" xml:space="preserve">
+    <value>ইভেন্টের ধরন</value>
+  </data>
+  <data name="Expenses" xml:space="preserve">
+    <value>খরচ</value>
+  </data>
+  <data name="Explore Analytics" xml:space="preserve">
+    <value>বিশ্লেষণ দেখুন</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>এক্সপোর্ট</value>
+  </data>
+  <data name="Fast / Slow Sale" xml:space="preserve">
+    <value>দ্রুত / ধীর বিক্রয়</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>ফিল্টার</value>
+  </data>
+  <data name="Filter by" xml:space="preserve">
+    <value>দ্বারা ফিল্টার</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>ফিল্টার</value>
+  </data>
+  <data name="First" xml:space="preserve">
+    <value>প্রথম</value>
+  </data>
+  <data name="First page" xml:space="preserve">
+    <value>প্রথম পৃষ্ঠা</value>
+  </data>
+  <data name="Flat" xml:space="preserve">
+    <value>ফ্ল্যাট</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>পাসওয়ার্ড ভুলে গেছেন?</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>থেকে</value>
+  </data>
+  <data name="From Date" xml:space="preserve">
+    <value>শুরুর তারিখ</value>
+  </data>
+  <data name="From Warehouse" xml:space="preserve">
+    <value>যে গুদাম থেকে</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>সম্পূর্ণ</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>পূর্ণ নাম</value>
+  </data>
+  <data name="General Ledger" xml:space="preserve">
+    <value>জেনারেল লেজার</value>
+  </data>
+  <data name="Generate" xml:space="preserve">
+    <value>তৈরি করুন</value>
+  </data>
+  <data name="Generated automatically from your company name and cannot be changed." xml:space="preserve">
+    <value>আপনার কোম্পানির নাম থেকে স্বয়ংক্রিয়ভাবে তৈরি এবং পরিবর্তন করা যাবে না।</value>
+  </data>
+  <data name="Generated from company name" xml:space="preserve">
+    <value>কোম্পানির নাম থেকে তৈরি</value>
+  </data>
+  <data name="Global Search" xml:space="preserve">
+    <value>গ্লোবাল সার্চ</value>
+  </data>
+  <data name="Grand Total" xml:space="preserve">
+    <value>সর্বমোট</value>
+  </data>
+  <data name="Gross profit" xml:space="preserve">
+    <value>মোট লাভ</value>
+  </data>
+  <data name="Gross Profit" xml:space="preserve">
+    <value>মোট লাভ</value>
+  </data>
+  <data name="Grow Your Retail Business" xml:space="preserve">
+    <value>আপনার খুচরা ব্যবসা বাড়ান</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>সুস্থ</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>ইমপোর্ট</value>
+  </data>
+  <data name="in stock" xml:space="preserve">
+    <value>স্টকে আছে</value>
+  </data>
+  <data name="In Stock" xml:space="preserve">
+    <value>স্টকে আছে</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>নিষ্ক্রিয়</value>
+  </data>
+  <data name="Industry" xml:space="preserve">
+    <value>শিল্প</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>তথ্য</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>ইনভেন্টরি</value>
+  </data>
+  <data name="Inventory Costing" xml:space="preserve">
+    <value>ইনভেন্টরি কস্টিং</value>
+  </data>
+  <data name="Inventory Monitoring" xml:space="preserve">
+    <value>ইনভেন্টরি মনিটরিং</value>
+  </data>
+  <data name="Inventory Overview" xml:space="preserve">
+    <value>ইনভেন্টরি ওভারভিউ</value>
+  </data>
+  <data name="Inventory Reports" xml:space="preserve">
+    <value>ইনভেন্টরি রিপোর্ট</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>ইনভয়েস</value>
+  </data>
+  <data name="Invoice #" xml:space="preserve">
+    <value>ইনভয়েস #</value>
+  </data>
+  <data name="Invoice Date" xml:space="preserve">
+    <value>ইনভয়েসের তারিখ</value>
+  </data>
+  <data name="Invoice Number" xml:space="preserve">
+    <value>ইনভয়েস নম্বর</value>
+  </data>
+  <data name="Invoiced" xml:space="preserve">
+    <value>ইনভয়েস করা হয়েছে</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>ইনভয়েস</value>
+  </data>
+  <data name="IOMS" xml:space="preserve">
+    <value>IOMS</value>
+  </data>
+  <data name="Is Active" xml:space="preserve">
+    <value>সক্রিয়</value>
+  </data>
+  <data name="Issue charges against supplier invoices" xml:space="preserve">
+    <value>সরবরাহকারী ইনভয়েসের বিপরীতে চার্জ দিন</value>
+  </data>
+  <data name="Issue credits against customer invoices" xml:space="preserve">
+    <value>গ্রাহক ইনভয়েসের বিপরীতে ক্রেডিট দিন</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>আইটেম</value>
+  </data>
+  <data name="Item Line" xml:space="preserve">
+    <value>আইটেম লাইন</value>
+  </data>
+  <data name="items" xml:space="preserve">
+    <value>আইটেম</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>আইটেম</value>
+  </data>
+  <data name="Journal" xml:space="preserve">
+    <value>জার্নাল</value>
+  </data>
+  <data name="Journal Entries" xml:space="preserve">
+    <value>জার্নাল এন্ট্রি</value>
+  </data>
+  <data name="Journal Entry" xml:space="preserve">
+    <value>জার্নাল এন্ট্রি</value>
+  </data>
+  <data name="Journal lines by account - server-side filtering with paging" xml:space="preserve">
+    <value>অ্যাকাউন্ট অনুযায়ী জার্নাল লাইন - সার্ভার-সাইড ফিল্টার ও পেজিং</value>
+  </data>
+  <data name="Kit Management" xml:space="preserve">
+    <value>কিট ব্যবস্থাপনা</value>
+  </data>
+  <data name="Kits / BOM" xml:space="preserve">
+    <value>কিট / BOM</value>
+  </data>
+  <data name="Labour" xml:space="preserve">
+    <value>শ্রম</value>
+  </data>
+  <data name="Landed Cost" xml:space="preserve">
+    <value>ল্যান্ডেড কস্ট</value>
+  </data>
+  <data name="Landed Cost Management" xml:space="preserve">
+    <value>ল্যান্ডেড কস্ট ব্যবস্থাপনা</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>ভাষা</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>শেষ</value>
+  </data>
+  <data name="Last 12 Months" xml:space="preserve">
+    <value>শেষ ১২ মাস</value>
+  </data>
+  <data name="Last 3 Months" xml:space="preserve">
+    <value>শেষ ৩ মাস</value>
+  </data>
+  <data name="Last 30 Days" xml:space="preserve">
+    <value>শেষ ৩০ দিন</value>
+  </data>
+  <data name="Last 6 Months" xml:space="preserve">
+    <value>শেষ ৬ মাস</value>
+  </data>
+  <data name="Last 7 Days" xml:space="preserve">
+    <value>শেষ ৭ দিন</value>
+  </data>
+  <data name="Last Month" xml:space="preserve">
+    <value>গত মাস</value>
+  </data>
+  <data name="Last page" xml:space="preserve">
+    <value>শেষ পৃষ্ঠা</value>
+  </data>
+  <data name="Last Year" xml:space="preserve">
+    <value>গত বছর</value>
+  </data>
+  <data name="Ledger Book" xml:space="preserve">
+    <value>লেজার বুক</value>
+  </data>
+  <data name="Legal name" xml:space="preserve">
+    <value>আইনি নাম</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>স্তর</value>
+  </data>
+  <data name="Light Mode" xml:space="preserve">
+    <value>লাইট মোড</value>
+  </data>
+  <data name="Line Total" xml:space="preserve">
+    <value>লাইন মোট</value>
+  </data>
+  <data name="Lines" xml:space="preserve">
+    <value>লাইন</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>লোড হচ্ছে</value>
+  </data>
+  <data name="Loading KPI" xml:space="preserve">
+    <value>KPI লোড হচ্ছে</value>
+  </data>
+  <data name="Loading ledger..." xml:space="preserve">
+    <value>লেজার লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading purchase overview" xml:space="preserve">
+    <value>ক্রয় ওভারভিউ লোড হচ্ছে</value>
+  </data>
+  <data name="Loading sales overview" xml:space="preserve">
+    <value>বিক্রয় ওভারভিউ লোড হচ্ছে</value>
+  </data>
+  <data name="Loading." xml:space="preserve">
+    <value>লোড হচ্ছে।</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>লোড হচ্ছে...</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>লগ ইন</value>
+  </data>
+  <data name="Log In" xml:space="preserve">
+    <value>লগ ইন</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>কম</value>
+  </data>
+  <data name="Low Stock" xml:space="preserve">
+    <value>কম স্টক</value>
+  </data>
+  <data name="Manage customer contacts, credit limits and account status" xml:space="preserve">
+    <value>গ্রাহকের যোগাযোগ, ক্রেডিট সীমা ও অ্যাকাউন্ট অবস্থা পরিচালনা করুন</value>
+  </data>
+  <data name="Manage Stock" xml:space="preserve">
+    <value>স্টক পরিচালনা</value>
+  </data>
+  <data name="Manage storage locations, codes and warehouse addresses" xml:space="preserve">
+    <value>সংরক্ষণ স্থান, কোড ও গুদামের ঠিকানা পরিচালনা করুন</value>
+  </data>
+  <data name="Manage vendor contacts, payment terms and lead times" xml:space="preserve">
+    <value>সরবরাহকারীর যোগাযোগ, পেমেন্ট শর্ত ও লিড টাইম পরিচালনা করুন</value>
+  </data>
+  <data name="Manage your brands, origin details and linked products" xml:space="preserve">
+    <value>আপনার ব্র্যান্ড, উৎসের বিবরণ ও সংযুক্ত পণ্য পরিচালনা করুন</value>
+  </data>
+  <data name="Manage your outlet locations, codes and branch details" xml:space="preserve">
+    <value>আপনার আউটলেট অবস্থান, কোড ও শাখার বিবরণ পরিচালনা করুন</value>
+  </data>
+  <data name="Minimum Stock" xml:space="preserve">
+    <value>সর্বনিম্ন স্টক</value>
+  </data>
+  <data name="Mobile" xml:space="preserve">
+    <value>মোবাইল</value>
+  </data>
+  <data name="Mobile Banking" xml:space="preserve">
+    <value>মোবাইল ব্যাংকিং</value>
+  </data>
+  <data name="Monitor on-hand, reserved and available stock across all warehouses" xml:space="preserve">
+    <value>সব গুদামে হাতে থাকা, সংরক্ষিত ও উপলব্ধ স্টক মনিটর করুন</value>
+  </data>
+  <data name="Move stock between warehouses and review transfer history" xml:space="preserve">
+    <value>গুদামের মধ্যে স্টক সরান ও ট্রান্সফার ইতিহাস দেখুন</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>নাম</value>
+  </data>
+  <data name="Net Amount" xml:space="preserve">
+    <value>নিট পরিমাণ</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>নিট লাভ</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>নতুন</value>
+  </data>
+  <data name="New Branch" xml:space="preserve">
+    <value>নতুন শাখা</value>
+  </data>
+  <data name="New Customer" xml:space="preserve">
+    <value>নতুন গ্রাহক</value>
+  </data>
+  <data name="New Invoice" xml:space="preserve">
+    <value>নতুন ইনভয়েস</value>
+  </data>
+  <data name="New Product" xml:space="preserve">
+    <value>নতুন পণ্য</value>
+  </data>
+  <data name="New Purchase" xml:space="preserve">
+    <value>নতুন ক্রয়</value>
+  </data>
+  <data name="New Purchase Order" xml:space="preserve">
+    <value>নতুন ক্রয় আদেশ</value>
+  </data>
+  <data name="New Sale" xml:space="preserve">
+    <value>নতুন বিক্রয়</value>
+  </data>
+  <data name="New Sales Order" xml:space="preserve">
+    <value>নতুন বিক্রয় আদেশ</value>
+  </data>
+  <data name="New Supplier" xml:space="preserve">
+    <value>নতুন সরবরাহকারী</value>
+  </data>
+  <data name="New to IOMS?" xml:space="preserve">
+    <value>IOMS-এ নতুন?</value>
+  </data>
+  <data name="New Warehouse" xml:space="preserve">
+    <value>নতুন গুদাম</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>পরবর্তী</value>
+  </data>
+  <data name="Next page" xml:space="preserve">
+    <value>পরবর্তী পৃষ্ঠা</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>না</value>
+  </data>
+  <data name="No active alerts." xml:space="preserve">
+    <value>কোনো সক্রিয় সতর্কতা নেই।</value>
+  </data>
+  <data name="No data found." xml:space="preserve">
+    <value>কোনো ডেটা পাওয়া যায়নি।</value>
+  </data>
+  <data name="No items" xml:space="preserve">
+    <value>কোনো আইটেম নেই</value>
+  </data>
+  <data name="No product sales data yet." xml:space="preserve">
+    <value>এখনো কোনো পণ্য বিক্রয় ডেটা নেই।</value>
+  </data>
+  <data name="No purchase data yet." xml:space="preserve">
+    <value>এখনো কোনো ক্রয় ডেটা নেই।</value>
+  </data>
+  <data name="No recent orders." xml:space="preserve">
+    <value>সাম্প্রতিক কোনো আদেশ নেই।</value>
+  </data>
+  <data name="No recent transactions." xml:space="preserve">
+    <value>সাম্প্রতিক কোনো লেনদেন নেই।</value>
+  </data>
+  <data name="No recorded activity yet. Changes to products, orders and stock appear here as they happen." xml:space="preserve">
+    <value>এখনো কোনো রেকর্ড করা কার্যক্রম নেই। পণ্য, আদেশ ও স্টকের পরিবর্তন ঘটার সাথে সাথে এখানে দেখা যাবে।</value>
+  </data>
+  <data name="No records found." xml:space="preserve">
+    <value>কোনো রেকর্ড পাওয়া যায়নি।</value>
+  </data>
+  <data name="No sales data yet." xml:space="preserve">
+    <value>এখনো কোনো বিক্রয় ডেটা নেই।</value>
+  </data>
+  <data name="No stock records yet." xml:space="preserve">
+    <value>এখনো কোনো স্টক রেকর্ড নেই।</value>
+  </data>
+  <data name="No store sales yet. Assign a branch to a sales order to see per-store performance." xml:space="preserve">
+    <value>এখনো কোনো স্টোর বিক্রয় নেই। স্টোরভিত্তিক পারফরম্যান্স দেখতে বিক্রয় আদেশে শাখা নির্ধারণ করুন।</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>কোনোটিই নয়</value>
+  </data>
+  <data name="Normal Balance" xml:space="preserve">
+    <value>স্বাভাবিক স্থিতি</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>নোট</value>
+  </data>
+  <data name="Now tell us about your tenant." xml:space="preserve">
+    <value>এখন আপনার টেন্যান্ট সম্পর্কে বলুন।</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>এর মধ্যে</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>ঠিক আছে</value>
+  </data>
+  <data name="On Hand" xml:space="preserve">
+    <value>হাতে আছে</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>প্রারম্ভিক</value>
+  </data>
+  <data name="Opening Balance" xml:space="preserve">
+    <value>প্রারম্ভিক স্থিতি</value>
+  </data>
+  <data name="Opening Stock" xml:space="preserve">
+    <value>প্রারম্ভিক স্টক</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>ঐচ্ছিক</value>
+  </data>
+  <data name="or" xml:space="preserve">
+    <value>অথবা</value>
+  </data>
+  <data name="Order #" xml:space="preserve">
+    <value>অর্ডার #</value>
+  </data>
+  <data name="Order Date" xml:space="preserve">
+    <value>অর্ডারের তারিখ</value>
+  </data>
+  <data name="Order Number" xml:space="preserve">
+    <value>অর্ডার নম্বর</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>আদেশ</value>
+  </data>
+  <data name="Organise your product hierarchy - parent/child categories and product counts" xml:space="preserve">
+    <value>পণ্যের ক্রম সাজান - মূল/উপ-ক্যাটাগরি ও পণ্য গণনা</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>প্রতিষ্ঠান</value>
+  </data>
+  <data name="out of stock" xml:space="preserve">
+    <value>স্টক শেষ</value>
+  </data>
+  <data name="Out of stock" xml:space="preserve">
+    <value>স্টক শেষ</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>বকেয়া</value>
+  </data>
+  <data name="Overpaid" xml:space="preserve">
+    <value>অতিরিক্ত পরিশোধিত</value>
+  </data>
+  <data name="Oversold" xml:space="preserve">
+    <value>অতিরিক্ত বিক্রি</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>পৃষ্ঠা</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>পরিশোধিত</value>
+  </data>
+  <data name="Paid Amount" xml:space="preserve">
+    <value>পরিশোধিত পরিমাণ</value>
+  </data>
+  <data name="Paid By" xml:space="preserve">
+    <value>পরিশোধ করেছেন</value>
+  </data>
+  <data name="Paid Now" xml:space="preserve">
+    <value>এখন পরিশোধ</value>
+  </data>
+  <data name="Parent Account" xml:space="preserve">
+    <value>মূল অ্যাকাউন্ট</value>
+  </data>
+  <data name="Partial" xml:space="preserve">
+    <value>আংশিক</value>
+  </data>
+  <data name="Partially Paid" xml:space="preserve">
+    <value>আংশিক পরিশোধিত</value>
+  </data>
+  <data name="Party Details" xml:space="preserve">
+    <value>পার্টি বিবরণ</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>পাসওয়ার্ড</value>
+  </data>
+  <data name="Pay Now" xml:space="preserve">
+    <value>এখন পরিশোধ করুন</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>পেমেন্ট</value>
+  </data>
+  <data name="Payment Date" xml:space="preserve">
+    <value>পেমেন্টের তারিখ</value>
+  </data>
+  <data name="Payment Method" xml:space="preserve">
+    <value>পেমেন্ট পদ্ধতি</value>
+  </data>
+  <data name="Payment Terms" xml:space="preserve">
+    <value>পেমেন্ট শর্ত</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>পেমেন্ট</value>
+  </data>
+  <data name="Payments/Receipts" xml:space="preserve">
+    <value>পেমেন্ট/রসিদ</value>
+  </data>
+  <data name="Peak day" xml:space="preserve">
+    <value>সর্বোচ্চ দিন</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>অপেক্ষমাণ</value>
+  </data>
+  <data name="Personal Data" xml:space="preserve">
+    <value>ব্যক্তিগত তথ্য</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>ফোন</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>ফোন নম্বর</value>
+  </data>
+  <data name="Physical stock across all warehouses" xml:space="preserve">
+    <value>সব গুদামে শারীরিক স্টক</value>
+  </data>
+  <data name="Plan, count and approve physical stock counts" xml:space="preserve">
+    <value>শারীরিক স্টক গণনা পরিকল্পনা, গণনা ও অনুমোদন করুন</value>
+  </data>
+  <data name="Please wait..." xml:space="preserve">
+    <value>অপেক্ষা করুন...</value>
+  </data>
+  <data name="point-in-time balance" xml:space="preserve">
+    <value>নির্দিষ্ট সময়ের স্থিতি</value>
+  </data>
+  <data name="Postal Code" xml:space="preserve">
+    <value>পোস্ট কোড</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>পোস্ট করা হয়েছে</value>
+  </data>
+  <data name="Posted purchase invoices, payments and debit notes - running payable balance per supplier" xml:space="preserve">
+    <value>পোস্ট করা ক্রয় ইনভয়েস, পেমেন্ট ও ডেবিট নোট - সরবরাহকারী অনুযায়ী চলমান প্রদেয় স্থিতি</value>
+  </data>
+  <data name="Posted sales invoices, receipts, credit notes and direct payments - running balance per customer" xml:space="preserve">
+    <value>পোস্ট করা বিক্রয় ইনভয়েস, রসিদ, ক্রেডিট নোট ও সরাসরি পেমেন্ট - গ্রাহক অনুযায়ী চলমান স্থিতি</value>
+  </data>
+  <data name="Preferred Supplier" xml:space="preserve">
+    <value>পছন্দের সরবরাহকারী</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>পূর্ববর্তী</value>
+  </data>
+  <data name="Previous page" xml:space="preserve">
+    <value>পূর্ববর্তী পৃষ্ঠা</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>মূল্য</value>
+  </data>
+  <data name="Primary contact email" xml:space="preserve">
+    <value>প্রধান যোগাযোগ ইমেইল</value>
+  </data>
+  <data name="Primary contact phone" xml:space="preserve">
+    <value>প্রধান যোগাযোগ ফোন</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>প্রিন্ট</value>
+  </data>
+  <data name="Print Preview" xml:space="preserve">
+    <value>প্রিন্ট প্রিভিউ</value>
+  </data>
+  <data name="Process customer returns, approvals and refunds" xml:space="preserve">
+    <value>গ্রাহক ফেরত, অনুমোদন ও রিফান্ড প্রক্রিয়া করুন</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>প্রক্রিয়াধীন</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>পণ্য</value>
+  </data>
+  <data name="Product Code" xml:space="preserve">
+    <value>পণ্য কোড</value>
+  </data>
+  <data name="Product Ledger" xml:space="preserve">
+    <value>পণ্য লেজার</value>
+  </data>
+  <data name="Product Name" xml:space="preserve">
+    <value>পণ্যের নাম</value>
+  </data>
+  <data name="Product Type" xml:space="preserve">
+    <value>পণ্যের ধরন</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>পণ্য</value>
+  </data>
+  <data name="products tracked" xml:space="preserve">
+    <value>পণ্য ট্র্যাক করা হচ্ছে</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>প্রোফাইল</value>
+  </data>
+  <data name="Profit" xml:space="preserve">
+    <value>লাভ</value>
+  </data>
+  <data name="Profit &amp; Loss" xml:space="preserve">
+    <value>লাভ ও ক্ষতি</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>ক্রয়</value>
+  </data>
+  <data name="Purchase Date" xml:space="preserve">
+    <value>ক্রয়ের তারিখ</value>
+  </data>
+  <data name="Purchase Order" xml:space="preserve">
+    <value>ক্রয় আদেশ</value>
+  </data>
+  <data name="Purchase orders" xml:space="preserve">
+    <value>ক্রয় আদেশ</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>ক্রয় আদেশ</value>
+  </data>
+  <data name="Purchase Overview" xml:space="preserve">
+    <value>ক্রয় ওভারভিউ</value>
+  </data>
+  <data name="Purchase Requisition" xml:space="preserve">
+    <value>ক্রয় আবেদন</value>
+  </data>
+  <data name="Purchase Return" xml:space="preserve">
+    <value>ক্রয় ফেরত</value>
+  </data>
+  <data name="Purchase Returns" xml:space="preserve">
+    <value>ক্রয় ফেরত</value>
+  </data>
+  <data name="Purchasing" xml:space="preserve">
+    <value>ক্রয়</value>
+  </data>
+  <data name="Qty" xml:space="preserve">
+    <value>পরিমাণ</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>পরিমাণ</value>
+  </data>
+  <data name="Quotation" xml:space="preserve">
+    <value>কোটেশন</value>
+  </data>
+  <data name="Quotation Date" xml:space="preserve">
+    <value>কোটেশনের তারিখ</value>
+  </data>
+  <data name="Quotations" xml:space="preserve">
+    <value>কোটেশন</value>
+  </data>
+  <data name="Raise POs, approve them and receive supplier goods" xml:space="preserve">
+    <value>ক্রয় আদেশ তৈরি, অনুমোদন ও সরবরাহকারীর পণ্য গ্রহণ করুন</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>পরিসীমা</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>হার</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>কারণ</value>
+  </data>
+  <data name="Reason for Return" xml:space="preserve">
+    <value>ফেরতের কারণ</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>রসিদ</value>
+  </data>
+  <data name="Receipt No" xml:space="preserve">
+    <value>রসিদ নম্বর</value>
+  </data>
+  <data name="Received" xml:space="preserve">
+    <value>গৃহীত</value>
+  </data>
+  <data name="Received Quantity" xml:space="preserve">
+    <value>গৃহীত পরিমাণ</value>
+  </data>
+  <data name="Recent Activities" xml:space="preserve">
+    <value>সাম্প্রতিক কার্যক্রম</value>
+  </data>
+  <data name="Recent Orders" xml:space="preserve">
+    <value>সাম্প্রতিক আদেশ</value>
+  </data>
+  <data name="Recent Transactions" xml:space="preserve">
+    <value>সাম্প্রতিক লেনদেন</value>
+  </data>
+  <data name="Record and post business expenses" xml:space="preserve">
+    <value>ব্যবসায়িক খরচ রেকর্ড ও পোস্ট করুন</value>
+  </data>
+  <data name="Record customer receipts and supplier disbursements" xml:space="preserve">
+    <value>গ্রাহক রসিদ ও সরবরাহকারী বিতরণ রেকর্ড করুন</value>
+  </data>
+  <data name="Record double-entry transactions and reverse posted entries" xml:space="preserve">
+    <value>ডাবল-এন্ট্রি লেনদেন রেকর্ড ও পোস্ট করা এন্ট্রি রিভার্স করুন</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>রেফারেন্স</value>
+  </data>
+  <data name="Reference No" xml:space="preserve">
+    <value>রেফারেন্স নম্বর</value>
+  </data>
+  <data name="Reference Number" xml:space="preserve">
+    <value>রেফারেন্স নম্বর</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>রিফ্রেশ</value>
+  </data>
+  <data name="Refund Amount" xml:space="preserve">
+    <value>রিফান্ড পরিমাণ</value>
+  </data>
+  <data name="Refund Method" xml:space="preserve">
+    <value>রিফান্ড পদ্ধতি</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>ফেরত দেওয়া হয়েছে</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>নিবন্ধন</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>প্রত্যাখ্যান</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>প্রত্যাখ্যাত</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>রিলোড</value>
+  </data>
+  <data name="Reload dashboard data" xml:space="preserve">
+    <value>ড্যাশবোর্ড ডেটা রিলোড করুন</value>
+  </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>মন্তব্য</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>আমাকে মনে রাখুন</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>সরান</value>
+  </data>
+  <data name="Reorder" xml:space="preserve">
+    <value>পুনরায় অর্ডার</value>
+  </data>
+  <data name="Reorder Level" xml:space="preserve">
+    <value>পুনর্বিন্যাস স্তর</value>
+  </data>
+  <data name="Reorder Quantity" xml:space="preserve">
+    <value>পুনর্বিন্যাস পরিমাণ</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>রিপোর্ট</value>
+  </data>
+  <data name="Request for Quotation (RFQ)" xml:space="preserve">
+    <value>মূল্যপ্রস্তাবের অনুরোধ (RFQ)</value>
+  </data>
+  <data name="Request supplier quotes, compare responses and award orders" xml:space="preserve">
+    <value>সরবরাহকারীর কোটেশন অনুরোধ, তুলনা ও আদেশ প্রদান করুন</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>আবশ্যক</value>
+  </data>
+  <data name="Requisition" xml:space="preserve">
+    <value>আবেদন</value>
+  </data>
+  <data name="Reserved" xml:space="preserve">
+    <value>সংরক্ষিত</value>
+  </data>
+  <data name="Reserved stock exceeds available stock. Some reservations are no longer covered by physical inventory." xml:space="preserve">
+    <value>সংরক্ষিত স্টক উপলব্ধ স্টকের চেয়ে বেশি। কিছু সংরক্ষণ আর শারীরিক ইনভেন্টরিতে নেই।</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>রিসেট</value>
+  </data>
+  <data name="Reset authenticator key" xml:space="preserve">
+    <value>অথেনটিকেটর কী রিসেট</value>
+  </data>
+  <data name="Reset Filters" xml:space="preserve">
+    <value>ফিল্টার রিসেট</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>পাসওয়ার্ড রিসেট</value>
+  </data>
+  <data name="Retail Price" xml:space="preserve">
+    <value>খুচরা মূল্য</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>ফেরত</value>
+  </data>
+  <data name="Return Date" xml:space="preserve">
+    <value>ফেরতের তারিখ</value>
+  </data>
+  <data name="Return Number" xml:space="preserve">
+    <value>ফেরত নম্বর</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>আয়</value>
+  </data>
+  <data name="Reverse" xml:space="preserve">
+    <value>রিভার্স করুন</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>রিভার্স করা হয়েছে</value>
+  </data>
+  <data name="Road" xml:space="preserve">
+    <value>রাস্তা</value>
+  </data>
+  <data name="Role Management" xml:space="preserve">
+    <value>ভূমিকা ব্যবস্থাপনা</value>
+  </data>
+  <data name="Rows per page:" xml:space="preserve">
+    <value>প্রতি পৃষ্ঠায় সারি:</value>
+  </data>
+  <data name="Running Balance" xml:space="preserve">
+    <value>চলমান স্থিতি</value>
+  </data>
+  <data name="Sale" xml:space="preserve">
+    <value>বিক্রয়</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>বিক্রয়</value>
+  </data>
+  <data name="Sales Date" xml:space="preserve">
+    <value>বিক্রয়ের তারিখ</value>
+  </data>
+  <data name="Sales Order" xml:space="preserve">
+    <value>বিক্রয় আদেশ</value>
+  </data>
+  <data name="Sales Orders" xml:space="preserve">
+    <value>বিক্রয় আদেশ</value>
+  </data>
+  <data name="Sales Overview" xml:space="preserve">
+    <value>বিক্রয় ওভারভিউ</value>
+  </data>
+  <data name="Sales Quotations" xml:space="preserve">
+    <value>বিক্রয় মূল্যপ্রস্তাব</value>
+  </data>
+  <data name="Sales Reports" xml:space="preserve">
+    <value>বিক্রয় রিপোর্ট</value>
+  </data>
+  <data name="Sales Return" xml:space="preserve">
+    <value>বিক্রয় ফেরত</value>
+  </data>
+  <data name="Sales Returns" xml:space="preserve">
+    <value>বিক্রয় ফেরত</value>
+  </data>
+  <data name="Same stock at selling price (+{0}% margin)" xml:space="preserve">
+    <value>একই স্টক বিক্রয়মূল্যে (+{0}% মার্জিন)</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>সংরক্ষণ</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>পরিবর্তন সংরক্ষণ করুন</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>খুঁজুন</value>
+  </data>
+  <data name="Search Customer" xml:space="preserve">
+    <value>গ্রাহক খুঁজুন</value>
+  </data>
+  <data name="Search Product" xml:space="preserve">
+    <value>পণ্য খুঁজুন</value>
+  </data>
+  <data name="Search Supplier" xml:space="preserve">
+    <value>সরবরাহকারী খুঁজুন</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>খুঁজুন...</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>নির্বাচন করুন</value>
+  </data>
+  <data name="Select Branch" xml:space="preserve">
+    <value>শাখা নির্বাচন করুন</value>
+  </data>
+  <data name="Select Customer" xml:space="preserve">
+    <value>গ্রাহক নির্বাচন করুন</value>
+  </data>
+  <data name="Select Product" xml:space="preserve">
+    <value>পণ্য নির্বাচন করুন</value>
+  </data>
+  <data name="Select Supplier" xml:space="preserve">
+    <value>সরবরাহকারী নির্বাচন করুন</value>
+  </data>
+  <data name="Select Warehouse" xml:space="preserve">
+    <value>গুদাম নির্বাচন করুন</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>নির্বাচিত</value>
+  </data>
+  <data name="Selling Price" xml:space="preserve">
+    <value>বিক্রয় মূল্য</value>
+  </data>
+  <data name="Send goods back to suppliers and track refunds" xml:space="preserve">
+    <value>পণ্য সরবরাহকারীর কাছে ফেরত পাঠান ও রিফান্ড ট্র্যাক করুন</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>অংশ</value>
+  </data>
+  <data name="Shipped" xml:space="preserve">
+    <value>পাঠানো হয়েছে</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>প্রদর্শন</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>সাইন ইন</value>
+  </data>
+  <data name="Sign In" xml:space="preserve">
+    <value>সাইন ইন</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>চালিয়ে যেতে আপনার অ্যাকাউন্টে সাইন ইন করুন</value>
+  </data>
+  <data name="Sign in with a passkey" xml:space="preserve">
+    <value>পাসকি দিয়ে সাইন ইন করুন</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>সাইন আউট</value>
+  </data>
+  <data name="SKU" xml:space="preserve">
+    <value>SKU</value>
+  </data>
+  <data name="sold" xml:space="preserve">
+    <value>বিক্রি হয়েছে</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>সাজান</value>
+  </data>
+  <data name="Source Order" xml:space="preserve">
+    <value>সোর্স অর্ডার</value>
+  </data>
+  <data name="Start Date" xml:space="preserve">
+    <value>শুরুর তারিখ</value>
+  </data>
+  <data name="Start with the tenant administrator account." xml:space="preserve">
+    <value>টেন্যান্ট অ্যাডমিনিস্ট্রেটর অ্যাকাউন্ট দিয়ে শুরু করুন।</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>রাজ্য</value>
+  </data>
+  <data name="State / Division" xml:space="preserve">
+    <value>রাজ্য / বিভাগ</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>অবস্থা</value>
+  </data>
+  <data name="Stock" xml:space="preserve">
+    <value>স্টক</value>
+  </data>
+  <data name="Stock In" xml:space="preserve">
+    <value>স্টক ইন</value>
+  </data>
+  <data name="Stock Levels" xml:space="preserve">
+    <value>স্টক লেভেল</value>
+  </data>
+  <data name="Stock Movements" xml:space="preserve">
+    <value>স্টক মুভমেন্ট</value>
+  </data>
+  <data name="Stock Out" xml:space="preserve">
+    <value>স্টক আউট</value>
+  </data>
+  <data name="Stock Report" xml:space="preserve">
+    <value>স্টক রিপোর্ট</value>
+  </data>
+  <data name="Stock Transfer" xml:space="preserve">
+    <value>স্টক ট্রান্সফার</value>
+  </data>
+  <data name="Stock Transfers" xml:space="preserve">
+    <value>স্টক ট্রান্সফার</value>
+  </data>
+  <data name="Stock Value" xml:space="preserve">
+    <value>স্টক মূল্য</value>
+  </data>
+  <data name="Stocktakes" xml:space="preserve">
+    <value>স্টকটেক</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>স্টোর</value>
+  </data>
+  <data name="Store Change" xml:space="preserve">
+    <value>স্টোর পরিবর্তন</value>
+  </data>
+  <data name="Store Overview" xml:space="preserve">
+    <value>স্টোর ওভারভিউ</value>
+  </data>
+  <data name="Streamline · Track · Grow" xml:space="preserve">
+    <value>সহজ করুন · ট্র্যাক করুন · এগিয়ে যান</value>
+  </data>
+  <data name="Street Address" xml:space="preserve">
+    <value>রাস্তার ঠিকানা</value>
+  </data>
+  <data name="Sub Total" xml:space="preserve">
+    <value>উপমোট</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>জমা দিন</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>উপমোট</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>সফল</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>সারসংক্ষেপ</value>
+  </data>
+  <data name="Sundry Creditors" xml:space="preserve">
+    <value>বিবিধ পাওনাদার</value>
+  </data>
+  <data name="Sundry Debtors" xml:space="preserve">
+    <value>বিবিধ দেনাদার</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>সরবরাহকারী</value>
+  </data>
+  <data name="Supplier Code" xml:space="preserve">
+    <value>সরবরাহকারী কোড</value>
+  </data>
+  <data name="Supplier Ledger" xml:space="preserve">
+    <value>সরবরাহকারী লেজার</value>
+  </data>
+  <data name="Supplier Name" xml:space="preserve">
+    <value>সরবরাহকারীর নাম</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>সরবরাহকারী</value>
+  </data>
+  <data name="System Alerts" xml:space="preserve">
+    <value>সিস্টেম সতর্কতা</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>কর</value>
+  </data>
+  <data name="Tax Rates" xml:space="preserve">
+    <value>কর হার</value>
+  </data>
+  <data name="Tax Reports" xml:space="preserve">
+    <value>কর রিপোর্ট</value>
+  </data>
+  <data name="Test user" xml:space="preserve">
+    <value>পরীক্ষামূলক ব্যবহারকারী</value>
+  </data>
+  <data name="This Month" xml:space="preserve">
+    <value>এই মাস</value>
+  </data>
+  <data name="This Year" xml:space="preserve">
+    <value>এই বছর</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>পর্যন্ত</value>
+  </data>
+  <data name="To Date" xml:space="preserve">
+    <value>শেষ তারিখ</value>
+  </data>
+  <data name="To Warehouse" xml:space="preserve">
+    <value>যে গুদামে</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>আজ</value>
+  </data>
+  <data name="Top Selling Products by Revenue" xml:space="preserve">
+    <value>আয় অনুযায়ী সর্বাধিক বিক্রীত পণ্য</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>মোট</value>
+  </data>
+  <data name="Total Amount" xml:space="preserve">
+    <value>মোট পরিমাণ</value>
+  </data>
+  <data name="Total Credit" xml:space="preserve">
+    <value>মোট ক্রেডিট</value>
+  </data>
+  <data name="Total Debit" xml:space="preserve">
+    <value>মোট ডেবিট</value>
+  </data>
+  <data name="Total Discount" xml:space="preserve">
+    <value>মোট ছাড়</value>
+  </data>
+  <data name="Total Items" xml:space="preserve">
+    <value>মোট আইটেম</value>
+  </data>
+  <data name="Total Paid" xml:space="preserve">
+    <value>মোট পরিশোধিত</value>
+  </data>
+  <data name="Total Quantity" xml:space="preserve">
+    <value>মোট পরিমাণ</value>
+  </data>
+  <data name="Total Revenue" xml:space="preserve">
+    <value>মোট আয়</value>
+  </data>
+  <data name="Total Tax" xml:space="preserve">
+    <value>মোট কর</value>
+  </data>
+  <data name="Total Value" xml:space="preserve">
+    <value>মোট মূল্য</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>মোট</value>
+  </data>
+  <data name="Track customer orders from approval through delivery" xml:space="preserve">
+    <value>অনুমোদন থেকে ডেলিভারি পর্যন্ত গ্রাহক আদেশ ট্র্যাক করুন</value>
+  </data>
+  <data name="Track every stock in, out, transfer and adjustment" xml:space="preserve">
+    <value>প্রতিটি স্টক ইন, আউট, ট্রান্সফার ও সমন্বয় ট্র্যাক করুন</value>
+  </data>
+  <data name="Track sales and purchase invoices, payments and outstanding balances" xml:space="preserve">
+    <value>বিক্রয় ও ক্রয় ইনভয়েস, পেমেন্ট ও বকেয়া স্থিতি ট্র্যাক করুন</value>
+  </data>
+  <data name="Transaction Date" xml:space="preserve">
+    <value>লেনদেনের তারিখ</value>
+  </data>
+  <data name="Transaction Type" xml:space="preserve">
+    <value>লেনদেনের ধরন</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>ট্রান্সফার</value>
+  </data>
+  <data name="Transfer Date" xml:space="preserve">
+    <value>ট্রান্সফারের তারিখ</value>
+  </data>
+  <data name="Transfer Quantity" xml:space="preserve">
+    <value>ট্রান্সফার পরিমাণ</value>
+  </data>
+  <data name="Transport" xml:space="preserve">
+    <value>পরিবহন</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>ট্রায়াল ব্যালেন্স</value>
+  </data>
+  <data name="Two-factor authentication" xml:space="preserve">
+    <value>দুই-ফ্যাক্টর প্রমাণীকরণ</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>ধরন</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>অনির্ধারিত</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>একক</value>
+  </data>
+  <data name="Unit Cost" xml:space="preserve">
+    <value>একক ব্যয়</value>
+  </data>
+  <data name="Unit of Measure" xml:space="preserve">
+    <value>পরিমাপের একক</value>
+  </data>
+  <data name="Unit Price" xml:space="preserve">
+    <value>একক মূল্য</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>একক</value>
+  </data>
+  <data name="Units on Hand" xml:space="preserve">
+    <value>হাতে থাকা ইউনিট</value>
+  </data>
+  <data name="Units Sold" xml:space="preserve">
+    <value>বিক্রিত ইউনিট</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>অপরিশোধিত</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>হালনাগাদ</value>
+  </data>
+  <data name="Updated" xml:space="preserve">
+    <value>আপডেট হয়েছে</value>
+  </data>
+  <data name="Updated At" xml:space="preserve">
+    <value>আপডেটের সময়</value>
+  </data>
+  <data name="Updated By" xml:space="preserve">
+    <value>আপডেট করেছেন</value>
+  </data>
+  <data name="User Management" xml:space="preserve">
+    <value>ব্যবহারকারী ব্যবস্থাপনা</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>ব্যবহারকারীর নাম</value>
+  </data>
+  <data name="Valid until" xml:space="preserve">
+    <value>মেয়াদ শেষ</value>
+  </data>
+  <data name="Valid Until" xml:space="preserve">
+    <value>মেয়াদ শেষ</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>মূল্য</value>
+  </data>
+  <data name="Value at Cost" xml:space="preserve">
+    <value>ক্রয়মূল্যে মূল্য</value>
+  </data>
+  <data name="Value at Retail" xml:space="preserve">
+    <value>খুচরা মূল্যে মূল্য</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>দেখুন</value>
+  </data>
+  <data name="Void" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Voucher No" xml:space="preserve">
+    <value>ভাউচার নম্বর</value>
+  </data>
+  <data name="vs last {0} days" xml:space="preserve">
+    <value>গত {0} দিনের তুলনায়</value>
+  </data>
+  <data name="Walk-in Customer" xml:space="preserve">
+    <value>সাধারণ গ্রাহক</value>
+  </data>
+  <data name="Warehouse" xml:space="preserve">
+    <value>গুদাম</value>
+  </data>
+  <data name="Warehouse Code" xml:space="preserve">
+    <value>গুদাম কোড</value>
+  </data>
+  <data name="Warehouse Name" xml:space="preserve">
+    <value>গুদামের নাম</value>
+  </data>
+  <data name="Warehouses" xml:space="preserve">
+    <value>গুদাম</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>সতর্কতা</value>
+  </data>
+  <data name="Warranty" xml:space="preserve">
+    <value>ওয়ারেন্টি</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>ওয়েবসাইট</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>আবারও স্বাগতম</value>
+  </data>
+  <data name="Welcome back! Here's what's happening with your business today." xml:space="preserve">
+    <value>স্বাগতম! আজ আপনার ব্যবসায় যা ঘটছে তা দেখুন।</value>
+  </data>
+  <data name="What the stock was bought for" xml:space="preserve">
+    <value>স্টক যে দামে কেনা হয়েছিল</value>
+  </data>
+  <data name="Wholesale Price" xml:space="preserve">
+    <value>পাইকারি মূল্য</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>হ্যাঁ</value>
+  </data>
+  <data name="Zila" xml:space="preserve">
+    <value>জেলা</value>
+  </data>
+  <data name="Total Sales" xml:space="preserve">
+    <value>মোট বিক্রয়</value>
+  </data>
+  <data name="Total Purchases" xml:space="preserve">
+    <value>মোট ক্রয়</value>
+  </data>
+  <data name="Inventory Value" xml:space="preserve">
+    <value>ইনভেন্টরি মূল্য</value>
+  </data>
+  <data name="Total Customers" xml:space="preserve">
+    <value>মোট গ্রাহক</value>
+  </data>
+  <data name="Total Suppliers" xml:space="preserve">
+    <value>মোট সরবরাহকারী</value>
+  </data>
+  <data name="Pending Orders" xml:space="preserve">
+    <value>অপেক্ষমাণ আদেশ</value>
+  </data>
+  <data name="View All" xml:space="preserve">
+    <value>সব দেখুন</value>
+  </data>
+  <data name="% of Total" xml:space="preserve">
+    <value>মোটের %</value>
+  </data>
+  <data name="↩ Transfer Stock" xml:space="preserve">
+    <value>↩ স্টক ট্রান্সফার</value>
+  </data>
+  <data name="+ Add Brand" xml:space="preserve">
+    <value>+ ব্র্যান্ড যোগ করুন</value>
+  </data>
+  <data name="+ Add Category" xml:space="preserve">
+    <value>+ ক্যাটাগরি যোগ করুন</value>
+  </data>
+  <data name="+ Add Component" xml:space="preserve">
+    <value>+ উপাদান যোগ করুন</value>
+  </data>
+  <data name="+ Add Product" xml:space="preserve">
+    <value>+ পণ্য যোগ করুন</value>
+  </data>
+  <data name="+ Add Stock" xml:space="preserve">
+    <value>+ স্টক যোগ করুন</value>
+  </data>
+  <data name="+ New Account" xml:space="preserve">
+    <value>+ নতুন অ্যাকাউন্ট</value>
+  </data>
+  <data name="+ New Branch" xml:space="preserve">
+    <value>+ নতুন শাখা</value>
+  </data>
+  <data name="+ New Credit Note" xml:space="preserve">
+    <value>+ নতুন ক্রেডিট নোট</value>
+  </data>
+  <data name="+ New Customer" xml:space="preserve">
+    <value>+ নতুন গ্রাহক</value>
+  </data>
+  <data name="+ New Debit Note" xml:space="preserve">
+    <value>+ নতুন ডেবিট নোট</value>
+  </data>
+  <data name="+ New Journal Entry" xml:space="preserve">
+    <value>+ নতুন জার্নাল এন্ট্রি</value>
+  </data>
+  <data name="+ New Kit" xml:space="preserve">
+    <value>+ নতুন কিট</value>
+  </data>
+  <data name="+ New Mapping" xml:space="preserve">
+    <value>+ নতুন ম্যাপিং</value>
+  </data>
+  <data name="+ New PO" xml:space="preserve">
+    <value>+ নতুন PO</value>
+  </data>
+  <data name="+ New Quotation" xml:space="preserve">
+    <value>+ নতুন কোটেশন</value>
+  </data>
+  <data name="+ New RFQ" xml:space="preserve">
+    <value>+ নতুন RFQ</value>
+  </data>
+  <data name="+ New Sale" xml:space="preserve">
+    <value>+ নতুন বিক্রয়</value>
+  </data>
+  <data name="+ New Sales Order" xml:space="preserve">
+    <value>+ নতুন বিক্রয় আদেশ</value>
+  </data>
+  <data name="+ New Stocktake" xml:space="preserve">
+    <value>+ নতুন স্টকটেক</value>
+  </data>
+  <data name="+ New Supplier" xml:space="preserve">
+    <value>+ নতুন সরবরাহকারী</value>
+  </data>
+  <data name="+ New Transfer" xml:space="preserve">
+    <value>+ নতুন ট্রান্সফার</value>
+  </data>
+  <data name="+ New Warehouse" xml:space="preserve">
+    <value>+ নতুন গুদাম</value>
+  </data>
+  <data name="+ Record Payment" xml:space="preserve">
+    <value>+ পেমেন্ট রেকর্ড করুন</value>
+  </data>
+  <data name="+880 1XXX XXXXXX" xml:space="preserve">
+    <value>+৮৮০ ১XXX XXXXXX</value>
+  </data>
+  <data name="⏳ Due Date" xml:space="preserve">
+    <value>⏳ নির্ধারিত তারিখ</value>
+  </data>
+  <data name="⟳ Refresh" xml:space="preserve">
+    <value>⟳ রিফ্রেশ</value>
+  </data>
+  <data name="⬇ Download PDF" xml:space="preserve">
+    <value>⬇ PDF ডাউনলোড</value>
+  </data>
+  <data name="☰ Adjust Stock" xml:space="preserve">
+    <value>☰ স্টক সমন্বয়</value>
+  </data>
+  <data name="👤 Customer" xml:space="preserve">
+    <value>👤 গ্রাহক</value>
+  </data>
+  <data name="👤 Entity" xml:space="preserve">
+    <value>👤 সত্তা</value>
+  </data>
+  <data name="👤 Party" xml:space="preserve">
+    <value>👤 পার্টি</value>
+  </data>
+  <data name="👤 Supplier" xml:space="preserve">
+    <value>👤 সরবরাহকারী</value>
+  </data>
+  <data name="💳 Payment #" xml:space="preserve">
+    <value>💳 পেমেন্ট #</value>
+  </data>
+  <data name="📅 Date" xml:space="preserve">
+    <value>📅 তারিখ</value>
+  </data>
+  <data name="📅 Required Date" xml:space="preserve">
+    <value>📅 প্রয়োজনীয় তারিখ</value>
+  </data>
+  <data name="📨 RFQ #" xml:space="preserve">
+    <value>📨 RFQ #</value>
+  </data>
+  <data name="🔖 Reference" xml:space="preserve">
+    <value>🔖 রেফারেন্স</value>
+  </data>
+  <data name="🗑 Delete Product" xml:space="preserve">
+    <value>🗑 পণ্য মুছুন</value>
+  </data>
+  <data name="🧩 Component" xml:space="preserve">
+    <value>🧩 উপাদান</value>
+  </data>
+  <data name="🧾 Create Sales Order" xml:space="preserve">
+    <value>🧾 বিক্রয় আদেশ তৈরি করুন</value>
+  </data>
+  <data name="🧾 Credit Note #" xml:space="preserve">
+    <value>🧾 ক্রেডিট নোট #</value>
+  </data>
+  <data name="🧾 Debit Note #" xml:space="preserve">
+    <value>🧾 ডেবিট নোট #</value>
+  </data>
+  <data name="🧾 Invoice #" xml:space="preserve">
+    <value>🧾 ইনভয়েস #</value>
+  </data>
+  <data name="🧾 PO #" xml:space="preserve">
+    <value>🧾 PO #</value>
+  </data>
+  <data name="🛒 Create Purchase Order" xml:space="preserve">
+    <value>🛒 ক্রয় আদেশ তৈরি করুন</value>
+  </data>
+  <data name="A Class %" xml:space="preserve">
+    <value>ক্লাস A %</value>
+  </data>
+  <data name="Abbreviation" xml:space="preserve">
+    <value>সংক্ষিপ্ত রূপ</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>গৃহীত</value>
+  </data>
+  <data name="Account Mappings - IOMS" xml:space="preserve">
+    <value>অ্যাকাউন্ট ম্যাপিং - IOMS</value>
+  </data>
+  <data name="account so you can log in without an external login." xml:space="preserve">
+    <value>অ্যাকাউন্ট যাতে আপনি বাহ্যিক লগইন ছাড়াই লগ ইন করতে পারেন।</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>অ্যাকাউন্ট</value>
+  </data>
+  <data name="Accounts Payable Aging" xml:space="preserve">
+    <value>প্রদেয় হিসাবের এজিং</value>
+  </data>
+  <data name="Accounts Receivable Aging" xml:space="preserve">
+    <value>প্রাপ্য হিসাবের এজিং</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>কার্যক্রম</value>
+  </data>
+  <data name="Add another service to log in." xml:space="preserve">
+    <value>লগ ইন করতে আরেকটি সেবা যোগ করুন।</value>
+  </data>
+  <data name="Add authenticator app" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ যোগ করুন</value>
+  </data>
+  <data name="Add Component" xml:space="preserve">
+    <value>উপাদান যোগ করুন</value>
+  </data>
+  <data name="Add Conversion" xml:space="preserve">
+    <value>রূপান্তর যোগ করুন</value>
+  </data>
+  <data name="Add Exchange Rate" xml:space="preserve">
+    <value>বিনিময় হার যোগ করুন</value>
+  </data>
+  <data name="Add Response" xml:space="preserve">
+    <value>প্রতিক্রিয়া যোগ করুন</value>
+  </data>
+  <data name="Add Supplier Response" xml:space="preserve">
+    <value>সরবরাহকারীর প্রতিক্রিয়া যোগ করুন</value>
+  </data>
+  <data name="Add Tax Rate" xml:space="preserve">
+    <value>কর হার যোগ করুন</value>
+  </data>
+  <data name="Add Template" xml:space="preserve">
+    <value>টেমপ্লেট যোগ করুন</value>
+  </data>
+  <data name="Add Unit" xml:space="preserve">
+    <value>একক যোগ করুন</value>
+  </data>
+  <data name="Adjustments" xml:space="preserve">
+    <value>সমন্বয়সমূহ</value>
+  </data>
+  <data name="Advance" xml:space="preserve">
+    <value>অগ্রিম</value>
+  </data>
+  <data name="Aging Distribution" xml:space="preserve">
+    <value>এজিং বিতরণ</value>
+  </data>
+  <data name="All Account Types" xml:space="preserve">
+    <value>সব অ্যাকাউন্টের ধরন</value>
+  </data>
+  <data name="All Accounts" xml:space="preserve">
+    <value>সব অ্যাকাউন্ট</value>
+  </data>
+  <data name="All Cash &amp; Bank Accounts" xml:space="preserve">
+    <value>সব নগদ ও ব্যাংক অ্যাকাউন্ট</value>
+  </data>
+  <data name="All Companies" xml:space="preserve">
+    <value>সব কোম্পানি</value>
+  </data>
+  <data name="All Entries" xml:space="preserve">
+    <value>সব এন্ট্রি</value>
+  </data>
+  <data name="All Kits" xml:space="preserve">
+    <value>সব কিট</value>
+  </data>
+  <data name="All Levels" xml:space="preserve">
+    <value>সব স্তর</value>
+  </data>
+  <data name="All Methods" xml:space="preserve">
+    <value>সব পদ্ধতি</value>
+  </data>
+  <data name="All Purchase Orders" xml:space="preserve">
+    <value>সব ক্রয় আদেশ</value>
+  </data>
+  <data name="All Sources" xml:space="preserve">
+    <value>সব উৎস</value>
+  </data>
+  <data name="Allocation Method" xml:space="preserve">
+    <value>বরাদ্দ পদ্ধতি</value>
+  </data>
+  <data name="Allocations" xml:space="preserve">
+    <value>বরাদ্দসমূহ</value>
+  </data>
+  <data name="Amount Threshold" xml:space="preserve">
+    <value>পরিমাণের সীমা</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>আপনার অনুরোধ প্রক্রিয়া করার সময় একটি ত্রুটি ঘটেছে।</value>
+  </data>
+  <data name="Analyze" xml:space="preserve">
+    <value>বিশ্লেষণ করুন</value>
+  </data>
+  <data name="and restarting the app." xml:space="preserve">
+    <value>এবং অ্যাপটি পুনরায় চালু করুন।</value>
+  </data>
+  <data name="AP Aging - IOMS" xml:space="preserve">
+    <value>AP এজিং - IOMS</value>
+  </data>
+  <data name="Application domain" xml:space="preserve">
+    <value>অ্যাপ্লিকেশন ডোমেইন</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>প্রয়োগ করা হয়েছে</value>
+  </data>
+  <data name="Approval Level" xml:space="preserve">
+    <value>অনুমোদনের স্তর</value>
+  </data>
+  <data name="Approval Workflows" xml:space="preserve">
+    <value>অনুমোদন কার্যপ্রবাহ</value>
+  </data>
+  <data name="Approval Workflows - IOMS" xml:space="preserve">
+    <value>অনুমোদন কার্যপ্রবাহ - IOMS</value>
+  </data>
+  <data name="Approve &amp; Adjust Stock" xml:space="preserve">
+    <value>অনুমোদন ও স্টক সমন্বয় করুন</value>
+  </data>
+  <data name="AR Aging - IOMS" xml:space="preserve">
+    <value>AR এজিং - IOMS</value>
+  </data>
+  <data name="As Of Date" xml:space="preserve">
+    <value>যে তারিখ পর্যন্ত</value>
+  </data>
+  <data name="Assemble" xml:space="preserve">
+    <value>একত্র করুন</value>
+  </data>
+  <data name="Asset Composition" xml:space="preserve">
+    <value>সম্পদের গঠন</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>সম্পদ</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>নিয়োগ করুন</value>
+  </data>
+  <data name="Assign Role to User" xml:space="preserve">
+    <value>ব্যবহারকারীকে ভূমিকা দিন</value>
+  </data>
+  <data name="Authenticator app" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ</value>
+  </data>
+  <data name="Authorized Signature" xml:space="preserve">
+    <value>অনুমোদিত স্বাক্ষর</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>স্বয়ংক্রিয়</value>
+  </data>
+  <data name="Auto Posted" xml:space="preserve">
+    <value>স্বয়ংক্রিয়ভাবে পোস্ট করা হয়েছে</value>
+  </data>
+  <data name="Avail" xml:space="preserve">
+    <value>উপলব্ধ</value>
+  </data>
+  <data name="Avg Components" xml:space="preserve">
+    <value>গড় উপাদান</value>
+  </data>
+  <data name="Avg Default Rate" xml:space="preserve">
+    <value>গড় ডিফল্ট হার</value>
+  </data>
+  <data name="Avg Lead Time" xml:space="preserve">
+    <value>গড় লিড টাইম</value>
+  </data>
+  <data name="Avg Order Value" xml:space="preserve">
+    <value>গড় অর্ডার মূল্য</value>
+  </data>
+  <data name="Avg Rating" xml:space="preserve">
+    <value>গড় রেটিং</value>
+  </data>
+  <data name="Avg. Price" xml:space="preserve">
+    <value>গড় মূল্য</value>
+  </data>
+  <data name="Award" xml:space="preserve">
+    <value>প্রদান করুন</value>
+  </data>
+  <data name="Awarded" xml:space="preserve">
+    <value>প্রদান করা হয়েছে</value>
+  </data>
+  <data name="B Class %" xml:space="preserve">
+    <value>ক্লাস B %</value>
+  </data>
+  <data name="Back to Orders" xml:space="preserve">
+    <value>আদেশে ফিরুন</value>
+  </data>
+  <data name="Balance Distribution by Type" xml:space="preserve">
+    <value>ধরন অনুযায়ী স্থিতি বিতরণ</value>
+  </data>
+  <data name="Balance excluding opening balance" xml:space="preserve">
+    <value>প্রারম্ভিক স্থিতি বাদে স্থিতি</value>
+  </data>
+  <data name="Balance Sheet - IOMS" xml:space="preserve">
+    <value>ব্যালেন্স শিট - IOMS</value>
+  </data>
+  <data name="Balance Trend" xml:space="preserve">
+    <value>স্থিতির প্রবণতা</value>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>বাংলাদেশ</value>
+  </data>
+  <data name="Bank / Media" xml:space="preserve">
+    <value>ব্যাংক / মিডিয়া</value>
+  </data>
+  <data name="Bank / Processing Fee" xml:space="preserve">
+    <value>ব্যাংক / প্রক্রিয়াকরণ ফি</value>
+  </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>ব্যাংক অ্যাকাউন্ট</value>
+  </data>
+  <data name="Bank Reconciliation - IOMS" xml:space="preserve">
+    <value>ব্যাংক সমন্বয় - IOMS</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>ভিত্তি</value>
+  </data>
+  <data name="Base Unit" xml:space="preserve">
+    <value>মূল একক</value>
+  </data>
+  <data name="Basic Information" xml:space="preserve">
+    <value>মৌলিক তথ্য</value>
+  </data>
+  <data name="Best Quote" xml:space="preserve">
+    <value>সেরা কোটেশন</value>
+  </data>
+  <data name="Billed" xml:space="preserve">
+    <value>বিল করা হয়েছে</value>
+  </data>
+  <data name="Billing cycle" xml:space="preserve">
+    <value>বিলিং চক্র</value>
+  </data>
+  <data name="Body Template" xml:space="preserve">
+    <value>মূল অংশের টেমপ্লেট</value>
+  </data>
+  <data name="Branche" xml:space="preserve">
+    <value>শাখা</value>
+  </data>
+  <data name="Branches - IOMS" xml:space="preserve">
+    <value>শাখা - IOMS</value>
+  </data>
+  <data name="Brand / Model" xml:space="preserve">
+    <value>ব্র্যান্ড / মডেল</value>
+  </data>
+  <data name="Brands - IOMS" xml:space="preserve">
+    <value>ব্র্যান্ড - IOMS</value>
+  </data>
+  <data name="Bulk Export" xml:space="preserve">
+    <value>বাল্ক এক্সপোর্ট</value>
+  </data>
+  <data name="Bulk Export - IOMS" xml:space="preserve">
+    <value>বাল্ক এক্সপোর্ট - IOMS</value>
+  </data>
+  <data name="Bulk Import" xml:space="preserve">
+    <value>বাল্ক ইমপোর্ট</value>
+  </data>
+  <data name="Bulk Import - IOMS" xml:space="preserve">
+    <value>বাল্ক ইমপোর্ট - IOMS</value>
+  </data>
+  <data name="By Customer" xml:space="preserve">
+    <value>গ্রাহক অনুযায়ী</value>
+  </data>
+  <data name="By Product" xml:space="preserve">
+    <value>পণ্য অনুযায়ী</value>
+  </data>
+  <data name="By Warehouse" xml:space="preserve">
+    <value>গুদাম অনুযায়ী</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>গণনা করুন</value>
+  </data>
+  <data name="Cancelled Orders" xml:space="preserve">
+    <value>বাতিলকৃত আদেশ</value>
+  </data>
+  <data name="Carrier" xml:space="preserve">
+    <value>পরিবহনকারী</value>
+  </data>
+  <data name="Cash / Bank Account" xml:space="preserve">
+    <value>নগদ / ব্যাংক অ্যাকাউন্ট</value>
+  </data>
+  <data name="Cash &amp; Due Sale Report" xml:space="preserve">
+    <value>নগদ ও বকেয়া বিক্রয় রিপোর্ট</value>
+  </data>
+  <data name="Cash &amp; Due Sale Report - IOMS" xml:space="preserve">
+    <value>নগদ ও বকেয়া বিক্রয় রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Cash Book - IOMS" xml:space="preserve">
+    <value>ক্যাশ বুক - IOMS</value>
+  </data>
+  <data name="Cash Sales" xml:space="preserve">
+    <value>নগদ বিক্রয়</value>
+  </data>
+  <data name="Categories - IOMS" xml:space="preserve">
+    <value>ক্যাটাগরি - IOMS</value>
+  </data>
+  <data name="Chalan" xml:space="preserve">
+    <value>চালান</value>
+  </data>
+  <data name="Chalan No" xml:space="preserve">
+    <value>চালান নম্বর</value>
+  </data>
+  <data name="Change email" xml:space="preserve">
+    <value>ইমেইল পরিবর্তন করুন</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>পাসওয়ার্ড পরিবর্তন করুন</value>
+  </data>
+  <data name="Change your account settings" xml:space="preserve">
+    <value>আপনার অ্যাকাউন্টের সেটিংস পরিবর্তন করুন</value>
+  </data>
+  <data name="Chart of Account" xml:space="preserve">
+    <value>হিসাবের তালিকা</value>
+  </data>
+  <data name="Chart of Accounts - IOMS" xml:space="preserve">
+    <value>হিসাবের তালিকা - IOMS</value>
+  </data>
+  <data name="Choose your username." xml:space="preserve">
+    <value>আপনার ব্যবহারকারীর নাম নির্বাচন করুন।</value>
+  </data>
+  <data name="Cities" xml:space="preserve">
+    <value>শহরসমূহ</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>ক্লাস</value>
+  </data>
+  <data name="Class A" xml:space="preserve">
+    <value>ক্লাস A</value>
+  </data>
+  <data name="Class B" xml:space="preserve">
+    <value>ক্লাস B</value>
+  </data>
+  <data name="Class C" xml:space="preserve">
+    <value>ক্লাস C</value>
+  </data>
+  <data name="Class Comparison" xml:space="preserve">
+    <value>ক্লাস তুলনা</value>
+  </data>
+  <data name="Clear PO Filter" xml:space="preserve">
+    <value>PO ফিল্টার মুছুন</value>
+  </data>
+  <data name="Click here to confirm your account" xml:space="preserve">
+    <value>আপনার অ্যাকাউন্ট নিশ্চিত করতে এখানে ক্লিক করুন</value>
+  </data>
+  <data name="click here to log in" xml:space="preserve">
+    <value>লগ ইন করতে এখানে ক্লিক করুন</value>
+  </data>
+  <data name="Close panel" xml:space="preserve">
+    <value>প্যানেল বন্ধ করুন</value>
+  </data>
+  <data name="Close Period" xml:space="preserve">
+    <value>সময়কাল বন্ধ করুন</value>
+  </data>
+  <data name="COGS" xml:space="preserve">
+    <value>বিক্রীত পণ্যের ব্যয়</value>
+  </data>
+  <data name="Collected" xml:space="preserve">
+    <value>সংগৃহীত</value>
+  </data>
+  <data name="Company details" xml:space="preserve">
+    <value>কোম্পানির বিবরণ</value>
+  </data>
+  <data name="Company Name" xml:space="preserve">
+    <value>কোম্পানির নাম</value>
+  </data>
+  <data name="Company Profile - IOMS" xml:space="preserve">
+    <value>কোম্পানি প্রোফাইল - IOMS</value>
+  </data>
+  <data name="Component name" xml:space="preserve">
+    <value>উপাদানের নাম</value>
+  </data>
+  <data name="Component Preview" xml:space="preserve">
+    <value>উপাদানের প্রিভিউ</value>
+  </data>
+  <data name="Component Product" xml:space="preserve">
+    <value>উপাদান পণ্য</value>
+  </data>
+  <data name="Components" xml:space="preserve">
+    <value>উপাদানসমূহ</value>
+  </data>
+  <data name="Compound Tax" xml:space="preserve">
+    <value>যৌগিক কর</value>
+  </data>
+  <data name="Configure authenticator app" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ কনফিগার করুন</value>
+  </data>
+  <data name="Confirm email" xml:space="preserve">
+    <value>ইমেইল নিশ্চিত করুন</value>
+  </data>
+  <data name="Confirm email change" xml:space="preserve">
+    <value>ইমেইল পরিবর্তন নিশ্চিত করুন</value>
+  </data>
+  <data name="Contact Details" xml:space="preserve">
+    <value>যোগাযোগের বিবরণ</value>
+  </data>
+  <data name="Contact Email" xml:space="preserve">
+    <value>যোগাযোগ ইমেইল</value>
+  </data>
+  <data name="Contact Info" xml:space="preserve">
+    <value>যোগাযোগের তথ্য</value>
+  </data>
+  <data name="Contact Person Email" xml:space="preserve">
+    <value>যোগাযোগ ব্যক্তির ইমেইল</value>
+  </data>
+  <data name="Contact Person Name" xml:space="preserve">
+    <value>যোগাযোগ ব্যক্তির নাম</value>
+  </data>
+  <data name="Contact Person Phone" xml:space="preserve">
+    <value>যোগাযোগ ব্যক্তির ফোন</value>
+  </data>
+  <data name="Contact Phone" xml:space="preserve">
+    <value>যোগাযোগ ফোন</value>
+  </data>
+  <data name="Conversion Factor" xml:space="preserve">
+    <value>রূপান্তর ফ্যাক্টর</value>
+  </data>
+  <data name="Conversions" xml:space="preserve">
+    <value>রূপান্তরসমূহ</value>
+  </data>
+  <data name="Convert to PO" xml:space="preserve">
+    <value>PO-তে রূপান্তর করুন</value>
+  </data>
+  <data name="Cost (Purchase)" xml:space="preserve">
+    <value>ব্যয় (ক্রয়)</value>
+  </data>
+  <data name="Cost / Selling Price" xml:space="preserve">
+    <value>ব্যয় / বিক্রয় মূল্য</value>
+  </data>
+  <data name="Cost Breakdown (Top 8 Products)" xml:space="preserve">
+    <value>ব্যয়ের বিভাজন (শীর্ষ ৮টি পণ্য)</value>
+  </data>
+  <data name="Cost of Goods" xml:space="preserve">
+    <value>বিক্রীত পণ্যের ব্যয়</value>
+  </data>
+  <data name="Costing Method" xml:space="preserve">
+    <value>ব্যয় নির্ধারণ পদ্ধতি</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>গণনা</value>
+  </data>
+  <data name="Counted" xml:space="preserve">
+    <value>গণনা করা হয়েছে</value>
+  </data>
+  <data name="Counted Qty" xml:space="preserve">
+    <value>গণনা করা পরিমাণ</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>দেশসমূহ</value>
+  </data>
+  <data name="Create &amp; Print" xml:space="preserve">
+    <value>তৈরি করুন ও প্রিন্ট করুন</value>
+  </data>
+  <data name="Create Archival Policy" xml:space="preserve">
+    <value>আর্কাইভাল নীতি তৈরি করুন</value>
+  </data>
+  <data name="Create Custom Field" xml:space="preserve">
+    <value>কাস্টম ফিল্ড তৈরি করুন</value>
+  </data>
+  <data name="Create Discount" xml:space="preserve">
+    <value>ছাড় তৈরি করুন</value>
+  </data>
+  <data name="Create Price List" xml:space="preserve">
+    <value>মূল্য তালিকা তৈরি করুন</value>
+  </data>
+  <data name="Create Quotation" xml:space="preserve">
+    <value>কোটেশন তৈরি করুন</value>
+  </data>
+  <data name="Create Scheduled Report" xml:space="preserve">
+    <value>নির্ধারিত রিপোর্ট তৈরি করুন</value>
+  </data>
+  <data name="Create Template" xml:space="preserve">
+    <value>টেমপ্লেট তৈরি করুন</value>
+  </data>
+  <data name="Create user" xml:space="preserve">
+    <value>ব্যবহারকারী তৈরি করুন</value>
+  </data>
+  <data name="Create Webhook Subscription" xml:space="preserve">
+    <value>ওয়েবহুক সাবস্ক্রিপশন তৈরি করুন</value>
+  </data>
+  <data name="Create Workflow Rule" xml:space="preserve">
+    <value>কার্যপ্রবাহ নিয়ম তৈরি করুন</value>
+  </data>
+  <data name="Credit Note" xml:space="preserve">
+    <value>ক্রেডিট নোট</value>
+  </data>
+  <data name="Credit Notes - IOMS" xml:space="preserve">
+    <value>ক্রেডিট নোট - IOMS</value>
+  </data>
+  <data name="Creditors" xml:space="preserve">
+    <value>পাওনাদার</value>
+  </data>
+  <data name="Critical (90+)" xml:space="preserve">
+    <value>সংকটপূর্ণ (৯০+)</value>
+  </data>
+  <data name="Cron Expression" xml:space="preserve">
+    <value>ক্রন এক্সপ্রেশন</value>
+  </data>
+  <data name="Culture" xml:space="preserve">
+    <value>সংস্কৃতি</value>
+  </data>
+  <data name="Cumulative %" xml:space="preserve">
+    <value>ক্রমবর্ধমান %</value>
+  </data>
+  <data name="Currencies" xml:space="preserve">
+    <value>মুদ্রাসমূহ</value>
+  </data>
+  <data name="Currencies - IOMS" xml:space="preserve">
+    <value>মুদ্রাসমূহ - IOMS</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>মুদ্রা ও বিনিময় হার</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>মুদ্রা</value>
+  </data>
+  <data name="Current selection:" xml:space="preserve">
+    <value>বর্তমান নির্বাচন:</value>
+  </data>
+  <data name="Current Stock Levels" xml:space="preserve">
+    <value>বর্তমান স্টক লেভেল</value>
+  </data>
+  <data name="Custom Fields" xml:space="preserve">
+    <value>কাস্টম ফিল্ড</value>
+  </data>
+  <data name="Custom Fields - IOMS" xml:space="preserve">
+    <value>কাস্টম ফিল্ড - IOMS</value>
+  </data>
+  <data name="Customer Due &amp; Advance - IOMS" xml:space="preserve">
+    <value>গ্রাহক বকেয়া ও অগ্রিম - IOMS</value>
+  </data>
+  <data name="Customer Email" xml:space="preserve">
+    <value>গ্রাহকের ইমেইল</value>
+  </data>
+  <data name="Customer Info" xml:space="preserve">
+    <value>গ্রাহকের তথ্য</value>
+  </data>
+  <data name="Customer Invoice" xml:space="preserve">
+    <value>গ্রাহক ইনভয়েস</value>
+  </data>
+  <data name="Customer Ledger - IOMS" xml:space="preserve">
+    <value>গ্রাহক লেজার - IOMS</value>
+  </data>
+  <data name="Customer Phone" xml:space="preserve">
+    <value>গ্রাহকের ফোন</value>
+  </data>
+  <data name="Customer Statements" xml:space="preserve">
+    <value>গ্রাহক স্টেটমেন্ট</value>
+  </data>
+  <data name="Customers - IOMS" xml:space="preserve">
+    <value>গ্রাহক - IOMS</value>
+  </data>
+  <data name="Daily Purchase Report" xml:space="preserve">
+    <value>দৈনিক ক্রয় রিপোর্ট</value>
+  </data>
+  <data name="Daily Purchase Report - IOMS" xml:space="preserve">
+    <value>দৈনিক ক্রয় রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Daily Sales Report" xml:space="preserve">
+    <value>দৈনিক বিক্রয় রিপোর্ট</value>
+  </data>
+  <data name="Daily Sales Report - IOMS" xml:space="preserve">
+    <value>দৈনিক বিক্রয় রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Daily Sales Trend" xml:space="preserve">
+    <value>দৈনিক বিক্রয়ের প্রবণতা</value>
+  </data>
+  <data name="Daily Trading Statement" xml:space="preserve">
+    <value>দৈনিক ট্রেডিং স্টেটমেন্ট</value>
+  </data>
+  <data name="Daily Trading Statement - IOMS" xml:space="preserve">
+    <value>দৈনিক ট্রেডিং স্টেটমেন্ট - IOMS</value>
+  </data>
+  <data name="Data Archival - IOMS" xml:space="preserve">
+    <value>ডেটা আর্কাইভ - IOMS</value>
+  </data>
+  <data name="Data Archival Policies" xml:space="preserve">
+    <value>ডেটা আর্কাইভ নীতি</value>
+  </data>
+  <data name="Data Privacy - IOMS" xml:space="preserve">
+    <value>ডেটা গোপনীয়তা - IOMS</value>
+  </data>
+  <data name="Data Privacy (GDPR)" xml:space="preserve">
+    <value>ডেটা গোপনীয়তা (GDPR)</value>
+  </data>
+  <data name="Days Idle" xml:space="preserve">
+    <value>অক্রিয় দিন</value>
+  </data>
+  <data name="Days Since Last Movement" xml:space="preserve">
+    <value>শেষ মুভমেন্টের পর দিন</value>
+  </data>
+  <data name="Dead Stock Items" xml:space="preserve">
+    <value>ডেড স্টক আইটেম</value>
+  </data>
+  <data name="Dead Stock Report" xml:space="preserve">
+    <value>ডেড স্টক রিপোর্ট</value>
+  </data>
+  <data name="Debit Notes - IOMS" xml:space="preserve">
+    <value>ডেবিট নোট - IOMS</value>
+  </data>
+  <data name="Debite Notes" xml:space="preserve">
+    <value>ডেবিট নোট</value>
+  </data>
+  <data name="Debits vs Credits" xml:space="preserve">
+    <value>ডেবিট বনাম ক্রেডিট</value>
+  </data>
+  <data name="Debits vs Credits by Account Type" xml:space="preserve">
+    <value>অ্যাকাউন্টের ধরন অনুযায়ী ডেবিট বনাম ক্রেডিট</value>
+  </data>
+  <data name="Debtors" xml:space="preserve">
+    <value>দেনাদার</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>ডিফল্ট</value>
+  </data>
+  <data name="Default rate" xml:space="preserve">
+    <value>ডিফল্ট হার</value>
+  </data>
+  <data name="Default Rate" xml:space="preserve">
+    <value>ডিফল্ট হার</value>
+  </data>
+  <data name="Default Role" xml:space="preserve">
+    <value>ডিফল্ট ভূমিকা</value>
+  </data>
+  <data name="Default Template" xml:space="preserve">
+    <value>ডিফল্ট টেমপ্লেট</value>
+  </data>
+  <data name="Delete data and close my account" xml:space="preserve">
+    <value>ডেটা মুছুন এবং আমার অ্যাকাউন্ট বন্ধ করুন</value>
+  </data>
+  <data name="Delete Personal Data" xml:space="preserve">
+    <value>ব্যক্তিগত তথ্য মুছুন</value>
+  </data>
+  <data name="Deleting this data will permanently remove your account, and this cannot be recovered." xml:space="preserve">
+    <value>এই ডেটা মুছে ফেললে আপনার অ্যাকাউন্ট স্থায়ীভাবে মুছে যাবে এবং এটি আর ফিরিয়ে আনা যাবে না।</value>
+  </data>
+  <data name="Deliveries" xml:space="preserve">
+    <value>ডেলিভারিসমূহ</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>ডেলিভারি</value>
+  </data>
+  <data name="Delivery Note" xml:space="preserve">
+    <value>ডেলিভারি নোট</value>
+  </data>
+  <data name="Delivery Notes" xml:space="preserve">
+    <value>ডেলিভারি নোট</value>
+  </data>
+  <data name="Delivery Qty" xml:space="preserve">
+    <value>ডেলিভারি পরিমাণ</value>
+  </data>
+  <data name="Delivery Quantity" xml:space="preserve">
+    <value>ডেলিভারি পরিমাণ</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>বিভাগ</value>
+  </data>
+  <data name="Description:" xml:space="preserve">
+    <value>বিবরণ:</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>উন্নয়ন মোড</value>
+  </data>
+  <data name="Dhaka" xml:space="preserve">
+    <value>ঢাকা</value>
+  </data>
+  <data name="Difference" xml:space="preserve">
+    <value>পার্থক্য</value>
+  </data>
+  <data name="Disable 2FA" xml:space="preserve">
+    <value>2FA নিষ্ক্রিয় করুন</value>
+  </data>
+  <data name="Disable two-factor authentication (2FA)" xml:space="preserve">
+    <value>দুই-ফ্যাক্টর প্রমাণীকরণ (2FA) নিষ্ক্রিয় করুন</value>
+  </data>
+  <data name="Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key" xml:space="preserve">
+    <value>2FA নিষ্ক্রিয় করলে অথেনটিকেটর অ্যাপে ব্যবহৃত কী পরিবর্তন হয় না। আপনি যদি কী পরিবর্তন করতে চান</value>
+  </data>
+  <data name="Disc %" xml:space="preserve">
+    <value>ছাড় %</value>
+  </data>
+  <data name="Disc." xml:space="preserve">
+    <value>ছাড়</value>
+  </data>
+  <data name="Discount Type" xml:space="preserve">
+    <value>ছাড়ের ধরন</value>
+  </data>
+  <data name="Discounts" xml:space="preserve">
+    <value>ছাড়সমূহ</value>
+  </data>
+  <data name="Division" xml:space="preserve">
+    <value>বিভাগ</value>
+  </data>
+  <data name="DN Number" xml:space="preserve">
+    <value>DN নম্বর</value>
+  </data>
+  <data name="Document ID" xml:space="preserve">
+    <value>ডকুমেন্ট আইডি</value>
+  </data>
+  <data name="Document Templates" xml:space="preserve">
+    <value>ডকুমেন্ট টেমপ্লেট</value>
+  </data>
+  <data name="Document Templates - IOMS" xml:space="preserve">
+    <value>ডকুমেন্ট টেমপ্লেট - IOMS</value>
+  </data>
+  <data name="Document Type" xml:space="preserve">
+    <value>ডকুমেন্টের ধরন</value>
+  </data>
+  <data name="Don't have access to your authenticator device? You can" xml:space="preserve">
+    <value>আপনার অথেনটিকেটর ডিভাইসে প্রবেশ নেই? আপনি</value>
+  </data>
+  <data name="Download a two-factor authenticator app like Microsoft Authenticator for" xml:space="preserve">
+    <value>Microsoft Authenticator-এর মতো দুই-ফ্যাক্টর অথেনটিকেটর অ্যাপ ডাউনলোড করুন</value>
+  </data>
+  <data name="Due Sales" xml:space="preserve">
+    <value>বকেয়া বিক্রয়</value>
+  </data>
+  <data name="Edit Order" xml:space="preserve">
+    <value>আদেশ সম্পাদনা</value>
+  </data>
+  <data name="Edit Transfer" xml:space="preserve">
+    <value>ট্রান্সফার সম্পাদনা</value>
+  </data>
+  <data name="Effective Cost" xml:space="preserve">
+    <value>প্রকৃত ব্যয়</value>
+  </data>
+  <data name="Effective Date" xml:space="preserve">
+    <value>কার্যকর তারিখ</value>
+  </data>
+  <data name="Effective From" xml:space="preserve">
+    <value>কার্যকর শুরু</value>
+  </data>
+  <data name="Effective To" xml:space="preserve">
+    <value>কার্যকর শেষ</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>খালি</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>ইংরেজি</value>
+  </data>
+  <data name="Enter a name for your passkey" xml:space="preserve">
+    <value>আপনার পাসকির জন্য একটি নাম লিখুন</value>
+  </data>
+  <data name="Enter role name..." xml:space="preserve">
+    <value>ভূমিকার নাম লিখুন...</value>
+  </data>
+  <data name="Enter the old password" xml:space="preserve">
+    <value>পুরোনো পাসওয়ার্ড লিখুন</value>
+  </data>
+  <data name="Enter your email" xml:space="preserve">
+    <value>আপনার ইমেইল লিখুন</value>
+  </data>
+  <data name="Enter your email." xml:space="preserve">
+    <value>আপনার ইমেইল লিখুন।</value>
+  </data>
+  <data name="Enter your phone number" xml:space="preserve">
+    <value>আপনার ফোন নম্বর লিখুন</value>
+  </data>
+  <data name="Entity" xml:space="preserve">
+    <value>সত্তা</value>
+  </data>
+  <data name="Entity Type" xml:space="preserve">
+    <value>সত্তার ধরন</value>
+  </data>
+  <data name="Entity types" xml:space="preserve">
+    <value>সত্তার ধরনসমূহ</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>এন্ট্রি</value>
+  </data>
+  <data name="Entry Date" xml:space="preserve">
+    <value>এন্ট্রির তারিখ</value>
+  </data>
+  <data name="environment by setting the" xml:space="preserve">
+    <value>পরিবেশে সেট করে</value>
+  </data>
+  <data name="environment variable to" xml:space="preserve">
+    <value>পরিবেশ ভেরিয়েবল</value>
+  </data>
+  <data name="environment will display more detailed information about the error that occurred." xml:space="preserve">
+    <value>পরিবেশে ঘটে যাওয়া ত্রুটির আরও বিস্তারিত তথ্য দেখাবে।</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>ইকুইটি</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>ত্রুটি।</value>
+  </data>
+  <data name="Exchange Rates" xml:space="preserve">
+    <value>বিনিময় হার</value>
+  </data>
+  <data name="Exchange Rates - IOMS" xml:space="preserve">
+    <value>বিনিময় হার - IOMS</value>
+  </data>
+  <data name="Expected" xml:space="preserve">
+    <value>প্রত্যাশিত</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>খরচের অ্যাকাউন্ট</value>
+  </data>
+  <data name="Expense Breakdown" xml:space="preserve">
+    <value>খরচের বিভাজন</value>
+  </data>
+  <data name="Expense Date" xml:space="preserve">
+    <value>খরচের তারিখ</value>
+  </data>
+  <data name="Expenses - IOMS" xml:space="preserve">
+    <value>খরচ - IOMS</value>
+  </data>
+  <data name="Expiry Date" xml:space="preserve">
+    <value>মেয়াদোত্তীর্ণের তারিখ</value>
+  </data>
+  <data name="Export History" xml:space="preserve">
+    <value>এক্সপোর্ট ইতিহাস</value>
+  </data>
+  <data name="External logins" xml:space="preserve">
+    <value>বাহ্যিক লগইন</value>
+  </data>
+  <data name="Factor" xml:space="preserve">
+    <value>ফ্যাক্টর</value>
+  </data>
+  <data name="Failed to rejoin." xml:space="preserve">
+    <value>পুনরায় যুক্ত হতে ব্যর্থ হয়েছে।</value>
+  </data>
+  <data name="Failed to resume the session." xml:space="preserve">
+    <value>সেশন পুনরায় চালু করতে ব্যর্থ হয়েছে।</value>
+  </data>
+  <data name="Fast &amp; Slow Moving Products" xml:space="preserve">
+    <value>দ্রুত ও ধীর গতির পণ্য</value>
+  </data>
+  <data name="Fast &amp; Slow Moving Products - IOMS" xml:space="preserve">
+    <value>দ্রুত ও ধীর গতির পণ্য - IOMS</value>
+  </data>
+  <data name="Field Name" xml:space="preserve">
+    <value>ফিল্ডের নাম</value>
+  </data>
+  <data name="Field Type" xml:space="preserve">
+    <value>ফিল্ডের ধরন</value>
+  </data>
+  <data name="Financial Position" xml:space="preserve">
+    <value>আর্থিক অবস্থান</value>
+  </data>
+  <data name="for how to configure a real email sender." xml:space="preserve">
+    <value>প্রকৃত ইমেইল প্রেরক কনফিগার করার নিয়ম দেখুন।</value>
+  </data>
+  <data name="For local debugging, enable the" xml:space="preserve">
+    <value>লোকাল ডিবাগিংয়ের জন্য চালু করুন</value>
+  </data>
+  <data name="Forget this browser" xml:space="preserve">
+    <value>এই ব্রাউজার ভুলে যান</value>
+  </data>
+  <data name="Forgot password confirmation" xml:space="preserve">
+    <value>পাসওয়ার্ড ভুলে যাওয়ার নিশ্চিতকরণ</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>পাসওয়ার্ড ভুলে গেছেন?</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>ফরম্যাট</value>
+  </data>
+  <data name="From Currency" xml:space="preserve">
+    <value>যে মুদ্রা থেকে</value>
+  </data>
+  <data name="From Unit" xml:space="preserve">
+    <value>যে একক থেকে</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>পূর্ণ নাম</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>সাধারণ</value>
+  </data>
+  <data name="General Information" xml:space="preserve">
+    <value>সাধারণ তথ্য</value>
+  </data>
+  <data name="General Ledger - IOMS" xml:space="preserve">
+    <value>জেনারেল লেজার - IOMS</value>
+  </data>
+  <data name="Generate Recovery Codes" xml:space="preserve">
+    <value>রিকভারি কোড তৈরি করুন</value>
+  </data>
+  <data name="Generate Report" xml:space="preserve">
+    <value>রিপোর্ট তৈরি করুন</value>
+  </data>
+  <data name="Generate two-factor authentication (2FA) recovery codes" xml:space="preserve">
+    <value>দুই-ফ্যাক্টর প্রমাণীকরণ (2FA) রিকভারি কোড তৈরি করুন</value>
+  </data>
+  <data name="Global Search - IOMS" xml:space="preserve">
+    <value>গ্লোবাল সার্চ - IOMS</value>
+  </data>
+  <data name="Google Authenticator for" xml:space="preserve">
+    <value>Google Authenticator</value>
+  </data>
+  <data name="Grace period" xml:space="preserve">
+    <value>গ্রেস পিরিয়ড</value>
+  </data>
+  <data name="Gross Sales" xml:space="preserve">
+    <value>মোট বিক্রয়</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>গ্রুপ</value>
+  </data>
+  <data name="Has Reserved Qty" xml:space="preserve">
+    <value>সংরক্ষিত পরিমাণ আছে</value>
+  </data>
+  <data name="HTML Content" xml:space="preserve">
+    <value>HTML বিষয়বস্তু</value>
+  </data>
+  <data name="If you do not complete your authenticator app configuration you may lose access to your account." xml:space="preserve">
+    <value>আপনি যদি অথেনটিকেটর অ্যাপের কনফিগারেশন সম্পন্ন না করেন তবে আপনার অ্যাকাউন্টে প্রবেশ হারাতে পারেন।</value>
+  </data>
+  <data name="If you lose your device and don't have the recovery codes you will lose access to your account." xml:space="preserve">
+    <value>আপনি যদি আপনার ডিভাইস হারান এবং রিকভারি কোড না থাকে তবে আপনার অ্যাকাউন্টে প্রবেশ হারাবেন।</value>
+  </data>
+  <data name="If you reset your authenticator key your authenticator app will not work until you reconfigure it." xml:space="preserve">
+    <value>আপনি যদি অথেনটিকেটর কী রিসেট করেন তবে পুনরায় কনফিগার না করা পর্যন্ত আপনার অথেনটিকেটর অ্যাপ কাজ করবে না।</value>
+  </data>
+  <data name="Import Data" xml:space="preserve">
+    <value>ডেটা ইমপোর্ট</value>
+  </data>
+  <data name="Import History" xml:space="preserve">
+    <value>ইমপোর্ট ইতিহাস</value>
+  </data>
+  <data name="Imported At" xml:space="preserve">
+    <value>ইমপোর্টের সময়</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>চলমান</value>
+  </data>
+  <data name="Inactive Only" xml:space="preserve">
+    <value>শুধু নিষ্ক্রিয়</value>
+  </data>
+  <data name="Initial Balance" xml:space="preserve">
+    <value>প্রাথমিক স্থিতি</value>
+  </data>
+  <data name="Input Tax" xml:space="preserve">
+    <value>ইনপুট কর</value>
+  </data>
+  <data name="Input Tax (Purchases)" xml:space="preserve">
+    <value>ইনপুট কর (ক্রয়)</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>ঢোকান</value>
+  </data>
+  <data name="into your two factor authenticator app. Spaces and casing do not matter." xml:space="preserve">
+    <value>আপনার দুই-ফ্যাক্টর অথেনটিকেটর অ্যাপে। স্পেস ও বড়/ছোট হাতের অক্ষর গুরুত্বপূর্ণ নয়।</value>
+  </data>
+  <data name="Invalid password reset" xml:space="preserve">
+    <value>অবৈধ পাসওয়ার্ড রিসেট</value>
+  </data>
+  <data name="Invalid user" xml:space="preserve">
+    <value>অবৈধ ব্যবহারকারী</value>
+  </data>
+  <data name="Inventory &amp; Order Management" xml:space="preserve">
+    <value>ইনভেন্টরি ও অর্ডার ম্যানেজমেন্ট</value>
+  </data>
+  <data name="Inventory Items" xml:space="preserve">
+    <value>ইনভেন্টরি আইটেম</value>
+  </data>
+  <data name="Inventory Monitoring - IOMS" xml:space="preserve">
+    <value>ইনভেন্টরি মনিটরিং - IOMS</value>
+  </data>
+  <data name="Inventory Report" xml:space="preserve">
+    <value>ইনভেন্টরি রিপোর্ট</value>
+  </data>
+  <data name="Inventory Valuation" xml:space="preserve">
+    <value>ইনভেন্টরি মূল্যায়ন</value>
+  </data>
+  <data name="Invoice Created" xml:space="preserve">
+    <value>ইনভয়েস তৈরি হয়েছে</value>
+  </data>
+  <data name="Invoice No" xml:space="preserve">
+    <value>ইনভয়েস নম্বর</value>
+  </data>
+  <data name="Invoiced Amount" xml:space="preserve">
+    <value>ইনভয়েসকৃত পরিমাণ</value>
+  </data>
+  <data name="Invoices - IOMS" xml:space="preserve">
+    <value>ইনভয়েস - IOMS</value>
+  </data>
+  <data name="Issued" xml:space="preserve">
+    <value>ইস্যু করা হয়েছে</value>
+  </data>
+  <data name="It can result in displaying sensitive information from exceptions to end users." xml:space="preserve">
+    <value>এটি শেষ ব্যবহারকারীদের কাছে ব্যতিক্রম থেকে সংবেদনশীল তথ্য দেখাতে পারে।</value>
+  </data>
+  <data name="Item Amount" xml:space="preserve">
+    <value>আইটেমের পরিমাণ</value>
+  </data>
+  <data name="Items Amount" xml:space="preserve">
+    <value>আইটেমের পরিমাণ</value>
+  </data>
+  <data name="Items by Class" xml:space="preserve">
+    <value>ক্লাস অনুযায়ী আইটেম</value>
+  </data>
+  <data name="Items Sold" xml:space="preserve">
+    <value>বিক্রীত আইটেম</value>
+  </data>
+  <data name="Journal #" xml:space="preserve">
+    <value>জার্নাল #</value>
+  </data>
+  <data name="Journal Details" xml:space="preserve">
+    <value>জার্নালের বিবরণ</value>
+  </data>
+  <data name="Journal Entries - IOMS" xml:space="preserve">
+    <value>জার্নাল এন্ট্রি - IOMS</value>
+  </data>
+  <data name="Journal Lines" xml:space="preserve">
+    <value>জার্নাল লাইন</value>
+  </data>
+  <data name="Journal lines by account — server-side filtering with paging" xml:space="preserve">
+    <value>অ্যাকাউন্ট অনুযায়ী জার্নাল লাইন — সার্ভার-সাইড ফিল্টার ও পেজিং</value>
+  </data>
+  <data name="Journal No" xml:space="preserve">
+    <value>জার্নাল নম্বর</value>
+  </data>
+  <data name="Journal Number" xml:space="preserve">
+    <value>জার্নাল নম্বর</value>
+  </data>
+  <data name="Jurisdictions" xml:space="preserve">
+    <value>এখতিয়ারসমূহ</value>
+  </data>
+  <data name="Kits - IOMS" xml:space="preserve">
+    <value>কিট - IOMS</value>
+  </data>
+  <data name="Labour Charges" xml:space="preserve">
+    <value>শ্রম খরচ</value>
+  </data>
+  <data name="Landed Costs - IOMS" xml:space="preserve">
+    <value>ল্যান্ডেড কস্ট - IOMS</value>
+  </data>
+  <data name="Last 30 Days Sales" xml:space="preserve">
+    <value>শেষ ৩০ দিনের বিক্রয়</value>
+  </data>
+  <data name="Last checked" xml:space="preserve">
+    <value>শেষবার যাচাই করা হয়েছে</value>
+  </data>
+  <data name="Last Login" xml:space="preserve">
+    <value>শেষ লগইন</value>
+  </data>
+  <data name="Last Movement" xml:space="preserve">
+    <value>শেষ মুভমেন্ট</value>
+  </data>
+  <data name="Last Rate" xml:space="preserve">
+    <value>শেষ হার</value>
+  </data>
+  <data name="Last Run" xml:space="preserve">
+    <value>শেষ রান</value>
+  </data>
+  <data name="Last Sales Rate" xml:space="preserve">
+    <value>শেষ বিক্রয় হার</value>
+  </data>
+  <data name="Last Transfer" xml:space="preserve">
+    <value>শেষ ট্রান্সফার</value>
+  </data>
+  <data name="Lead Time" xml:space="preserve">
+    <value>লিড টাইম</value>
+  </data>
+  <data name="Lead Time (days)" xml:space="preserve">
+    <value>লিড টাইম (দিন)</value>
+  </data>
+  <data name="Learn how to" xml:space="preserve">
+    <value>শিখুন কীভাবে</value>
+  </data>
+  <data name="Ledger Book - IOMS" xml:space="preserve">
+    <value>লেজার বুক - IOMS</value>
+  </data>
+  <data name="Ledger Entries" xml:space="preserve">
+    <value>লেজার এন্ট্রি</value>
+  </data>
+  <data name="Liabilities" xml:space="preserve">
+    <value>দায়</value>
+  </data>
+  <data name="Liabilities &amp; Equity" xml:space="preserve">
+    <value>দায় ও ইকুইটি</value>
+  </data>
+  <data name="License ID" xml:space="preserve">
+    <value>লাইসেন্স আইডি</value>
+  </data>
+  <data name="License key" xml:space="preserve">
+    <value>লাইসেন্স কী</value>
+  </data>
+  <data name="Lifecycle" xml:space="preserve">
+    <value>জীবনচক্র</value>
+  </data>
+  <data name="Loading accounts..." xml:space="preserve">
+    <value>অ্যাকাউন্ট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading branches..." xml:space="preserve">
+    <value>শাখা লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading brands..." xml:space="preserve">
+    <value>ব্র্যান্ড লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading categories..." xml:space="preserve">
+    <value>ক্যাটাগরি লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading credit notes..." xml:space="preserve">
+    <value>ক্রেডিট নোট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading customers..." xml:space="preserve">
+    <value>গ্রাহক লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading debit notes..." xml:space="preserve">
+    <value>ডেবিট নোট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading document…" xml:space="preserve">
+    <value>ডকুমেন্ট লোড হচ্ছে…</value>
+  </data>
+  <data name="Loading invoices..." xml:space="preserve">
+    <value>ইনভয়েস লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading journal entries..." xml:space="preserve">
+    <value>জার্নাল এন্ট্রি লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading kits..." xml:space="preserve">
+    <value>কিট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading movements..." xml:space="preserve">
+    <value>মুভমেন্ট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading orders..." xml:space="preserve">
+    <value>আদেশ লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading payments..." xml:space="preserve">
+    <value>পেমেন্ট লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading product..." xml:space="preserve">
+    <value>পণ্য লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading purchase orders..." xml:space="preserve">
+    <value>ক্রয় আদেশ লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading purchase returns..." xml:space="preserve">
+    <value>ক্রয় ফেরত লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading quotations..." xml:space="preserve">
+    <value>কোটেশন লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading returns..." xml:space="preserve">
+    <value>ফেরত লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading RFQs..." xml:space="preserve">
+    <value>RFQ লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading sales..." xml:space="preserve">
+    <value>বিক্রয় লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading stock..." xml:space="preserve">
+    <value>স্টক লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading stocktakes..." xml:space="preserve">
+    <value>স্টকটেক লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading suppliers..." xml:space="preserve">
+    <value>সরবরাহকারী লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading transfers..." xml:space="preserve">
+    <value>ট্রান্সফার লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading trucks..." xml:space="preserve">
+    <value>ট্রাক লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading warehouses..." xml:space="preserve">
+    <value>গুদাম লোড হচ্ছে...</value>
+  </data>
+  <data name="Loading…" xml:space="preserve">
+    <value>লোড হচ্ছে…</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>অবস্থান</value>
+  </data>
+  <data name="Locked out" xml:space="preserve">
+    <value>লক করা হয়েছে</value>
+  </data>
+  <data name="logging in." xml:space="preserve">
+    <value>লগ ইন করা।</value>
+  </data>
+  <data name="Low Stock Alert" xml:space="preserve">
+    <value>কম স্টকের সতর্কতা</value>
+  </data>
+  <data name="Main Account (Parent)" xml:space="preserve">
+    <value>মূল অ্যাকাউন্ট (প্যারেন্ট)</value>
+  </data>
+  <data name="Main Category" xml:space="preserve">
+    <value>মূল ক্যাটাগরি</value>
+  </data>
+  <data name="Manage email" xml:space="preserve">
+    <value>ইমেইল পরিচালনা</value>
+  </data>
+  <data name="Manage your account" xml:space="preserve">
+    <value>আপনার অ্যাকাউন্ট পরিচালনা করুন</value>
+  </data>
+  <data name="Manage your external logins" xml:space="preserve">
+    <value>আপনার বাহ্যিক লগইন পরিচালনা করুন</value>
+  </data>
+  <data name="Manage your inventory, track product details and stock — server-side paging &amp; search" xml:space="preserve">
+    <value>আপনার ইনভেন্টরি পরিচালনা করুন, পণ্যের বিবরণ ও স্টক ট্র্যাক করুন — সার্ভার-সাইড পেজিং ও সার্চ</value>
+  </data>
+  <data name="Manage your passkeys" xml:space="preserve">
+    <value>আপনার পাসকি পরিচালনা করুন</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>ম্যানুয়াল</value>
+  </data>
+  <data name="Manufacturer By" xml:space="preserve">
+    <value>নির্মাতা</value>
+  </data>
+  <data name="Manufacturer Country" xml:space="preserve">
+    <value>নির্মাতার দেশ</value>
+  </data>
+  <data name="Mapping Key" xml:space="preserve">
+    <value>ম্যাপিং কী</value>
+  </data>
+  <data name="Margin" xml:space="preserve">
+    <value>মার্জিন</value>
+  </data>
+  <data name="Max Depth" xml:space="preserve">
+    <value>সর্বোচ্চ গভীরতা</value>
+  </data>
+  <data name="Max Qty" xml:space="preserve">
+    <value>সর্বোচ্চ পরিমাণ</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>পদ্ধতি</value>
+  </data>
+  <data name="Min Order Qty" xml:space="preserve">
+    <value>সর্বনিম্ন অর্ডার পরিমাণ</value>
+  </data>
+  <data name="Min Qty" xml:space="preserve">
+    <value>সর্বনিম্ন পরিমাণ</value>
+  </data>
+  <data name="Minimum Order Quantity" xml:space="preserve">
+    <value>সর্বনিম্ন অর্ডার পরিমাণ</value>
+  </data>
+  <data name="Minimum Quantity" xml:space="preserve">
+    <value>সর্বনিম্ন পরিমাণ</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>মডেল</value>
+  </data>
+  <data name="Monitored Products" xml:space="preserve">
+    <value>মনিটর করা পণ্য</value>
+  </data>
+  <data name="Monthly Debits &amp; Credits" xml:space="preserve">
+    <value>মাসিক ডেবিট ও ক্রেডিট</value>
+  </data>
+  <data name="Monthly Revenue &amp; Collection" xml:space="preserve">
+    <value>মাসিক আয় ও আদায়</value>
+  </data>
+  <data name="Monthly Tax Trend" xml:space="preserve">
+    <value>মাসিক করের প্রবণতা</value>
+  </data>
+  <data name="Movement Trend (Last 30 Days)" xml:space="preserve">
+    <value>মুভমেন্টের প্রবণতা (শেষ ৩০ দিন)</value>
+  </data>
+  <data name="Movements" xml:space="preserve">
+    <value>মুভমেন্ট</value>
+  </data>
+  <data name="Movements by Type" xml:space="preserve">
+    <value>ধরন অনুযায়ী মুভমেন্ট</value>
+  </data>
+  <data name="My Approvals" xml:space="preserve">
+    <value>আমার অনুমোদন</value>
+  </data>
+  <data name="My Approvals - IOMS" xml:space="preserve">
+    <value>আমার অনুমোদন - IOMS</value>
+  </data>
+  <data name="My passkey" xml:space="preserve">
+    <value>আমার পাসকি</value>
+  </data>
+  <data name="name,invoice no, price, email" xml:space="preserve">
+    <value>নাম, ইনভয়েস নম্বর, মূল্য, ইমেইল</value>
+  </data>
+  <data name="Naration" xml:space="preserve">
+    <value>বিবরণ</value>
+  </data>
+  <data name="Narration" xml:space="preserve">
+    <value>বিবরণ</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>নিট</value>
+  </data>
+  <data name="Net Balance" xml:space="preserve">
+    <value>নিট স্থিতি</value>
+  </data>
+  <data name="Net Closing" xml:space="preserve">
+    <value>নিট সমাপ্তি</value>
+  </data>
+  <data name="Net Qty" xml:space="preserve">
+    <value>নিট পরিমাণ</value>
+  </data>
+  <data name="Net Sales" xml:space="preserve">
+    <value>নিট বিক্রয়</value>
+  </data>
+  <data name="Net Tax Liability" xml:space="preserve">
+    <value>নিট কর দায়</value>
+  </data>
+  <data name="Never purchased." xml:space="preserve">
+    <value>কখনো ক্রয় করা হয়নি।</value>
+  </data>
+  <data name="Never sold." xml:space="preserve">
+    <value>কখনো বিক্রি হয়নি।</value>
+  </data>
+  <data name="New Custom Field" xml:space="preserve">
+    <value>নতুন কাস্টম ফিল্ড</value>
+  </data>
+  <data name="New Delivery Note" xml:space="preserve">
+    <value>নতুন ডেলিভারি নোট</value>
+  </data>
+  <data name="New Discount" xml:space="preserve">
+    <value>নতুন ছাড়</value>
+  </data>
+  <data name="New email" xml:space="preserve">
+    <value>নতুন ইমেইল</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>নতুন পাসওয়ার্ড</value>
+  </data>
+  <data name="New Policy" xml:space="preserve">
+    <value>নতুন নীতি</value>
+  </data>
+  <data name="New Purchase Return" xml:space="preserve">
+    <value>নতুন ক্রয় ফেরত</value>
+  </data>
+  <data name="New Request" xml:space="preserve">
+    <value>নতুন অনুরোধ</value>
+  </data>
+  <data name="New RFQ" xml:space="preserve">
+    <value>নতুন RFQ</value>
+  </data>
+  <data name="New Role Name" xml:space="preserve">
+    <value>নতুন ভূমিকার নাম</value>
+  </data>
+  <data name="New Sales Return" xml:space="preserve">
+    <value>নতুন বিক্রয় ফেরত</value>
+  </data>
+  <data name="New Scheduled Report" xml:space="preserve">
+    <value>নতুন নির্ধারিত রিপোর্ট</value>
+  </data>
+  <data name="New Stocktake" xml:space="preserve">
+    <value>নতুন স্টকটেক</value>
+  </data>
+  <data name="New Subscription" xml:space="preserve">
+    <value>নতুন সাবস্ক্রিপশন</value>
+  </data>
+  <data name="New Template" xml:space="preserve">
+    <value>নতুন টেমপ্লেট</value>
+  </data>
+  <data name="New Values" xml:space="preserve">
+    <value>নতুন মান</value>
+  </data>
+  <data name="New Workflow Rule" xml:space="preserve">
+    <value>নতুন কার্যপ্রবাহ নিয়ম</value>
+  </data>
+  <data name="No accounts found" xml:space="preserve">
+    <value>কোনো অ্যাকাউন্ট পাওয়া যায়নি</value>
+  </data>
+  <data name="No branches found — try a different search or filter" xml:space="preserve">
+    <value>কোনো শাখা পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No brands found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ব্র্যান্ড পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No cash book entries found for the selected period." xml:space="preserve">
+    <value>নির্বাচিত সময়ের জন্য কোনো ক্যাশ বুক এন্ট্রি পাওয়া যায়নি।</value>
+  </data>
+  <data name="No categories found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ক্যাটাগরি পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No cost allocations found" xml:space="preserve">
+    <value>কোনো ব্যয় বরাদ্দ পাওয়া যায়নি</value>
+  </data>
+  <data name="No cost components defined" xml:space="preserve">
+    <value>কোনো ব্যয় উপাদান নির্ধারিত নেই</value>
+  </data>
+  <data name="No credit notes found" xml:space="preserve">
+    <value>কোনো ক্রেডিট নোট পাওয়া যায়নি</value>
+  </data>
+  <data name="No customer balances found." xml:space="preserve">
+    <value>কোনো গ্রাহক স্থিতি পাওয়া যায়নি।</value>
+  </data>
+  <data name="No customers found — try a different search or filter" xml:space="preserve">
+    <value>কোনো গ্রাহক পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No debit notes found" xml:space="preserve">
+    <value>কোনো ডেবিট নোট পাওয়া যায়নি</value>
+  </data>
+  <data name="No delivery quantities recorded." xml:space="preserve">
+    <value>কোনো ডেলিভারি পরিমাণ রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No discounts found." xml:space="preserve">
+    <value>কোনো ছাড় পাওয়া যায়নি।</value>
+  </data>
+  <data name="No inventory transactions found." xml:space="preserve">
+    <value>কোনো ইনভেন্টরি লেনদেন পাওয়া যায়নি।</value>
+  </data>
+  <data name="No Invoice" xml:space="preserve">
+    <value>কোনো ইনভয়েস নেই</value>
+  </data>
+  <data name="No invoices found" xml:space="preserve">
+    <value>কোনো ইনভয়েস পাওয়া যায়নি</value>
+  </data>
+  <data name="No invoices." xml:space="preserve">
+    <value>কোনো ইনভয়েস নেই।</value>
+  </data>
+  <data name="No journal entries found" xml:space="preserve">
+    <value>কোনো জার্নাল এন্ট্রি পাওয়া যায়নি</value>
+  </data>
+  <data name="No journal entries found — try a different account or date range" xml:space="preserve">
+    <value>কোনো জার্নাল এন্ট্রি পাওয়া যায়নি — ভিন্ন অ্যাকাউন্ট বা তারিখের পরিসীমা চেষ্টা করুন</value>
+  </data>
+  <data name="No kits found — try a different search or filter" xml:space="preserve">
+    <value>কোনো কিট পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No ledger accounts found." xml:space="preserve">
+    <value>কোনো লেজার অ্যাকাউন্ট পাওয়া যায়নি।</value>
+  </data>
+  <data name="No matching customers." xml:space="preserve">
+    <value>মিলে যাওয়া কোনো গ্রাহক নেই।</value>
+  </data>
+  <data name="No matching products." xml:space="preserve">
+    <value>মিলে যাওয়া কোনো পণ্য নেই।</value>
+  </data>
+  <data name="No matching purchase orders." xml:space="preserve">
+    <value>মিলে যাওয়া কোনো ক্রয় আদেশ নেই।</value>
+  </data>
+  <data name="No matching sales orders." xml:space="preserve">
+    <value>মিলে যাওয়া কোনো বিক্রয় আদেশ নেই।</value>
+  </data>
+  <data name="No matching suppliers." xml:space="preserve">
+    <value>মিলে যাওয়া কোনো সরবরাহকারী নেই।</value>
+  </data>
+  <data name="No orders found" xml:space="preserve">
+    <value>কোনো আদেশ পাওয়া যায়নি</value>
+  </data>
+  <data name="No outstanding customer invoices found." xml:space="preserve">
+    <value>কোনো বকেয়া গ্রাহক ইনভয়েস পাওয়া যায়নি।</value>
+  </data>
+  <data name="No outstanding supplier invoices found." xml:space="preserve">
+    <value>কোনো বকেয়া সরবরাহকারী ইনভয়েস পাওয়া যায়নি।</value>
+  </data>
+  <data name="No parties found." xml:space="preserve">
+    <value>কোনো পার্টি পাওয়া যায়নি।</value>
+  </data>
+  <data name="No passkeys are registered." xml:space="preserve">
+    <value>কোনো পাসকি নিবন্ধিত নেই।</value>
+  </data>
+  <data name="No payments found" xml:space="preserve">
+    <value>কোনো পেমেন্ট পাওয়া যায়নি</value>
+  </data>
+  <data name="No payments recorded." xml:space="preserve">
+    <value>কোনো পেমেন্ট রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No posted customer transactions found — try a different customer or date range" xml:space="preserve">
+    <value>কোনো পোস্ট করা গ্রাহক লেনদেন পাওয়া যায়নি — ভিন্ন গ্রাহক বা তারিখের পরিসীমা চেষ্টা করুন</value>
+  </data>
+  <data name="No posted supplier transactions found — try a different supplier or date range" xml:space="preserve">
+    <value>কোনো পোস্ট করা সরবরাহকারী লেনদেন পাওয়া যায়নি — ভিন্ন সরবরাহকারী বা তারিখের পরিসীমা চেষ্টা করুন</value>
+  </data>
+  <data name="No products found for monitoring." xml:space="preserve">
+    <value>মনিটরিংয়ের জন্য কোনো পণ্য পাওয়া যায়নি।</value>
+  </data>
+  <data name="No purchase items recorded." xml:space="preserve">
+    <value>কোনো ক্রয় আইটেম রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No purchase orders found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ক্রয় আদেশ পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No purchase orders found." xml:space="preserve">
+    <value>কোনো ক্রয় আদেশ পাওয়া যায়নি।</value>
+  </data>
+  <data name="No purchase returns found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ক্রয় ফেরত পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No purchases recorded in this period" xml:space="preserve">
+    <value>এই সময়ে কোনো ক্রয় রেকর্ড করা হয়নি</value>
+  </data>
+  <data name="No purchases recorded." xml:space="preserve">
+    <value>কোনো ক্রয় রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No quotations found — try a different search or filter" xml:space="preserve">
+    <value>কোনো কোটেশন পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No results found — try a different search." xml:space="preserve">
+    <value>কোনো ফলাফল পাওয়া যায়নি — ভিন্ন কিছু খুঁজুন।</value>
+  </data>
+  <data name="No RFQs found" xml:space="preserve">
+    <value>কোনো RFQ পাওয়া যায়নি</value>
+  </data>
+  <data name="No sales found — try a different search or filter" xml:space="preserve">
+    <value>কোনো বিক্রয় পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No sales found for the selected period." xml:space="preserve">
+    <value>নির্বাচিত সময়ের জন্য কোনো বিক্রয় পাওয়া যায়নি।</value>
+  </data>
+  <data name="No sales items recorded." xml:space="preserve">
+    <value>কোনো বিক্রয় আইটেম রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No sales orders found — try a different search or filter" xml:space="preserve">
+    <value>কোনো বিক্রয় আদেশ পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No sales orders found for the selected period." xml:space="preserve">
+    <value>নির্বাচিত সময়ের জন্য কোনো বিক্রয় আদেশ পাওয়া যায়নি।</value>
+  </data>
+  <data name="No sales orders found." xml:space="preserve">
+    <value>কোনো বিক্রয় আদেশ পাওয়া যায়নি।</value>
+  </data>
+  <data name="No sales recorded in this period" xml:space="preserve">
+    <value>এই সময়ে কোনো বিক্রয় রেকর্ড করা হয়নি</value>
+  </data>
+  <data name="No sales recorded." xml:space="preserve">
+    <value>কোনো বিক্রয় রেকর্ড করা হয়নি।</value>
+  </data>
+  <data name="No sales returns found — try a different search or filter" xml:space="preserve">
+    <value>কোনো বিক্রয় ফেরত পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No stock in any warehouse." xml:space="preserve">
+    <value>কোনো গুদামে স্টক নেই।</value>
+  </data>
+  <data name="No stock movements found — try a different search or filter" xml:space="preserve">
+    <value>কোনো স্টক মুভমেন্ট পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No stock movements." xml:space="preserve">
+    <value>কোনো স্টক মুভমেন্ট নেই।</value>
+  </data>
+  <data name="No stock records found." xml:space="preserve">
+    <value>কোনো স্টক রেকর্ড পাওয়া যায়নি।</value>
+  </data>
+  <data name="No stock transfers found for the selected period." xml:space="preserve">
+    <value>নির্বাচিত সময়ের জন্য কোনো স্টক ট্রান্সফার পাওয়া যায়নি।</value>
+  </data>
+  <data name="No stocktakes found — try a different search or filter" xml:space="preserve">
+    <value>কোনো স্টকটেক পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No suppliers found — try a different search or filter" xml:space="preserve">
+    <value>কোনো সরবরাহকারী পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No trading activity found for the selected period." xml:space="preserve">
+    <value>নির্বাচিত সময়ের জন্য কোনো ট্রেডিং কার্যক্রম পাওয়া যায়নি।</value>
+  </data>
+  <data name="No transactions found" xml:space="preserve">
+    <value>কোনো লেনদেন পাওয়া যায়নি</value>
+  </data>
+  <data name="No transfers found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ট্রান্সফার পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No trucks found — try a different search or filter" xml:space="preserve">
+    <value>কোনো ট্রাক পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="No warehouses found — try a different search or filter" xml:space="preserve">
+    <value>কোনো গুদাম পাওয়া যায়নি — ভিন্ন খোঁজ বা ফিল্টার চেষ্টা করুন</value>
+  </data>
+  <data name="Normally this would be emailed:" xml:space="preserve">
+    <value>সাধারণত এটি ইমেইলে পাঠানো হয়:</value>
+  </data>
+  <data name="Not Found" xml:space="preserve">
+    <value>পাওয়া যায়নি</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>নোট</value>
+  </data>
+  <data name="Note:" xml:space="preserve">
+    <value>নোট:</value>
+  </data>
+  <data name="Notes:" xml:space="preserve">
+    <value>নোট:</value>
+  </data>
+  <data name="Notification Settings" xml:space="preserve">
+    <value>নোটিফিকেশন সেটিংস</value>
+  </data>
+  <data name="Notification Settings - IOMS" xml:space="preserve">
+    <value>নোটিফিকেশন সেটিংস - IOMS</value>
+  </data>
+  <data name="Notification Templates" xml:space="preserve">
+    <value>নোটিফিকেশন টেমপ্লেট</value>
+  </data>
+  <data name="Notification Templates - IOMS" xml:space="preserve">
+    <value>নোটিফিকেশন টেমপ্লেট - IOMS</value>
+  </data>
+  <data name="Number #" xml:space="preserve">
+    <value>নম্বর #</value>
+  </data>
+  <data name="Old password" xml:space="preserve">
+    <value>পুরোনো পাসওয়ার্ড</value>
+  </data>
+  <data name="Old Values" xml:space="preserve">
+    <value>পুরোনো মান</value>
+  </data>
+  <data name="Onboarding" xml:space="preserve">
+    <value>অনবোর্ডিং</value>
+  </data>
+  <data name="Onboarding completed" xml:space="preserve">
+    <value>অনবোর্ডিং সম্পন্ন</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>খোলা</value>
+  </data>
+  <data name="Open Full Page" xml:space="preserve">
+    <value>সম্পূর্ণ পৃষ্ঠা খুলুন</value>
+  </data>
+  <data name="Opening Balance Invoice" xml:space="preserve">
+    <value>প্রারম্ভিক স্থিতি ইনভয়েস</value>
+  </data>
+  <data name="Opening Date" xml:space="preserve">
+    <value>প্রারম্ভিক তারিখ</value>
+  </data>
+  <data name="Order Created" xml:space="preserve">
+    <value>আদেশ তৈরি হয়েছে</value>
+  </data>
+  <data name="Order No." xml:space="preserve">
+    <value>অর্ডার নম্বর</value>
+  </data>
+  <data name="Order Qty" xml:space="preserve">
+    <value>অর্ডার পরিমাণ</value>
+  </data>
+  <data name="ORDER SUMMARY" xml:space="preserve">
+    <value>অর্ডার সারসংক্ষেপ</value>
+  </data>
+  <data name="Order Updated" xml:space="preserve">
+    <value>আদেশ আপডেট হয়েছে</value>
+  </data>
+  <data name="Ordered" xml:space="preserve">
+    <value>অর্ডার করা হয়েছে</value>
+  </data>
+  <data name="Orders by Status" xml:space="preserve">
+    <value>অবস্থা অনুযায়ী আদেশ</value>
+  </data>
+  <data name="Organise your product hierarchy — parent/child categories and product counts" xml:space="preserve">
+    <value>পণ্যের শ্রেণিবিন্যাস সাজান — প্যারেন্ট/চাইল্ড ক্যাটাগরি ও পণ্য গণনা</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>উৎস</value>
+  </data>
+  <data name="Origin Country / Manufacturer" xml:space="preserve">
+    <value>উৎস দেশ / নির্মাতা</value>
+  </data>
+  <data name="Out of Stock" xml:space="preserve">
+    <value>স্টক শেষ</value>
+  </data>
+  <data name="Output Tax (Sales)" xml:space="preserve">
+    <value>আউটপুট কর (বিক্রয়)</value>
+  </data>
+  <data name="Output vs Input Tax" xml:space="preserve">
+    <value>আউটপুট বনাম ইনপুট কর</value>
+  </data>
+  <data name="Outstanding —" xml:space="preserve">
+    <value>বকেয়া —</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>মেয়াদোত্তীর্ণ</value>
+  </data>
+  <data name="Overdue (30+)" xml:space="preserve">
+    <value>মেয়াদোত্তীর্ণ (৩০+)</value>
+  </data>
+  <data name="OVERVIEW" xml:space="preserve">
+    <value>সারসংক্ষেপ</value>
+  </data>
+  <data name="Packed" xml:space="preserve">
+    <value>প্যাক করা হয়েছে</value>
+  </data>
+  <data name="Page Debits" xml:space="preserve">
+    <value>পৃষ্ঠার ডেবিট</value>
+  </data>
+  <data name="Page Value" xml:space="preserve">
+    <value>পৃষ্ঠার মান</value>
+  </data>
+  <data name="Paid Balance" xml:space="preserve">
+    <value>পরিশোধিত স্থিতি</value>
+  </data>
+  <data name="Paid From / Payable Account" xml:space="preserve">
+    <value>যেখান থেকে পরিশোধিত / প্রদেয় অ্যাকাউন্ট</value>
+  </data>
+  <data name="Pareto Curve (Cumulative Revenue %)" xml:space="preserve">
+    <value>প্যারেটো কার্ভ (ক্রমবর্ধমান আয় %)</value>
+  </data>
+  <data name="Partially Received" xml:space="preserve">
+    <value>আংশিক গৃহীত</value>
+  </data>
+  <data name="Party Details Report" xml:space="preserve">
+    <value>পার্টি বিবরণ রিপোর্ট</value>
+  </data>
+  <data name="Party Details Report - IOMS" xml:space="preserve">
+    <value>পার্টি বিবরণ রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Party Type" xml:space="preserve">
+    <value>পার্টির ধরন</value>
+  </data>
+  <data name="Passkey name" xml:space="preserve">
+    <value>পাসকির নাম</value>
+  </data>
+  <data name="Passkeys" xml:space="preserve">
+    <value>পাসকি</value>
+  </data>
+  <data name="Payment (Cr)" xml:space="preserve">
+    <value>পেমেন্ট (Cr)</value>
+  </data>
+  <data name="Payment (to Supplier)" xml:space="preserve">
+    <value>পেমেন্ট (সরবরাহকারীকে)</value>
+  </data>
+  <data name="Payment #" xml:space="preserve">
+    <value>পেমেন্ট #</value>
+  </data>
+  <data name="Payment Details" xml:space="preserve">
+    <value>পেমেন্টের বিবরণ</value>
+  </data>
+  <data name="Payment Received" xml:space="preserve">
+    <value>পেমেন্ট গৃহীত</value>
+  </data>
+  <data name="Payment Type" xml:space="preserve">
+    <value>পেমেন্টের ধরন</value>
+  </data>
+  <data name="Payments - IOMS" xml:space="preserve">
+    <value>পেমেন্ট - IOMS</value>
+  </data>
+  <data name="Payments by Method" xml:space="preserve">
+    <value>পদ্ধতি অনুযায়ী পেমেন্ট</value>
+  </data>
+  <data name="Payments Out" xml:space="preserve">
+    <value>প্রদত্ত পেমেন্ট</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>অনুমোদনের অপেক্ষায়</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>সময়কাল</value>
+  </data>
+  <data name="Personal data" xml:space="preserve">
+    <value>ব্যক্তিগত তথ্য</value>
+  </data>
+  <data name="Phone number" xml:space="preserve">
+    <value>ফোন নম্বর</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>প্ল্যান</value>
+  </data>
+  <data name="Please check your email to confirm your account." xml:space="preserve">
+    <value>আপনার অ্যাকাউন্ট নিশ্চিত করতে আপনার ইমেইল দেখুন।</value>
+  </data>
+  <data name="Please check your email to reset your password." xml:space="preserve">
+    <value>পাসওয়ার্ড রিসেট করতে আপনার ইমেইল দেখুন।</value>
+  </data>
+  <data name="Please confirm your password." xml:space="preserve">
+    <value>আপনার পাসওয়ার্ড নিশ্চিত করুন।</value>
+  </data>
+  <data name="Please enter an email address for this site below and click the Register button to finish" xml:space="preserve">
+    <value>নিচে এই সাইটের জন্য একটি ইমেইল ঠিকানা লিখুন এবং শেষ করতে নিবন্ধন বোতামে ক্লিক করুন</value>
+  </data>
+  <data name="Please enter your email." xml:space="preserve">
+    <value>আপনার ইমেইল লিখুন।</value>
+  </data>
+  <data name="Please enter your password." xml:space="preserve">
+    <value>আপনার পাসওয়ার্ড লিখুন।</value>
+  </data>
+  <data name="Please retry or reload the page." xml:space="preserve">
+    <value>আবার চেষ্টা করুন বা পৃষ্ঠাটি রিলোড করুন।</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>পোস্ট করুন</value>
+  </data>
+  <data name="Post &amp; New" xml:space="preserve">
+    <value>পোস্ট ও নতুন</value>
+  </data>
+  <data name="Post Expense" xml:space="preserve">
+    <value>খরচ পোস্ট করুন</value>
+  </data>
+  <data name="Post Opening Balance" xml:space="preserve">
+    <value>প্রারম্ভিক স্থিতি পোস্ট করুন</value>
+  </data>
+  <data name="Postable" xml:space="preserve">
+    <value>পোস্টযোগ্য</value>
+  </data>
+  <data name="Posted purchase invoices, payments and debit notes — running payable balance per supplier" xml:space="preserve">
+    <value>পোস্ট করা ক্রয় ইনভয়েস, পেমেন্ট ও ডেবিট নোট — সরবরাহকারী অনুযায়ী চলমান প্রদেয় স্থিতি</value>
+  </data>
+  <data name="Posted sales invoices, receipts, credit notes and direct payments — running balance per customer" xml:space="preserve">
+    <value>পোস্ট করা বিক্রয় ইনভয়েস, রসিদ, ক্রেডিট নোট ও সরাসরি পেমেন্ট — গ্রাহক অনুযায়ী চলমান স্থিতি</value>
+  </data>
+  <data name="Price List" xml:space="preserve">
+    <value>মূল্য তালিকা</value>
+  </data>
+  <data name="Price Lists" xml:space="preserve">
+    <value>মূল্য তালিকা</value>
+  </data>
+  <data name="Price Lists - IOMS" xml:space="preserve">
+    <value>মূল্য তালিকা - IOMS</value>
+  </data>
+  <data name="Price Lists &amp; Discounts" xml:space="preserve">
+    <value>মূল্য তালিকা ও ছাড়</value>
+  </data>
+  <data name="Primary email" xml:space="preserve">
+    <value>প্রধান ইমেইল</value>
+  </data>
+  <data name="Primary phone" xml:space="preserve">
+    <value>প্রধান ফোন</value>
+  </data>
+  <data name="Print Chalan" xml:space="preserve">
+    <value>চালান প্রিন্ট করুন</value>
+  </data>
+  <data name="Privacy and cookie policy have not been accepted." xml:space="preserve">
+    <value>গোপনীয়তা ও কুকি নীতি গ্রহণ করা হয়নি।</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>প্রক্রিয়া করুন</value>
+  </data>
+  <data name="Process Import" xml:space="preserve">
+    <value>ইমপোর্ট প্রক্রিয়া করুন</value>
+  </data>
+  <data name="Product Details" xml:space="preserve">
+    <value>পণ্যের বিবরণ</value>
+  </data>
+  <data name="Product Details:" xml:space="preserve">
+    <value>পণ্যের বিবরণ:</value>
+  </data>
+  <data name="Product Ledger - IOMS" xml:space="preserve">
+    <value>পণ্য লেজার - IOMS</value>
+  </data>
+  <data name="Product Management" xml:space="preserve">
+    <value>পণ্য ব্যবস্থাপনা</value>
+  </data>
+  <data name="Product Name ▲" xml:space="preserve">
+    <value>পণ্যের নাম ▲</value>
+  </data>
+  <data name="Product not found." xml:space="preserve">
+    <value>পণ্য পাওয়া যায়নি।</value>
+  </data>
+  <data name="Products - IOMS" xml:space="preserve">
+    <value>পণ্য - IOMS</value>
+  </data>
+  <data name="Products are ranked by units sold (fastest movers first)." xml:space="preserve">
+    <value>ইউনিট বিক্রি অনুযায়ী পণ্য সাজানো হয়েছে (দ্রুততম বিক্রি আগে)।</value>
+  </data>
+  <data name="Products Sold" xml:space="preserve">
+    <value>বিক্রীত পণ্য</value>
+  </data>
+  <data name="Profit &amp; Loss - IOMS" xml:space="preserve">
+    <value>লাভ ও ক্ষতি - IOMS</value>
+  </data>
+  <data name="Profit &amp; Loss Statement" xml:space="preserve">
+    <value>লাভ ও ক্ষতি বিবরণী</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>অগ্রগতি</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>প্রকল্প</value>
+  </data>
+  <data name="Purchase Discount" xml:space="preserve">
+    <value>ক্রয় ছাড়</value>
+  </data>
+  <data name="Purchase Items" xml:space="preserve">
+    <value>ক্রয় আইটেম</value>
+  </data>
+  <data name="Purchase Order - IOMS" xml:space="preserve">
+    <value>ক্রয় আদেশ - IOMS</value>
+  </data>
+  <data name="Purchase Price" xml:space="preserve">
+    <value>ক্রয় মূল্য</value>
+  </data>
+  <data name="Purchase Returns - IOMS" xml:space="preserve">
+    <value>ক্রয় ফেরত - IOMS</value>
+  </data>
+  <data name="Purchases" xml:space="preserve">
+    <value>ক্রয়</value>
+  </data>
+  <data name="Put these codes in a safe place." xml:space="preserve">
+    <value>এই কোডগুলো নিরাপদ স্থানে রাখুন।</value>
+  </data>
+  <data name="Quotations - IOMS" xml:space="preserve">
+    <value>কোটেশন - IOMS</value>
+  </data>
+  <data name="Quote Date" xml:space="preserve">
+    <value>কোটেশনের তারিখ</value>
+  </data>
+  <data name="Quote Number" xml:space="preserve">
+    <value>কোটেশন নম্বর</value>
+  </data>
+  <data name="Quote Summary" xml:space="preserve">
+    <value>কোটেশন সারসংক্ষেপ</value>
+  </data>
+  <data name="Quoted Price" xml:space="preserve">
+    <value>উদ্ধৃত মূল্য</value>
+  </data>
+  <data name="Rate (%)" xml:space="preserve">
+    <value>হার (%)</value>
+  </data>
+  <data name="Rate %" xml:space="preserve">
+    <value>হার %</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>রেটিং</value>
+  </data>
+  <data name="Reason:" xml:space="preserve">
+    <value>কারণ:</value>
+  </data>
+  <data name="Receipt (Dr)" xml:space="preserve">
+    <value>রসিদ (Dr)</value>
+  </data>
+  <data name="Receipt (from Customer)" xml:space="preserve">
+    <value>রসিদ (গ্রাহক থেকে)</value>
+  </data>
+  <data name="Receipts" xml:space="preserve">
+    <value>রসিদ</value>
+  </data>
+  <data name="Recent Invoices" xml:space="preserve">
+    <value>সাম্প্রতিক ইনভয়েস</value>
+  </data>
+  <data name="Recent Notification Logs" xml:space="preserve">
+    <value>সাম্প্রতিক নোটিফিকেশন লগ</value>
+  </data>
+  <data name="Recent Payments" xml:space="preserve">
+    <value>সাম্প্রতিক পেমেন্ট</value>
+  </data>
+  <data name="Recent Purchases" xml:space="preserve">
+    <value>সাম্প্রতিক ক্রয়</value>
+  </data>
+  <data name="Recent Sales" xml:space="preserve">
+    <value>সাম্প্রতিক বিক্রয়</value>
+  </data>
+  <data name="Recipients" xml:space="preserve">
+    <value>প্রাপক</value>
+  </data>
+  <data name="Reconciled" xml:space="preserve">
+    <value>সমন্বিত</value>
+  </data>
+  <data name="Record" xml:space="preserve">
+    <value>রেকর্ড</value>
+  </data>
+  <data name="Record ID" xml:space="preserve">
+    <value>রেকর্ড আইডি</value>
+  </data>
+  <data name="Record Payment" xml:space="preserve">
+    <value>পেমেন্ট রেকর্ড করুন</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>রেকর্ড</value>
+  </data>
+  <data name="Recovery Code" xml:space="preserve">
+    <value>রিকভারি কোড</value>
+  </data>
+  <data name="Recovery codes" xml:space="preserve">
+    <value>রিকভারি কোড</value>
+  </data>
+  <data name="Reference / Check #" xml:space="preserve">
+    <value>রেফারেন্স / চেক #</value>
+  </data>
+  <data name="Refund Total" xml:space="preserve">
+    <value>রিফান্ড মোট</value>
+  </data>
+  <data name="Regional settings" xml:space="preserve">
+    <value>আঞ্চলিক সেটিংস</value>
+  </data>
+  <data name="Register confirmation" xml:space="preserve">
+    <value>নিবন্ধন নিশ্চিতকরণ</value>
+  </data>
+  <data name="Registered Logins" xml:space="preserve">
+    <value>নিবন্ধিত লগইন</value>
+  </data>
+  <data name="Rejoin failed... trying again in" xml:space="preserve">
+    <value>পুনরায় যুক্ত হওয়া ব্যর্থ... আবার চেষ্টা হচ্ছে</value>
+  </data>
+  <data name="Rejoining the server..." xml:space="preserve">
+    <value>সার্ভারে পুনরায় যুক্ত হচ্ছে...</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>অবশিষ্ট</value>
+  </data>
+  <data name="Remember this machine" xml:space="preserve">
+    <value>এই মেশিন মনে রাখুন</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>নতুন নাম দিন</value>
+  </data>
+  <data name="Reorder Stock Level" xml:space="preserve">
+    <value>পুনর্বিন্যাস স্টক স্তর</value>
+  </data>
+  <data name="Report Type" xml:space="preserve">
+    <value>রিপোর্টের ধরন</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>অনুরোধ আইডি:</value>
+  </data>
+  <data name="Request Type" xml:space="preserve">
+    <value>অনুরোধের ধরন</value>
+  </data>
+  <data name="Requested Items" xml:space="preserve">
+    <value>অনুরোধকৃত আইটেম</value>
+  </data>
+  <data name="Required Date" xml:space="preserve">
+    <value>প্রয়োজনীয় তারিখ</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>পুনরায় পাঠান</value>
+  </data>
+  <data name="Resend email confirmation" xml:space="preserve">
+    <value>ইমেইল নিশ্চিতকরণ পুনরায় পাঠান</value>
+  </data>
+  <data name="Reset authenticator app" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ রিসেট করুন</value>
+  </data>
+  <data name="Reset password confirmation" xml:space="preserve">
+    <value>পাসওয়ার্ড রিসেট নিশ্চিতকরণ</value>
+  </data>
+  <data name="Reset recovery codes" xml:space="preserve">
+    <value>রিকভারি কোড রিসেট করুন</value>
+  </data>
+  <data name="reset your authenticator keys." xml:space="preserve">
+    <value>আপনার অথেনটিকেটর কী রিসেট করুন।</value>
+  </data>
+  <data name="Reset your password." xml:space="preserve">
+    <value>আপনার পাসওয়ার্ড রিসেট করুন।</value>
+  </data>
+  <data name="Responses" xml:space="preserve">
+    <value>প্রতিক্রিয়া</value>
+  </data>
+  <data name="Responses In" xml:space="preserve">
+    <value>গৃহীত প্রতিক্রিয়া</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>পুনরারম্ভ করুন</value>
+  </data>
+  <data name="Retail, Wholesale, Distribution..." xml:space="preserve">
+    <value>খুচরা, পাইকারি, বিতরণ...</value>
+  </data>
+  <data name="Retention Days" xml:space="preserve">
+    <value>সংরক্ষণের দিন</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>পুনরায় চেষ্টা করুন</value>
+  </data>
+  <data name="Return Total" xml:space="preserve">
+    <value>ফেরত মোট</value>
+  </data>
+  <data name="Returns" xml:space="preserve">
+    <value>ফেরত</value>
+  </data>
+  <data name="Revenue by Account" xml:space="preserve">
+    <value>অ্যাকাউন্ট অনুযায়ী আয়</value>
+  </data>
+  <data name="Revenue by Class" xml:space="preserve">
+    <value>ক্লাস অনুযায়ী আয়</value>
+  </data>
+  <data name="Revenue by Customer (Top 8)" xml:space="preserve">
+    <value>গ্রাহক অনুযায়ী আয় (শীর্ষ ৮)</value>
+  </data>
+  <data name="Revenue vs Expenses" xml:space="preserve">
+    <value>আয় বনাম খরচ</value>
+  </data>
+  <data name="Reverse Entry" xml:space="preserve">
+    <value>এন্ট্রি রিভার্স করুন</value>
+  </data>
+  <data name="RFQ Detail - IOMS" xml:space="preserve">
+    <value>RFQ বিবরণ - IOMS</value>
+  </data>
+  <data name="RFQ Requests" xml:space="preserve">
+    <value>RFQ অনুরোধ</value>
+  </data>
+  <data name="RFQs" xml:space="preserve">
+    <value>RFQ</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>ভূমিকা</value>
+  </data>
+  <data name="Role Management - IOMS" xml:space="preserve">
+    <value>ভূমিকা ব্যবস্থাপনা - IOMS</value>
+  </data>
+  <data name="Role Name" xml:space="preserve">
+    <value>ভূমিকার নাম</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>ভূমিকা</value>
+  </data>
+  <data name="Rounding Adjustment" xml:space="preserve">
+    <value>রাউন্ডিং সমন্বয়</value>
+  </data>
+  <data name="Sale &amp; Print" xml:space="preserve">
+    <value>বিক্রয় ও প্রিন্ট</value>
+  </data>
+  <data name="Sale Type" xml:space="preserve">
+    <value>বিক্রয়ের ধরন</value>
+  </data>
+  <data name="Sales - IOMS" xml:space="preserve">
+    <value>বিক্রয় - IOMS</value>
+  </data>
+  <data name="Sales Details" xml:space="preserve">
+    <value>বিক্রয়ের বিবরণ</value>
+  </data>
+  <data name="Sales Items Line" xml:space="preserve">
+    <value>বিক্রয় আইটেম লাইন</value>
+  </data>
+  <data name="Sales Order Detail - IOMS" xml:space="preserve">
+    <value>বিক্রয় আদেশের বিবরণ - IOMS</value>
+  </data>
+  <data name="Sales Orders - IOMS" xml:space="preserve">
+    <value>বিক্রয় আদেশ - IOMS</value>
+  </data>
+  <data name="Sales Quotation" xml:space="preserve">
+    <value>বিক্রয় কোটেশন</value>
+  </data>
+  <data name="Sales Report" xml:space="preserve">
+    <value>বিক্রয় রিপোর্ট</value>
+  </data>
+  <data name="Sales Returns - IOMS" xml:space="preserve">
+    <value>বিক্রয় ফেরত - IOMS</value>
+  </data>
+  <data name="Save Component" xml:space="preserve">
+    <value>উপাদান সংরক্ষণ করুন</value>
+  </data>
+  <data name="Scan the QR Code or enter this key" xml:space="preserve">
+    <value>QR কোড স্ক্যান করুন বা এই কী লিখুন</value>
+  </data>
+  <data name="Schedule (Cron)" xml:space="preserve">
+    <value>সময়সূচি (ক্রন)</value>
+  </data>
+  <data name="Scheduled Reports" xml:space="preserve">
+    <value>নির্ধারিত রিপোর্ট</value>
+  </data>
+  <data name="Scheduled Reports - IOMS" xml:space="preserve">
+    <value>নির্ধারিত রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Search a product" xml:space="preserve">
+    <value>পণ্য খুঁজুন</value>
+  </data>
+  <data name="Search by credit note number, invoice number or reason..." xml:space="preserve">
+    <value>ক্রেডিট নোট নম্বর, ইনভয়েস নম্বর বা কারণ দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by debit note number, invoice number or reason..." xml:space="preserve">
+    <value>ডেবিট নোট নম্বর, ইনভয়েস নম্বর বা কারণ দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by invoice number or party..." xml:space="preserve">
+    <value>ইনভয়েস নম্বর বা পার্টি দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by kit name or SKU..." xml:space="preserve">
+    <value>কিটের নাম বা SKU দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by name, email or phone..." xml:space="preserve">
+    <value>নাম, ইমেইল বা ফোন দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by order number or customer..." xml:space="preserve">
+    <value>অর্ডার নম্বর বা গ্রাহক দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by order number, customer, chalan..." xml:space="preserve">
+    <value>অর্ডার নম্বর, গ্রাহক, চালান দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by payment number, entity or reference..." xml:space="preserve">
+    <value>পেমেন্ট নম্বর, সত্তা বা রেফারেন্স দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by PO number, supplier or warehouse..." xml:space="preserve">
+    <value>PO নম্বর, সরবরাহকারী বা গুদাম দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by product name or SKU..." xml:space="preserve">
+    <value>পণ্যের নাম বা SKU দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by product or reference..." xml:space="preserve">
+    <value>পণ্য বা রেফারেন্স দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by quote number or customer..." xml:space="preserve">
+    <value>কোটেশন নম্বর বা গ্রাহক দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by reference or description..." xml:space="preserve">
+    <value>রেফারেন্স বা বিবরণ দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by RFQ number..." xml:space="preserve">
+    <value>RFQ নম্বর দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by supplier, contact, email or phone..." xml:space="preserve">
+    <value>সরবরাহকারী, যোগাযোগ, ইমেইল বা ফোন দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by transfer #, product, warehouse or notes..." xml:space="preserve">
+    <value>ট্রান্সফার #, পণ্য, গুদাম বা নোট দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by warehouse or notes..." xml:space="preserve">
+    <value>গুদাম বা নোট দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search categories by name, description, path..." xml:space="preserve">
+    <value>নাম, বিবরণ বা পথ দিয়ে ক্যাটাগরি খুঁজুন...</value>
+  </data>
+  <data name="Search category" xml:space="preserve">
+    <value>ক্যাটাগরি খুঁজুন</value>
+  </data>
+  <data name="Search products by name, SKU, barcode..." xml:space="preserve">
+    <value>নাম, SKU বা বারকোড দিয়ে পণ্য খুঁজুন...</value>
+  </data>
+  <data name="Search products, orders, customers, suppliers..." xml:space="preserve">
+    <value>পণ্য, আদেশ, গ্রাহক, সরবরাহকারী খুঁজুন...</value>
+  </data>
+  <data name="Search users" xml:space="preserve">
+    <value>ব্যবহারকারী খুঁজুন</value>
+  </data>
+  <data name="Secret" xml:space="preserve">
+    <value>সিক্রেট</value>
+  </data>
+  <data name="Select File (.csv, .xlsx)" xml:space="preserve">
+    <value>ফাইল নির্বাচন করুন (.csv, .xlsx)</value>
+  </data>
+  <data name="Select Role" xml:space="preserve">
+    <value>ভূমিকা নির্বাচন করুন</value>
+  </data>
+  <data name="Select User" xml:space="preserve">
+    <value>ব্যবহারকারী নির্বাচন করুন</value>
+  </data>
+  <data name="Sell Price" xml:space="preserve">
+    <value>বিক্রয় মূল্য</value>
+  </data>
+  <data name="Selling" xml:space="preserve">
+    <value>বিক্রয়</value>
+  </data>
+  <data name="Send verification email" xml:space="preserve">
+    <value>যাচাইকরণ ইমেইল পাঠান</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>পাঠানো হয়েছে</value>
+  </data>
+  <data name="Sent At" xml:space="preserve">
+    <value>পাঠানোর সময়</value>
+  </data>
+  <data name="Set as Base Currency" xml:space="preserve">
+    <value>মূল মুদ্রা হিসেবে সেট করুন</value>
+  </data>
+  <data name="Set password" xml:space="preserve">
+    <value>পাসওয়ার্ড সেট করুন</value>
+  </data>
+  <data name="Set up authenticator app" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ সেট আপ করুন</value>
+  </data>
+  <data name="Set your password" xml:space="preserve">
+    <value>আপনার পাসওয়ার্ড সেট করুন</value>
+  </data>
+  <data name="Ship" xml:space="preserve">
+    <value>পাঠান</value>
+  </data>
+  <data name="Shipments" xml:space="preserve">
+    <value>শিপমেন্ট</value>
+  </data>
+  <data name="Shipments - IOMS" xml:space="preserve">
+    <value>শিপমেন্ট - IOMS</value>
+  </data>
+  <data name="Shipped By" xml:space="preserve">
+    <value>পাঠিয়েছেন</value>
+  </data>
+  <data name="Shipped Date" xml:space="preserve">
+    <value>পাঠানোর তারিখ</value>
+  </data>
+  <data name="Shortfall" xml:space="preserve">
+    <value>ঘাটতি</value>
+  </data>
+  <data name="Signing out" xml:space="preserve">
+    <value>সাইন আউট হচ্ছে</value>
+  </data>
+  <data name="Signing out, please wait..." xml:space="preserve">
+    <value>সাইন আউট হচ্ছে, অপেক্ষা করুন...</value>
+  </data>
+  <data name="Single-Item Kits" xml:space="preserve">
+    <value>একক আইটেমের কিট</value>
+  </data>
+  <data name="SKU:" xml:space="preserve">
+    <value>SKU:</value>
+  </data>
+  <data name="Sold" xml:space="preserve">
+    <value>বিক্রীত</value>
+  </data>
+  <data name="Sold (30d)" xml:space="preserve">
+    <value>বিক্রীত (৩০ দিনে)</value>
+  </data>
+  <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
+    <value>দুঃখিত, আপনি যে বিষয়বস্তু খুঁজছেন তা বিদ্যমান নেই।</value>
+  </data>
+  <data name="Sort Order" xml:space="preserve">
+    <value>সাজানোর ক্রম</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>উৎস</value>
+  </data>
+  <data name="Source No" xml:space="preserve">
+    <value>উৎস নম্বর</value>
+  </data>
+  <data name="Source Type" xml:space="preserve">
+    <value>উৎসের ধরন</value>
+  </data>
+  <data name="Standard Cost" xml:space="preserve">
+    <value>প্রমিত ব্যয়</value>
+  </data>
+  <data name="State / Province" xml:space="preserve">
+    <value>রাজ্য / প্রদেশ</value>
+  </data>
+  <data name="Statement Date" xml:space="preserve">
+    <value>স্টেটমেন্টের তারিখ</value>
+  </data>
+  <data name="Status:" xml:space="preserve">
+    <value>অবস্থা:</value>
+  </data>
+  <data name="Stock by Warehouse" xml:space="preserve">
+    <value>গুদাম অনুযায়ী স্টক</value>
+  </data>
+  <data name="Stock Items" xml:space="preserve">
+    <value>স্টক আইটেম</value>
+  </data>
+  <data name="Stock Levels - IOMS" xml:space="preserve">
+    <value>স্টক লেভেল - IOMS</value>
+  </data>
+  <data name="Stock Lines" xml:space="preserve">
+    <value>স্টক লাইন</value>
+  </data>
+  <data name="Stock Movements - IOMS" xml:space="preserve">
+    <value>স্টক মুভমেন্ট - IOMS</value>
+  </data>
+  <data name="Stock Report - IOMS" xml:space="preserve">
+    <value>স্টক রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Stock Transfers - IOMS" xml:space="preserve">
+    <value>স্টক ট্রান্সফার - IOMS</value>
+  </data>
+  <data name="Stock Value (Cost)" xml:space="preserve">
+    <value>স্টক মূল্য (ব্যয়)</value>
+  </data>
+  <data name="Stocktake Detail - IOMS" xml:space="preserve">
+    <value>স্টকটেক বিবরণ - IOMS</value>
+  </data>
+  <data name="Store Change Report" xml:space="preserve">
+    <value>স্টোর পরিবর্তন রিপোর্ট</value>
+  </data>
+  <data name="Store Change Report - IOMS" xml:space="preserve">
+    <value>স্টোর পরিবর্তন রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Store/Branch" xml:space="preserve">
+    <value>স্টোর/শাখা</value>
+  </data>
+  <data name="Street, area, building..." xml:space="preserve">
+    <value>রাস্তা, এলাকা, ভবন...</value>
+  </data>
+  <data name="Sub Categories" xml:space="preserve">
+    <value>উপ-ক্যাটাগরি</value>
+  </data>
+  <data name="Sub Category" xml:space="preserve">
+    <value>উপ-ক্যাটাগরি</value>
+  </data>
+  <data name="Subcategory" xml:space="preserve">
+    <value>উপ-ক্যাটাগরি</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>বিষয়</value>
+  </data>
+  <data name="Subject Email" xml:space="preserve">
+    <value>বিষয় ইমেইল</value>
+  </data>
+  <data name="Submit Data Subject Request" xml:space="preserve">
+    <value>ডেটা বিষয়ক অনুরোধ জমা দিন</value>
+  </data>
+  <data name="Subscription" xml:space="preserve">
+    <value>সাবস্ক্রিপশন</value>
+  </data>
+  <data name="Subscription ID" xml:space="preserve">
+    <value>সাবস্ক্রিপশন আইডি</value>
+  </data>
+  <data name="Subscription no." xml:space="preserve">
+    <value>সাবস্ক্রিপশন নম্বর</value>
+  </data>
+  <data name="Sundry Creditors - IOMS" xml:space="preserve">
+    <value>বিবিধ পাওনাদার - IOMS</value>
+  </data>
+  <data name="Sundry Debtors - IOMS" xml:space="preserve">
+    <value>বিবিধ দেনাদার - IOMS</value>
+  </data>
+  <data name="Supplier Email" xml:space="preserve">
+    <value>সরবরাহকারীর ইমেইল</value>
+  </data>
+  <data name="Supplier Info" xml:space="preserve">
+    <value>সরবরাহকারীর তথ্য</value>
+  </data>
+  <data name="Supplier Invoice" xml:space="preserve">
+    <value>সরবরাহকারী ইনভয়েস</value>
+  </data>
+  <data name="Supplier Ledger - IOMS" xml:space="preserve">
+    <value>সরবরাহকারী লেজার - IOMS</value>
+  </data>
+  <data name="Supplier Phone" xml:space="preserve">
+    <value>সরবরাহকারীর ফোন</value>
+  </data>
+  <data name="Supplier Responses" xml:space="preserve">
+    <value>সরবরাহকারীর প্রতিক্রিয়া</value>
+  </data>
+  <data name="Suppliers - IOMS" xml:space="preserve">
+    <value>সরবরাহকারী - IOMS</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>স্থগিত</value>
+  </data>
+  <data name="Swapping to" xml:space="preserve">
+    <value>পরিবর্তন করা হচ্ছে</value>
+  </data>
+  <data name="Symbol" xml:space="preserve">
+    <value>প্রতীক</value>
+  </data>
+  <data name="System Qty" xml:space="preserve">
+    <value>সিস্টেম পরিমাণ</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>টেবিল</value>
+  </data>
+  <data name="Table Name" xml:space="preserve">
+    <value>টেবিলের নাম</value>
+  </data>
+  <data name="Target Price" xml:space="preserve">
+    <value>লক্ষ্য মূল্য</value>
+  </data>
+  <data name="Tax Amount" xml:space="preserve">
+    <value>করের পরিমাণ</value>
+  </data>
+  <data name="Tax by Rate" xml:space="preserve">
+    <value>হার অনুযায়ী কর</value>
+  </data>
+  <data name="Tax Distribution by Rate" xml:space="preserve">
+    <value>হার অনুযায়ী কর বিতরণ</value>
+  </data>
+  <data name="Tax Exempt" xml:space="preserve">
+    <value>করমুক্ত</value>
+  </data>
+  <data name="Tax Name" xml:space="preserve">
+    <value>করের নাম</value>
+  </data>
+  <data name="Tax Rate" xml:space="preserve">
+    <value>কর হার</value>
+  </data>
+  <data name="Tax Rates &amp; Jurisdictions" xml:space="preserve">
+    <value>কর হার ও এখতিয়ার</value>
+  </data>
+  <data name="Tax Reports - IOMS" xml:space="preserve">
+    <value>কর রিপোর্ট - IOMS</value>
+  </data>
+  <data name="Tax Settings - IOMS" xml:space="preserve">
+    <value>কর সেটিংস - IOMS</value>
+  </data>
+  <data name="Tax Type" xml:space="preserve">
+    <value>করের ধরন</value>
+  </data>
+  <data name="Taxable Amount" xml:space="preserve">
+    <value>করযোগ্য পরিমাণ</value>
+  </data>
+  <data name="Temporary password" xml:space="preserve">
+    <value>সাময়িক পাসওয়ার্ড</value>
+  </data>
+  <data name="Tenant" xml:space="preserve">
+    <value>টেন্যান্ট</value>
+  </data>
+  <data name="Tenant ID" xml:space="preserve">
+    <value>টেন্যান্ট আইডি</value>
+  </data>
+  <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
+    <value>ডিপ্লয় করা অ্যাপ্লিকেশনের জন্য উন্নয়ন পরিবেশ চালু রাখা উচিত নয়।</value>
+  </data>
+  <data name="The password reset link is invalid." xml:space="preserve">
+    <value>পাসওয়ার্ড রিসেট লিংকটি অবৈধ।</value>
+  </data>
+  <data name="The session has been paused by the server." xml:space="preserve">
+    <value>সার্ভার সেশনটি বিরতি দিয়েছে।</value>
+  </data>
+  <data name="The user will be created in your workspace." xml:space="preserve">
+    <value>ব্যবহারকারী আপনার ওয়ার্কস্পেসে তৈরি করা হবে।</value>
+  </data>
+  <data name="There are no external authentication services configured. See this" xml:space="preserve">
+    <value>কোনো বাহ্যিক প্রমাণীকরণ সেবা কনফিগার করা নেই। দেখুন</value>
+  </data>
+  <data name="these docs" xml:space="preserve">
+    <value>এই ডকুমেন্টেশন</value>
+  </data>
+  <data name="This account has been locked out, please try again later." xml:space="preserve">
+    <value>এই অ্যাকাউন্টটি লক করা হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন।</value>
+  </data>
+  <data name="This action only disables 2FA." xml:space="preserve">
+    <value>এই কাজটি শুধু 2FA নিষ্ক্রিয় করে।</value>
+  </data>
+  <data name="This app does not currently have a real email sender registered, see" xml:space="preserve">
+    <value>এই অ্যাপে বর্তমানে প্রকৃত ইমেইল প্রেরক নিবন্ধিত নেই, দেখুন</value>
+  </data>
+  <data name="This process disables 2FA until you verify your authenticator app." xml:space="preserve">
+    <value>আপনার অথেনটিকেটর অ্যাপ যাচাই না করা পর্যন্ত এই প্রক্রিয়া 2FA নিষ্ক্রিয় রাখবে।</value>
+  </data>
+  <data name="Time zone" xml:space="preserve">
+    <value>সময় অঞ্চল</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>টাইমস্ট্যাম্প</value>
+  </data>
+  <data name="To Branch" xml:space="preserve">
+    <value>যে শাখায়</value>
+  </data>
+  <data name="To Currency" xml:space="preserve">
+    <value>যে মুদ্রায়</value>
+  </data>
+  <data name="To Unit" xml:space="preserve">
+    <value>যে এককে</value>
+  </data>
+  <data name="To use an authenticator app go through the following steps:" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপ ব্যবহার করতে নিচের ধাপগুলো অনুসরণ করুন:</value>
+  </data>
+  <data name="Toggle children" xml:space="preserve">
+    <value>সন্তানগুলো টগল করুন</value>
+  </data>
+  <data name="Top 10 Products by Total Value" xml:space="preserve">
+    <value>মোট মূল্য অনুযায়ী শীর্ষ ১০ পণ্য</value>
+  </data>
+  <data name="Top 10 Products by Value" xml:space="preserve">
+    <value>মূল্য অনুযায়ী শীর্ষ ১০ পণ্য</value>
+  </data>
+  <data name="Top 8 by Value" xml:space="preserve">
+    <value>মূল্য অনুযায়ী শীর্ষ ৮</value>
+  </data>
+  <data name="Top Customers by Outstanding" xml:space="preserve">
+    <value>বকেয়া অনুযায়ী শীর্ষ গ্রাহক</value>
+  </data>
+  <data name="Top Level" xml:space="preserve">
+    <value>শীর্ষ স্তর</value>
+  </data>
+  <data name="Top Level Only" xml:space="preserve">
+    <value>শুধু শীর্ষ স্তর</value>
+  </data>
+  <data name="Top Products by Revenue" xml:space="preserve">
+    <value>আয় অনুযায়ী শীর্ষ পণ্য</value>
+  </data>
+  <data name="Top Products by Valuation" xml:space="preserve">
+    <value>মূল্যায়ন অনুযায়ী শীর্ষ পণ্য</value>
+  </data>
+  <data name="Top Suppliers by Outstanding" xml:space="preserve">
+    <value>বকেয়া অনুযায়ী শীর্ষ সরবরাহকারী</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>মোট</value>
+  </data>
+  <data name="Total Advance" xml:space="preserve">
+    <value>মোট অগ্রিম</value>
+  </data>
+  <data name="Total Allocated" xml:space="preserve">
+    <value>মোট বরাদ্দ</value>
+  </data>
+  <data name="Total AP Outstanding" xml:space="preserve">
+    <value>মোট AP বকেয়া</value>
+  </data>
+  <data name="Total AR Outstanding" xml:space="preserve">
+    <value>মোট AR বকেয়া</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>মোট সম্পদ</value>
+  </data>
+  <data name="Total Available" xml:space="preserve">
+    <value>মোট উপলব্ধ</value>
+  </data>
+  <data name="Total Billed" xml:space="preserve">
+    <value>মোট বিলকৃত</value>
+  </data>
+  <data name="Total Credit Amount" xml:space="preserve">
+    <value>মোট ক্রেডিট পরিমাণ</value>
+  </data>
+  <data name="Total Credit Limit" xml:space="preserve">
+    <value>মোট ক্রেডিট সীমা</value>
+  </data>
+  <data name="Total Credits" xml:space="preserve">
+    <value>মোট ক্রেডিট</value>
+  </data>
+  <data name="Total Debit Amount" xml:space="preserve">
+    <value>মোট ডেবিট পরিমাণ</value>
+  </data>
+  <data name="Total Debits" xml:space="preserve">
+    <value>মোট ডেবিট</value>
+  </data>
+  <data name="Total Delivered" xml:space="preserve">
+    <value>মোট বিতরণকৃত</value>
+  </data>
+  <data name="Total Due" xml:space="preserve">
+    <value>মোট বকেয়া</value>
+  </data>
+  <data name="Total Equity" xml:space="preserve">
+    <value>মোট ইকুইটি</value>
+  </data>
+  <data name="Total Expenses" xml:space="preserve">
+    <value>মোট খরচ</value>
+  </data>
+  <data name="Total Inventory Value" xml:space="preserve">
+    <value>মোট ইনভেন্টরি মূল্য</value>
+  </data>
+  <data name="Total Invoiced" xml:space="preserve">
+    <value>মোট ইনভয়েসকৃত</value>
+  </data>
+  <data name="Total Kits" xml:space="preserve">
+    <value>মোট কিট</value>
+  </data>
+  <data name="Total Landed Cost" xml:space="preserve">
+    <value>মোট ল্যান্ডেড কস্ট</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>মোট দায়</value>
+  </data>
+  <data name="Total Lines" xml:space="preserve">
+    <value>মোট লাইন</value>
+  </data>
+  <data name="Total Ordered" xml:space="preserve">
+    <value>মোট অর্ডারকৃত</value>
+  </data>
+  <data name="Total Orders" xml:space="preserve">
+    <value>মোট আদেশ</value>
+  </data>
+  <data name="Total Outstanding" xml:space="preserve">
+    <value>মোট বকেয়া</value>
+  </data>
+  <data name="Total Parties" xml:space="preserve">
+    <value>মোট পার্টি</value>
+  </data>
+  <data name="Total Payments" xml:space="preserve">
+    <value>মোট পেমেন্ট</value>
+  </data>
+  <data name="Total Payments /Receipts" xml:space="preserve">
+    <value>মোট পেমেন্ট / রসিদ</value>
+  </data>
+  <data name="Total Qty" xml:space="preserve">
+    <value>মোট পরিমাণ</value>
+  </data>
+  <data name="Total Quoted" xml:space="preserve">
+    <value>মোট কোটেশনকৃত</value>
+  </data>
+  <data name="Total Receipts" xml:space="preserve">
+    <value>মোট রসিদ</value>
+  </data>
+  <data name="Total Received" xml:space="preserve">
+    <value>মোট গৃহীত</value>
+  </data>
+  <data name="Total Reserved" xml:space="preserve">
+    <value>মোট সংরক্ষিত</value>
+  </data>
+  <data name="Total Returned" xml:space="preserve">
+    <value>মোট ফেরতকৃত</value>
+  </data>
+  <data name="Total Transfers" xml:space="preserve">
+    <value>মোট ট্রান্সফার</value>
+  </data>
+  <data name="Total Units" xml:space="preserve">
+    <value>মোট ইউনিট</value>
+  </data>
+  <data name="TOTAL UNITS" xml:space="preserve">
+    <value>মোট ইউনিট</value>
+  </data>
+  <data name="Total Value Locked" xml:space="preserve">
+    <value>মোট আটকে থাকা মূল্য</value>
+  </data>
+  <data name="Total Variance" xml:space="preserve">
+    <value>মোট পার্থক্য</value>
+  </data>
+  <data name="Tracking #" xml:space="preserve">
+    <value>ট্র্যাকিং #</value>
+  </data>
+  <data name="Transaction" xml:space="preserve">
+    <value>লেনদেন</value>
+  </data>
+  <data name="Transactions" xml:space="preserve">
+    <value>লেনদেন</value>
+  </data>
+  <data name="Transfer #" xml:space="preserve">
+    <value>ট্রান্সফার #</value>
+  </data>
+  <data name="Transfer Number" xml:space="preserve">
+    <value>ট্রান্সফার নম্বর</value>
+  </data>
+  <data name="Transfer Type" xml:space="preserve">
+    <value>ট্রান্সফারের ধরন</value>
+  </data>
+  <data name="Transfers" xml:space="preserve">
+    <value>ট্রান্সফার</value>
+  </data>
+  <data name="Trial Balance - IOMS" xml:space="preserve">
+    <value>ট্রায়াল ব্যালেন্স - IOMS</value>
+  </data>
+  <data name="Trial ends" xml:space="preserve">
+    <value>ট্রায়াল শেষ</value>
+  </data>
+  <data name="Truck" xml:space="preserve">
+    <value>ট্রাক</value>
+  </data>
+  <data name="Truck Charges" xml:space="preserve">
+    <value>ট্রাক খরচ</value>
+  </data>
+  <data name="Two-factor authentication (2FA)" xml:space="preserve">
+    <value>দুই-ফ্যাক্টর প্রমাণীকরণ (2FA)</value>
+  </data>
+  <data name="Unique Codes" xml:space="preserve">
+    <value>অনন্য কোড</value>
+  </data>
+  <data name="Units of Measure" xml:space="preserve">
+    <value>পরিমাপের একক</value>
+  </data>
+  <data name="Units of Measure - IOMS" xml:space="preserve">
+    <value>পরিমাপের একক - IOMS</value>
+  </data>
+  <data name="Update password" xml:space="preserve">
+    <value>পাসওয়ার্ড হালনাগাদ করুন</value>
+  </data>
+  <data name="Upozila" xml:space="preserve">
+    <value>উপজেলা</value>
+  </data>
+  <data name="used in an authenticator app you should" xml:space="preserve">
+    <value>অথেনটিকেটর অ্যাপে ব্যবহার করুন, আপনার উচিত</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>ব্যবহারকারী</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>ব্যবহারকারীর নাম</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>বৈধ</value>
+  </data>
+  <data name="Valid from" xml:space="preserve">
+    <value>বৈধ শুরু</value>
+  </data>
+  <data name="Validity" xml:space="preserve">
+    <value>বৈধতা</value>
+  </data>
+  <data name="Value Variance" xml:space="preserve">
+    <value>মূল্যের পার্থক্য</value>
+  </data>
+  <data name="Variance" xml:space="preserve">
+    <value>পার্থক্য</value>
+  </data>
+  <data name="Verification Code" xml:space="preserve">
+    <value>যাচাইকরণ কোড</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>যাচাই করুন</value>
+  </data>
+  <data name="View Changes" xml:space="preserve">
+    <value>পরিবর্তন দেখুন</value>
+  </data>
+  <data name="WareHouse" xml:space="preserve">
+    <value>গুদাম</value>
+  </data>
+  <data name="Warehouses - IOMS" xml:space="preserve">
+    <value>গুদাম - IOMS</value>
+  </data>
+  <data name="Warranty (month)" xml:space="preserve">
+    <value>ওয়ারেন্টি (মাস)</value>
+  </data>
+  <data name="Webhook Management - IOMS" xml:space="preserve">
+    <value>ওয়েবহুক ব্যবস্থাপনা - IOMS</value>
+  </data>
+  <data name="Webhook Subscriptions" xml:space="preserve">
+    <value>ওয়েবহুক সাবস্ক্রিপশন</value>
+  </data>
+  <data name="Weighted Average" xml:space="preserve">
+    <value>ভারিত গড়</value>
+  </data>
+  <data name="Whole Sell Price" xml:space="preserve">
+    <value>পাইকারি মূল্য</value>
+  </data>
+  <data name="Whole Selling Price" xml:space="preserve">
+    <value>পাইকারি মূল্য</value>
+  </data>
+  <data name="Wholesale" xml:space="preserve">
+    <value>পাইকারি</value>
+  </data>
+  <data name="With Email" xml:space="preserve">
+    <value>ইমেইলসহ</value>
+  </data>
+  <data name="With Location" xml:space="preserve">
+    <value>অবস্থানসহ</value>
+  </data>
+  <data name="With Logo" xml:space="preserve">
+    <value>লোগোসহ</value>
+  </data>
+  <data name="With Products" xml:space="preserve">
+    <value>পণ্যসহ</value>
+  </data>
+  <data name="Withholding Tax" xml:space="preserve">
+    <value>উৎসে কর</value>
+  </data>
+  <data name="Without Products" xml:space="preserve">
+    <value>পণ্য ছাড়া</value>
+  </data>
+  <data name="Workspace access" xml:space="preserve">
+    <value>ওয়ার্কস্পেস প্রবেশ</value>
+  </data>
+  <data name="You can" xml:space="preserve">
+    <value>আপনি পারেন</value>
+  </data>
+  <data name="You do not have a local username/password for this site. Add a local" xml:space="preserve">
+    <value>এই সাইটের জন্য আপনার কোনো স্থানীয় ব্যবহারকারীর নাম/পাসওয়ার্ড নেই। একটি স্থানীয়</value>
+  </data>
+  <data name="You do not have access to this resource." xml:space="preserve">
+    <value>এই রিসোর্সে আপনার প্রবেশ নেই।</value>
+  </data>
+  <data name="You have no recovery codes left." xml:space="preserve">
+    <value>আপনার আর কোনো রিকভারি কোড নেই।</value>
+  </data>
+  <data name="You must" xml:space="preserve">
+    <value>আপনাকে অবশ্যই</value>
+  </data>
+  <data name="You must accept the policy before you can enable two factor authentication." xml:space="preserve">
+    <value>দুই-ফ্যাক্টর প্রমাণীকরণ চালু করার আগে আপনাকে নীতি গ্রহণ করতে হবে।</value>
+  </data>
+  <data name="You should" xml:space="preserve">
+    <value>আপনার উচিত</value>
+  </data>
+  <data name="You've successfully authenticated with" xml:space="preserve">
+    <value>আপনি সফলভাবে প্রমাণিত হয়েছেন</value>
+  </data>
+  <data name="Your company profile could not be found." xml:space="preserve">
+    <value>আপনার কোম্পানি প্রোফাইল পাওয়া যায়নি।</value>
+  </data>
+  <data name="Your password has been reset. Please" xml:space="preserve">
+    <value>আপনার পাসওয়ার্ড রিসেট করা হয়েছে। অনুগ্রহ করে</value>
+  </data>
+  <data name="Approvals" xml:space="preserve">
+    <value>অনুমোদনসমূহ</value>
+  </data>
+  <data name="Country code" xml:space="preserve">
+    <value>দেশের কোড</value>
+  </data>
+  <data name="Cr" xml:space="preserve">
+    <value>ক্রেডিট</value>
+  </data>
+  <data name="Currency code" xml:space="preserve">
+    <value>মুদ্রা কোড</value>
+  </data>
+  <data name="Currency Code (e.g. USD)" xml:space="preserve">
+    <value>মুদ্রা কোড (যেমন USD)</value>
+  </data>
+  <data name="Dr" xml:space="preserve">
+    <value>ডেবিট</value>
+  </data>
+  <data name="Enter a new email" xml:space="preserve">
+    <value>নতুন ইমেইল লিখুন</value>
+  </data>
+  <data name="Enter the code" xml:space="preserve">
+    <value>কোড লিখুন</value>
+  </data>
+  <data name="Enter the new password" xml:space="preserve">
+    <value>নতুন পাসওয়ার্ড লিখুন</value>
+  </data>
+  <data name="Platform Admin" xml:space="preserve">
+    <value>প্ল্যাটফর্ম অ্যাডমিন</value>
+  </data>
+  <data name="Search brands by name, code, company, country..." xml:space="preserve">
+    <value>নাম, কোড, কোম্পানি, দেশ দিয়ে ব্র্যান্ড খুঁজুন...</value>
+  </data>
+  <data name="Search by code, name or location..." xml:space="preserve">
+    <value>কোড, নাম বা অবস্থান দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by code, name or parent account..." xml:space="preserve">
+    <value>কোড, নাম বা প্যারেন্ট অ্যাকাউন্ট দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by name, code or location..." xml:space="preserve">
+    <value>নাম, কোড বা অবস্থান দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by return number, PO number or reason..." xml:space="preserve">
+    <value>ফেরত নম্বর, PO নম্বর বা কারণ দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Search by return number, SO number or reason..." xml:space="preserve">
+    <value>ফেরত নম্বর, SO নম্বর বা কারণ দিয়ে খুঁজুন...</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>সেটিংস</value>
+  </data>
+  <data name="Stack Qty" xml:space="preserve">
+    <value>স্ট্যাক পরিমাণ</value>
+  </data>
+  <data name="Symbol (e.g. $)" xml:space="preserve">
+    <value>প্রতীক (যেমন $)</value>
+  </data>
+  <data name="Nav_Administration" xml:space="preserve">
+    <value>প্রশাসন</value>
+  </data>
+  <data name="System Settings" xml:space="preserve">
+    <value>সিস্টেম সেটিংস</value>
+  </data>
+  <data name="Workspace defaults" xml:space="preserve">
+    <value>ওয়ার্কস্পেস ডিফল্ট</value>
+  </data>
+  <data name="These defaults apply to everyone in this workspace." xml:space="preserve">
+    <value>এই ডিফল্টগুলো এই ওয়ার্কস্পেসের সব ব্যবহারকারীর জন্য প্রযোজ্য।</value>
+  </data>
+  <data name="Default language" xml:space="preserve">
+    <value>ডিফল্ট ভাষা</value>
+  </data>
+  <data name="Settings saved" xml:space="preserve">
+    <value>সেটিংস সংরক্ষিত হয়েছে</value>
+  </data>
+  <data name="Enter a valid 3-letter currency code." xml:space="preserve">
+    <value>বৈধ ৩-অক্ষরের মুদ্রা কোড লিখুন।</value>
+  </data>
+</root>

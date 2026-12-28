@@ -1,10 +1,10 @@
 @* Dashboard filter strip — date range, store and refresh. Quick actions live in the page header. *@
 <div class="tm-card tm-filters">
     <div class="tm-select">
-        <select value="@DateRange" @onchange="OnDateRangeChanged" title="Date range">
+        <select value="@DateRange" @onchange="OnDateRangeChanged" title="@(Localizer["Date range"])">
             @foreach (var option in DashboardRanges.Labels)
             {
-                <option value="@option">@option</option>
+                <option value="@option">@Localizer[option]</option>
             }
         </select>
     </div>
@@ -14,8 +14,8 @@
            Dhaka / Chattogram / Sylhet / Khulna, which matched no actual data and silently
            filtered nothing. The comparison is explicit because a bare int would render
            disabled="0", which HTML still treats as disabled. *@
-        <select value="@StoreFilter" @onchange="OnStoreFilterChanged" title="Store" disabled="@(Stores.Count == 0)">
-            <option value="All Stores">All Stores</option>
+        <select value="@StoreFilter" @onchange="OnStoreFilterChanged" title="@(Localizer["Store"])" disabled="@(Stores.Count == 0)">
+            <option value="All Stores">@Localizer["All Stores"]</option>
             @foreach (var b in Stores)
             {
                 <option value="@b">@b</option>
@@ -23,10 +23,11 @@
         </select>
     </div>
 
-    <button class="tm-reset" @onclick="OnRefresh" title="Reload dashboard data">⟳ Refresh</button>
+    <button class="tm-reset" @onclick="OnRefresh" title="@(Localizer["Reload dashboard data"])">⟳ @Localizer["Refresh"]</button>
 </div>
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     [Parameter] public string DateRange { get; set; } = DashboardRanges.DefaultLabel;
     [Parameter] public string StoreFilter { get; set; } = "All Stores";
 

@@ -640,6 +640,7 @@ public sealed class LicenseMiddleware
         if (value.StartsWith("/_framework", StringComparison.OrdinalIgnoreCase) ||
             value.StartsWith("/_content", StringComparison.OrdinalIgnoreCase) ||
             value.StartsWith("/Account/", StringComparison.OrdinalIgnoreCase) ||
+            value.StartsWith("/culture/", StringComparison.OrdinalIgnoreCase) ||
             value.Equals("/not-found", StringComparison.OrdinalIgnoreCase) ||
             value.Equals("/Error", StringComparison.OrdinalIgnoreCase) ||
             value.Equals("/favicon.ico", StringComparison.OrdinalIgnoreCase) ||

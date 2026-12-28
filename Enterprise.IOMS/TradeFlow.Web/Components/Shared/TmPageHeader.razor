@@ -2,10 +2,10 @@
     <div class="tm-header-left">
         <div class="tm-header-icon">@Icon</div>
         <div>
-            <h2 class="tm-title">@Title</h2>
+            <h2 class="tm-title">@Localizer[Title]</h2>
             @if (!string.IsNullOrEmpty(Subtitle))
             {
-                <p class="tm-subtitle">@Subtitle</p>
+                <p class="tm-subtitle">@Localizer[Subtitle]</p>
             }
         </div>
     </div>
@@ -15,6 +15,7 @@
 </div>
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     [Parameter] public string Icon { get; set; } = "";
     [Parameter] public string Title { get; set; } = "";
     [Parameter] public string Subtitle { get; set; } = "";

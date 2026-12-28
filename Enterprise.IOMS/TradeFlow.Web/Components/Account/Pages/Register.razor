@@ -6,6 +6,7 @@
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
 @inject ITenantService TenantService
+@inject TenantCultureService LanguageService
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<Register> Logger
@@ -388,6 +389,9 @@
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
 
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
     protected override void OnInitialized()
     {
         Input ??= new();
@@ -710,6 +714,7 @@
         Logger.LogInformation("Workspace {CompanyCode} registered for {Email}.", companyCode, email);
 
         await SignInManager.SignInAsync(user, isPersistent: false);
+        await LanguageService.ApplyCultureAsync(HttpContext, user.TenantId);
         RedirectManager.RedirectTo(string.IsNullOrWhiteSpace(ReturnUrl) ? "/" : ReturnUrl);
     }
 

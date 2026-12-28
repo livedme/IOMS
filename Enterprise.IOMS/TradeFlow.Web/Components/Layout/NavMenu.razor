@@ -1,69 +1,71 @@
 ﻿@implements IDisposable
 
 @inject NavigationManager NavigationManager
+@inject AppLocalizer Localizer
+@inject ITenantService TenantService
 
 <CascadingValue Name="CurrentNavPath" Value="@currentUrl">
     <MudNavMenu Bordered="true" Color="Color.Primary" Class="pa-2 ioms-nav-menu pt-4">
-        <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.SpaceDashboard" Title="Dashboard" Class="top-menu">
-            Dashboard
+        <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Outlined.SpaceDashboard" Title="@(Localizer["Dashboard"])" Class="top-menu">
+            @Localizer["Dashboard"]
         </MudNavLink>
-        <MudNavLink Href="/search" Icon="@Icons.Material.Outlined.Search" Title="Global Search" Class="top-menu">
-            Global Search
+        <MudNavLink Href="/search" Icon="@Icons.Material.Outlined.Search" Title="@(Localizer["Global Search"])" Class="top-menu">
+            @Localizer["Global Search"]
         </MudNavLink>
         <MudDivider Class="mt-2 mb-1" />
         <div class="left-nav-menu-scroll">
-            <HoverNavGroup Title="Products" Icon="@Icons.Material.Outlined.Shop" Match="/products,/product/" Class="top-menu">
-                <MudNavLink Href="/products/list" Icon="@Icons.Material.Outlined.ShoppingBag">Products</MudNavLink>
-                <MudNavLink Href="/product/categories" Icon="@Icons.Material.Outlined.Category">Categories</MudNavLink>
-                <MudNavLink Href="/product/brands" Icon="@Icons.Material.Outlined.LocalOffer">Brands</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Products"])" Icon="@Icons.Material.Outlined.Shop" Match="/products,/product/" Class="top-menu">
+                <MudNavLink Href="/products/list" Icon="@Icons.Material.Outlined.ShoppingBag">@Localizer["Products"]</MudNavLink>
+                <MudNavLink Href="/product/categories" Icon="@Icons.Material.Outlined.Category">@Localizer["Categories"]</MudNavLink>
+                <MudNavLink Href="/product/brands" Icon="@Icons.Material.Outlined.LocalOffer">@Localizer["Brands"]</MudNavLink>
             </HoverNavGroup>
 
-            <HoverNavGroup Title="Inventory" Icon="@Icons.Material.Outlined.Inventory" Match="/inventory" Class="top-menu">
-                <MudNavLink Href="/inventory/transfers" Icon="@Icons.Material.Outlined.MoveDown">Stock Transfers</MudNavLink>
-                <MudNavLink Href="/inventory/stock-movements" Icon="@Icons.Material.Outlined.SwapHoriz">Stock Movements</MudNavLink>
-                <MudNavLink Href="/inventory/stock-levels" Icon="@Icons.Material.Outlined.Inventory2">Stock Levels</MudNavLink>
-                <MudNavLink Href="/inventory/stocktakes" Icon="@Icons.Material.Outlined.Checklist">Stocktakes</MudNavLink>
-                <MudNavLink Href="/inventory/products/kits" Icon="@Icons.Material.Outlined.Construction">Kits / BOM</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Inventory"])" Icon="@Icons.Material.Outlined.Inventory" Match="/inventory" Class="top-menu">
+                <MudNavLink Href="/inventory/transfers" Icon="@Icons.Material.Outlined.MoveDown">@Localizer["Stock Transfers"]</MudNavLink>
+                <MudNavLink Href="/inventory/stock-movements" Icon="@Icons.Material.Outlined.SwapHoriz">@Localizer["Stock Movements"]</MudNavLink>
+                <MudNavLink Href="/inventory/stock-levels" Icon="@Icons.Material.Outlined.Inventory2">@Localizer["Stock Levels"]</MudNavLink>
+                <MudNavLink Href="/inventory/stocktakes" Icon="@Icons.Material.Outlined.Checklist">@Localizer["Stocktakes"]</MudNavLink>
+                <MudNavLink Href="/inventory/products/kits" Icon="@Icons.Material.Outlined.Construction">@Localizer["Kits / BOM"]</MudNavLink>
             </HoverNavGroup>
-            <HoverNavGroup Title="Organization" Icon="@Icons.Material.Outlined.PointOfSale" Match="/orgs" Class="top-menu">
-                <MudNavLink Href="/orgs/branches" Icon="@Icons.Material.Outlined.Store">Branches/Stores</MudNavLink>
-                <MudNavLink Href="/orgs/warehouses" Icon="@Icons.Material.Outlined.Warehouse">Warehouses</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Organization"])" Icon="@Icons.Material.Outlined.PointOfSale" Match="/orgs" Class="top-menu">
+                <MudNavLink Href="/orgs/branches" Icon="@Icons.Material.Outlined.Store">@Localizer["Branches/Stores"]</MudNavLink>
+                <MudNavLink Href="/orgs/warehouses" Icon="@Icons.Material.Outlined.Warehouse">@Localizer["Warehouses"]</MudNavLink>
             </HoverNavGroup>
 
             <MudDivider Class="mt-2 mb-1" />
-            <HoverNavGroup Title="Sales" Icon="@Icons.Material.Outlined.PointOfSale" Match="/sales" Class="top-menu">
-                <MudNavLink Href="/sales/list" Icon="@Icons.Material.Outlined.Receipt">Sales</MudNavLink>
-                <MudNavLink Href="/sales/returns" Icon="@Icons.Material.Outlined.AssignmentReturn">Sales Returns</MudNavLink>
-                <MudNavLink Href="/sales/customers" Icon="@Icons.Material.Outlined.People">Customers</MudNavLink>
-                <MudNavLink Href="/sales/quotes" Icon="@Icons.Material.Outlined.RequestQuote">Quotations</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Sales"])" Icon="@Icons.Material.Outlined.PointOfSale" Match="/sales" Class="top-menu">
+                <MudNavLink Href="/sales/list" Icon="@Icons.Material.Outlined.Receipt">@Localizer["Sales"]</MudNavLink>
+                <MudNavLink Href="/sales/returns" Icon="@Icons.Material.Outlined.AssignmentReturn">@Localizer["Sales Returns"]</MudNavLink>
+                <MudNavLink Href="/sales/customers" Icon="@Icons.Material.Outlined.People">@Localizer["Customers"]</MudNavLink>
+                <MudNavLink Href="/sales/quotes" Icon="@Icons.Material.Outlined.RequestQuote">@Localizer["Quotations"]</MudNavLink>
                 @*  <MudNavLink Href="/sales/orders" Icon="@Icons.Material.Outlined.Receipt">Orders</MudNavLink> *@
             </HoverNavGroup>
-            <HoverNavGroup Title="Purchasing" Icon="@Icons.Material.Outlined.ShoppingCart" Match="/purchasing" Class="top-menu">
-                <MudNavLink Href="/purchasing/list" Icon="@Icons.Material.Outlined.ShoppingCartCheckout">Purchase</MudNavLink>
-                <MudNavLink Href="/purchasing/returns" Icon="@Icons.Material.Outlined.AssignmentReturn">Purchase Returns</MudNavLink>
-                <MudNavLink Href="/purchasing/suppliers" Icon="@Icons.Material.Outlined.LocalShipping">Suppliers</MudNavLink>                
+            <HoverNavGroup Title="@(Localizer["Purchasing"])" Icon="@Icons.Material.Outlined.ShoppingCart" Match="/purchasing" Class="top-menu">
+                <MudNavLink Href="/purchasing/list" Icon="@Icons.Material.Outlined.ShoppingCartCheckout">@Localizer["Purchase"]</MudNavLink>
+                <MudNavLink Href="/purchasing/returns" Icon="@Icons.Material.Outlined.AssignmentReturn">@Localizer["Purchase Returns"]</MudNavLink>
+                <MudNavLink Href="/purchasing/suppliers" Icon="@Icons.Material.Outlined.LocalShipping">@Localizer["Suppliers"]</MudNavLink>                
                 @* <MudNavLink Href="/purchasing/rfq" Icon="@Icons.Material.Outlined.RateReview">RFQ Requests</MudNavLink> *@
-                <MudNavLink Href="/purchasing/landed-cost" Icon="@Icons.Material.Outlined.AttachMoney">Landed Cost</MudNavLink>
+                <MudNavLink Href="/purchasing/landed-cost" Icon="@Icons.Material.Outlined.AttachMoney">@Localizer["Landed Cost"]</MudNavLink>
             </HoverNavGroup>
 
             <MudDivider Class="mt-2 mb-1" />
-            <HoverNavGroup Title="Accounting" Icon="@Icons.Material.Outlined.AccountBalance" Match="/accounting" Class="top-menu">
+            <HoverNavGroup Title="@(Localizer["Accounting"])" Icon="@Icons.Material.Outlined.AccountBalance" Match="/accounting" Class="top-menu">
                 <MudNavLink Href="/accounting/accounts" Icon="@Icons.Material.Outlined.AccountTree">
-                    Chart of Accounts
+                    @Localizer["Chart of Accounts"]
                 </MudNavLink>
-                <MudNavLink Href="/accounting/account-mappings" Icon="@Icons.Material.Outlined.Link">Account Mappings</MudNavLink>
-                <MudNavLink Href="/accounting/journals" Icon="@Icons.Material.Outlined.MenuBook">Journal Entries</MudNavLink>
-                <MudNavLink Href="/accounting/invoices" Icon="@Icons.Material.Outlined.Description">Invoices</MudNavLink>
-                <MudNavLink Href="/accounting/payments" Icon="@Icons.Material.Outlined.Payment">Payments/Receipts</MudNavLink>
-                <MudNavLink Href="/accounting/expenses" Icon="@Icons.Material.Outlined.RequestQuote">Expenses</MudNavLink>
+                <MudNavLink Href="/accounting/account-mappings" Icon="@Icons.Material.Outlined.Link">@Localizer["Account Mappings"]</MudNavLink>
+                <MudNavLink Href="/accounting/journals" Icon="@Icons.Material.Outlined.MenuBook">@Localizer["Journal Entries"]</MudNavLink>
+                <MudNavLink Href="/accounting/invoices" Icon="@Icons.Material.Outlined.Description">@Localizer["Invoices"]</MudNavLink>
+                <MudNavLink Href="/accounting/payments" Icon="@Icons.Material.Outlined.Payment">@Localizer["Payments/Receipts"]</MudNavLink>
+                <MudNavLink Href="/accounting/expenses" Icon="@Icons.Material.Outlined.RequestQuote">@Localizer["Expenses"]</MudNavLink>
                 @* <MudNavLink Href="/accounting/credit-notes" Icon="@Icons.Material.Outlined.NoteAdd">Credit Notes</MudNavLink>
                 <MudNavLink Href="/accounting/debit-notes" Icon="@Icons.Material.Outlined.Note">Debit Notes</MudNavLink> *@
-                <MudNavLink Href="/accounting/general-ledger" Icon="@Icons.Material.Outlined.Book">General Ledger</MudNavLink>
-                <MudNavLink Href="/accounting/cash-book" Icon="@Icons.Material.Outlined.AccountBalanceWallet">Cash Book</MudNavLink>
-                <MudNavLink Href="/accounting/ledger-book" Icon="@Icons.Material.Outlined.MenuBook">Ledger Book</MudNavLink>
-                <MudNavLink Href="/accounting/customer-ledger" Icon="@Icons.Material.Outlined.ReceiptLong">Customer Ledger</MudNavLink>
-                <MudNavLink Href="/accounting/supplier-ledger" Icon="@Icons.Material.Outlined.LocalShipping">Supplier Ledger</MudNavLink>
-                <MudNavLink Href="/accounting/reconciliation" Icon="@Icons.Material.Outlined.CompareArrows">Bank Reconciliation</MudNavLink>
+                <MudNavLink Href="/accounting/general-ledger" Icon="@Icons.Material.Outlined.Book">@Localizer["General Ledger"]</MudNavLink>
+                <MudNavLink Href="/accounting/cash-book" Icon="@Icons.Material.Outlined.AccountBalanceWallet">@Localizer["Cash Book"]</MudNavLink>
+                <MudNavLink Href="/accounting/ledger-book" Icon="@Icons.Material.Outlined.MenuBook">@Localizer["Ledger Book"]</MudNavLink>
+                <MudNavLink Href="/accounting/customer-ledger" Icon="@Icons.Material.Outlined.ReceiptLong">@Localizer["Customer Ledger"]</MudNavLink>
+                <MudNavLink Href="/accounting/supplier-ledger" Icon="@Icons.Material.Outlined.LocalShipping">@Localizer["Supplier Ledger"]</MudNavLink>
+                <MudNavLink Href="/accounting/reconciliation" Icon="@Icons.Material.Outlined.CompareArrows">@Localizer["Bank Reconciliation"]</MudNavLink>
             </HoverNavGroup>
 
             @* <HoverNavGroup Title="Approvals" Icon="@Icons.Material.Outlined.ThumbUp" Match="/approvals" Class="top-menu">
@@ -71,32 +73,32 @@
             </HoverNavGroup> *@
 
             <MudDivider Class="mt-2 mb-1" />
-            <HoverNavGroup Title="Reports" Icon="@Icons.Material.Outlined.Assessment" Match="/reports" Class="top-menu">
-                <MudNavLink Href="/reports/trial-balance" Icon="@Icons.Material.Outlined.Balance">Trial Balance</MudNavLink>
-                <MudNavLink Href="/reports/profit-loss" Icon="@Icons.Material.Outlined.TrendingUp">Profit & Loss</MudNavLink>
-                <MudNavLink Href="/reports/balance-sheet" Icon="@Icons.Material.Outlined.PieChart">Balance Sheet</MudNavLink>
-                <MudNavLink Href="/reports/ar-aging" Icon="@Icons.Material.Outlined.Timer">AR Aging</MudNavLink>
-                <MudNavLink Href="/reports/ap-aging" Icon="@Icons.Material.Outlined.HourglassBottom">AP Aging</MudNavLink>
-                <MudNavLink Href="/reports/sales" Icon="@Icons.Material.Outlined.BarChart">Sales Reports</MudNavLink>
-                <MudNavLink Href="/reports/inventory" Icon="@Icons.Material.Outlined.Inventory">Inventory Reports</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Reports"])" Icon="@Icons.Material.Outlined.Assessment" Match="/reports" Class="top-menu">
+                <MudNavLink Href="/reports/trial-balance" Icon="@Icons.Material.Outlined.Balance">@Localizer["Trial Balance"]</MudNavLink>
+                <MudNavLink Href="/reports/profit-loss" Icon="@Icons.Material.Outlined.TrendingUp">@Localizer["Profit & Loss"]</MudNavLink>
+                <MudNavLink Href="/reports/balance-sheet" Icon="@Icons.Material.Outlined.PieChart">@Localizer["Balance Sheet"]</MudNavLink>
+                <MudNavLink Href="/reports/ar-aging" Icon="@Icons.Material.Outlined.Timer">@Localizer["AR Aging"]</MudNavLink>
+                <MudNavLink Href="/reports/ap-aging" Icon="@Icons.Material.Outlined.HourglassBottom">@Localizer["AP Aging"]</MudNavLink>
+                <MudNavLink Href="/reports/sales" Icon="@Icons.Material.Outlined.BarChart">@Localizer["Sales Reports"]</MudNavLink>
+                <MudNavLink Href="/reports/inventory" Icon="@Icons.Material.Outlined.Inventory">@Localizer["Inventory Reports"]</MudNavLink>
                 @* <MudNavLink Href="/accounting/customer-statements" Icon="@Icons.Material.Outlined.Summarize">Customer Statements</MudNavLink> *@
-                <MudNavLink Href="/reports/dead-stock" Icon="@Icons.Material.Outlined.Warning">Dead Stock</MudNavLink>
-                <MudNavLink Href="/reports/tax" Icon="@Icons.Material.Outlined.ReceiptLong">Tax Reports</MudNavLink>
-                <MudNavLink Href="/reports/abc-analysis" Icon="@Icons.Material.Outlined.Analytics">ABC Analysis</MudNavLink>
-                <MudNavLink Href="/reports/inventory-costing" Icon="@Icons.Material.Outlined.Calculate">Inventory Costing</MudNavLink>
-                <MudNavLink Href="/reports/stock" Icon="@Icons.Material.Outlined.Inventory2">Stock Report</MudNavLink>
-                <MudNavLink Href="/reports/product-ledger" Icon="@Icons.Material.Outlined.ReceiptLong">Product Ledger</MudNavLink>
-                <MudNavLink Href="/reports/daily-purchase" Icon="@Icons.Material.Outlined.ShoppingCart">Daily Purchase</MudNavLink>
-                <MudNavLink Href="/reports/daily-sales" Icon="@Icons.Material.Outlined.Receipt">Daily Sales</MudNavLink>
-                <MudNavLink Href="/reports/store-change" Icon="@Icons.Material.Outlined.SwapHoriz">Store Change</MudNavLink>
-                <MudNavLink Href="/reports/party-details" Icon="@Icons.Material.Outlined.People">Party Details</MudNavLink>
-                <MudNavLink Href="/reports/inventory-monitoring" Icon="@Icons.Material.Outlined.Monitor">Inventory Monitoring</MudNavLink>
-                <MudNavLink Href="/reports/customer-due-advance" Icon="@Icons.Material.Outlined.Savings">Customer Due &amp; Advance</MudNavLink>
-                <MudNavLink Href="/reports/fast-slow-sale" Icon="@Icons.Material.Outlined.Speed">Fast / Slow Sale</MudNavLink>
-                <MudNavLink Href="/reports/cash-due-sale" Icon="@Icons.Material.Outlined.Payments">Cash &amp; Due Sale</MudNavLink>
-                <MudNavLink Href="/reports/sundry-debtors" Icon="@Icons.Material.Outlined.PersonAdd">Sundry Debtors</MudNavLink>
-                <MudNavLink Href="/reports/sundry-creditors" Icon="@Icons.Material.Outlined.LocalShipping">Sundry Creditors</MudNavLink>
-                <MudNavLink Href="/reports/daily-trading" Icon="@Icons.Material.Outlined.TrendingUp">Daily Trading</MudNavLink>
+                <MudNavLink Href="/reports/dead-stock" Icon="@Icons.Material.Outlined.Warning">@Localizer["Dead Stock"]</MudNavLink>
+                <MudNavLink Href="/reports/tax" Icon="@Icons.Material.Outlined.ReceiptLong">@Localizer["Tax Reports"]</MudNavLink>
+                <MudNavLink Href="/reports/abc-analysis" Icon="@Icons.Material.Outlined.Analytics">@Localizer["ABC Analysis"]</MudNavLink>
+                <MudNavLink Href="/reports/inventory-costing" Icon="@Icons.Material.Outlined.Calculate">@Localizer["Inventory Costing"]</MudNavLink>
+                <MudNavLink Href="/reports/stock" Icon="@Icons.Material.Outlined.Inventory2">@Localizer["Stock Report"]</MudNavLink>
+                <MudNavLink Href="/reports/product-ledger" Icon="@Icons.Material.Outlined.ReceiptLong">@Localizer["Product Ledger"]</MudNavLink>
+                <MudNavLink Href="/reports/daily-purchase" Icon="@Icons.Material.Outlined.ShoppingCart">@Localizer["Daily Purchase"]</MudNavLink>
+                <MudNavLink Href="/reports/daily-sales" Icon="@Icons.Material.Outlined.Receipt">@Localizer["Daily Sales"]</MudNavLink>
+                <MudNavLink Href="/reports/store-change" Icon="@Icons.Material.Outlined.SwapHoriz">@Localizer["Store Change"]</MudNavLink>
+                <MudNavLink Href="/reports/party-details" Icon="@Icons.Material.Outlined.People">@Localizer["Party Details"]</MudNavLink>
+                <MudNavLink Href="/reports/inventory-monitoring" Icon="@Icons.Material.Outlined.Monitor">@Localizer["Inventory Monitoring"]</MudNavLink>
+                <MudNavLink Href="/reports/customer-due-advance" Icon="@Icons.Material.Outlined.Savings">@Localizer["Customer Due & Advance"]</MudNavLink>
+                <MudNavLink Href="/reports/fast-slow-sale" Icon="@Icons.Material.Outlined.Speed">@Localizer["Fast / Slow Sale"]</MudNavLink>
+                <MudNavLink Href="/reports/cash-due-sale" Icon="@Icons.Material.Outlined.Payments">@Localizer["Cash & Due Sale"]</MudNavLink>
+                <MudNavLink Href="/reports/sundry-debtors" Icon="@Icons.Material.Outlined.PersonAdd">@Localizer["Sundry Debtors"]</MudNavLink>
+                <MudNavLink Href="/reports/sundry-creditors" Icon="@Icons.Material.Outlined.LocalShipping">@Localizer["Sundry Creditors"]</MudNavLink>
+                <MudNavLink Href="/reports/daily-trading" Icon="@Icons.Material.Outlined.TrendingUp">@Localizer["Daily Trading"]</MudNavLink>
             </HoverNavGroup>
 
             <MudDivider Class="mt-2 mb-1" />
@@ -116,14 +118,15 @@
             <MudNavLink Href="/settings/scheduled-reports" Icon="@Icons.Material.Outlined.Schedule">Scheduled Reports</MudNavLink>
         </HoverNavGroup> *@
         
-            <HoverNavGroup Title="Admin Settings" Icon="@Icons.Material.Outlined.AdminPanelSettings" Match="/admin" Class="top-menu">
-                <MudNavLink Href="/admin/company" Icon="@Icons.Material.Outlined.Business">Company Profile</MudNavLink>
-                <MudNavLink Href="/settings/tax" Icon="@Icons.Material.Outlined.Receipt">Tax Rates</MudNavLink>
-                <MudNavLink Href="/admin/users" Icon="@Icons.Material.Outlined.Group">User Management</MudNavLink>
+            <HoverNavGroup Title="@(Localizer["Nav_Administration"])" Icon="@Icons.Material.Outlined.AdminPanelSettings" Match="/admin" Class="top-menu">
+                <MudNavLink Href="/admin/company" Icon="@Icons.Material.Outlined.Business">@Localizer["Company Profile"]</MudNavLink>
+                <MudNavLink Href="/settings/tax" Icon="@Icons.Material.Outlined.Receipt">@Localizer["Tax Rates"]</MudNavLink>
+                <MudNavLink Href="/admin/users" Icon="@Icons.Material.Outlined.Group">@Localizer["User Management"]</MudNavLink>
                 <AuthorizeView Roles="@PlatformRoles">
-                    <MudNavLink Href="/admin/roles" Icon="@Icons.Material.Outlined.AdminPanelSettings">Role Management</MudNavLink>
+                    <MudNavLink Href="/admin/roles" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Role Management"]</MudNavLink>
                 </AuthorizeView>
-                <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">Audit Logs</MudNavLink>
+                <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">@Localizer["Audit Logs"]</MudNavLink>
+                <MudNavLink Href="/admin/settings" Icon="@Icons.Material.Outlined.History">@Localizer["System Settings"]</MudNavLink>
                 @* <MudNavLink Href="/admin/import" Icon="@Icons.Material.Outlined.Upload">Bulk Import</MudNavLink>
             <MudNavLink Href="/admin/export" Icon="@Icons.Material.Outlined.Download">Bulk Export</MudNavLink>
             <MudNavLink Href="/admin/data-privacy" Icon="@Icons.Material.Outlined.Security">Data Privacy</MudNavLink>
@@ -149,8 +152,8 @@
 
     <!-- Bottom: Sunrise Transport Ltd. - matches Image 1 -->
     <div class="px-3 py-2 d-flex align-center gap-2" style="border-top:1px solid #1A3A5A;flex-shrink:0;">
-        <MudAvatar Size="Size.Small" Style="background:#2563EB;color:white;font-weight:700;width:32px;height:32px;font-size:13px;">S</MudAvatar>
-        <MudText Typo="Typo.body2" Style="color:#E2E8F0;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CompanyName</MudText>
+        <MudAvatar Size="Size.Small" Style="background:#2563EB;color:white;font-weight:700;width:32px;height:32px;font-size:13px;">@(string.IsNullOrWhiteSpace(_tenantName) ? "C" : _tenantName[..1].ToUpperInvariant())</MudAvatar>
+        <MudText Typo="Typo.body2" Style="color:#E2E8F0;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@(_tenantName ?? "CompanyName")</MudText>
     </div>
 </CascadingValue>
 
@@ -158,16 +161,37 @@
     private const string PlatformRoles = Roles.SystemAdmin + "," + Roles.SuperAdmin;
 
     private string? currentUrl;
+    private string? _tenantName;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         currentUrl = NavigationManager.ToBaseRelativePath(NavigationManager.Uri);
         NavigationManager.LocationChanged += OnLocationChanged;
+        await LoadTenantAsync();
+    }
+
+    private async Task LoadTenantAsync()
+    {
+        try
+        {
+            var tenant = await TenantService.GetCurrentTenantAsync();
+            _tenantName = string.IsNullOrWhiteSpace(tenant?.LegalName) ? null : tenant.LegalName;
+        }
+        catch
+        {
+            _tenantName = null;
+        }
     }
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e)
     {
-        currentUrl = NavigationManager.ToBaseRelativePath(e.Location);
+        _ = RefreshAsync(e.Location);
+    }
+
+    private async Task RefreshAsync(string location)
+    {
+        currentUrl = NavigationManager.ToBaseRelativePath(location);
+        await LoadTenantAsync();
         StateHasChanged();
     }
 
@@ -176,4 +200,3 @@
         NavigationManager.LocationChanged -= OnLocationChanged;
     }
 }
-

@@ -1,0 +1,4935 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="(auto-generated)" xml:space="preserve">
+    <value>(auto-generated)</value>
+  </data>
+  <data name="(optional)" xml:space="preserve">
+    <value>(optional)</value>
+  </data>
+  <data name="{0} to {1} of {2} {3}" xml:space="preserve">
+    <value>{0} to {1} of {2} {3}</value>
+  </data>
+  <data name="+ New Return" xml:space="preserve">
+    <value>+ New Return</value>
+  </data>
+  <data name="0 {0}" xml:space="preserve">
+    <value>0 {0}</value>
+  </data>
+  <data name="1-30 Days" xml:space="preserve">
+    <value>1-30 Days</value>
+  </data>
+  <data name="31-60 Days" xml:space="preserve">
+    <value>31-60 Days</value>
+  </data>
+  <data name="61-90 Days" xml:space="preserve">
+    <value>61-90 Days</value>
+  </data>
+  <data name="90+ Days" xml:space="preserve">
+    <value>90+ Days</value>
+  </data>
+  <data name="ABC Analysis" xml:space="preserve">
+    <value>ABC Analysis</value>
+  </data>
+  <data name="Access denied" xml:space="preserve">
+    <value>Access denied</value>
+  </data>
+  <data name="Account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="Account Code" xml:space="preserve">
+    <value>Account Code</value>
+  </data>
+  <data name="Account Mappings" xml:space="preserve">
+    <value>Account Mappings</value>
+  </data>
+  <data name="Account Name" xml:space="preserve">
+    <value>Account Name</value>
+  </data>
+  <data name="Account Number" xml:space="preserve">
+    <value>Account Number</value>
+  </data>
+  <data name="Account Type" xml:space="preserve">
+    <value>Account Type</value>
+  </data>
+  <data name="Accounting" xml:space="preserve">
+    <value>Accounting</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Activated" xml:space="preserve">
+    <value>Activated</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Active Only" xml:space="preserve">
+    <value>Active Only</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Add Branch" xml:space="preserve">
+    <value>Add Branch</value>
+  </data>
+  <data name="Add Currency" xml:space="preserve">
+    <value>Add Currency</value>
+  </data>
+  <data name="Add Customer" xml:space="preserve">
+    <value>Add Customer</value>
+  </data>
+  <data name="Add Item" xml:space="preserve">
+    <value>Add Item</value>
+  </data>
+  <data name="Add Jurisdiction" xml:space="preserve">
+    <value>Add Jurisdiction</value>
+  </data>
+  <data name="Add Product" xml:space="preserve">
+    <value>Add Product</value>
+  </data>
+  <data name="Add user" xml:space="preserve">
+    <value>Add user</value>
+  </data>
+  <data name="Add Warehouse" xml:space="preserve">
+    <value>Add Warehouse</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Adjustment" xml:space="preserve">
+    <value>Adjustment</value>
+  </data>
+  <data name="Admin Settings" xml:space="preserve">
+    <value>Admin Settings</value>
+  </data>
+  <data name="Aging Buckets" xml:space="preserve">
+    <value>Aging Buckets</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="All Branches" xml:space="preserve">
+    <value>All Branches</value>
+  </data>
+  <data name="All Brands" xml:space="preserve">
+    <value>All Brands</value>
+  </data>
+  <data name="All Categories" xml:space="preserve">
+    <value>All Categories</value>
+  </data>
+  <data name="All Cities" xml:space="preserve">
+    <value>All Cities</value>
+  </data>
+  <data name="All Customers" xml:space="preserve">
+    <value>All Customers</value>
+  </data>
+  <data name="All Orders" xml:space="preserve">
+    <value>All Orders</value>
+  </data>
+  <data name="All Parties" xml:space="preserve">
+    <value>All Parties</value>
+  </data>
+  <data name="All Products" xml:space="preserve">
+    <value>All Products</value>
+  </data>
+  <data name="All Status" xml:space="preserve">
+    <value>All Status</value>
+  </data>
+  <data name="All Statuses" xml:space="preserve">
+    <value>All Statuses</value>
+  </data>
+  <data name="All Stores" xml:space="preserve">
+    <value>All Stores</value>
+  </data>
+  <data name="All Suppliers" xml:space="preserve">
+    <value>All Suppliers</value>
+  </data>
+  <data name="All Time" xml:space="preserve">
+    <value>All Time</value>
+  </data>
+  <data name="All Types" xml:space="preserve">
+    <value>All Types</value>
+  </data>
+  <data name="All Warehouses" xml:space="preserve">
+    <value>All Warehouses</value>
+  </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>Already have an account?</value>
+  </data>
+  <data name="Alternate Phone" xml:space="preserve">
+    <value>Alternate Phone</value>
+  </data>
+  <data name="Amount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="Amount Due" xml:space="preserve">
+    <value>Amount Due</value>
+  </data>
+  <data name="An unhandled error has occurred." xml:space="preserve">
+    <value>An unhandled error has occurred.</value>
+  </data>
+  <data name="AP Aging" xml:space="preserve">
+    <value>AP Aging</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Approve" xml:space="preserve">
+    <value>Approve</value>
+  </data>
+  <data name="Approve Order" xml:space="preserve">
+    <value>Approve Order</value>
+  </data>
+  <data name="Approved" xml:space="preserve">
+    <value>Approved</value>
+  </data>
+  <data name="AR Aging" xml:space="preserve">
+    <value>AR Aging</value>
+  </data>
+  <data name="Are you sure?" xml:space="preserve">
+    <value>Are you sure?</value>
+  </data>
+  <data name="Area" xml:space="preserve">
+    <value>Area</value>
+  </data>
+  <data name="Ascending" xml:space="preserve">
+    <value>Ascending</value>
+  </data>
+  <data name="at or below reorder level" xml:space="preserve">
+    <value>at or below reorder level</value>
+  </data>
+  <data name="Audit Log" xml:space="preserve">
+    <value>Audit Log</value>
+  </data>
+  <data name="Audit Logs" xml:space="preserve">
+    <value>Audit Logs</value>
+  </data>
+  <data name="Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Available to Sell" xml:space="preserve">
+    <value>Available to Sell</value>
+  </data>
+  <data name="avg" xml:space="preserve">
+    <value>avg</value>
+  </data>
+  <data name="Avg / order" xml:space="preserve">
+    <value>Avg / order</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Back to list" xml:space="preserve">
+    <value>Back to list</value>
+  </data>
+  <data name="Balance" xml:space="preserve">
+    <value>Balance</value>
+  </data>
+  <data name="Balance Due" xml:space="preserve">
+    <value>Balance Due</value>
+  </data>
+  <data name="Balance Sheet" xml:space="preserve">
+    <value>Balance Sheet</value>
+  </data>
+  <data name="Bank" xml:space="preserve">
+    <value>Bank</value>
+  </data>
+  <data name="Bank Name" xml:space="preserve">
+    <value>Bank Name</value>
+  </data>
+  <data name="Bank Reconciliation" xml:space="preserve">
+    <value>Bank Reconciliation</value>
+  </data>
+  <data name="Barcode" xml:space="preserve">
+    <value>Barcode</value>
+  </data>
+  <data name="Better insights. Higher sales. Happier customers." xml:space="preserve">
+    <value>Better insights. Higher sales. Happier customers.</value>
+  </data>
+  <data name="Bill Date" xml:space="preserve">
+    <value>Bill Date</value>
+  </data>
+  <data name="Billing email" xml:space="preserve">
+    <value>Billing email</value>
+  </data>
+  <data name="Bin Location" xml:space="preserve">
+    <value>Bin Location</value>
+  </data>
+  <data name="Branch" xml:space="preserve">
+    <value>Branch</value>
+  </data>
+  <data name="Branch Code" xml:space="preserve">
+    <value>Branch Code</value>
+  </data>
+  <data name="Branch Name" xml:space="preserve">
+    <value>Branch Name</value>
+  </data>
+  <data name="Branches" xml:space="preserve">
+    <value>Branches</value>
+  </data>
+  <data name="Branches/Stores" xml:space="preserve">
+    <value>Branches/Stores</value>
+  </data>
+  <data name="Brand" xml:space="preserve">
+    <value>Brand</value>
+  </data>
+  <data name="Brand Management" xml:space="preserve">
+    <value>Brand Management</value>
+  </data>
+  <data name="Brand Name" xml:space="preserve">
+    <value>Brand Name</value>
+  </data>
+  <data name="Brands" xml:space="preserve">
+    <value>Brands</value>
+  </data>
+  <data name="Build, assemble and disassemble product kits" xml:space="preserve">
+    <value>Build, assemble and disassemble product kits</value>
+  </data>
+  <data name="Building" xml:space="preserve">
+    <value>Building</value>
+  </data>
+  <data name="Business info" xml:space="preserve">
+    <value>Business info</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cancel Order" xml:space="preserve">
+    <value>Cancel Order</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="Card" xml:space="preserve">
+    <value>Card</value>
+  </data>
+  <data name="Cash" xml:space="preserve">
+    <value>Cash</value>
+  </data>
+  <data name="Cash &amp; Due Sale" xml:space="preserve">
+    <value>Cash &amp; Due Sale</value>
+  </data>
+  <data name="Cash Book" xml:space="preserve">
+    <value>Cash Book</value>
+  </data>
+  <data name="Categories" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Category Management" xml:space="preserve">
+    <value>Category Management</value>
+  </data>
+  <data name="Category Name" xml:space="preserve">
+    <value>Category Name</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Chart of Accounts" xml:space="preserve">
+    <value>Chart of Accounts</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Cheque" xml:space="preserve">
+    <value>Cheque</value>
+  </data>
+  <data name="Cheque No" xml:space="preserve">
+    <value>Cheque No</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Clear filters" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Closing" xml:space="preserve">
+    <value>Closing</value>
+  </data>
+  <data name="Closing Balance" xml:space="preserve">
+    <value>Closing Balance</value>
+  </data>
+  <data name="Closing Stock" xml:space="preserve">
+    <value>Closing Stock</value>
+  </data>
+  <data name="Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Committed to open orders" xml:space="preserve">
+    <value>Committed to open orders</value>
+  </data>
+  <data name="Company" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Company code" xml:space="preserve">
+    <value>Company code</value>
+  </data>
+  <data name="Company name" xml:space="preserve">
+    <value>Company name</value>
+  </data>
+  <data name="Company Profile" xml:space="preserve">
+    <value>Company Profile</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Completed sales awaiting packing, dispatch and delivery" xml:space="preserve">
+    <value>Completed sales awaiting packing, dispatch and delivery</value>
+  </data>
+  <data name="Configure accounts used by transaction posting" xml:space="preserve">
+    <value>Configure accounts used by transaction posting</value>
+  </data>
+  <data name="Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Confirm Order" xml:space="preserve">
+    <value>Confirm Order</value>
+  </data>
+  <data name="Confirm password" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="Contact" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Contact Number" xml:space="preserve">
+    <value>Contact Number</value>
+  </data>
+  <data name="Contact Person" xml:space="preserve">
+    <value>Contact Person</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Convert" xml:space="preserve">
+    <value>Convert</value>
+  </data>
+  <data name="Convert to Order" xml:space="preserve">
+    <value>Convert to Order</value>
+  </data>
+  <data name="Cost" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Cost Price" xml:space="preserve">
+    <value>Cost Price</value>
+  </data>
+  <data name="Country" xml:space="preserve">
+    <value>Country</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Create an account" xml:space="preserve">
+    <value>Create an account</value>
+  </data>
+  <data name="Create workspace" xml:space="preserve">
+    <value>Create workspace</value>
+  </data>
+  <data name="Create your workspace" xml:space="preserve">
+    <value>Create your workspace</value>
+  </data>
+  <data name="Create, track and convert customer quotations into orders" xml:space="preserve">
+    <value>Create, track and convert customer quotations into orders</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Created At" xml:space="preserve">
+    <value>Created At</value>
+  </data>
+  <data name="Created By" xml:space="preserve">
+    <value>Created By</value>
+  </data>
+  <data name="Credit" xml:space="preserve">
+    <value>Credit</value>
+  </data>
+  <data name="Credit Limit" xml:space="preserve">
+    <value>Credit Limit</value>
+  </data>
+  <data name="Credit Notes" xml:space="preserve">
+    <value>Credit Notes</value>
+  </data>
+  <data name="Current" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Customer" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="Customer Code" xml:space="preserve">
+    <value>Customer Code</value>
+  </data>
+  <data name="Customer Due &amp; Advance" xml:space="preserve">
+    <value>Customer Due &amp; Advance</value>
+  </data>
+  <data name="Customer Ledger" xml:space="preserve">
+    <value>Customer Ledger</value>
+  </data>
+  <data name="Customer Management" xml:space="preserve">
+    <value>Customer Management</value>
+  </data>
+  <data name="Customer Name" xml:space="preserve">
+    <value>Customer Name</value>
+  </data>
+  <data name="Customers" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="Daily Purchase" xml:space="preserve">
+    <value>Daily Purchase</value>
+  </data>
+  <data name="Daily Sales" xml:space="preserve">
+    <value>Daily Sales</value>
+  </data>
+  <data name="Daily Summary" xml:space="preserve">
+    <value>Daily Summary</value>
+  </data>
+  <data name="Daily Trading" xml:space="preserve">
+    <value>Daily Trading</value>
+  </data>
+  <data name="Damaged Quantity" xml:space="preserve">
+    <value>Damaged Quantity</value>
+  </data>
+  <data name="Dark Mode" xml:space="preserve">
+    <value>Dark Mode</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard - IOMS" xml:space="preserve">
+    <value>Dashboard - IOMS</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Date range" xml:space="preserve">
+    <value>Date range</value>
+  </data>
+  <data name="Date Range" xml:space="preserve">
+    <value>Date Range</value>
+  </data>
+  <data name="Dead Stock" xml:space="preserve">
+    <value>Dead Stock</value>
+  </data>
+  <data name="Debit" xml:space="preserve">
+    <value>Debit</value>
+  </data>
+  <data name="Debit Notes" xml:space="preserve">
+    <value>Debit Notes</value>
+  </data>
+  <data name="Define cost components and allocate them across purchase orders" xml:space="preserve">
+    <value>Define cost components and allocate them across purchase orders</value>
+  </data>
+  <data name="Define your ledger structure, account types and hierarchies" xml:space="preserve">
+    <value>Define your ledger structure, account types and hierarchies</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Deleted" xml:space="preserve">
+    <value>Deleted</value>
+  </data>
+  <data name="Deliver" xml:space="preserve">
+    <value>Deliver</value>
+  </data>
+  <data name="Delivered" xml:space="preserve">
+    <value>Delivered</value>
+  </data>
+  <data name="Descending" xml:space="preserve">
+    <value>Descending</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="Development" xml:space="preserve">
+    <value>Development</value>
+  </data>
+  <data name="Direct Payment" xml:space="preserve">
+    <value>Direct Payment</value>
+  </data>
+  <data name="Discount" xml:space="preserve">
+    <value>Discount</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Download PDF" xml:space="preserve">
+    <value>Download PDF</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Due" xml:space="preserve">
+    <value>Due</value>
+  </data>
+  <data name="Due Amount" xml:space="preserve">
+    <value>Due Amount</value>
+  </data>
+  <data name="Due Date" xml:space="preserve">
+    <value>Due Date</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Email address" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="Email Address" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="End Date" xml:space="preserve">
+    <value>End Date</value>
+  </data>
+  <data name="Enterprise" xml:space="preserve">
+    <value>Enterprise</value>
+  </data>
+  <data name="Enterprise Inventory &amp; Order Management" xml:space="preserve">
+    <value>Enterprise Inventory &amp; Order Management</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Event Type" xml:space="preserve">
+    <value>Event Type</value>
+  </data>
+  <data name="Expenses" xml:space="preserve">
+    <value>Expenses</value>
+  </data>
+  <data name="Explore Analytics" xml:space="preserve">
+    <value>Explore Analytics</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Fast / Slow Sale" xml:space="preserve">
+    <value>Fast / Slow Sale</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Filter by" xml:space="preserve">
+    <value>Filter by</value>
+  </data>
+  <data name="Filters" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="First" xml:space="preserve">
+    <value>First</value>
+  </data>
+  <data name="First page" xml:space="preserve">
+    <value>First page</value>
+  </data>
+  <data name="Flat" xml:space="preserve">
+    <value>Flat</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="From Date" xml:space="preserve">
+    <value>From Date</value>
+  </data>
+  <data name="From Warehouse" xml:space="preserve">
+    <value>From Warehouse</value>
+  </data>
+  <data name="Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="Full name" xml:space="preserve">
+    <value>Full name</value>
+  </data>
+  <data name="General Ledger" xml:space="preserve">
+    <value>General Ledger</value>
+  </data>
+  <data name="Generate" xml:space="preserve">
+    <value>Generate</value>
+  </data>
+  <data name="Generated automatically from your company name and cannot be changed." xml:space="preserve">
+    <value>Generated automatically from your company name and cannot be changed.</value>
+  </data>
+  <data name="Generated from company name" xml:space="preserve">
+    <value>Generated from company name</value>
+  </data>
+  <data name="Global Search" xml:space="preserve">
+    <value>Global Search</value>
+  </data>
+  <data name="Grand Total" xml:space="preserve">
+    <value>Grand Total</value>
+  </data>
+  <data name="Gross profit" xml:space="preserve">
+    <value>Gross profit</value>
+  </data>
+  <data name="Gross Profit" xml:space="preserve">
+    <value>Gross Profit</value>
+  </data>
+  <data name="Grow Your Retail Business" xml:space="preserve">
+    <value>Grow Your Retail Business</value>
+  </data>
+  <data name="Healthy" xml:space="preserve">
+    <value>Healthy</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="in stock" xml:space="preserve">
+    <value>in stock</value>
+  </data>
+  <data name="In Stock" xml:space="preserve">
+    <value>In Stock</value>
+  </data>
+  <data name="Inactive" xml:space="preserve">
+    <value>Inactive</value>
+  </data>
+  <data name="Industry" xml:space="preserve">
+    <value>Industry</value>
+  </data>
+  <data name="Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="Inventory Costing" xml:space="preserve">
+    <value>Inventory Costing</value>
+  </data>
+  <data name="Inventory Monitoring" xml:space="preserve">
+    <value>Inventory Monitoring</value>
+  </data>
+  <data name="Inventory Overview" xml:space="preserve">
+    <value>Inventory Overview</value>
+  </data>
+  <data name="Inventory Reports" xml:space="preserve">
+    <value>Inventory Reports</value>
+  </data>
+  <data name="Invoice" xml:space="preserve">
+    <value>Invoice</value>
+  </data>
+  <data name="Invoice #" xml:space="preserve">
+    <value>Invoice #</value>
+  </data>
+  <data name="Invoice Date" xml:space="preserve">
+    <value>Invoice Date</value>
+  </data>
+  <data name="Invoice Number" xml:space="preserve">
+    <value>Invoice Number</value>
+  </data>
+  <data name="Invoiced" xml:space="preserve">
+    <value>Invoiced</value>
+  </data>
+  <data name="Invoices" xml:space="preserve">
+    <value>Invoices</value>
+  </data>
+  <data name="IOMS" xml:space="preserve">
+    <value>IOMS</value>
+  </data>
+  <data name="Is Active" xml:space="preserve">
+    <value>Is Active</value>
+  </data>
+  <data name="Issue charges against supplier invoices" xml:space="preserve">
+    <value>Issue charges against supplier invoices</value>
+  </data>
+  <data name="Issue credits against customer invoices" xml:space="preserve">
+    <value>Issue credits against customer invoices</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Item Line" xml:space="preserve">
+    <value>Item Line</value>
+  </data>
+  <data name="items" xml:space="preserve">
+    <value>items</value>
+  </data>
+  <data name="Items" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Journal" xml:space="preserve">
+    <value>Journal</value>
+  </data>
+  <data name="Journal Entries" xml:space="preserve">
+    <value>Journal Entries</value>
+  </data>
+  <data name="Journal Entry" xml:space="preserve">
+    <value>Journal Entry</value>
+  </data>
+  <data name="Journal lines by account - server-side filtering with paging" xml:space="preserve">
+    <value>Journal lines by account - server-side filtering with paging</value>
+  </data>
+  <data name="Kit Management" xml:space="preserve">
+    <value>Kit Management</value>
+  </data>
+  <data name="Kits / BOM" xml:space="preserve">
+    <value>Kits / BOM</value>
+  </data>
+  <data name="Labour" xml:space="preserve">
+    <value>Labour</value>
+  </data>
+  <data name="Landed Cost" xml:space="preserve">
+    <value>Landed Cost</value>
+  </data>
+  <data name="Landed Cost Management" xml:space="preserve">
+    <value>Landed Cost Management</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Last" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Last 12 Months" xml:space="preserve">
+    <value>Last 12 Months</value>
+  </data>
+  <data name="Last 3 Months" xml:space="preserve">
+    <value>Last 3 Months</value>
+  </data>
+  <data name="Last 30 Days" xml:space="preserve">
+    <value>Last 30 Days</value>
+  </data>
+  <data name="Last 6 Months" xml:space="preserve">
+    <value>Last 6 Months</value>
+  </data>
+  <data name="Last 7 Days" xml:space="preserve">
+    <value>Last 7 Days</value>
+  </data>
+  <data name="Last Month" xml:space="preserve">
+    <value>Last Month</value>
+  </data>
+  <data name="Last page" xml:space="preserve">
+    <value>Last page</value>
+  </data>
+  <data name="Last Year" xml:space="preserve">
+    <value>Last Year</value>
+  </data>
+  <data name="Ledger Book" xml:space="preserve">
+    <value>Ledger Book</value>
+  </data>
+  <data name="Legal name" xml:space="preserve">
+    <value>Legal name</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Light Mode" xml:space="preserve">
+    <value>Light Mode</value>
+  </data>
+  <data name="Line Total" xml:space="preserve">
+    <value>Line Total</value>
+  </data>
+  <data name="Lines" xml:space="preserve">
+    <value>Lines</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading</value>
+  </data>
+  <data name="Loading KPI" xml:space="preserve">
+    <value>Loading KPI</value>
+  </data>
+  <data name="Loading ledger..." xml:space="preserve">
+    <value>Loading ledger...</value>
+  </data>
+  <data name="Loading purchase overview" xml:space="preserve">
+    <value>Loading purchase overview</value>
+  </data>
+  <data name="Loading sales overview" xml:space="preserve">
+    <value>Loading sales overview</value>
+  </data>
+  <data name="Loading." xml:space="preserve">
+    <value>Loading.</value>
+  </data>
+  <data name="Loading..." xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Log in" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="Log In" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="Low" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="Low Stock" xml:space="preserve">
+    <value>Low Stock</value>
+  </data>
+  <data name="Manage customer contacts, credit limits and account status" xml:space="preserve">
+    <value>Manage customer contacts, credit limits and account status</value>
+  </data>
+  <data name="Manage Stock" xml:space="preserve">
+    <value>Manage Stock</value>
+  </data>
+  <data name="Manage storage locations, codes and warehouse addresses" xml:space="preserve">
+    <value>Manage storage locations, codes and warehouse addresses</value>
+  </data>
+  <data name="Manage vendor contacts, payment terms and lead times" xml:space="preserve">
+    <value>Manage vendor contacts, payment terms and lead times</value>
+  </data>
+  <data name="Manage your brands, origin details and linked products" xml:space="preserve">
+    <value>Manage your brands, origin details and linked products</value>
+  </data>
+  <data name="Manage your outlet locations, codes and branch details" xml:space="preserve">
+    <value>Manage your outlet locations, codes and branch details</value>
+  </data>
+  <data name="Minimum Stock" xml:space="preserve">
+    <value>Minimum Stock</value>
+  </data>
+  <data name="Mobile" xml:space="preserve">
+    <value>Mobile</value>
+  </data>
+  <data name="Mobile Banking" xml:space="preserve">
+    <value>Mobile Banking</value>
+  </data>
+  <data name="Monitor on-hand, reserved and available stock across all warehouses" xml:space="preserve">
+    <value>Monitor on-hand, reserved and available stock across all warehouses</value>
+  </data>
+  <data name="Move stock between warehouses and review transfer history" xml:space="preserve">
+    <value>Move stock between warehouses and review transfer history</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Net Amount" xml:space="preserve">
+    <value>Net Amount</value>
+  </data>
+  <data name="Net Profit" xml:space="preserve">
+    <value>Net Profit</value>
+  </data>
+  <data name="New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="New Branch" xml:space="preserve">
+    <value>New Branch</value>
+  </data>
+  <data name="New Customer" xml:space="preserve">
+    <value>New Customer</value>
+  </data>
+  <data name="New Invoice" xml:space="preserve">
+    <value>New Invoice</value>
+  </data>
+  <data name="New Product" xml:space="preserve">
+    <value>New Product</value>
+  </data>
+  <data name="New Purchase" xml:space="preserve">
+    <value>New Purchase</value>
+  </data>
+  <data name="New Purchase Order" xml:space="preserve">
+    <value>New Purchase Order</value>
+  </data>
+  <data name="New Sale" xml:space="preserve">
+    <value>New Sale</value>
+  </data>
+  <data name="New Sales Order" xml:space="preserve">
+    <value>New Sales Order</value>
+  </data>
+  <data name="New Supplier" xml:space="preserve">
+    <value>New Supplier</value>
+  </data>
+  <data name="New to IOMS?" xml:space="preserve">
+    <value>New to IOMS?</value>
+  </data>
+  <data name="New Warehouse" xml:space="preserve">
+    <value>New Warehouse</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Next page" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="No active alerts." xml:space="preserve">
+    <value>No active alerts.</value>
+  </data>
+  <data name="No data found." xml:space="preserve">
+    <value>No data found.</value>
+  </data>
+  <data name="No items" xml:space="preserve">
+    <value>No items</value>
+  </data>
+  <data name="No product sales data yet." xml:space="preserve">
+    <value>No product sales data yet.</value>
+  </data>
+  <data name="No purchase data yet." xml:space="preserve">
+    <value>No purchase data yet.</value>
+  </data>
+  <data name="No recent orders." xml:space="preserve">
+    <value>No recent orders.</value>
+  </data>
+  <data name="No recent transactions." xml:space="preserve">
+    <value>No recent transactions.</value>
+  </data>
+  <data name="No recorded activity yet. Changes to products, orders and stock appear here as they happen." xml:space="preserve">
+    <value>No recorded activity yet. Changes to products, orders and stock appear here as they happen.</value>
+  </data>
+  <data name="No records found." xml:space="preserve">
+    <value>No records found.</value>
+  </data>
+  <data name="No sales data yet." xml:space="preserve">
+    <value>No sales data yet.</value>
+  </data>
+  <data name="No stock records yet." xml:space="preserve">
+    <value>No stock records yet.</value>
+  </data>
+  <data name="No store sales yet. Assign a branch to a sales order to see per-store performance." xml:space="preserve">
+    <value>No store sales yet. Assign a branch to a sales order to see per-store performance.</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Normal Balance" xml:space="preserve">
+    <value>Normal Balance</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Now tell us about your tenant." xml:space="preserve">
+    <value>Now tell us about your tenant.</value>
+  </data>
+  <data name="of" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="On Hand" xml:space="preserve">
+    <value>On Hand</value>
+  </data>
+  <data name="Opening" xml:space="preserve">
+    <value>Opening</value>
+  </data>
+  <data name="Opening Balance" xml:space="preserve">
+    <value>Opening Balance</value>
+  </data>
+  <data name="Opening Stock" xml:space="preserve">
+    <value>Opening Stock</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="or" xml:space="preserve">
+    <value>or</value>
+  </data>
+  <data name="Order #" xml:space="preserve">
+    <value>Order #</value>
+  </data>
+  <data name="Order Date" xml:space="preserve">
+    <value>Order Date</value>
+  </data>
+  <data name="Order Number" xml:space="preserve">
+    <value>Order Number</value>
+  </data>
+  <data name="Orders" xml:space="preserve">
+    <value>Orders</value>
+  </data>
+  <data name="Organise your product hierarchy - parent/child categories and product counts" xml:space="preserve">
+    <value>Organise your product hierarchy - parent/child categories and product counts</value>
+  </data>
+  <data name="Organization" xml:space="preserve">
+    <value>Organization</value>
+  </data>
+  <data name="out of stock" xml:space="preserve">
+    <value>out of stock</value>
+  </data>
+  <data name="Out of stock" xml:space="preserve">
+    <value>Out of stock</value>
+  </data>
+  <data name="Outstanding" xml:space="preserve">
+    <value>Outstanding</value>
+  </data>
+  <data name="Overpaid" xml:space="preserve">
+    <value>Overpaid</value>
+  </data>
+  <data name="Oversold" xml:space="preserve">
+    <value>Oversold</value>
+  </data>
+  <data name="Page" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="Paid" xml:space="preserve">
+    <value>Paid</value>
+  </data>
+  <data name="Paid Amount" xml:space="preserve">
+    <value>Paid Amount</value>
+  </data>
+  <data name="Paid By" xml:space="preserve">
+    <value>Paid By</value>
+  </data>
+  <data name="Paid Now" xml:space="preserve">
+    <value>Paid Now</value>
+  </data>
+  <data name="Parent Account" xml:space="preserve">
+    <value>Parent Account</value>
+  </data>
+  <data name="Partial" xml:space="preserve">
+    <value>Partial</value>
+  </data>
+  <data name="Partially Paid" xml:space="preserve">
+    <value>Partially Paid</value>
+  </data>
+  <data name="Party Details" xml:space="preserve">
+    <value>Party Details</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Pay Now" xml:space="preserve">
+    <value>Pay Now</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>Payment</value>
+  </data>
+  <data name="Payment Date" xml:space="preserve">
+    <value>Payment Date</value>
+  </data>
+  <data name="Payment Method" xml:space="preserve">
+    <value>Payment Method</value>
+  </data>
+  <data name="Payment Terms" xml:space="preserve">
+    <value>Payment Terms</value>
+  </data>
+  <data name="Payments" xml:space="preserve">
+    <value>Payments</value>
+  </data>
+  <data name="Payments/Receipts" xml:space="preserve">
+    <value>Payments/Receipts</value>
+  </data>
+  <data name="Peak day" xml:space="preserve">
+    <value>Peak day</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="Personal Data" xml:space="preserve">
+    <value>Personal Data</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Phone Number" xml:space="preserve">
+    <value>Phone Number</value>
+  </data>
+  <data name="Physical stock across all warehouses" xml:space="preserve">
+    <value>Physical stock across all warehouses</value>
+  </data>
+  <data name="Plan, count and approve physical stock counts" xml:space="preserve">
+    <value>Plan, count and approve physical stock counts</value>
+  </data>
+  <data name="Please wait..." xml:space="preserve">
+    <value>Please wait...</value>
+  </data>
+  <data name="point-in-time balance" xml:space="preserve">
+    <value>point-in-time balance</value>
+  </data>
+  <data name="Postal Code" xml:space="preserve">
+    <value>Postal Code</value>
+  </data>
+  <data name="Posted" xml:space="preserve">
+    <value>Posted</value>
+  </data>
+  <data name="Posted purchase invoices, payments and debit notes - running payable balance per supplier" xml:space="preserve">
+    <value>Posted purchase invoices, payments and debit notes - running payable balance per supplier</value>
+  </data>
+  <data name="Posted sales invoices, receipts, credit notes and direct payments - running balance per customer" xml:space="preserve">
+    <value>Posted sales invoices, receipts, credit notes and direct payments - running balance per customer</value>
+  </data>
+  <data name="Preferred Supplier" xml:space="preserve">
+    <value>Preferred Supplier</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Previous page" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Price" xml:space="preserve">
+    <value>Price</value>
+  </data>
+  <data name="Primary contact email" xml:space="preserve">
+    <value>Primary contact email</value>
+  </data>
+  <data name="Primary contact phone" xml:space="preserve">
+    <value>Primary contact phone</value>
+  </data>
+  <data name="Print" xml:space="preserve">
+    <value>Print</value>
+  </data>
+  <data name="Print Preview" xml:space="preserve">
+    <value>Print Preview</value>
+  </data>
+  <data name="Process customer returns, approvals and refunds" xml:space="preserve">
+    <value>Process customer returns, approvals and refunds</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Processing</value>
+  </data>
+  <data name="Product" xml:space="preserve">
+    <value>Product</value>
+  </data>
+  <data name="Product Code" xml:space="preserve">
+    <value>Product Code</value>
+  </data>
+  <data name="Product Ledger" xml:space="preserve">
+    <value>Product Ledger</value>
+  </data>
+  <data name="Product Name" xml:space="preserve">
+    <value>Product Name</value>
+  </data>
+  <data name="Product Type" xml:space="preserve">
+    <value>Product Type</value>
+  </data>
+  <data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+  <data name="products tracked" xml:space="preserve">
+    <value>products tracked</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Profit" xml:space="preserve">
+    <value>Profit</value>
+  </data>
+  <data name="Profit &amp; Loss" xml:space="preserve">
+    <value>Profit &amp; Loss</value>
+  </data>
+  <data name="Purchase" xml:space="preserve">
+    <value>Purchase</value>
+  </data>
+  <data name="Purchase Date" xml:space="preserve">
+    <value>Purchase Date</value>
+  </data>
+  <data name="Purchase Order" xml:space="preserve">
+    <value>Purchase Order</value>
+  </data>
+  <data name="Purchase orders" xml:space="preserve">
+    <value>Purchase orders</value>
+  </data>
+  <data name="Purchase Orders" xml:space="preserve">
+    <value>Purchase Orders</value>
+  </data>
+  <data name="Purchase Overview" xml:space="preserve">
+    <value>Purchase Overview</value>
+  </data>
+  <data name="Purchase Requisition" xml:space="preserve">
+    <value>Purchase Requisition</value>
+  </data>
+  <data name="Purchase Return" xml:space="preserve">
+    <value>Purchase Return</value>
+  </data>
+  <data name="Purchase Returns" xml:space="preserve">
+    <value>Purchase Returns</value>
+  </data>
+  <data name="Purchasing" xml:space="preserve">
+    <value>Purchasing</value>
+  </data>
+  <data name="Qty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Quantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="Quotation" xml:space="preserve">
+    <value>Quotation</value>
+  </data>
+  <data name="Quotation Date" xml:space="preserve">
+    <value>Quotation Date</value>
+  </data>
+  <data name="Quotations" xml:space="preserve">
+    <value>Quotations</value>
+  </data>
+  <data name="Raise POs, approve them and receive supplier goods" xml:space="preserve">
+    <value>Raise POs, approve them and receive supplier goods</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Reason for Return" xml:space="preserve">
+    <value>Reason for Return</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>Receipt</value>
+  </data>
+  <data name="Receipt No" xml:space="preserve">
+    <value>Receipt No</value>
+  </data>
+  <data name="Received" xml:space="preserve">
+    <value>Received</value>
+  </data>
+  <data name="Received Quantity" xml:space="preserve">
+    <value>Received Quantity</value>
+  </data>
+  <data name="Recent Activities" xml:space="preserve">
+    <value>Recent Activities</value>
+  </data>
+  <data name="Recent Orders" xml:space="preserve">
+    <value>Recent Orders</value>
+  </data>
+  <data name="Recent Transactions" xml:space="preserve">
+    <value>Recent Transactions</value>
+  </data>
+  <data name="Record and post business expenses" xml:space="preserve">
+    <value>Record and post business expenses</value>
+  </data>
+  <data name="Record customer receipts and supplier disbursements" xml:space="preserve">
+    <value>Record customer receipts and supplier disbursements</value>
+  </data>
+  <data name="Record double-entry transactions and reverse posted entries" xml:space="preserve">
+    <value>Record double-entry transactions and reverse posted entries</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>Reference</value>
+  </data>
+  <data name="Reference No" xml:space="preserve">
+    <value>Reference No</value>
+  </data>
+  <data name="Reference Number" xml:space="preserve">
+    <value>Reference Number</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Refund Amount" xml:space="preserve">
+    <value>Refund Amount</value>
+  </data>
+  <data name="Refund Method" xml:space="preserve">
+    <value>Refund Method</value>
+  </data>
+  <data name="Refunded" xml:space="preserve">
+    <value>Refunded</value>
+  </data>
+  <data name="Register" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="Reject" xml:space="preserve">
+    <value>Reject</value>
+  </data>
+  <data name="Rejected" xml:space="preserve">
+    <value>Rejected</value>
+  </data>
+  <data name="Reload" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Reload dashboard data" xml:space="preserve">
+    <value>Reload dashboard data</value>
+  </data>
+  <data name="Remarks" xml:space="preserve">
+    <value>Remarks</value>
+  </data>
+  <data name="Remember me" xml:space="preserve">
+    <value>Remember me</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Reorder" xml:space="preserve">
+    <value>Reorder</value>
+  </data>
+  <data name="Reorder Level" xml:space="preserve">
+    <value>Reorder Level</value>
+  </data>
+  <data name="Reorder Quantity" xml:space="preserve">
+    <value>Reorder Quantity</value>
+  </data>
+  <data name="Reports" xml:space="preserve">
+    <value>Reports</value>
+  </data>
+  <data name="Request for Quotation (RFQ)" xml:space="preserve">
+    <value>Request for Quotation (RFQ)</value>
+  </data>
+  <data name="Request supplier quotes, compare responses and award orders" xml:space="preserve">
+    <value>Request supplier quotes, compare responses and award orders</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="Requisition" xml:space="preserve">
+    <value>Requisition</value>
+  </data>
+  <data name="Reserved" xml:space="preserve">
+    <value>Reserved</value>
+  </data>
+  <data name="Reserved stock exceeds available stock. Some reservations are no longer covered by physical inventory." xml:space="preserve">
+    <value>Reserved stock exceeds available stock. Some reservations are no longer covered by physical inventory.</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Reset authenticator key" xml:space="preserve">
+    <value>Reset authenticator key</value>
+  </data>
+  <data name="Reset Filters" xml:space="preserve">
+    <value>Reset Filters</value>
+  </data>
+  <data name="Reset password" xml:space="preserve">
+    <value>Reset password</value>
+  </data>
+  <data name="Retail Price" xml:space="preserve">
+    <value>Retail Price</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="Return Date" xml:space="preserve">
+    <value>Return Date</value>
+  </data>
+  <data name="Return Number" xml:space="preserve">
+    <value>Return Number</value>
+  </data>
+  <data name="Revenue" xml:space="preserve">
+    <value>Revenue</value>
+  </data>
+  <data name="Reverse" xml:space="preserve">
+    <value>Reverse</value>
+  </data>
+  <data name="Reversed" xml:space="preserve">
+    <value>Reversed</value>
+  </data>
+  <data name="Road" xml:space="preserve">
+    <value>Road</value>
+  </data>
+  <data name="Role Management" xml:space="preserve">
+    <value>Role Management</value>
+  </data>
+  <data name="Rows per page:" xml:space="preserve">
+    <value>Rows per page:</value>
+  </data>
+  <data name="Running Balance" xml:space="preserve">
+    <value>Running Balance</value>
+  </data>
+  <data name="Sale" xml:space="preserve">
+    <value>Sale</value>
+  </data>
+  <data name="Sales" xml:space="preserve">
+    <value>Sales</value>
+  </data>
+  <data name="Sales Date" xml:space="preserve">
+    <value>Sales Date</value>
+  </data>
+  <data name="Sales Order" xml:space="preserve">
+    <value>Sales Order</value>
+  </data>
+  <data name="Sales Orders" xml:space="preserve">
+    <value>Sales Orders</value>
+  </data>
+  <data name="Sales Overview" xml:space="preserve">
+    <value>Sales Overview</value>
+  </data>
+  <data name="Sales Quotations" xml:space="preserve">
+    <value>Sales Quotations</value>
+  </data>
+  <data name="Sales Reports" xml:space="preserve">
+    <value>Sales Reports</value>
+  </data>
+  <data name="Sales Return" xml:space="preserve">
+    <value>Sales Return</value>
+  </data>
+  <data name="Sales Returns" xml:space="preserve">
+    <value>Sales Returns</value>
+  </data>
+  <data name="Same stock at selling price (+{0}% margin)" xml:space="preserve">
+    <value>Same stock at selling price (+{0}% margin)</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Save Changes" xml:space="preserve">
+    <value>Save Changes</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Search Customer" xml:space="preserve">
+    <value>Search Customer</value>
+  </data>
+  <data name="Search Product" xml:space="preserve">
+    <value>Search Product</value>
+  </data>
+  <data name="Search Supplier" xml:space="preserve">
+    <value>Search Supplier</value>
+  </data>
+  <data name="Search..." xml:space="preserve">
+    <value>Search...</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="Select Branch" xml:space="preserve">
+    <value>Select Branch</value>
+  </data>
+  <data name="Select Customer" xml:space="preserve">
+    <value>Select Customer</value>
+  </data>
+  <data name="Select Product" xml:space="preserve">
+    <value>Select Product</value>
+  </data>
+  <data name="Select Supplier" xml:space="preserve">
+    <value>Select Supplier</value>
+  </data>
+  <data name="Select Warehouse" xml:space="preserve">
+    <value>Select Warehouse</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="Selling Price" xml:space="preserve">
+    <value>Selling Price</value>
+  </data>
+  <data name="Send goods back to suppliers and track refunds" xml:space="preserve">
+    <value>Send goods back to suppliers and track refunds</value>
+  </data>
+  <data name="Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="Shipped" xml:space="preserve">
+    <value>Shipped</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>Showing</value>
+  </data>
+  <data name="Sign in" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Sign In" xml:space="preserve">
+    <value>Sign In</value>
+  </data>
+  <data name="Sign in to your account to continue" xml:space="preserve">
+    <value>Sign in to your account to continue</value>
+  </data>
+  <data name="Sign in with a passkey" xml:space="preserve">
+    <value>Sign in with a passkey</value>
+  </data>
+  <data name="Sign out" xml:space="preserve">
+    <value>Sign out</value>
+  </data>
+  <data name="SKU" xml:space="preserve">
+    <value>SKU</value>
+  </data>
+  <data name="sold" xml:space="preserve">
+    <value>sold</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Source Order" xml:space="preserve">
+    <value>Source Order</value>
+  </data>
+  <data name="Start Date" xml:space="preserve">
+    <value>Start Date</value>
+  </data>
+  <data name="Start with the tenant administrator account." xml:space="preserve">
+    <value>Start with the tenant administrator account.</value>
+  </data>
+  <data name="State" xml:space="preserve">
+    <value>State</value>
+  </data>
+  <data name="State / Division" xml:space="preserve">
+    <value>State / Division</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Stock" xml:space="preserve">
+    <value>Stock</value>
+  </data>
+  <data name="Stock In" xml:space="preserve">
+    <value>Stock In</value>
+  </data>
+  <data name="Stock Levels" xml:space="preserve">
+    <value>Stock Levels</value>
+  </data>
+  <data name="Stock Movements" xml:space="preserve">
+    <value>Stock Movements</value>
+  </data>
+  <data name="Stock Out" xml:space="preserve">
+    <value>Stock Out</value>
+  </data>
+  <data name="Stock Report" xml:space="preserve">
+    <value>Stock Report</value>
+  </data>
+  <data name="Stock Transfer" xml:space="preserve">
+    <value>Stock Transfer</value>
+  </data>
+  <data name="Stock Transfers" xml:space="preserve">
+    <value>Stock Transfers</value>
+  </data>
+  <data name="Stock Value" xml:space="preserve">
+    <value>Stock Value</value>
+  </data>
+  <data name="Stocktakes" xml:space="preserve">
+    <value>Stocktakes</value>
+  </data>
+  <data name="Store" xml:space="preserve">
+    <value>Store</value>
+  </data>
+  <data name="Store Change" xml:space="preserve">
+    <value>Store Change</value>
+  </data>
+  <data name="Store Overview" xml:space="preserve">
+    <value>Store Overview</value>
+  </data>
+  <data name="Streamline · Track · Grow" xml:space="preserve">
+    <value>Streamline · Track · Grow</value>
+  </data>
+  <data name="Street Address" xml:space="preserve">
+    <value>Street Address</value>
+  </data>
+  <data name="Sub Total" xml:space="preserve">
+    <value>Sub Total</value>
+  </data>
+  <data name="Submit" xml:space="preserve">
+    <value>Submit</value>
+  </data>
+  <data name="Subtotal" xml:space="preserve">
+    <value>Subtotal</value>
+  </data>
+  <data name="Success" xml:space="preserve">
+    <value>Success</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Sundry Creditors" xml:space="preserve">
+    <value>Sundry Creditors</value>
+  </data>
+  <data name="Sundry Debtors" xml:space="preserve">
+    <value>Sundry Debtors</value>
+  </data>
+  <data name="Supplier" xml:space="preserve">
+    <value>Supplier</value>
+  </data>
+  <data name="Supplier Code" xml:space="preserve">
+    <value>Supplier Code</value>
+  </data>
+  <data name="Supplier Ledger" xml:space="preserve">
+    <value>Supplier Ledger</value>
+  </data>
+  <data name="Supplier Name" xml:space="preserve">
+    <value>Supplier Name</value>
+  </data>
+  <data name="Suppliers" xml:space="preserve">
+    <value>Suppliers</value>
+  </data>
+  <data name="System Alerts" xml:space="preserve">
+    <value>System Alerts</value>
+  </data>
+  <data name="Tax" xml:space="preserve">
+    <value>Tax</value>
+  </data>
+  <data name="Tax Rates" xml:space="preserve">
+    <value>Tax Rates</value>
+  </data>
+  <data name="Tax Reports" xml:space="preserve">
+    <value>Tax Reports</value>
+  </data>
+  <data name="Test user" xml:space="preserve">
+    <value>Test user</value>
+  </data>
+  <data name="This Month" xml:space="preserve">
+    <value>This Month</value>
+  </data>
+  <data name="This Year" xml:space="preserve">
+    <value>This Year</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="To Date" xml:space="preserve">
+    <value>To Date</value>
+  </data>
+  <data name="To Warehouse" xml:space="preserve">
+    <value>To Warehouse</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="Top Selling Products by Revenue" xml:space="preserve">
+    <value>Top Selling Products by Revenue</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Total Amount" xml:space="preserve">
+    <value>Total Amount</value>
+  </data>
+  <data name="Total Credit" xml:space="preserve">
+    <value>Total Credit</value>
+  </data>
+  <data name="Total Debit" xml:space="preserve">
+    <value>Total Debit</value>
+  </data>
+  <data name="Total Discount" xml:space="preserve">
+    <value>Total Discount</value>
+  </data>
+  <data name="Total Items" xml:space="preserve">
+    <value>Total Items</value>
+  </data>
+  <data name="Total Paid" xml:space="preserve">
+    <value>Total Paid</value>
+  </data>
+  <data name="Total Quantity" xml:space="preserve">
+    <value>Total Quantity</value>
+  </data>
+  <data name="Total Revenue" xml:space="preserve">
+    <value>Total Revenue</value>
+  </data>
+  <data name="Total Tax" xml:space="preserve">
+    <value>Total Tax</value>
+  </data>
+  <data name="Total Value" xml:space="preserve">
+    <value>Total Value</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totals</value>
+  </data>
+  <data name="Track customer orders from approval through delivery" xml:space="preserve">
+    <value>Track customer orders from approval through delivery</value>
+  </data>
+  <data name="Track every stock in, out, transfer and adjustment" xml:space="preserve">
+    <value>Track every stock in, out, transfer and adjustment</value>
+  </data>
+  <data name="Track sales and purchase invoices, payments and outstanding balances" xml:space="preserve">
+    <value>Track sales and purchase invoices, payments and outstanding balances</value>
+  </data>
+  <data name="Transaction Date" xml:space="preserve">
+    <value>Transaction Date</value>
+  </data>
+  <data name="Transaction Type" xml:space="preserve">
+    <value>Transaction Type</value>
+  </data>
+  <data name="Transfer" xml:space="preserve">
+    <value>Transfer</value>
+  </data>
+  <data name="Transfer Date" xml:space="preserve">
+    <value>Transfer Date</value>
+  </data>
+  <data name="Transfer Quantity" xml:space="preserve">
+    <value>Transfer Quantity</value>
+  </data>
+  <data name="Transport" xml:space="preserve">
+    <value>Transport</value>
+  </data>
+  <data name="Trial Balance" xml:space="preserve">
+    <value>Trial Balance</value>
+  </data>
+  <data name="Two-factor authentication" xml:space="preserve">
+    <value>Two-factor authentication</value>
+  </data>
+  <data name="Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Unassigned" xml:space="preserve">
+    <value>Unassigned</value>
+  </data>
+  <data name="Unit" xml:space="preserve">
+    <value>Unit</value>
+  </data>
+  <data name="Unit Cost" xml:space="preserve">
+    <value>Unit Cost</value>
+  </data>
+  <data name="Unit of Measure" xml:space="preserve">
+    <value>Unit of Measure</value>
+  </data>
+  <data name="Unit Price" xml:space="preserve">
+    <value>Unit Price</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Units</value>
+  </data>
+  <data name="Units on Hand" xml:space="preserve">
+    <value>Units on Hand</value>
+  </data>
+  <data name="Units Sold" xml:space="preserve">
+    <value>Units Sold</value>
+  </data>
+  <data name="Unpaid" xml:space="preserve">
+    <value>Unpaid</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
+  <data name="Updated At" xml:space="preserve">
+    <value>Updated At</value>
+  </data>
+  <data name="Updated By" xml:space="preserve">
+    <value>Updated By</value>
+  </data>
+  <data name="User Management" xml:space="preserve">
+    <value>User Management</value>
+  </data>
+  <data name="UserName" xml:space="preserve">
+    <value>UserName</value>
+  </data>
+  <data name="Valid until" xml:space="preserve">
+    <value>Valid until</value>
+  </data>
+  <data name="Valid Until" xml:space="preserve">
+    <value>Valid Until</value>
+  </data>
+  <data name="Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Value at Cost" xml:space="preserve">
+    <value>Value at Cost</value>
+  </data>
+  <data name="Value at Retail" xml:space="preserve">
+    <value>Value at Retail</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="Void" xml:space="preserve">
+    <value>Void</value>
+  </data>
+  <data name="Voucher No" xml:space="preserve">
+    <value>Voucher No</value>
+  </data>
+  <data name="vs last {0} days" xml:space="preserve">
+    <value>vs last {0} days</value>
+  </data>
+  <data name="Walk-in Customer" xml:space="preserve">
+    <value>Walk-in Customer</value>
+  </data>
+  <data name="Warehouse" xml:space="preserve">
+    <value>Warehouse</value>
+  </data>
+  <data name="Warehouse Code" xml:space="preserve">
+    <value>Warehouse Code</value>
+  </data>
+  <data name="Warehouse Name" xml:space="preserve">
+    <value>Warehouse Name</value>
+  </data>
+  <data name="Warehouses" xml:space="preserve">
+    <value>Warehouses</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Warranty" xml:space="preserve">
+    <value>Warranty</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="Welcome back" xml:space="preserve">
+    <value>Welcome back</value>
+  </data>
+  <data name="Welcome back! Here's what's happening with your business today." xml:space="preserve">
+    <value>Welcome back! Here's what's happening with your business today.</value>
+  </data>
+  <data name="What the stock was bought for" xml:space="preserve">
+    <value>What the stock was bought for</value>
+  </data>
+  <data name="Wholesale Price" xml:space="preserve">
+    <value>Wholesale Price</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Zila" xml:space="preserve">
+    <value>Zila</value>
+  </data>
+  <data name="Total Sales" xml:space="preserve">
+    <value>Total Sales</value>
+  </data>
+  <data name="Total Purchases" xml:space="preserve">
+    <value>Total Purchases</value>
+  </data>
+  <data name="Inventory Value" xml:space="preserve">
+    <value>Inventory Value</value>
+  </data>
+  <data name="Total Customers" xml:space="preserve">
+    <value>Total Customers</value>
+  </data>
+  <data name="Total Suppliers" xml:space="preserve">
+    <value>Total Suppliers</value>
+  </data>
+  <data name="Pending Orders" xml:space="preserve">
+    <value>Pending Orders</value>
+  </data>
+  <data name="View All" xml:space="preserve">
+    <value>View All</value>
+  </data>
+  <data name="% of Total" xml:space="preserve">
+    <value>% of Total</value>
+  </data>
+  <data name="↩ Transfer Stock" xml:space="preserve">
+    <value>↩ Transfer Stock</value>
+  </data>
+  <data name="+ Add Brand" xml:space="preserve">
+    <value>+ Add Brand</value>
+  </data>
+  <data name="+ Add Category" xml:space="preserve">
+    <value>+ Add Category</value>
+  </data>
+  <data name="+ Add Component" xml:space="preserve">
+    <value>+ Add Component</value>
+  </data>
+  <data name="+ Add Product" xml:space="preserve">
+    <value>+ Add Product</value>
+  </data>
+  <data name="+ Add Stock" xml:space="preserve">
+    <value>+ Add Stock</value>
+  </data>
+  <data name="+ New Account" xml:space="preserve">
+    <value>+ New Account</value>
+  </data>
+  <data name="+ New Branch" xml:space="preserve">
+    <value>+ New Branch</value>
+  </data>
+  <data name="+ New Credit Note" xml:space="preserve">
+    <value>+ New Credit Note</value>
+  </data>
+  <data name="+ New Customer" xml:space="preserve">
+    <value>+ New Customer</value>
+  </data>
+  <data name="+ New Debit Note" xml:space="preserve">
+    <value>+ New Debit Note</value>
+  </data>
+  <data name="+ New Journal Entry" xml:space="preserve">
+    <value>+ New Journal Entry</value>
+  </data>
+  <data name="+ New Kit" xml:space="preserve">
+    <value>+ New Kit</value>
+  </data>
+  <data name="+ New Mapping" xml:space="preserve">
+    <value>+ New Mapping</value>
+  </data>
+  <data name="+ New PO" xml:space="preserve">
+    <value>+ New PO</value>
+  </data>
+  <data name="+ New Quotation" xml:space="preserve">
+    <value>+ New Quotation</value>
+  </data>
+  <data name="+ New RFQ" xml:space="preserve">
+    <value>+ New RFQ</value>
+  </data>
+  <data name="+ New Sale" xml:space="preserve">
+    <value>+ New Sale</value>
+  </data>
+  <data name="+ New Sales Order" xml:space="preserve">
+    <value>+ New Sales Order</value>
+  </data>
+  <data name="+ New Stocktake" xml:space="preserve">
+    <value>+ New Stocktake</value>
+  </data>
+  <data name="+ New Supplier" xml:space="preserve">
+    <value>+ New Supplier</value>
+  </data>
+  <data name="+ New Transfer" xml:space="preserve">
+    <value>+ New Transfer</value>
+  </data>
+  <data name="+ New Warehouse" xml:space="preserve">
+    <value>+ New Warehouse</value>
+  </data>
+  <data name="+ Record Payment" xml:space="preserve">
+    <value>+ Record Payment</value>
+  </data>
+  <data name="+880 1XXX XXXXXX" xml:space="preserve">
+    <value>+880 1XXX XXXXXX</value>
+  </data>
+  <data name="⏳ Due Date" xml:space="preserve">
+    <value>⏳ Due Date</value>
+  </data>
+  <data name="⟳ Refresh" xml:space="preserve">
+    <value>⟳ Refresh</value>
+  </data>
+  <data name="⬇ Download PDF" xml:space="preserve">
+    <value>⬇ Download PDF</value>
+  </data>
+  <data name="☰ Adjust Stock" xml:space="preserve">
+    <value>☰ Adjust Stock</value>
+  </data>
+  <data name="👤 Customer" xml:space="preserve">
+    <value>👤 Customer</value>
+  </data>
+  <data name="👤 Entity" xml:space="preserve">
+    <value>👤 Entity</value>
+  </data>
+  <data name="👤 Party" xml:space="preserve">
+    <value>👤 Party</value>
+  </data>
+  <data name="👤 Supplier" xml:space="preserve">
+    <value>👤 Supplier</value>
+  </data>
+  <data name="💳 Payment #" xml:space="preserve">
+    <value>💳 Payment #</value>
+  </data>
+  <data name="📅 Date" xml:space="preserve">
+    <value>📅 Date</value>
+  </data>
+  <data name="📅 Required Date" xml:space="preserve">
+    <value>📅 Required Date</value>
+  </data>
+  <data name="📨 RFQ #" xml:space="preserve">
+    <value>📨 RFQ #</value>
+  </data>
+  <data name="🔖 Reference" xml:space="preserve">
+    <value>🔖 Reference</value>
+  </data>
+  <data name="🗑 Delete Product" xml:space="preserve">
+    <value>🗑 Delete Product</value>
+  </data>
+  <data name="🧩 Component" xml:space="preserve">
+    <value>🧩 Component</value>
+  </data>
+  <data name="🧾 Create Sales Order" xml:space="preserve">
+    <value>🧾 Create Sales Order</value>
+  </data>
+  <data name="🧾 Credit Note #" xml:space="preserve">
+    <value>🧾 Credit Note #</value>
+  </data>
+  <data name="🧾 Debit Note #" xml:space="preserve">
+    <value>🧾 Debit Note #</value>
+  </data>
+  <data name="🧾 Invoice #" xml:space="preserve">
+    <value>🧾 Invoice #</value>
+  </data>
+  <data name="🧾 PO #" xml:space="preserve">
+    <value>🧾 PO #</value>
+  </data>
+  <data name="🛒 Create Purchase Order" xml:space="preserve">
+    <value>🛒 Create Purchase Order</value>
+  </data>
+  <data name="A Class %" xml:space="preserve">
+    <value>A Class %</value>
+  </data>
+  <data name="Abbreviation" xml:space="preserve">
+    <value>Abbreviation</value>
+  </data>
+  <data name="Accepted" xml:space="preserve">
+    <value>Accepted</value>
+  </data>
+  <data name="Account Mappings - IOMS" xml:space="preserve">
+    <value>Account Mappings - IOMS</value>
+  </data>
+  <data name="account so you can log in without an external login." xml:space="preserve">
+    <value>account so you can log in without an external login.</value>
+  </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="Accounts Payable Aging" xml:space="preserve">
+    <value>Accounts Payable Aging</value>
+  </data>
+  <data name="Accounts Receivable Aging" xml:space="preserve">
+    <value>Accounts Receivable Aging</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Add another service to log in." xml:space="preserve">
+    <value>Add another service to log in.</value>
+  </data>
+  <data name="Add authenticator app" xml:space="preserve">
+    <value>Add authenticator app</value>
+  </data>
+  <data name="Add Component" xml:space="preserve">
+    <value>Add Component</value>
+  </data>
+  <data name="Add Conversion" xml:space="preserve">
+    <value>Add Conversion</value>
+  </data>
+  <data name="Add Exchange Rate" xml:space="preserve">
+    <value>Add Exchange Rate</value>
+  </data>
+  <data name="Add Response" xml:space="preserve">
+    <value>Add Response</value>
+  </data>
+  <data name="Add Supplier Response" xml:space="preserve">
+    <value>Add Supplier Response</value>
+  </data>
+  <data name="Add Tax Rate" xml:space="preserve">
+    <value>Add Tax Rate</value>
+  </data>
+  <data name="Add Template" xml:space="preserve">
+    <value>Add Template</value>
+  </data>
+  <data name="Add Unit" xml:space="preserve">
+    <value>Add Unit</value>
+  </data>
+  <data name="Adjustments" xml:space="preserve">
+    <value>Adjustments</value>
+  </data>
+  <data name="Advance" xml:space="preserve">
+    <value>Advance</value>
+  </data>
+  <data name="Aging Distribution" xml:space="preserve">
+    <value>Aging Distribution</value>
+  </data>
+  <data name="All Account Types" xml:space="preserve">
+    <value>All Account Types</value>
+  </data>
+  <data name="All Accounts" xml:space="preserve">
+    <value>All Accounts</value>
+  </data>
+  <data name="All Cash &amp; Bank Accounts" xml:space="preserve">
+    <value>All Cash &amp; Bank Accounts</value>
+  </data>
+  <data name="All Companies" xml:space="preserve">
+    <value>All Companies</value>
+  </data>
+  <data name="All Entries" xml:space="preserve">
+    <value>All Entries</value>
+  </data>
+  <data name="All Kits" xml:space="preserve">
+    <value>All Kits</value>
+  </data>
+  <data name="All Levels" xml:space="preserve">
+    <value>All Levels</value>
+  </data>
+  <data name="All Methods" xml:space="preserve">
+    <value>All Methods</value>
+  </data>
+  <data name="All Purchase Orders" xml:space="preserve">
+    <value>All Purchase Orders</value>
+  </data>
+  <data name="All Sources" xml:space="preserve">
+    <value>All Sources</value>
+  </data>
+  <data name="Allocation Method" xml:space="preserve">
+    <value>Allocation Method</value>
+  </data>
+  <data name="Allocations" xml:space="preserve">
+    <value>Allocations</value>
+  </data>
+  <data name="Amount Threshold" xml:space="preserve">
+    <value>Amount Threshold</value>
+  </data>
+  <data name="An error occurred while processing your request." xml:space="preserve">
+    <value>An error occurred while processing your request.</value>
+  </data>
+  <data name="Analyze" xml:space="preserve">
+    <value>Analyze</value>
+  </data>
+  <data name="and restarting the app." xml:space="preserve">
+    <value>and restarting the app.</value>
+  </data>
+  <data name="AP Aging - IOMS" xml:space="preserve">
+    <value>AP Aging - IOMS</value>
+  </data>
+  <data name="Application domain" xml:space="preserve">
+    <value>Application domain</value>
+  </data>
+  <data name="Applied" xml:space="preserve">
+    <value>Applied</value>
+  </data>
+  <data name="Approval Level" xml:space="preserve">
+    <value>Approval Level</value>
+  </data>
+  <data name="Approval Workflows" xml:space="preserve">
+    <value>Approval Workflows</value>
+  </data>
+  <data name="Approval Workflows - IOMS" xml:space="preserve">
+    <value>Approval Workflows - IOMS</value>
+  </data>
+  <data name="Approve &amp; Adjust Stock" xml:space="preserve">
+    <value>Approve &amp; Adjust Stock</value>
+  </data>
+  <data name="AR Aging - IOMS" xml:space="preserve">
+    <value>AR Aging - IOMS</value>
+  </data>
+  <data name="As Of Date" xml:space="preserve">
+    <value>As Of Date</value>
+  </data>
+  <data name="Assemble" xml:space="preserve">
+    <value>Assemble</value>
+  </data>
+  <data name="Asset Composition" xml:space="preserve">
+    <value>Asset Composition</value>
+  </data>
+  <data name="Assets" xml:space="preserve">
+    <value>Assets</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="Assign Role to User" xml:space="preserve">
+    <value>Assign Role to User</value>
+  </data>
+  <data name="Authenticator app" xml:space="preserve">
+    <value>Authenticator app</value>
+  </data>
+  <data name="Authorized Signature" xml:space="preserve">
+    <value>Authorized Signature</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="Auto Posted" xml:space="preserve">
+    <value>Auto Posted</value>
+  </data>
+  <data name="Avail" xml:space="preserve">
+    <value>Avail</value>
+  </data>
+  <data name="Avg Components" xml:space="preserve">
+    <value>Avg Components</value>
+  </data>
+  <data name="Avg Default Rate" xml:space="preserve">
+    <value>Avg Default Rate</value>
+  </data>
+  <data name="Avg Lead Time" xml:space="preserve">
+    <value>Avg Lead Time</value>
+  </data>
+  <data name="Avg Order Value" xml:space="preserve">
+    <value>Avg Order Value</value>
+  </data>
+  <data name="Avg Rating" xml:space="preserve">
+    <value>Avg Rating</value>
+  </data>
+  <data name="Avg. Price" xml:space="preserve">
+    <value>Avg. Price</value>
+  </data>
+  <data name="Award" xml:space="preserve">
+    <value>Award</value>
+  </data>
+  <data name="Awarded" xml:space="preserve">
+    <value>Awarded</value>
+  </data>
+  <data name="B Class %" xml:space="preserve">
+    <value>B Class %</value>
+  </data>
+  <data name="Back to Orders" xml:space="preserve">
+    <value>Back to Orders</value>
+  </data>
+  <data name="Balance Distribution by Type" xml:space="preserve">
+    <value>Balance Distribution by Type</value>
+  </data>
+  <data name="Balance excluding opening balance" xml:space="preserve">
+    <value>Balance excluding opening balance</value>
+  </data>
+  <data name="Balance Sheet - IOMS" xml:space="preserve">
+    <value>Balance Sheet - IOMS</value>
+  </data>
+  <data name="Balance Trend" xml:space="preserve">
+    <value>Balance Trend</value>
+  </data>
+  <data name="Bangladesh" xml:space="preserve">
+    <value>Bangladesh</value>
+  </data>
+  <data name="Bank / Media" xml:space="preserve">
+    <value>Bank / Media</value>
+  </data>
+  <data name="Bank / Processing Fee" xml:space="preserve">
+    <value>Bank / Processing Fee</value>
+  </data>
+  <data name="Bank Account" xml:space="preserve">
+    <value>Bank Account</value>
+  </data>
+  <data name="Bank Reconciliation - IOMS" xml:space="preserve">
+    <value>Bank Reconciliation - IOMS</value>
+  </data>
+  <data name="Base" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="Base Unit" xml:space="preserve">
+    <value>Base Unit</value>
+  </data>
+  <data name="Basic Information" xml:space="preserve">
+    <value>Basic Information</value>
+  </data>
+  <data name="Best Quote" xml:space="preserve">
+    <value>Best Quote</value>
+  </data>
+  <data name="Billed" xml:space="preserve">
+    <value>Billed</value>
+  </data>
+  <data name="Billing cycle" xml:space="preserve">
+    <value>Billing cycle</value>
+  </data>
+  <data name="Body Template" xml:space="preserve">
+    <value>Body Template</value>
+  </data>
+  <data name="Branche" xml:space="preserve">
+    <value>Branche</value>
+  </data>
+  <data name="Branches - IOMS" xml:space="preserve">
+    <value>Branches - IOMS</value>
+  </data>
+  <data name="Brand / Model" xml:space="preserve">
+    <value>Brand / Model</value>
+  </data>
+  <data name="Brands - IOMS" xml:space="preserve">
+    <value>Brands - IOMS</value>
+  </data>
+  <data name="Bulk Export" xml:space="preserve">
+    <value>Bulk Export</value>
+  </data>
+  <data name="Bulk Export - IOMS" xml:space="preserve">
+    <value>Bulk Export - IOMS</value>
+  </data>
+  <data name="Bulk Import" xml:space="preserve">
+    <value>Bulk Import</value>
+  </data>
+  <data name="Bulk Import - IOMS" xml:space="preserve">
+    <value>Bulk Import - IOMS</value>
+  </data>
+  <data name="By Customer" xml:space="preserve">
+    <value>By Customer</value>
+  </data>
+  <data name="By Product" xml:space="preserve">
+    <value>By Product</value>
+  </data>
+  <data name="By Warehouse" xml:space="preserve">
+    <value>By Warehouse</value>
+  </data>
+  <data name="Calculate" xml:space="preserve">
+    <value>Calculate</value>
+  </data>
+  <data name="Cancelled Orders" xml:space="preserve">
+    <value>Cancelled Orders</value>
+  </data>
+  <data name="Carrier" xml:space="preserve">
+    <value>Carrier</value>
+  </data>
+  <data name="Cash / Bank Account" xml:space="preserve">
+    <value>Cash / Bank Account</value>
+  </data>
+  <data name="Cash &amp; Due Sale Report" xml:space="preserve">
+    <value>Cash &amp; Due Sale Report</value>
+  </data>
+  <data name="Cash &amp; Due Sale Report - IOMS" xml:space="preserve">
+    <value>Cash &amp; Due Sale Report - IOMS</value>
+  </data>
+  <data name="Cash Book - IOMS" xml:space="preserve">
+    <value>Cash Book - IOMS</value>
+  </data>
+  <data name="Cash Sales" xml:space="preserve">
+    <value>Cash Sales</value>
+  </data>
+  <data name="Categories - IOMS" xml:space="preserve">
+    <value>Categories - IOMS</value>
+  </data>
+  <data name="Chalan" xml:space="preserve">
+    <value>Chalan</value>
+  </data>
+  <data name="Chalan No" xml:space="preserve">
+    <value>Chalan No</value>
+  </data>
+  <data name="Change email" xml:space="preserve">
+    <value>Change email</value>
+  </data>
+  <data name="Change password" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="Change your account settings" xml:space="preserve">
+    <value>Change your account settings</value>
+  </data>
+  <data name="Chart of Account" xml:space="preserve">
+    <value>Chart of Account</value>
+  </data>
+  <data name="Chart of Accounts - IOMS" xml:space="preserve">
+    <value>Chart of Accounts - IOMS</value>
+  </data>
+  <data name="Choose your username." xml:space="preserve">
+    <value>Choose your username.</value>
+  </data>
+  <data name="Cities" xml:space="preserve">
+    <value>Cities</value>
+  </data>
+  <data name="Class" xml:space="preserve">
+    <value>Class</value>
+  </data>
+  <data name="Class A" xml:space="preserve">
+    <value>Class A</value>
+  </data>
+  <data name="Class B" xml:space="preserve">
+    <value>Class B</value>
+  </data>
+  <data name="Class C" xml:space="preserve">
+    <value>Class C</value>
+  </data>
+  <data name="Class Comparison" xml:space="preserve">
+    <value>Class Comparison</value>
+  </data>
+  <data name="Clear PO Filter" xml:space="preserve">
+    <value>Clear PO Filter</value>
+  </data>
+  <data name="Click here to confirm your account" xml:space="preserve">
+    <value>Click here to confirm your account</value>
+  </data>
+  <data name="click here to log in" xml:space="preserve">
+    <value>click here to log in</value>
+  </data>
+  <data name="Close panel" xml:space="preserve">
+    <value>Close panel</value>
+  </data>
+  <data name="Close Period" xml:space="preserve">
+    <value>Close Period</value>
+  </data>
+  <data name="COGS" xml:space="preserve">
+    <value>COGS</value>
+  </data>
+  <data name="Collected" xml:space="preserve">
+    <value>Collected</value>
+  </data>
+  <data name="Company details" xml:space="preserve">
+    <value>Company details</value>
+  </data>
+  <data name="Company Name" xml:space="preserve">
+    <value>Company Name</value>
+  </data>
+  <data name="Company Profile - IOMS" xml:space="preserve">
+    <value>Company Profile - IOMS</value>
+  </data>
+  <data name="Component name" xml:space="preserve">
+    <value>Component name</value>
+  </data>
+  <data name="Component Preview" xml:space="preserve">
+    <value>Component Preview</value>
+  </data>
+  <data name="Component Product" xml:space="preserve">
+    <value>Component Product</value>
+  </data>
+  <data name="Components" xml:space="preserve">
+    <value>Components</value>
+  </data>
+  <data name="Compound Tax" xml:space="preserve">
+    <value>Compound Tax</value>
+  </data>
+  <data name="Configure authenticator app" xml:space="preserve">
+    <value>Configure authenticator app</value>
+  </data>
+  <data name="Confirm email" xml:space="preserve">
+    <value>Confirm email</value>
+  </data>
+  <data name="Confirm email change" xml:space="preserve">
+    <value>Confirm email change</value>
+  </data>
+  <data name="Contact Details" xml:space="preserve">
+    <value>Contact Details</value>
+  </data>
+  <data name="Contact Email" xml:space="preserve">
+    <value>Contact Email</value>
+  </data>
+  <data name="Contact Info" xml:space="preserve">
+    <value>Contact Info</value>
+  </data>
+  <data name="Contact Person Email" xml:space="preserve">
+    <value>Contact Person Email</value>
+  </data>
+  <data name="Contact Person Name" xml:space="preserve">
+    <value>Contact Person Name</value>
+  </data>
+  <data name="Contact Person Phone" xml:space="preserve">
+    <value>Contact Person Phone</value>
+  </data>
+  <data name="Contact Phone" xml:space="preserve">
+    <value>Contact Phone</value>
+  </data>
+  <data name="Conversion Factor" xml:space="preserve">
+    <value>Conversion Factor</value>
+  </data>
+  <data name="Conversions" xml:space="preserve">
+    <value>Conversions</value>
+  </data>
+  <data name="Convert to PO" xml:space="preserve">
+    <value>Convert to PO</value>
+  </data>
+  <data name="Cost (Purchase)" xml:space="preserve">
+    <value>Cost (Purchase)</value>
+  </data>
+  <data name="Cost / Selling Price" xml:space="preserve">
+    <value>Cost / Selling Price</value>
+  </data>
+  <data name="Cost Breakdown (Top 8 Products)" xml:space="preserve">
+    <value>Cost Breakdown (Top 8 Products)</value>
+  </data>
+  <data name="Cost of Goods" xml:space="preserve">
+    <value>Cost of Goods</value>
+  </data>
+  <data name="Costing Method" xml:space="preserve">
+    <value>Costing Method</value>
+  </data>
+  <data name="Count" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="Counted" xml:space="preserve">
+    <value>Counted</value>
+  </data>
+  <data name="Counted Qty" xml:space="preserve">
+    <value>Counted Qty</value>
+  </data>
+  <data name="Countries" xml:space="preserve">
+    <value>Countries</value>
+  </data>
+  <data name="Create &amp; Print" xml:space="preserve">
+    <value>Create &amp; Print</value>
+  </data>
+  <data name="Create Archival Policy" xml:space="preserve">
+    <value>Create Archival Policy</value>
+  </data>
+  <data name="Create Custom Field" xml:space="preserve">
+    <value>Create Custom Field</value>
+  </data>
+  <data name="Create Discount" xml:space="preserve">
+    <value>Create Discount</value>
+  </data>
+  <data name="Create Price List" xml:space="preserve">
+    <value>Create Price List</value>
+  </data>
+  <data name="Create Quotation" xml:space="preserve">
+    <value>Create Quotation</value>
+  </data>
+  <data name="Create Scheduled Report" xml:space="preserve">
+    <value>Create Scheduled Report</value>
+  </data>
+  <data name="Create Template" xml:space="preserve">
+    <value>Create Template</value>
+  </data>
+  <data name="Create user" xml:space="preserve">
+    <value>Create user</value>
+  </data>
+  <data name="Create Webhook Subscription" xml:space="preserve">
+    <value>Create Webhook Subscription</value>
+  </data>
+  <data name="Create Workflow Rule" xml:space="preserve">
+    <value>Create Workflow Rule</value>
+  </data>
+  <data name="Credit Note" xml:space="preserve">
+    <value>Credit Note</value>
+  </data>
+  <data name="Credit Notes - IOMS" xml:space="preserve">
+    <value>Credit Notes - IOMS</value>
+  </data>
+  <data name="Creditors" xml:space="preserve">
+    <value>Creditors</value>
+  </data>
+  <data name="Critical (90+)" xml:space="preserve">
+    <value>Critical (90+)</value>
+  </data>
+  <data name="Cron Expression" xml:space="preserve">
+    <value>Cron Expression</value>
+  </data>
+  <data name="Culture" xml:space="preserve">
+    <value>Culture</value>
+  </data>
+  <data name="Cumulative %" xml:space="preserve">
+    <value>Cumulative %</value>
+  </data>
+  <data name="Currencies" xml:space="preserve">
+    <value>Currencies</value>
+  </data>
+  <data name="Currencies - IOMS" xml:space="preserve">
+    <value>Currencies - IOMS</value>
+  </data>
+  <data name="Currencies &amp; Exchange Rates" xml:space="preserve">
+    <value>Currencies &amp; Exchange Rates</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Current selection:" xml:space="preserve">
+    <value>Current selection:</value>
+  </data>
+  <data name="Current Stock Levels" xml:space="preserve">
+    <value>Current Stock Levels</value>
+  </data>
+  <data name="Custom Fields" xml:space="preserve">
+    <value>Custom Fields</value>
+  </data>
+  <data name="Custom Fields - IOMS" xml:space="preserve">
+    <value>Custom Fields - IOMS</value>
+  </data>
+  <data name="Customer Due &amp; Advance - IOMS" xml:space="preserve">
+    <value>Customer Due &amp; Advance - IOMS</value>
+  </data>
+  <data name="Customer Email" xml:space="preserve">
+    <value>Customer Email</value>
+  </data>
+  <data name="Customer Info" xml:space="preserve">
+    <value>Customer Info</value>
+  </data>
+  <data name="Customer Invoice" xml:space="preserve">
+    <value>Customer Invoice</value>
+  </data>
+  <data name="Customer Ledger - IOMS" xml:space="preserve">
+    <value>Customer Ledger - IOMS</value>
+  </data>
+  <data name="Customer Phone" xml:space="preserve">
+    <value>Customer Phone</value>
+  </data>
+  <data name="Customer Statements" xml:space="preserve">
+    <value>Customer Statements</value>
+  </data>
+  <data name="Customers - IOMS" xml:space="preserve">
+    <value>Customers - IOMS</value>
+  </data>
+  <data name="Daily Purchase Report" xml:space="preserve">
+    <value>Daily Purchase Report</value>
+  </data>
+  <data name="Daily Purchase Report - IOMS" xml:space="preserve">
+    <value>Daily Purchase Report - IOMS</value>
+  </data>
+  <data name="Daily Sales Report" xml:space="preserve">
+    <value>Daily Sales Report</value>
+  </data>
+  <data name="Daily Sales Report - IOMS" xml:space="preserve">
+    <value>Daily Sales Report - IOMS</value>
+  </data>
+  <data name="Daily Sales Trend" xml:space="preserve">
+    <value>Daily Sales Trend</value>
+  </data>
+  <data name="Daily Trading Statement" xml:space="preserve">
+    <value>Daily Trading Statement</value>
+  </data>
+  <data name="Daily Trading Statement - IOMS" xml:space="preserve">
+    <value>Daily Trading Statement - IOMS</value>
+  </data>
+  <data name="Data Archival - IOMS" xml:space="preserve">
+    <value>Data Archival - IOMS</value>
+  </data>
+  <data name="Data Archival Policies" xml:space="preserve">
+    <value>Data Archival Policies</value>
+  </data>
+  <data name="Data Privacy - IOMS" xml:space="preserve">
+    <value>Data Privacy - IOMS</value>
+  </data>
+  <data name="Data Privacy (GDPR)" xml:space="preserve">
+    <value>Data Privacy (GDPR)</value>
+  </data>
+  <data name="Days Idle" xml:space="preserve">
+    <value>Days Idle</value>
+  </data>
+  <data name="Days Since Last Movement" xml:space="preserve">
+    <value>Days Since Last Movement</value>
+  </data>
+  <data name="Dead Stock Items" xml:space="preserve">
+    <value>Dead Stock Items</value>
+  </data>
+  <data name="Dead Stock Report" xml:space="preserve">
+    <value>Dead Stock Report</value>
+  </data>
+  <data name="Debit Notes - IOMS" xml:space="preserve">
+    <value>Debit Notes - IOMS</value>
+  </data>
+  <data name="Debite Notes" xml:space="preserve">
+    <value>Debite Notes</value>
+  </data>
+  <data name="Debits vs Credits" xml:space="preserve">
+    <value>Debits vs Credits</value>
+  </data>
+  <data name="Debits vs Credits by Account Type" xml:space="preserve">
+    <value>Debits vs Credits by Account Type</value>
+  </data>
+  <data name="Debtors" xml:space="preserve">
+    <value>Debtors</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Default</value>
+  </data>
+  <data name="Default rate" xml:space="preserve">
+    <value>Default rate</value>
+  </data>
+  <data name="Default Rate" xml:space="preserve">
+    <value>Default Rate</value>
+  </data>
+  <data name="Default Role" xml:space="preserve">
+    <value>Default Role</value>
+  </data>
+  <data name="Default Template" xml:space="preserve">
+    <value>Default Template</value>
+  </data>
+  <data name="Delete data and close my account" xml:space="preserve">
+    <value>Delete data and close my account</value>
+  </data>
+  <data name="Delete Personal Data" xml:space="preserve">
+    <value>Delete Personal Data</value>
+  </data>
+  <data name="Deleting this data will permanently remove your account, and this cannot be recovered." xml:space="preserve">
+    <value>Deleting this data will permanently remove your account, and this cannot be recovered.</value>
+  </data>
+  <data name="Deliveries" xml:space="preserve">
+    <value>Deliveries</value>
+  </data>
+  <data name="Delivery" xml:space="preserve">
+    <value>Delivery</value>
+  </data>
+  <data name="Delivery Note" xml:space="preserve">
+    <value>Delivery Note</value>
+  </data>
+  <data name="Delivery Notes" xml:space="preserve">
+    <value>Delivery Notes</value>
+  </data>
+  <data name="Delivery Qty" xml:space="preserve">
+    <value>Delivery Qty</value>
+  </data>
+  <data name="Delivery Quantity" xml:space="preserve">
+    <value>Delivery Quantity</value>
+  </data>
+  <data name="Department" xml:space="preserve">
+    <value>Department</value>
+  </data>
+  <data name="Description:" xml:space="preserve">
+    <value>Description:</value>
+  </data>
+  <data name="Development Mode" xml:space="preserve">
+    <value>Development Mode</value>
+  </data>
+  <data name="Dhaka" xml:space="preserve">
+    <value>Dhaka</value>
+  </data>
+  <data name="Difference" xml:space="preserve">
+    <value>Difference</value>
+  </data>
+  <data name="Disable 2FA" xml:space="preserve">
+    <value>Disable 2FA</value>
+  </data>
+  <data name="Disable two-factor authentication (2FA)" xml:space="preserve">
+    <value>Disable two-factor authentication (2FA)</value>
+  </data>
+  <data name="Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key" xml:space="preserve">
+    <value>Disabling 2FA does not change the keys used in authenticator apps. If you wish to change the key</value>
+  </data>
+  <data name="Disc %" xml:space="preserve">
+    <value>Disc %</value>
+  </data>
+  <data name="Disc." xml:space="preserve">
+    <value>Disc.</value>
+  </data>
+  <data name="Discount Type" xml:space="preserve">
+    <value>Discount Type</value>
+  </data>
+  <data name="Discounts" xml:space="preserve">
+    <value>Discounts</value>
+  </data>
+  <data name="Division" xml:space="preserve">
+    <value>Division</value>
+  </data>
+  <data name="DN Number" xml:space="preserve">
+    <value>DN Number</value>
+  </data>
+  <data name="Document ID" xml:space="preserve">
+    <value>Document ID</value>
+  </data>
+  <data name="Document Templates" xml:space="preserve">
+    <value>Document Templates</value>
+  </data>
+  <data name="Document Templates - IOMS" xml:space="preserve">
+    <value>Document Templates - IOMS</value>
+  </data>
+  <data name="Document Type" xml:space="preserve">
+    <value>Document Type</value>
+  </data>
+  <data name="Don't have access to your authenticator device? You can" xml:space="preserve">
+    <value>Don't have access to your authenticator device? You can</value>
+  </data>
+  <data name="Download a two-factor authenticator app like Microsoft Authenticator for" xml:space="preserve">
+    <value>Download a two-factor authenticator app like Microsoft Authenticator for</value>
+  </data>
+  <data name="Due Sales" xml:space="preserve">
+    <value>Due Sales</value>
+  </data>
+  <data name="Edit Order" xml:space="preserve">
+    <value>Edit Order</value>
+  </data>
+  <data name="Edit Transfer" xml:space="preserve">
+    <value>Edit Transfer</value>
+  </data>
+  <data name="Effective Cost" xml:space="preserve">
+    <value>Effective Cost</value>
+  </data>
+  <data name="Effective Date" xml:space="preserve">
+    <value>Effective Date</value>
+  </data>
+  <data name="Effective From" xml:space="preserve">
+    <value>Effective From</value>
+  </data>
+  <data name="Effective To" xml:space="preserve">
+    <value>Effective To</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Empty</value>
+  </data>
+  <data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Enter a name for your passkey" xml:space="preserve">
+    <value>Enter a name for your passkey</value>
+  </data>
+  <data name="Enter role name..." xml:space="preserve">
+    <value>Enter role name...</value>
+  </data>
+  <data name="Enter the old password" xml:space="preserve">
+    <value>Enter the old password</value>
+  </data>
+  <data name="Enter your email" xml:space="preserve">
+    <value>Enter your email</value>
+  </data>
+  <data name="Enter your email." xml:space="preserve">
+    <value>Enter your email.</value>
+  </data>
+  <data name="Enter your phone number" xml:space="preserve">
+    <value>Enter your phone number</value>
+  </data>
+  <data name="Entity" xml:space="preserve">
+    <value>Entity</value>
+  </data>
+  <data name="Entity Type" xml:space="preserve">
+    <value>Entity Type</value>
+  </data>
+  <data name="Entity types" xml:space="preserve">
+    <value>Entity types</value>
+  </data>
+  <data name="Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Entry Date" xml:space="preserve">
+    <value>Entry Date</value>
+  </data>
+  <data name="environment by setting the" xml:space="preserve">
+    <value>environment by setting the</value>
+  </data>
+  <data name="environment variable to" xml:space="preserve">
+    <value>environment variable to</value>
+  </data>
+  <data name="environment will display more detailed information about the error that occurred." xml:space="preserve">
+    <value>environment will display more detailed information about the error that occurred.</value>
+  </data>
+  <data name="Equity" xml:space="preserve">
+    <value>Equity</value>
+  </data>
+  <data name="Error." xml:space="preserve">
+    <value>Error.</value>
+  </data>
+  <data name="Exchange Rates" xml:space="preserve">
+    <value>Exchange Rates</value>
+  </data>
+  <data name="Exchange Rates - IOMS" xml:space="preserve">
+    <value>Exchange Rates - IOMS</value>
+  </data>
+  <data name="Expected" xml:space="preserve">
+    <value>Expected</value>
+  </data>
+  <data name="Expense Account" xml:space="preserve">
+    <value>Expense Account</value>
+  </data>
+  <data name="Expense Breakdown" xml:space="preserve">
+    <value>Expense Breakdown</value>
+  </data>
+  <data name="Expense Date" xml:space="preserve">
+    <value>Expense Date</value>
+  </data>
+  <data name="Expenses - IOMS" xml:space="preserve">
+    <value>Expenses - IOMS</value>
+  </data>
+  <data name="Expiry Date" xml:space="preserve">
+    <value>Expiry Date</value>
+  </data>
+  <data name="Export History" xml:space="preserve">
+    <value>Export History</value>
+  </data>
+  <data name="External logins" xml:space="preserve">
+    <value>External logins</value>
+  </data>
+  <data name="Factor" xml:space="preserve">
+    <value>Factor</value>
+  </data>
+  <data name="Failed to rejoin." xml:space="preserve">
+    <value>Failed to rejoin.</value>
+  </data>
+  <data name="Failed to resume the session." xml:space="preserve">
+    <value>Failed to resume the session.</value>
+  </data>
+  <data name="Fast &amp; Slow Moving Products" xml:space="preserve">
+    <value>Fast &amp; Slow Moving Products</value>
+  </data>
+  <data name="Fast &amp; Slow Moving Products - IOMS" xml:space="preserve">
+    <value>Fast &amp; Slow Moving Products - IOMS</value>
+  </data>
+  <data name="Field Name" xml:space="preserve">
+    <value>Field Name</value>
+  </data>
+  <data name="Field Type" xml:space="preserve">
+    <value>Field Type</value>
+  </data>
+  <data name="Financial Position" xml:space="preserve">
+    <value>Financial Position</value>
+  </data>
+  <data name="for how to configure a real email sender." xml:space="preserve">
+    <value>for how to configure a real email sender.</value>
+  </data>
+  <data name="For local debugging, enable the" xml:space="preserve">
+    <value>For local debugging, enable the</value>
+  </data>
+  <data name="Forget this browser" xml:space="preserve">
+    <value>Forget this browser</value>
+  </data>
+  <data name="Forgot password confirmation" xml:space="preserve">
+    <value>Forgot password confirmation</value>
+  </data>
+  <data name="Forgot your password?" xml:space="preserve">
+    <value>Forgot your password?</value>
+  </data>
+  <data name="Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="From Currency" xml:space="preserve">
+    <value>From Currency</value>
+  </data>
+  <data name="From Unit" xml:space="preserve">
+    <value>From Unit</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="General Information" xml:space="preserve">
+    <value>General Information</value>
+  </data>
+  <data name="General Ledger - IOMS" xml:space="preserve">
+    <value>General Ledger - IOMS</value>
+  </data>
+  <data name="Generate Recovery Codes" xml:space="preserve">
+    <value>Generate Recovery Codes</value>
+  </data>
+  <data name="Generate Report" xml:space="preserve">
+    <value>Generate Report</value>
+  </data>
+  <data name="Generate two-factor authentication (2FA) recovery codes" xml:space="preserve">
+    <value>Generate two-factor authentication (2FA) recovery codes</value>
+  </data>
+  <data name="Global Search - IOMS" xml:space="preserve">
+    <value>Global Search - IOMS</value>
+  </data>
+  <data name="Google Authenticator for" xml:space="preserve">
+    <value>Google Authenticator for</value>
+  </data>
+  <data name="Grace period" xml:space="preserve">
+    <value>Grace period</value>
+  </data>
+  <data name="Gross Sales" xml:space="preserve">
+    <value>Gross Sales</value>
+  </data>
+  <data name="Group" xml:space="preserve">
+    <value>Group</value>
+  </data>
+  <data name="Has Reserved Qty" xml:space="preserve">
+    <value>Has Reserved Qty</value>
+  </data>
+  <data name="HTML Content" xml:space="preserve">
+    <value>HTML Content</value>
+  </data>
+  <data name="If you do not complete your authenticator app configuration you may lose access to your account." xml:space="preserve">
+    <value>If you do not complete your authenticator app configuration you may lose access to your account.</value>
+  </data>
+  <data name="If you lose your device and don't have the recovery codes you will lose access to your account." xml:space="preserve">
+    <value>If you lose your device and don't have the recovery codes you will lose access to your account.</value>
+  </data>
+  <data name="If you reset your authenticator key your authenticator app will not work until you reconfigure it." xml:space="preserve">
+    <value>If you reset your authenticator key your authenticator app will not work until you reconfigure it.</value>
+  </data>
+  <data name="Import Data" xml:space="preserve">
+    <value>Import Data</value>
+  </data>
+  <data name="Import History" xml:space="preserve">
+    <value>Import History</value>
+  </data>
+  <data name="Imported At" xml:space="preserve">
+    <value>Imported At</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="Inactive Only" xml:space="preserve">
+    <value>Inactive Only</value>
+  </data>
+  <data name="Initial Balance" xml:space="preserve">
+    <value>Initial Balance</value>
+  </data>
+  <data name="Input Tax" xml:space="preserve">
+    <value>Input Tax</value>
+  </data>
+  <data name="Input Tax (Purchases)" xml:space="preserve">
+    <value>Input Tax (Purchases)</value>
+  </data>
+  <data name="Insert" xml:space="preserve">
+    <value>Insert</value>
+  </data>
+  <data name="into your two factor authenticator app. Spaces and casing do not matter." xml:space="preserve">
+    <value>into your two factor authenticator app. Spaces and casing do not matter.</value>
+  </data>
+  <data name="Invalid password reset" xml:space="preserve">
+    <value>Invalid password reset</value>
+  </data>
+  <data name="Invalid user" xml:space="preserve">
+    <value>Invalid user</value>
+  </data>
+  <data name="Inventory &amp; Order Management" xml:space="preserve">
+    <value>Inventory &amp; Order Management</value>
+  </data>
+  <data name="Inventory Items" xml:space="preserve">
+    <value>Inventory Items</value>
+  </data>
+  <data name="Inventory Monitoring - IOMS" xml:space="preserve">
+    <value>Inventory Monitoring - IOMS</value>
+  </data>
+  <data name="Inventory Report" xml:space="preserve">
+    <value>Inventory Report</value>
+  </data>
+  <data name="Inventory Valuation" xml:space="preserve">
+    <value>Inventory Valuation</value>
+  </data>
+  <data name="Invoice Created" xml:space="preserve">
+    <value>Invoice Created</value>
+  </data>
+  <data name="Invoice No" xml:space="preserve">
+    <value>Invoice No</value>
+  </data>
+  <data name="Invoiced Amount" xml:space="preserve">
+    <value>Invoiced Amount</value>
+  </data>
+  <data name="Invoices - IOMS" xml:space="preserve">
+    <value>Invoices - IOMS</value>
+  </data>
+  <data name="Issued" xml:space="preserve">
+    <value>Issued</value>
+  </data>
+  <data name="It can result in displaying sensitive information from exceptions to end users." xml:space="preserve">
+    <value>It can result in displaying sensitive information from exceptions to end users.</value>
+  </data>
+  <data name="Item Amount" xml:space="preserve">
+    <value>Item Amount</value>
+  </data>
+  <data name="Items Amount" xml:space="preserve">
+    <value>Items Amount</value>
+  </data>
+  <data name="Items by Class" xml:space="preserve">
+    <value>Items by Class</value>
+  </data>
+  <data name="Items Sold" xml:space="preserve">
+    <value>Items Sold</value>
+  </data>
+  <data name="Journal #" xml:space="preserve">
+    <value>Journal #</value>
+  </data>
+  <data name="Journal Details" xml:space="preserve">
+    <value>Journal Details</value>
+  </data>
+  <data name="Journal Entries - IOMS" xml:space="preserve">
+    <value>Journal Entries - IOMS</value>
+  </data>
+  <data name="Journal Lines" xml:space="preserve">
+    <value>Journal Lines</value>
+  </data>
+  <data name="Journal lines by account — server-side filtering with paging" xml:space="preserve">
+    <value>Journal lines by account — server-side filtering with paging</value>
+  </data>
+  <data name="Journal No" xml:space="preserve">
+    <value>Journal No</value>
+  </data>
+  <data name="Journal Number" xml:space="preserve">
+    <value>Journal Number</value>
+  </data>
+  <data name="Jurisdictions" xml:space="preserve">
+    <value>Jurisdictions</value>
+  </data>
+  <data name="Kits - IOMS" xml:space="preserve">
+    <value>Kits - IOMS</value>
+  </data>
+  <data name="Labour Charges" xml:space="preserve">
+    <value>Labour Charges</value>
+  </data>
+  <data name="Landed Costs - IOMS" xml:space="preserve">
+    <value>Landed Costs - IOMS</value>
+  </data>
+  <data name="Last 30 Days Sales" xml:space="preserve">
+    <value>Last 30 Days Sales</value>
+  </data>
+  <data name="Last checked" xml:space="preserve">
+    <value>Last checked</value>
+  </data>
+  <data name="Last Login" xml:space="preserve">
+    <value>Last Login</value>
+  </data>
+  <data name="Last Movement" xml:space="preserve">
+    <value>Last Movement</value>
+  </data>
+  <data name="Last Rate" xml:space="preserve">
+    <value>Last Rate</value>
+  </data>
+  <data name="Last Run" xml:space="preserve">
+    <value>Last Run</value>
+  </data>
+  <data name="Last Sales Rate" xml:space="preserve">
+    <value>Last Sales Rate</value>
+  </data>
+  <data name="Last Transfer" xml:space="preserve">
+    <value>Last Transfer</value>
+  </data>
+  <data name="Lead Time" xml:space="preserve">
+    <value>Lead Time</value>
+  </data>
+  <data name="Lead Time (days)" xml:space="preserve">
+    <value>Lead Time (days)</value>
+  </data>
+  <data name="Learn how to" xml:space="preserve">
+    <value>Learn how to</value>
+  </data>
+  <data name="Ledger Book - IOMS" xml:space="preserve">
+    <value>Ledger Book - IOMS</value>
+  </data>
+  <data name="Ledger Entries" xml:space="preserve">
+    <value>Ledger Entries</value>
+  </data>
+  <data name="Liabilities" xml:space="preserve">
+    <value>Liabilities</value>
+  </data>
+  <data name="Liabilities &amp; Equity" xml:space="preserve">
+    <value>Liabilities &amp; Equity</value>
+  </data>
+  <data name="License ID" xml:space="preserve">
+    <value>License ID</value>
+  </data>
+  <data name="License key" xml:space="preserve">
+    <value>License key</value>
+  </data>
+  <data name="Lifecycle" xml:space="preserve">
+    <value>Lifecycle</value>
+  </data>
+  <data name="Loading accounts..." xml:space="preserve">
+    <value>Loading accounts...</value>
+  </data>
+  <data name="Loading branches..." xml:space="preserve">
+    <value>Loading branches...</value>
+  </data>
+  <data name="Loading brands..." xml:space="preserve">
+    <value>Loading brands...</value>
+  </data>
+  <data name="Loading categories..." xml:space="preserve">
+    <value>Loading categories...</value>
+  </data>
+  <data name="Loading credit notes..." xml:space="preserve">
+    <value>Loading credit notes...</value>
+  </data>
+  <data name="Loading customers..." xml:space="preserve">
+    <value>Loading customers...</value>
+  </data>
+  <data name="Loading debit notes..." xml:space="preserve">
+    <value>Loading debit notes...</value>
+  </data>
+  <data name="Loading document…" xml:space="preserve">
+    <value>Loading document…</value>
+  </data>
+  <data name="Loading invoices..." xml:space="preserve">
+    <value>Loading invoices...</value>
+  </data>
+  <data name="Loading journal entries..." xml:space="preserve">
+    <value>Loading journal entries...</value>
+  </data>
+  <data name="Loading kits..." xml:space="preserve">
+    <value>Loading kits...</value>
+  </data>
+  <data name="Loading movements..." xml:space="preserve">
+    <value>Loading movements...</value>
+  </data>
+  <data name="Loading orders..." xml:space="preserve">
+    <value>Loading orders...</value>
+  </data>
+  <data name="Loading payments..." xml:space="preserve">
+    <value>Loading payments...</value>
+  </data>
+  <data name="Loading product..." xml:space="preserve">
+    <value>Loading product...</value>
+  </data>
+  <data name="Loading purchase orders..." xml:space="preserve">
+    <value>Loading purchase orders...</value>
+  </data>
+  <data name="Loading purchase returns..." xml:space="preserve">
+    <value>Loading purchase returns...</value>
+  </data>
+  <data name="Loading quotations..." xml:space="preserve">
+    <value>Loading quotations...</value>
+  </data>
+  <data name="Loading returns..." xml:space="preserve">
+    <value>Loading returns...</value>
+  </data>
+  <data name="Loading RFQs..." xml:space="preserve">
+    <value>Loading RFQs...</value>
+  </data>
+  <data name="Loading sales..." xml:space="preserve">
+    <value>Loading sales...</value>
+  </data>
+  <data name="Loading stock..." xml:space="preserve">
+    <value>Loading stock...</value>
+  </data>
+  <data name="Loading stocktakes..." xml:space="preserve">
+    <value>Loading stocktakes...</value>
+  </data>
+  <data name="Loading suppliers..." xml:space="preserve">
+    <value>Loading suppliers...</value>
+  </data>
+  <data name="Loading transfers..." xml:space="preserve">
+    <value>Loading transfers...</value>
+  </data>
+  <data name="Loading trucks..." xml:space="preserve">
+    <value>Loading trucks...</value>
+  </data>
+  <data name="Loading warehouses..." xml:space="preserve">
+    <value>Loading warehouses...</value>
+  </data>
+  <data name="Loading…" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Locked out" xml:space="preserve">
+    <value>Locked out</value>
+  </data>
+  <data name="logging in." xml:space="preserve">
+    <value>logging in.</value>
+  </data>
+  <data name="Low Stock Alert" xml:space="preserve">
+    <value>Low Stock Alert</value>
+  </data>
+  <data name="Main Account (Parent)" xml:space="preserve">
+    <value>Main Account (Parent)</value>
+  </data>
+  <data name="Main Category" xml:space="preserve">
+    <value>Main Category</value>
+  </data>
+  <data name="Manage email" xml:space="preserve">
+    <value>Manage email</value>
+  </data>
+  <data name="Manage your account" xml:space="preserve">
+    <value>Manage your account</value>
+  </data>
+  <data name="Manage your external logins" xml:space="preserve">
+    <value>Manage your external logins</value>
+  </data>
+  <data name="Manage your inventory, track product details and stock — server-side paging &amp; search" xml:space="preserve">
+    <value>Manage your inventory, track product details and stock — server-side paging &amp; search</value>
+  </data>
+  <data name="Manage your passkeys" xml:space="preserve">
+    <value>Manage your passkeys</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Manufacturer By" xml:space="preserve">
+    <value>Manufacturer By</value>
+  </data>
+  <data name="Manufacturer Country" xml:space="preserve">
+    <value>Manufacturer Country</value>
+  </data>
+  <data name="Mapping Key" xml:space="preserve">
+    <value>Mapping Key</value>
+  </data>
+  <data name="Margin" xml:space="preserve">
+    <value>Margin</value>
+  </data>
+  <data name="Max Depth" xml:space="preserve">
+    <value>Max Depth</value>
+  </data>
+  <data name="Max Qty" xml:space="preserve">
+    <value>Max Qty</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="Min Order Qty" xml:space="preserve">
+    <value>Min Order Qty</value>
+  </data>
+  <data name="Min Qty" xml:space="preserve">
+    <value>Min Qty</value>
+  </data>
+  <data name="Minimum Order Quantity" xml:space="preserve">
+    <value>Minimum Order Quantity</value>
+  </data>
+  <data name="Minimum Quantity" xml:space="preserve">
+    <value>Minimum Quantity</value>
+  </data>
+  <data name="Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Monitored Products" xml:space="preserve">
+    <value>Monitored Products</value>
+  </data>
+  <data name="Monthly Debits &amp; Credits" xml:space="preserve">
+    <value>Monthly Debits &amp; Credits</value>
+  </data>
+  <data name="Monthly Revenue &amp; Collection" xml:space="preserve">
+    <value>Monthly Revenue &amp; Collection</value>
+  </data>
+  <data name="Monthly Tax Trend" xml:space="preserve">
+    <value>Monthly Tax Trend</value>
+  </data>
+  <data name="Movement Trend (Last 30 Days)" xml:space="preserve">
+    <value>Movement Trend (Last 30 Days)</value>
+  </data>
+  <data name="Movements" xml:space="preserve">
+    <value>Movements</value>
+  </data>
+  <data name="Movements by Type" xml:space="preserve">
+    <value>Movements by Type</value>
+  </data>
+  <data name="My Approvals" xml:space="preserve">
+    <value>My Approvals</value>
+  </data>
+  <data name="My Approvals - IOMS" xml:space="preserve">
+    <value>My Approvals - IOMS</value>
+  </data>
+  <data name="My passkey" xml:space="preserve">
+    <value>My passkey</value>
+  </data>
+  <data name="name,invoice no, price, email" xml:space="preserve">
+    <value>name,invoice no, price, email</value>
+  </data>
+  <data name="Naration" xml:space="preserve">
+    <value>Naration</value>
+  </data>
+  <data name="Narration" xml:space="preserve">
+    <value>Narration</value>
+  </data>
+  <data name="Net" xml:space="preserve">
+    <value>Net</value>
+  </data>
+  <data name="Net Balance" xml:space="preserve">
+    <value>Net Balance</value>
+  </data>
+  <data name="Net Closing" xml:space="preserve">
+    <value>Net Closing</value>
+  </data>
+  <data name="Net Qty" xml:space="preserve">
+    <value>Net Qty</value>
+  </data>
+  <data name="Net Sales" xml:space="preserve">
+    <value>Net Sales</value>
+  </data>
+  <data name="Net Tax Liability" xml:space="preserve">
+    <value>Net Tax Liability</value>
+  </data>
+  <data name="Never purchased." xml:space="preserve">
+    <value>Never purchased.</value>
+  </data>
+  <data name="Never sold." xml:space="preserve">
+    <value>Never sold.</value>
+  </data>
+  <data name="New Custom Field" xml:space="preserve">
+    <value>New Custom Field</value>
+  </data>
+  <data name="New Delivery Note" xml:space="preserve">
+    <value>New Delivery Note</value>
+  </data>
+  <data name="New Discount" xml:space="preserve">
+    <value>New Discount</value>
+  </data>
+  <data name="New email" xml:space="preserve">
+    <value>New email</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>New password</value>
+  </data>
+  <data name="New Policy" xml:space="preserve">
+    <value>New Policy</value>
+  </data>
+  <data name="New Purchase Return" xml:space="preserve">
+    <value>New Purchase Return</value>
+  </data>
+  <data name="New Request" xml:space="preserve">
+    <value>New Request</value>
+  </data>
+  <data name="New RFQ" xml:space="preserve">
+    <value>New RFQ</value>
+  </data>
+  <data name="New Role Name" xml:space="preserve">
+    <value>New Role Name</value>
+  </data>
+  <data name="New Sales Return" xml:space="preserve">
+    <value>New Sales Return</value>
+  </data>
+  <data name="New Scheduled Report" xml:space="preserve">
+    <value>New Scheduled Report</value>
+  </data>
+  <data name="New Stocktake" xml:space="preserve">
+    <value>New Stocktake</value>
+  </data>
+  <data name="New Subscription" xml:space="preserve">
+    <value>New Subscription</value>
+  </data>
+  <data name="New Template" xml:space="preserve">
+    <value>New Template</value>
+  </data>
+  <data name="New Values" xml:space="preserve">
+    <value>New Values</value>
+  </data>
+  <data name="New Workflow Rule" xml:space="preserve">
+    <value>New Workflow Rule</value>
+  </data>
+  <data name="No accounts found" xml:space="preserve">
+    <value>No accounts found</value>
+  </data>
+  <data name="No branches found — try a different search or filter" xml:space="preserve">
+    <value>No branches found — try a different search or filter</value>
+  </data>
+  <data name="No brands found — try a different search or filter" xml:space="preserve">
+    <value>No brands found — try a different search or filter</value>
+  </data>
+  <data name="No cash book entries found for the selected period." xml:space="preserve">
+    <value>No cash book entries found for the selected period.</value>
+  </data>
+  <data name="No categories found — try a different search or filter" xml:space="preserve">
+    <value>No categories found — try a different search or filter</value>
+  </data>
+  <data name="No cost allocations found" xml:space="preserve">
+    <value>No cost allocations found</value>
+  </data>
+  <data name="No cost components defined" xml:space="preserve">
+    <value>No cost components defined</value>
+  </data>
+  <data name="No credit notes found" xml:space="preserve">
+    <value>No credit notes found</value>
+  </data>
+  <data name="No customer balances found." xml:space="preserve">
+    <value>No customer balances found.</value>
+  </data>
+  <data name="No customers found — try a different search or filter" xml:space="preserve">
+    <value>No customers found — try a different search or filter</value>
+  </data>
+  <data name="No debit notes found" xml:space="preserve">
+    <value>No debit notes found</value>
+  </data>
+  <data name="No delivery quantities recorded." xml:space="preserve">
+    <value>No delivery quantities recorded.</value>
+  </data>
+  <data name="No discounts found." xml:space="preserve">
+    <value>No discounts found.</value>
+  </data>
+  <data name="No inventory transactions found." xml:space="preserve">
+    <value>No inventory transactions found.</value>
+  </data>
+  <data name="No Invoice" xml:space="preserve">
+    <value>No Invoice</value>
+  </data>
+  <data name="No invoices found" xml:space="preserve">
+    <value>No invoices found</value>
+  </data>
+  <data name="No invoices." xml:space="preserve">
+    <value>No invoices.</value>
+  </data>
+  <data name="No journal entries found" xml:space="preserve">
+    <value>No journal entries found</value>
+  </data>
+  <data name="No journal entries found — try a different account or date range" xml:space="preserve">
+    <value>No journal entries found — try a different account or date range</value>
+  </data>
+  <data name="No kits found — try a different search or filter" xml:space="preserve">
+    <value>No kits found — try a different search or filter</value>
+  </data>
+  <data name="No ledger accounts found." xml:space="preserve">
+    <value>No ledger accounts found.</value>
+  </data>
+  <data name="No matching customers." xml:space="preserve">
+    <value>No matching customers.</value>
+  </data>
+  <data name="No matching products." xml:space="preserve">
+    <value>No matching products.</value>
+  </data>
+  <data name="No matching purchase orders." xml:space="preserve">
+    <value>No matching purchase orders.</value>
+  </data>
+  <data name="No matching sales orders." xml:space="preserve">
+    <value>No matching sales orders.</value>
+  </data>
+  <data name="No matching suppliers." xml:space="preserve">
+    <value>No matching suppliers.</value>
+  </data>
+  <data name="No orders found" xml:space="preserve">
+    <value>No orders found</value>
+  </data>
+  <data name="No outstanding customer invoices found." xml:space="preserve">
+    <value>No outstanding customer invoices found.</value>
+  </data>
+  <data name="No outstanding supplier invoices found." xml:space="preserve">
+    <value>No outstanding supplier invoices found.</value>
+  </data>
+  <data name="No parties found." xml:space="preserve">
+    <value>No parties found.</value>
+  </data>
+  <data name="No passkeys are registered." xml:space="preserve">
+    <value>No passkeys are registered.</value>
+  </data>
+  <data name="No payments found" xml:space="preserve">
+    <value>No payments found</value>
+  </data>
+  <data name="No payments recorded." xml:space="preserve">
+    <value>No payments recorded.</value>
+  </data>
+  <data name="No posted customer transactions found — try a different customer or date range" xml:space="preserve">
+    <value>No posted customer transactions found — try a different customer or date range</value>
+  </data>
+  <data name="No posted supplier transactions found — try a different supplier or date range" xml:space="preserve">
+    <value>No posted supplier transactions found — try a different supplier or date range</value>
+  </data>
+  <data name="No products found for monitoring." xml:space="preserve">
+    <value>No products found for monitoring.</value>
+  </data>
+  <data name="No purchase items recorded." xml:space="preserve">
+    <value>No purchase items recorded.</value>
+  </data>
+  <data name="No purchase orders found — try a different search or filter" xml:space="preserve">
+    <value>No purchase orders found — try a different search or filter</value>
+  </data>
+  <data name="No purchase orders found." xml:space="preserve">
+    <value>No purchase orders found.</value>
+  </data>
+  <data name="No purchase returns found — try a different search or filter" xml:space="preserve">
+    <value>No purchase returns found — try a different search or filter</value>
+  </data>
+  <data name="No purchases recorded in this period" xml:space="preserve">
+    <value>No purchases recorded in this period</value>
+  </data>
+  <data name="No purchases recorded." xml:space="preserve">
+    <value>No purchases recorded.</value>
+  </data>
+  <data name="No quotations found — try a different search or filter" xml:space="preserve">
+    <value>No quotations found — try a different search or filter</value>
+  </data>
+  <data name="No results found — try a different search." xml:space="preserve">
+    <value>No results found — try a different search.</value>
+  </data>
+  <data name="No RFQs found" xml:space="preserve">
+    <value>No RFQs found</value>
+  </data>
+  <data name="No sales found — try a different search or filter" xml:space="preserve">
+    <value>No sales found — try a different search or filter</value>
+  </data>
+  <data name="No sales found for the selected period." xml:space="preserve">
+    <value>No sales found for the selected period.</value>
+  </data>
+  <data name="No sales items recorded." xml:space="preserve">
+    <value>No sales items recorded.</value>
+  </data>
+  <data name="No sales orders found — try a different search or filter" xml:space="preserve">
+    <value>No sales orders found — try a different search or filter</value>
+  </data>
+  <data name="No sales orders found for the selected period." xml:space="preserve">
+    <value>No sales orders found for the selected period.</value>
+  </data>
+  <data name="No sales orders found." xml:space="preserve">
+    <value>No sales orders found.</value>
+  </data>
+  <data name="No sales recorded in this period" xml:space="preserve">
+    <value>No sales recorded in this period</value>
+  </data>
+  <data name="No sales recorded." xml:space="preserve">
+    <value>No sales recorded.</value>
+  </data>
+  <data name="No sales returns found — try a different search or filter" xml:space="preserve">
+    <value>No sales returns found — try a different search or filter</value>
+  </data>
+  <data name="No stock in any warehouse." xml:space="preserve">
+    <value>No stock in any warehouse.</value>
+  </data>
+  <data name="No stock movements found — try a different search or filter" xml:space="preserve">
+    <value>No stock movements found — try a different search or filter</value>
+  </data>
+  <data name="No stock movements." xml:space="preserve">
+    <value>No stock movements.</value>
+  </data>
+  <data name="No stock records found." xml:space="preserve">
+    <value>No stock records found.</value>
+  </data>
+  <data name="No stock transfers found for the selected period." xml:space="preserve">
+    <value>No stock transfers found for the selected period.</value>
+  </data>
+  <data name="No stocktakes found — try a different search or filter" xml:space="preserve">
+    <value>No stocktakes found — try a different search or filter</value>
+  </data>
+  <data name="No suppliers found — try a different search or filter" xml:space="preserve">
+    <value>No suppliers found — try a different search or filter</value>
+  </data>
+  <data name="No trading activity found for the selected period." xml:space="preserve">
+    <value>No trading activity found for the selected period.</value>
+  </data>
+  <data name="No transactions found" xml:space="preserve">
+    <value>No transactions found</value>
+  </data>
+  <data name="No transfers found — try a different search or filter" xml:space="preserve">
+    <value>No transfers found — try a different search or filter</value>
+  </data>
+  <data name="No trucks found — try a different search or filter" xml:space="preserve">
+    <value>No trucks found — try a different search or filter</value>
+  </data>
+  <data name="No warehouses found — try a different search or filter" xml:space="preserve">
+    <value>No warehouses found — try a different search or filter</value>
+  </data>
+  <data name="Normally this would be emailed:" xml:space="preserve">
+    <value>Normally this would be emailed:</value>
+  </data>
+  <data name="Not Found" xml:space="preserve">
+    <value>Not Found</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Note:" xml:space="preserve">
+    <value>Note:</value>
+  </data>
+  <data name="Notes:" xml:space="preserve">
+    <value>Notes:</value>
+  </data>
+  <data name="Notification Settings" xml:space="preserve">
+    <value>Notification Settings</value>
+  </data>
+  <data name="Notification Settings - IOMS" xml:space="preserve">
+    <value>Notification Settings - IOMS</value>
+  </data>
+  <data name="Notification Templates" xml:space="preserve">
+    <value>Notification Templates</value>
+  </data>
+  <data name="Notification Templates - IOMS" xml:space="preserve">
+    <value>Notification Templates - IOMS</value>
+  </data>
+  <data name="Number #" xml:space="preserve">
+    <value>Number #</value>
+  </data>
+  <data name="Old password" xml:space="preserve">
+    <value>Old password</value>
+  </data>
+  <data name="Old Values" xml:space="preserve">
+    <value>Old Values</value>
+  </data>
+  <data name="Onboarding" xml:space="preserve">
+    <value>Onboarding</value>
+  </data>
+  <data name="Onboarding completed" xml:space="preserve">
+    <value>Onboarding completed</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Open Full Page" xml:space="preserve">
+    <value>Open Full Page</value>
+  </data>
+  <data name="Opening Balance Invoice" xml:space="preserve">
+    <value>Opening Balance Invoice</value>
+  </data>
+  <data name="Opening Date" xml:space="preserve">
+    <value>Opening Date</value>
+  </data>
+  <data name="Order Created" xml:space="preserve">
+    <value>Order Created</value>
+  </data>
+  <data name="Order No." xml:space="preserve">
+    <value>Order No.</value>
+  </data>
+  <data name="Order Qty" xml:space="preserve">
+    <value>Order Qty</value>
+  </data>
+  <data name="ORDER SUMMARY" xml:space="preserve">
+    <value>ORDER SUMMARY</value>
+  </data>
+  <data name="Order Updated" xml:space="preserve">
+    <value>Order Updated</value>
+  </data>
+  <data name="Ordered" xml:space="preserve">
+    <value>Ordered</value>
+  </data>
+  <data name="Orders by Status" xml:space="preserve">
+    <value>Orders by Status</value>
+  </data>
+  <data name="Organise your product hierarchy — parent/child categories and product counts" xml:space="preserve">
+    <value>Organise your product hierarchy — parent/child categories and product counts</value>
+  </data>
+  <data name="Origin" xml:space="preserve">
+    <value>Origin</value>
+  </data>
+  <data name="Origin Country / Manufacturer" xml:space="preserve">
+    <value>Origin Country / Manufacturer</value>
+  </data>
+  <data name="Out of Stock" xml:space="preserve">
+    <value>Out of Stock</value>
+  </data>
+  <data name="Output Tax (Sales)" xml:space="preserve">
+    <value>Output Tax (Sales)</value>
+  </data>
+  <data name="Output vs Input Tax" xml:space="preserve">
+    <value>Output vs Input Tax</value>
+  </data>
+  <data name="Outstanding —" xml:space="preserve">
+    <value>Outstanding —</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>Overdue</value>
+  </data>
+  <data name="Overdue (30+)" xml:space="preserve">
+    <value>Overdue (30+)</value>
+  </data>
+  <data name="OVERVIEW" xml:space="preserve">
+    <value>OVERVIEW</value>
+  </data>
+  <data name="Packed" xml:space="preserve">
+    <value>Packed</value>
+  </data>
+  <data name="Page Debits" xml:space="preserve">
+    <value>Page Debits</value>
+  </data>
+  <data name="Page Value" xml:space="preserve">
+    <value>Page Value</value>
+  </data>
+  <data name="Paid Balance" xml:space="preserve">
+    <value>Paid Balance</value>
+  </data>
+  <data name="Paid From / Payable Account" xml:space="preserve">
+    <value>Paid From / Payable Account</value>
+  </data>
+  <data name="Pareto Curve (Cumulative Revenue %)" xml:space="preserve">
+    <value>Pareto Curve (Cumulative Revenue %)</value>
+  </data>
+  <data name="Partially Received" xml:space="preserve">
+    <value>Partially Received</value>
+  </data>
+  <data name="Party Details Report" xml:space="preserve">
+    <value>Party Details Report</value>
+  </data>
+  <data name="Party Details Report - IOMS" xml:space="preserve">
+    <value>Party Details Report - IOMS</value>
+  </data>
+  <data name="Party Type" xml:space="preserve">
+    <value>Party Type</value>
+  </data>
+  <data name="Passkey name" xml:space="preserve">
+    <value>Passkey name</value>
+  </data>
+  <data name="Passkeys" xml:space="preserve">
+    <value>Passkeys</value>
+  </data>
+  <data name="Payment (Cr)" xml:space="preserve">
+    <value>Payment (Cr)</value>
+  </data>
+  <data name="Payment (to Supplier)" xml:space="preserve">
+    <value>Payment (to Supplier)</value>
+  </data>
+  <data name="Payment #" xml:space="preserve">
+    <value>Payment #</value>
+  </data>
+  <data name="Payment Details" xml:space="preserve">
+    <value>Payment Details</value>
+  </data>
+  <data name="Payment Received" xml:space="preserve">
+    <value>Payment Received</value>
+  </data>
+  <data name="Payment Type" xml:space="preserve">
+    <value>Payment Type</value>
+  </data>
+  <data name="Payments - IOMS" xml:space="preserve">
+    <value>Payments - IOMS</value>
+  </data>
+  <data name="Payments by Method" xml:space="preserve">
+    <value>Payments by Method</value>
+  </data>
+  <data name="Payments Out" xml:space="preserve">
+    <value>Payments Out</value>
+  </data>
+  <data name="Pending Approval" xml:space="preserve">
+    <value>Pending Approval</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Period</value>
+  </data>
+  <data name="Personal data" xml:space="preserve">
+    <value>Personal data</value>
+  </data>
+  <data name="Phone number" xml:space="preserve">
+    <value>Phone number</value>
+  </data>
+  <data name="Plan" xml:space="preserve">
+    <value>Plan</value>
+  </data>
+  <data name="Please check your email to confirm your account." xml:space="preserve">
+    <value>Please check your email to confirm your account.</value>
+  </data>
+  <data name="Please check your email to reset your password." xml:space="preserve">
+    <value>Please check your email to reset your password.</value>
+  </data>
+  <data name="Please confirm your password." xml:space="preserve">
+    <value>Please confirm your password.</value>
+  </data>
+  <data name="Please enter an email address for this site below and click the Register button to finish" xml:space="preserve">
+    <value>Please enter an email address for this site below and click the Register button to finish</value>
+  </data>
+  <data name="Please enter your email." xml:space="preserve">
+    <value>Please enter your email.</value>
+  </data>
+  <data name="Please enter your password." xml:space="preserve">
+    <value>Please enter your password.</value>
+  </data>
+  <data name="Please retry or reload the page." xml:space="preserve">
+    <value>Please retry or reload the page.</value>
+  </data>
+  <data name="Post" xml:space="preserve">
+    <value>Post</value>
+  </data>
+  <data name="Post &amp; New" xml:space="preserve">
+    <value>Post &amp; New</value>
+  </data>
+  <data name="Post Expense" xml:space="preserve">
+    <value>Post Expense</value>
+  </data>
+  <data name="Post Opening Balance" xml:space="preserve">
+    <value>Post Opening Balance</value>
+  </data>
+  <data name="Postable" xml:space="preserve">
+    <value>Postable</value>
+  </data>
+  <data name="Posted purchase invoices, payments and debit notes — running payable balance per supplier" xml:space="preserve">
+    <value>Posted purchase invoices, payments and debit notes — running payable balance per supplier</value>
+  </data>
+  <data name="Posted sales invoices, receipts, credit notes and direct payments — running balance per customer" xml:space="preserve">
+    <value>Posted sales invoices, receipts, credit notes and direct payments — running balance per customer</value>
+  </data>
+  <data name="Price List" xml:space="preserve">
+    <value>Price List</value>
+  </data>
+  <data name="Price Lists" xml:space="preserve">
+    <value>Price Lists</value>
+  </data>
+  <data name="Price Lists - IOMS" xml:space="preserve">
+    <value>Price Lists - IOMS</value>
+  </data>
+  <data name="Price Lists &amp; Discounts" xml:space="preserve">
+    <value>Price Lists &amp; Discounts</value>
+  </data>
+  <data name="Primary email" xml:space="preserve">
+    <value>Primary email</value>
+  </data>
+  <data name="Primary phone" xml:space="preserve">
+    <value>Primary phone</value>
+  </data>
+  <data name="Print Chalan" xml:space="preserve">
+    <value>Print Chalan</value>
+  </data>
+  <data name="Privacy and cookie policy have not been accepted." xml:space="preserve">
+    <value>Privacy and cookie policy have not been accepted.</value>
+  </data>
+  <data name="Process" xml:space="preserve">
+    <value>Process</value>
+  </data>
+  <data name="Process Import" xml:space="preserve">
+    <value>Process Import</value>
+  </data>
+  <data name="Product Details" xml:space="preserve">
+    <value>Product Details</value>
+  </data>
+  <data name="Product Details:" xml:space="preserve">
+    <value>Product Details:</value>
+  </data>
+  <data name="Product Ledger - IOMS" xml:space="preserve">
+    <value>Product Ledger - IOMS</value>
+  </data>
+  <data name="Product Management" xml:space="preserve">
+    <value>Product Management</value>
+  </data>
+  <data name="Product Name ▲" xml:space="preserve">
+    <value>Product Name ▲</value>
+  </data>
+  <data name="Product not found." xml:space="preserve">
+    <value>Product not found.</value>
+  </data>
+  <data name="Products - IOMS" xml:space="preserve">
+    <value>Products - IOMS</value>
+  </data>
+  <data name="Products are ranked by units sold (fastest movers first)." xml:space="preserve">
+    <value>Products are ranked by units sold (fastest movers first).</value>
+  </data>
+  <data name="Products Sold" xml:space="preserve">
+    <value>Products Sold</value>
+  </data>
+  <data name="Profit &amp; Loss - IOMS" xml:space="preserve">
+    <value>Profit &amp; Loss - IOMS</value>
+  </data>
+  <data name="Profit &amp; Loss Statement" xml:space="preserve">
+    <value>Profit &amp; Loss Statement</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Purchase Discount" xml:space="preserve">
+    <value>Purchase Discount</value>
+  </data>
+  <data name="Purchase Items" xml:space="preserve">
+    <value>Purchase Items</value>
+  </data>
+  <data name="Purchase Order - IOMS" xml:space="preserve">
+    <value>Purchase Order - IOMS</value>
+  </data>
+  <data name="Purchase Price" xml:space="preserve">
+    <value>Purchase Price</value>
+  </data>
+  <data name="Purchase Returns - IOMS" xml:space="preserve">
+    <value>Purchase Returns - IOMS</value>
+  </data>
+  <data name="Purchases" xml:space="preserve">
+    <value>Purchases</value>
+  </data>
+  <data name="Put these codes in a safe place." xml:space="preserve">
+    <value>Put these codes in a safe place.</value>
+  </data>
+  <data name="Quotations - IOMS" xml:space="preserve">
+    <value>Quotations - IOMS</value>
+  </data>
+  <data name="Quote Date" xml:space="preserve">
+    <value>Quote Date</value>
+  </data>
+  <data name="Quote Number" xml:space="preserve">
+    <value>Quote Number</value>
+  </data>
+  <data name="Quote Summary" xml:space="preserve">
+    <value>Quote Summary</value>
+  </data>
+  <data name="Quoted Price" xml:space="preserve">
+    <value>Quoted Price</value>
+  </data>
+  <data name="Rate (%)" xml:space="preserve">
+    <value>Rate (%)</value>
+  </data>
+  <data name="Rate %" xml:space="preserve">
+    <value>Rate %</value>
+  </data>
+  <data name="Rating" xml:space="preserve">
+    <value>Rating</value>
+  </data>
+  <data name="Reason:" xml:space="preserve">
+    <value>Reason:</value>
+  </data>
+  <data name="Receipt (Dr)" xml:space="preserve">
+    <value>Receipt (Dr)</value>
+  </data>
+  <data name="Receipt (from Customer)" xml:space="preserve">
+    <value>Receipt (from Customer)</value>
+  </data>
+  <data name="Receipts" xml:space="preserve">
+    <value>Receipts</value>
+  </data>
+  <data name="Recent Invoices" xml:space="preserve">
+    <value>Recent Invoices</value>
+  </data>
+  <data name="Recent Notification Logs" xml:space="preserve">
+    <value>Recent Notification Logs</value>
+  </data>
+  <data name="Recent Payments" xml:space="preserve">
+    <value>Recent Payments</value>
+  </data>
+  <data name="Recent Purchases" xml:space="preserve">
+    <value>Recent Purchases</value>
+  </data>
+  <data name="Recent Sales" xml:space="preserve">
+    <value>Recent Sales</value>
+  </data>
+  <data name="Recipients" xml:space="preserve">
+    <value>Recipients</value>
+  </data>
+  <data name="Reconciled" xml:space="preserve">
+    <value>Reconciled</value>
+  </data>
+  <data name="Record" xml:space="preserve">
+    <value>Record</value>
+  </data>
+  <data name="Record ID" xml:space="preserve">
+    <value>Record ID</value>
+  </data>
+  <data name="Record Payment" xml:space="preserve">
+    <value>Record Payment</value>
+  </data>
+  <data name="Records" xml:space="preserve">
+    <value>Records</value>
+  </data>
+  <data name="Recovery Code" xml:space="preserve">
+    <value>Recovery Code</value>
+  </data>
+  <data name="Recovery codes" xml:space="preserve">
+    <value>Recovery codes</value>
+  </data>
+  <data name="Reference / Check #" xml:space="preserve">
+    <value>Reference / Check #</value>
+  </data>
+  <data name="Refund Total" xml:space="preserve">
+    <value>Refund Total</value>
+  </data>
+  <data name="Regional settings" xml:space="preserve">
+    <value>Regional settings</value>
+  </data>
+  <data name="Register confirmation" xml:space="preserve">
+    <value>Register confirmation</value>
+  </data>
+  <data name="Registered Logins" xml:space="preserve">
+    <value>Registered Logins</value>
+  </data>
+  <data name="Rejoin failed... trying again in" xml:space="preserve">
+    <value>Rejoin failed... trying again in</value>
+  </data>
+  <data name="Rejoining the server..." xml:space="preserve">
+    <value>Rejoining the server...</value>
+  </data>
+  <data name="Remaining" xml:space="preserve">
+    <value>Remaining</value>
+  </data>
+  <data name="Remember this machine" xml:space="preserve">
+    <value>Remember this machine</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Reorder Stock Level" xml:space="preserve">
+    <value>Reorder Stock Level</value>
+  </data>
+  <data name="Report Type" xml:space="preserve">
+    <value>Report Type</value>
+  </data>
+  <data name="Request ID:" xml:space="preserve">
+    <value>Request ID:</value>
+  </data>
+  <data name="Request Type" xml:space="preserve">
+    <value>Request Type</value>
+  </data>
+  <data name="Requested Items" xml:space="preserve">
+    <value>Requested Items</value>
+  </data>
+  <data name="Required Date" xml:space="preserve">
+    <value>Required Date</value>
+  </data>
+  <data name="Resend" xml:space="preserve">
+    <value>Resend</value>
+  </data>
+  <data name="Resend email confirmation" xml:space="preserve">
+    <value>Resend email confirmation</value>
+  </data>
+  <data name="Reset authenticator app" xml:space="preserve">
+    <value>Reset authenticator app</value>
+  </data>
+  <data name="Reset password confirmation" xml:space="preserve">
+    <value>Reset password confirmation</value>
+  </data>
+  <data name="Reset recovery codes" xml:space="preserve">
+    <value>Reset recovery codes</value>
+  </data>
+  <data name="reset your authenticator keys." xml:space="preserve">
+    <value>reset your authenticator keys.</value>
+  </data>
+  <data name="Reset your password." xml:space="preserve">
+    <value>Reset your password.</value>
+  </data>
+  <data name="Responses" xml:space="preserve">
+    <value>Responses</value>
+  </data>
+  <data name="Responses In" xml:space="preserve">
+    <value>Responses In</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Retail, Wholesale, Distribution..." xml:space="preserve">
+    <value>Retail, Wholesale, Distribution...</value>
+  </data>
+  <data name="Retention Days" xml:space="preserve">
+    <value>Retention Days</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Return Total" xml:space="preserve">
+    <value>Return Total</value>
+  </data>
+  <data name="Returns" xml:space="preserve">
+    <value>Returns</value>
+  </data>
+  <data name="Revenue by Account" xml:space="preserve">
+    <value>Revenue by Account</value>
+  </data>
+  <data name="Revenue by Class" xml:space="preserve">
+    <value>Revenue by Class</value>
+  </data>
+  <data name="Revenue by Customer (Top 8)" xml:space="preserve">
+    <value>Revenue by Customer (Top 8)</value>
+  </data>
+  <data name="Revenue vs Expenses" xml:space="preserve">
+    <value>Revenue vs Expenses</value>
+  </data>
+  <data name="Reverse Entry" xml:space="preserve">
+    <value>Reverse Entry</value>
+  </data>
+  <data name="RFQ Detail - IOMS" xml:space="preserve">
+    <value>RFQ Detail - IOMS</value>
+  </data>
+  <data name="RFQ Requests" xml:space="preserve">
+    <value>RFQ Requests</value>
+  </data>
+  <data name="RFQs" xml:space="preserve">
+    <value>RFQs</value>
+  </data>
+  <data name="Role" xml:space="preserve">
+    <value>Role</value>
+  </data>
+  <data name="Role Management - IOMS" xml:space="preserve">
+    <value>Role Management - IOMS</value>
+  </data>
+  <data name="Role Name" xml:space="preserve">
+    <value>Role Name</value>
+  </data>
+  <data name="Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Rounding Adjustment" xml:space="preserve">
+    <value>Rounding Adjustment</value>
+  </data>
+  <data name="Sale &amp; Print" xml:space="preserve">
+    <value>Sale &amp; Print</value>
+  </data>
+  <data name="Sale Type" xml:space="preserve">
+    <value>Sale Type</value>
+  </data>
+  <data name="Sales - IOMS" xml:space="preserve">
+    <value>Sales - IOMS</value>
+  </data>
+  <data name="Sales Details" xml:space="preserve">
+    <value>Sales Details</value>
+  </data>
+  <data name="Sales Items Line" xml:space="preserve">
+    <value>Sales Items Line</value>
+  </data>
+  <data name="Sales Order Detail - IOMS" xml:space="preserve">
+    <value>Sales Order Detail - IOMS</value>
+  </data>
+  <data name="Sales Orders - IOMS" xml:space="preserve">
+    <value>Sales Orders - IOMS</value>
+  </data>
+  <data name="Sales Quotation" xml:space="preserve">
+    <value>Sales Quotation</value>
+  </data>
+  <data name="Sales Report" xml:space="preserve">
+    <value>Sales Report</value>
+  </data>
+  <data name="Sales Returns - IOMS" xml:space="preserve">
+    <value>Sales Returns - IOMS</value>
+  </data>
+  <data name="Save Component" xml:space="preserve">
+    <value>Save Component</value>
+  </data>
+  <data name="Scan the QR Code or enter this key" xml:space="preserve">
+    <value>Scan the QR Code or enter this key</value>
+  </data>
+  <data name="Schedule (Cron)" xml:space="preserve">
+    <value>Schedule (Cron)</value>
+  </data>
+  <data name="Scheduled Reports" xml:space="preserve">
+    <value>Scheduled Reports</value>
+  </data>
+  <data name="Scheduled Reports - IOMS" xml:space="preserve">
+    <value>Scheduled Reports - IOMS</value>
+  </data>
+  <data name="Search a product" xml:space="preserve">
+    <value>Search a product</value>
+  </data>
+  <data name="Search by credit note number, invoice number or reason..." xml:space="preserve">
+    <value>Search by credit note number, invoice number or reason...</value>
+  </data>
+  <data name="Search by debit note number, invoice number or reason..." xml:space="preserve">
+    <value>Search by debit note number, invoice number or reason...</value>
+  </data>
+  <data name="Search by invoice number or party..." xml:space="preserve">
+    <value>Search by invoice number or party...</value>
+  </data>
+  <data name="Search by kit name or SKU..." xml:space="preserve">
+    <value>Search by kit name or SKU...</value>
+  </data>
+  <data name="Search by name, email or phone..." xml:space="preserve">
+    <value>Search by name, email or phone...</value>
+  </data>
+  <data name="Search by order number or customer..." xml:space="preserve">
+    <value>Search by order number or customer...</value>
+  </data>
+  <data name="Search by order number, customer, chalan..." xml:space="preserve">
+    <value>Search by order number, customer, chalan...</value>
+  </data>
+  <data name="Search by payment number, entity or reference..." xml:space="preserve">
+    <value>Search by payment number, entity or reference...</value>
+  </data>
+  <data name="Search by PO number, supplier or warehouse..." xml:space="preserve">
+    <value>Search by PO number, supplier or warehouse...</value>
+  </data>
+  <data name="Search by product name or SKU..." xml:space="preserve">
+    <value>Search by product name or SKU...</value>
+  </data>
+  <data name="Search by product or reference..." xml:space="preserve">
+    <value>Search by product or reference...</value>
+  </data>
+  <data name="Search by quote number or customer..." xml:space="preserve">
+    <value>Search by quote number or customer...</value>
+  </data>
+  <data name="Search by reference or description..." xml:space="preserve">
+    <value>Search by reference or description...</value>
+  </data>
+  <data name="Search by RFQ number..." xml:space="preserve">
+    <value>Search by RFQ number...</value>
+  </data>
+  <data name="Search by supplier, contact, email or phone..." xml:space="preserve">
+    <value>Search by supplier, contact, email or phone...</value>
+  </data>
+  <data name="Search by transfer #, product, warehouse or notes..." xml:space="preserve">
+    <value>Search by transfer #, product, warehouse or notes...</value>
+  </data>
+  <data name="Search by warehouse or notes..." xml:space="preserve">
+    <value>Search by warehouse or notes...</value>
+  </data>
+  <data name="Search categories by name, description, path..." xml:space="preserve">
+    <value>Search categories by name, description, path...</value>
+  </data>
+  <data name="Search category" xml:space="preserve">
+    <value>Search category</value>
+  </data>
+  <data name="Search products by name, SKU, barcode..." xml:space="preserve">
+    <value>Search products by name, SKU, barcode...</value>
+  </data>
+  <data name="Search products, orders, customers, suppliers..." xml:space="preserve">
+    <value>Search products, orders, customers, suppliers...</value>
+  </data>
+  <data name="Search users" xml:space="preserve">
+    <value>Search users</value>
+  </data>
+  <data name="Secret" xml:space="preserve">
+    <value>Secret</value>
+  </data>
+  <data name="Select File (.csv, .xlsx)" xml:space="preserve">
+    <value>Select File (.csv, .xlsx)</value>
+  </data>
+  <data name="Select Role" xml:space="preserve">
+    <value>Select Role</value>
+  </data>
+  <data name="Select User" xml:space="preserve">
+    <value>Select User</value>
+  </data>
+  <data name="Sell Price" xml:space="preserve">
+    <value>Sell Price</value>
+  </data>
+  <data name="Selling" xml:space="preserve">
+    <value>Selling</value>
+  </data>
+  <data name="Send verification email" xml:space="preserve">
+    <value>Send verification email</value>
+  </data>
+  <data name="Sent" xml:space="preserve">
+    <value>Sent</value>
+  </data>
+  <data name="Sent At" xml:space="preserve">
+    <value>Sent At</value>
+  </data>
+  <data name="Set as Base Currency" xml:space="preserve">
+    <value>Set as Base Currency</value>
+  </data>
+  <data name="Set password" xml:space="preserve">
+    <value>Set password</value>
+  </data>
+  <data name="Set up authenticator app" xml:space="preserve">
+    <value>Set up authenticator app</value>
+  </data>
+  <data name="Set your password" xml:space="preserve">
+    <value>Set your password</value>
+  </data>
+  <data name="Ship" xml:space="preserve">
+    <value>Ship</value>
+  </data>
+  <data name="Shipments" xml:space="preserve">
+    <value>Shipments</value>
+  </data>
+  <data name="Shipments - IOMS" xml:space="preserve">
+    <value>Shipments - IOMS</value>
+  </data>
+  <data name="Shipped By" xml:space="preserve">
+    <value>Shipped By</value>
+  </data>
+  <data name="Shipped Date" xml:space="preserve">
+    <value>Shipped Date</value>
+  </data>
+  <data name="Shortfall" xml:space="preserve">
+    <value>Shortfall</value>
+  </data>
+  <data name="Signing out" xml:space="preserve">
+    <value>Signing out</value>
+  </data>
+  <data name="Signing out, please wait..." xml:space="preserve">
+    <value>Signing out, please wait...</value>
+  </data>
+  <data name="Single-Item Kits" xml:space="preserve">
+    <value>Single-Item Kits</value>
+  </data>
+  <data name="SKU:" xml:space="preserve">
+    <value>SKU:</value>
+  </data>
+  <data name="Sold" xml:space="preserve">
+    <value>Sold</value>
+  </data>
+  <data name="Sold (30d)" xml:space="preserve">
+    <value>Sold (30d)</value>
+  </data>
+  <data name="Sorry, the content you are looking for does not exist." xml:space="preserve">
+    <value>Sorry, the content you are looking for does not exist.</value>
+  </data>
+  <data name="Sort Order" xml:space="preserve">
+    <value>Sort Order</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Source No" xml:space="preserve">
+    <value>Source No</value>
+  </data>
+  <data name="Source Type" xml:space="preserve">
+    <value>Source Type</value>
+  </data>
+  <data name="Standard Cost" xml:space="preserve">
+    <value>Standard Cost</value>
+  </data>
+  <data name="State / Province" xml:space="preserve">
+    <value>State / Province</value>
+  </data>
+  <data name="Statement Date" xml:space="preserve">
+    <value>Statement Date</value>
+  </data>
+  <data name="Status:" xml:space="preserve">
+    <value>Status:</value>
+  </data>
+  <data name="Stock by Warehouse" xml:space="preserve">
+    <value>Stock by Warehouse</value>
+  </data>
+  <data name="Stock Items" xml:space="preserve">
+    <value>Stock Items</value>
+  </data>
+  <data name="Stock Levels - IOMS" xml:space="preserve">
+    <value>Stock Levels - IOMS</value>
+  </data>
+  <data name="Stock Lines" xml:space="preserve">
+    <value>Stock Lines</value>
+  </data>
+  <data name="Stock Movements - IOMS" xml:space="preserve">
+    <value>Stock Movements - IOMS</value>
+  </data>
+  <data name="Stock Report - IOMS" xml:space="preserve">
+    <value>Stock Report - IOMS</value>
+  </data>
+  <data name="Stock Transfers - IOMS" xml:space="preserve">
+    <value>Stock Transfers - IOMS</value>
+  </data>
+  <data name="Stock Value (Cost)" xml:space="preserve">
+    <value>Stock Value (Cost)</value>
+  </data>
+  <data name="Stocktake Detail - IOMS" xml:space="preserve">
+    <value>Stocktake Detail - IOMS</value>
+  </data>
+  <data name="Store Change Report" xml:space="preserve">
+    <value>Store Change Report</value>
+  </data>
+  <data name="Store Change Report - IOMS" xml:space="preserve">
+    <value>Store Change Report - IOMS</value>
+  </data>
+  <data name="Store/Branch" xml:space="preserve">
+    <value>Store/Branch</value>
+  </data>
+  <data name="Street, area, building..." xml:space="preserve">
+    <value>Street, area, building...</value>
+  </data>
+  <data name="Sub Categories" xml:space="preserve">
+    <value>Sub Categories</value>
+  </data>
+  <data name="Sub Category" xml:space="preserve">
+    <value>Sub Category</value>
+  </data>
+  <data name="Subcategory" xml:space="preserve">
+    <value>Subcategory</value>
+  </data>
+  <data name="Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Subject Email" xml:space="preserve">
+    <value>Subject Email</value>
+  </data>
+  <data name="Submit Data Subject Request" xml:space="preserve">
+    <value>Submit Data Subject Request</value>
+  </data>
+  <data name="Subscription" xml:space="preserve">
+    <value>Subscription</value>
+  </data>
+  <data name="Subscription ID" xml:space="preserve">
+    <value>Subscription ID</value>
+  </data>
+  <data name="Subscription no." xml:space="preserve">
+    <value>Subscription no.</value>
+  </data>
+  <data name="Sundry Creditors - IOMS" xml:space="preserve">
+    <value>Sundry Creditors - IOMS</value>
+  </data>
+  <data name="Sundry Debtors - IOMS" xml:space="preserve">
+    <value>Sundry Debtors - IOMS</value>
+  </data>
+  <data name="Supplier Email" xml:space="preserve">
+    <value>Supplier Email</value>
+  </data>
+  <data name="Supplier Info" xml:space="preserve">
+    <value>Supplier Info</value>
+  </data>
+  <data name="Supplier Invoice" xml:space="preserve">
+    <value>Supplier Invoice</value>
+  </data>
+  <data name="Supplier Ledger - IOMS" xml:space="preserve">
+    <value>Supplier Ledger - IOMS</value>
+  </data>
+  <data name="Supplier Phone" xml:space="preserve">
+    <value>Supplier Phone</value>
+  </data>
+  <data name="Supplier Responses" xml:space="preserve">
+    <value>Supplier Responses</value>
+  </data>
+  <data name="Suppliers - IOMS" xml:space="preserve">
+    <value>Suppliers - IOMS</value>
+  </data>
+  <data name="Suspended" xml:space="preserve">
+    <value>Suspended</value>
+  </data>
+  <data name="Swapping to" xml:space="preserve">
+    <value>Swapping to</value>
+  </data>
+  <data name="Symbol" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="System Qty" xml:space="preserve">
+    <value>System Qty</value>
+  </data>
+  <data name="Table" xml:space="preserve">
+    <value>Table</value>
+  </data>
+  <data name="Table Name" xml:space="preserve">
+    <value>Table Name</value>
+  </data>
+  <data name="Target Price" xml:space="preserve">
+    <value>Target Price</value>
+  </data>
+  <data name="Tax Amount" xml:space="preserve">
+    <value>Tax Amount</value>
+  </data>
+  <data name="Tax by Rate" xml:space="preserve">
+    <value>Tax by Rate</value>
+  </data>
+  <data name="Tax Distribution by Rate" xml:space="preserve">
+    <value>Tax Distribution by Rate</value>
+  </data>
+  <data name="Tax Exempt" xml:space="preserve">
+    <value>Tax Exempt</value>
+  </data>
+  <data name="Tax Name" xml:space="preserve">
+    <value>Tax Name</value>
+  </data>
+  <data name="Tax Rate" xml:space="preserve">
+    <value>Tax Rate</value>
+  </data>
+  <data name="Tax Rates &amp; Jurisdictions" xml:space="preserve">
+    <value>Tax Rates &amp; Jurisdictions</value>
+  </data>
+  <data name="Tax Reports - IOMS" xml:space="preserve">
+    <value>Tax Reports - IOMS</value>
+  </data>
+  <data name="Tax Settings - IOMS" xml:space="preserve">
+    <value>Tax Settings - IOMS</value>
+  </data>
+  <data name="Tax Type" xml:space="preserve">
+    <value>Tax Type</value>
+  </data>
+  <data name="Taxable Amount" xml:space="preserve">
+    <value>Taxable Amount</value>
+  </data>
+  <data name="Temporary password" xml:space="preserve">
+    <value>Temporary password</value>
+  </data>
+  <data name="Tenant" xml:space="preserve">
+    <value>Tenant</value>
+  </data>
+  <data name="Tenant ID" xml:space="preserve">
+    <value>Tenant ID</value>
+  </data>
+  <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
+    <value>The Development environment shouldn't be enabled for deployed applications.</value>
+  </data>
+  <data name="The password reset link is invalid." xml:space="preserve">
+    <value>The password reset link is invalid.</value>
+  </data>
+  <data name="The session has been paused by the server." xml:space="preserve">
+    <value>The session has been paused by the server.</value>
+  </data>
+  <data name="The user will be created in your workspace." xml:space="preserve">
+    <value>The user will be created in your workspace.</value>
+  </data>
+  <data name="There are no external authentication services configured. See this" xml:space="preserve">
+    <value>There are no external authentication services configured. See this</value>
+  </data>
+  <data name="these docs" xml:space="preserve">
+    <value>these docs</value>
+  </data>
+  <data name="This account has been locked out, please try again later." xml:space="preserve">
+    <value>This account has been locked out, please try again later.</value>
+  </data>
+  <data name="This action only disables 2FA." xml:space="preserve">
+    <value>This action only disables 2FA.</value>
+  </data>
+  <data name="This app does not currently have a real email sender registered, see" xml:space="preserve">
+    <value>This app does not currently have a real email sender registered, see</value>
+  </data>
+  <data name="This process disables 2FA until you verify your authenticator app." xml:space="preserve">
+    <value>This process disables 2FA until you verify your authenticator app.</value>
+  </data>
+  <data name="Time zone" xml:space="preserve">
+    <value>Time zone</value>
+  </data>
+  <data name="Timestamp" xml:space="preserve">
+    <value>Timestamp</value>
+  </data>
+  <data name="To Branch" xml:space="preserve">
+    <value>To Branch</value>
+  </data>
+  <data name="To Currency" xml:space="preserve">
+    <value>To Currency</value>
+  </data>
+  <data name="To Unit" xml:space="preserve">
+    <value>To Unit</value>
+  </data>
+  <data name="To use an authenticator app go through the following steps:" xml:space="preserve">
+    <value>To use an authenticator app go through the following steps:</value>
+  </data>
+  <data name="Toggle children" xml:space="preserve">
+    <value>Toggle children</value>
+  </data>
+  <data name="Top 10 Products by Total Value" xml:space="preserve">
+    <value>Top 10 Products by Total Value</value>
+  </data>
+  <data name="Top 10 Products by Value" xml:space="preserve">
+    <value>Top 10 Products by Value</value>
+  </data>
+  <data name="Top 8 by Value" xml:space="preserve">
+    <value>Top 8 by Value</value>
+  </data>
+  <data name="Top Customers by Outstanding" xml:space="preserve">
+    <value>Top Customers by Outstanding</value>
+  </data>
+  <data name="Top Level" xml:space="preserve">
+    <value>Top Level</value>
+  </data>
+  <data name="Top Level Only" xml:space="preserve">
+    <value>Top Level Only</value>
+  </data>
+  <data name="Top Products by Revenue" xml:space="preserve">
+    <value>Top Products by Revenue</value>
+  </data>
+  <data name="Top Products by Valuation" xml:space="preserve">
+    <value>Top Products by Valuation</value>
+  </data>
+  <data name="Top Suppliers by Outstanding" xml:space="preserve">
+    <value>Top Suppliers by Outstanding</value>
+  </data>
+  <data name="TOTAL" xml:space="preserve">
+    <value>TOTAL</value>
+  </data>
+  <data name="Total Advance" xml:space="preserve">
+    <value>Total Advance</value>
+  </data>
+  <data name="Total Allocated" xml:space="preserve">
+    <value>Total Allocated</value>
+  </data>
+  <data name="Total AP Outstanding" xml:space="preserve">
+    <value>Total AP Outstanding</value>
+  </data>
+  <data name="Total AR Outstanding" xml:space="preserve">
+    <value>Total AR Outstanding</value>
+  </data>
+  <data name="Total Assets" xml:space="preserve">
+    <value>Total Assets</value>
+  </data>
+  <data name="Total Available" xml:space="preserve">
+    <value>Total Available</value>
+  </data>
+  <data name="Total Billed" xml:space="preserve">
+    <value>Total Billed</value>
+  </data>
+  <data name="Total Credit Amount" xml:space="preserve">
+    <value>Total Credit Amount</value>
+  </data>
+  <data name="Total Credit Limit" xml:space="preserve">
+    <value>Total Credit Limit</value>
+  </data>
+  <data name="Total Credits" xml:space="preserve">
+    <value>Total Credits</value>
+  </data>
+  <data name="Total Debit Amount" xml:space="preserve">
+    <value>Total Debit Amount</value>
+  </data>
+  <data name="Total Debits" xml:space="preserve">
+    <value>Total Debits</value>
+  </data>
+  <data name="Total Delivered" xml:space="preserve">
+    <value>Total Delivered</value>
+  </data>
+  <data name="Total Due" xml:space="preserve">
+    <value>Total Due</value>
+  </data>
+  <data name="Total Equity" xml:space="preserve">
+    <value>Total Equity</value>
+  </data>
+  <data name="Total Expenses" xml:space="preserve">
+    <value>Total Expenses</value>
+  </data>
+  <data name="Total Inventory Value" xml:space="preserve">
+    <value>Total Inventory Value</value>
+  </data>
+  <data name="Total Invoiced" xml:space="preserve">
+    <value>Total Invoiced</value>
+  </data>
+  <data name="Total Kits" xml:space="preserve">
+    <value>Total Kits</value>
+  </data>
+  <data name="Total Landed Cost" xml:space="preserve">
+    <value>Total Landed Cost</value>
+  </data>
+  <data name="Total Liabilities" xml:space="preserve">
+    <value>Total Liabilities</value>
+  </data>
+  <data name="Total Lines" xml:space="preserve">
+    <value>Total Lines</value>
+  </data>
+  <data name="Total Ordered" xml:space="preserve">
+    <value>Total Ordered</value>
+  </data>
+  <data name="Total Orders" xml:space="preserve">
+    <value>Total Orders</value>
+  </data>
+  <data name="Total Outstanding" xml:space="preserve">
+    <value>Total Outstanding</value>
+  </data>
+  <data name="Total Parties" xml:space="preserve">
+    <value>Total Parties</value>
+  </data>
+  <data name="Total Payments" xml:space="preserve">
+    <value>Total Payments</value>
+  </data>
+  <data name="Total Payments /Receipts" xml:space="preserve">
+    <value>Total Payments /Receipts</value>
+  </data>
+  <data name="Total Qty" xml:space="preserve">
+    <value>Total Qty</value>
+  </data>
+  <data name="Total Quoted" xml:space="preserve">
+    <value>Total Quoted</value>
+  </data>
+  <data name="Total Receipts" xml:space="preserve">
+    <value>Total Receipts</value>
+  </data>
+  <data name="Total Received" xml:space="preserve">
+    <value>Total Received</value>
+  </data>
+  <data name="Total Reserved" xml:space="preserve">
+    <value>Total Reserved</value>
+  </data>
+  <data name="Total Returned" xml:space="preserve">
+    <value>Total Returned</value>
+  </data>
+  <data name="Total Transfers" xml:space="preserve">
+    <value>Total Transfers</value>
+  </data>
+  <data name="Total Units" xml:space="preserve">
+    <value>Total Units</value>
+  </data>
+  <data name="TOTAL UNITS" xml:space="preserve">
+    <value>TOTAL UNITS</value>
+  </data>
+  <data name="Total Value Locked" xml:space="preserve">
+    <value>Total Value Locked</value>
+  </data>
+  <data name="Total Variance" xml:space="preserve">
+    <value>Total Variance</value>
+  </data>
+  <data name="Tracking #" xml:space="preserve">
+    <value>Tracking #</value>
+  </data>
+  <data name="Transaction" xml:space="preserve">
+    <value>Transaction</value>
+  </data>
+  <data name="Transactions" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Transfer #" xml:space="preserve">
+    <value>Transfer #</value>
+  </data>
+  <data name="Transfer Number" xml:space="preserve">
+    <value>Transfer Number</value>
+  </data>
+  <data name="Transfer Type" xml:space="preserve">
+    <value>Transfer Type</value>
+  </data>
+  <data name="Transfers" xml:space="preserve">
+    <value>Transfers</value>
+  </data>
+  <data name="Trial Balance - IOMS" xml:space="preserve">
+    <value>Trial Balance - IOMS</value>
+  </data>
+  <data name="Trial ends" xml:space="preserve">
+    <value>Trial ends</value>
+  </data>
+  <data name="Truck" xml:space="preserve">
+    <value>Truck</value>
+  </data>
+  <data name="Truck Charges" xml:space="preserve">
+    <value>Truck Charges</value>
+  </data>
+  <data name="Two-factor authentication (2FA)" xml:space="preserve">
+    <value>Two-factor authentication (2FA)</value>
+  </data>
+  <data name="Unique Codes" xml:space="preserve">
+    <value>Unique Codes</value>
+  </data>
+  <data name="Units of Measure" xml:space="preserve">
+    <value>Units of Measure</value>
+  </data>
+  <data name="Units of Measure - IOMS" xml:space="preserve">
+    <value>Units of Measure - IOMS</value>
+  </data>
+  <data name="Update password" xml:space="preserve">
+    <value>Update password</value>
+  </data>
+  <data name="Upozila" xml:space="preserve">
+    <value>Upozila</value>
+  </data>
+  <data name="used in an authenticator app you should" xml:space="preserve">
+    <value>used in an authenticator app you should</value>
+  </data>
+  <data name="User" xml:space="preserve">
+    <value>User</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Valid" xml:space="preserve">
+    <value>Valid</value>
+  </data>
+  <data name="Valid from" xml:space="preserve">
+    <value>Valid from</value>
+  </data>
+  <data name="Validity" xml:space="preserve">
+    <value>Validity</value>
+  </data>
+  <data name="Value Variance" xml:space="preserve">
+    <value>Value Variance</value>
+  </data>
+  <data name="Variance" xml:space="preserve">
+    <value>Variance</value>
+  </data>
+  <data name="Verification Code" xml:space="preserve">
+    <value>Verification Code</value>
+  </data>
+  <data name="Verify" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="View Changes" xml:space="preserve">
+    <value>View Changes</value>
+  </data>
+  <data name="WareHouse" xml:space="preserve">
+    <value>WareHouse</value>
+  </data>
+  <data name="Warehouses - IOMS" xml:space="preserve">
+    <value>Warehouses - IOMS</value>
+  </data>
+  <data name="Warranty (month)" xml:space="preserve">
+    <value>Warranty (month)</value>
+  </data>
+  <data name="Webhook Management - IOMS" xml:space="preserve">
+    <value>Webhook Management - IOMS</value>
+  </data>
+  <data name="Webhook Subscriptions" xml:space="preserve">
+    <value>Webhook Subscriptions</value>
+  </data>
+  <data name="Weighted Average" xml:space="preserve">
+    <value>Weighted Average</value>
+  </data>
+  <data name="Whole Sell Price" xml:space="preserve">
+    <value>Whole Sell Price</value>
+  </data>
+  <data name="Whole Selling Price" xml:space="preserve">
+    <value>Whole Selling Price</value>
+  </data>
+  <data name="Wholesale" xml:space="preserve">
+    <value>Wholesale</value>
+  </data>
+  <data name="With Email" xml:space="preserve">
+    <value>With Email</value>
+  </data>
+  <data name="With Location" xml:space="preserve">
+    <value>With Location</value>
+  </data>
+  <data name="With Logo" xml:space="preserve">
+    <value>With Logo</value>
+  </data>
+  <data name="With Products" xml:space="preserve">
+    <value>With Products</value>
+  </data>
+  <data name="Withholding Tax" xml:space="preserve">
+    <value>Withholding Tax</value>
+  </data>
+  <data name="Without Products" xml:space="preserve">
+    <value>Without Products</value>
+  </data>
+  <data name="Workspace access" xml:space="preserve">
+    <value>Workspace access</value>
+  </data>
+  <data name="You can" xml:space="preserve">
+    <value>You can</value>
+  </data>
+  <data name="You do not have a local username/password for this site. Add a local" xml:space="preserve">
+    <value>You do not have a local username/password for this site. Add a local</value>
+  </data>
+  <data name="You do not have access to this resource." xml:space="preserve">
+    <value>You do not have access to this resource.</value>
+  </data>
+  <data name="You have no recovery codes left." xml:space="preserve">
+    <value>You have no recovery codes left.</value>
+  </data>
+  <data name="You must" xml:space="preserve">
+    <value>You must</value>
+  </data>
+  <data name="You must accept the policy before you can enable two factor authentication." xml:space="preserve">
+    <value>You must accept the policy before you can enable two factor authentication.</value>
+  </data>
+  <data name="You should" xml:space="preserve">
+    <value>You should</value>
+  </data>
+  <data name="You've successfully authenticated with" xml:space="preserve">
+    <value>You've successfully authenticated with</value>
+  </data>
+  <data name="Your company profile could not be found." xml:space="preserve">
+    <value>Your company profile could not be found.</value>
+  </data>
+  <data name="Your password has been reset. Please" xml:space="preserve">
+    <value>Your password has been reset. Please</value>
+  </data>
+  <data name="Approvals" xml:space="preserve">
+    <value>Approvals</value>
+  </data>
+  <data name="Country code" xml:space="preserve">
+    <value>Country code</value>
+  </data>
+  <data name="Cr" xml:space="preserve">
+    <value>Cr</value>
+  </data>
+  <data name="Currency code" xml:space="preserve">
+    <value>Currency code</value>
+  </data>
+  <data name="Currency Code (e.g. USD)" xml:space="preserve">
+    <value>Currency Code (e.g. USD)</value>
+  </data>
+  <data name="Dr" xml:space="preserve">
+    <value>Dr</value>
+  </data>
+  <data name="Enter a new email" xml:space="preserve">
+    <value>Enter a new email</value>
+  </data>
+  <data name="Enter the code" xml:space="preserve">
+    <value>Enter the code</value>
+  </data>
+  <data name="Enter the new password" xml:space="preserve">
+    <value>Enter the new password</value>
+  </data>
+  <data name="Platform Admin" xml:space="preserve">
+    <value>Platform Admin</value>
+  </data>
+  <data name="Search brands by name, code, company, country..." xml:space="preserve">
+    <value>Search brands by name, code, company, country...</value>
+  </data>
+  <data name="Search by code, name or location..." xml:space="preserve">
+    <value>Search by code, name or location...</value>
+  </data>
+  <data name="Search by code, name or parent account..." xml:space="preserve">
+    <value>Search by code, name or parent account...</value>
+  </data>
+  <data name="Search by name, code or location..." xml:space="preserve">
+    <value>Search by name, code or location...</value>
+  </data>
+  <data name="Search by return number, PO number or reason..." xml:space="preserve">
+    <value>Search by return number, PO number or reason...</value>
+  </data>
+  <data name="Search by return number, SO number or reason..." xml:space="preserve">
+    <value>Search by return number, SO number or reason...</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Stack Qty" xml:space="preserve">
+    <value>Stack Qty</value>
+  </data>
+  <data name="Symbol (e.g. $)" xml:space="preserve">
+    <value>Symbol (e.g. $)</value>
+  </data>
+  <data name="Nav_Administration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="System Settings" xml:space="preserve">
+    <value>System Settings</value>
+  </data>
+  <data name="Workspace defaults" xml:space="preserve">
+    <value>Workspace defaults</value>
+  </data>
+  <data name="These defaults apply to everyone in this workspace." xml:space="preserve">
+    <value>These defaults apply to everyone in this workspace.</value>
+  </data>
+  <data name="Default language" xml:space="preserve">
+    <value>Default language</value>
+  </data>
+  <data name="Settings saved" xml:space="preserve">
+    <value>Settings saved</value>
+  </data>
+  <data name="Enter a valid 3-letter currency code." xml:space="preserve">
+    <value>Enter a valid 3-letter currency code.</value>
+  </data>
+</root>

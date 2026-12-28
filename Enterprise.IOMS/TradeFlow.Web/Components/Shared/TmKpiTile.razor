@@ -7,7 +7,7 @@
         <span class="tm-kpi-ico">
             <MudIcon Icon="@Icon" Size="Size.Small" Style="font-size:18px;" />
         </span>
-        <span class="tm-kpi-label">@Kpi.Label</span>
+        <span class="tm-kpi-label">@Localizer[Kpi.Label]</span>
     </div>
 
     <div class="tm-kpi-value">@Taka.H(Kpi.Value)</div>
@@ -29,10 +29,11 @@
         }
     </div>
 
-    <div class="tm-kpi-cap">@Caption</div>
+    <div class="tm-kpi-cap">@Localizer[Caption]</div>
 </div>
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     [Parameter, EditorRequired] public DashboardKpiTileDto Kpi { get; set; } = default!;
     [Parameter, EditorRequired] public string Icon { get; set; } = default!;
 

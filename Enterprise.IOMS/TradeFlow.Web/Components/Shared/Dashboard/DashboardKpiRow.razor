@@ -19,7 +19,7 @@ else
         <TmKpiTile Kpi="@Data.TotalSales" Icon="@Icons.Material.Filled.ShoppingCart" Tone="blue" Caption="@Comparison" />
         <TmKpiTile Kpi="@Data.TotalPurchases" Icon="@Icons.Material.Filled.ShoppingCartCheckout" Tone="green" Caption="@Comparison" />
         @* No stored inventory history, so no arrow and no sparkline — see DashboardService.BuildKpisAsync. *@
-        <TmKpiTile Kpi="@Data.InventoryValue" Icon="@Icons.Material.Filled.Inventory2" Tone="purple" Caption="point-in-time balance" />
+        <TmKpiTile Kpi="@Data.InventoryValue" Icon="@Icons.Material.Filled.Inventory2" Tone="purple" Caption="@Localizer["point-in-time balance"]" />
         <TmKpiTile Kpi="@Data.TotalCustomers" Icon="@Icons.Material.Filled.People" Tone="yellow" Caption="@Comparison" />
         <TmKpiTile Kpi="@Data.TotalSuppliers" Icon="@Icons.Material.Filled.LocalShipping" Tone="pink" Caption="@Comparison" />
         <TmKpiTile Kpi="@Data.PendingOrders" Icon="@Icons.Material.Filled.ReceiptLong" Tone="teal" Caption="@Comparison" />
@@ -27,10 +27,11 @@ else
 }
 
 @code {
+    [Inject] private AppLocalizer Localizer { get; set; } = default!;
     protected override DashboardKpiSetDto EmptyData => DashboardKpiSetDto.Empty;
 
     protected override Task<DashboardKpiSetDto> LoadAsync() => DashboardService.GetKpis(Range.Days);
 
     /// <summary>Worded from the active window so the comparison caption tracks the filter strip.</summary>
-    private string Comparison => $"vs last {Range.Days} days";
+    private string Comparison => Localizer.Format("vs last {0} days", Range.Days);
 }

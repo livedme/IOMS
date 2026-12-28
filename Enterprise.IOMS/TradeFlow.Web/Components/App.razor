@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="@Localizer.CurrentCultureName">
 
 <head>
     <meta charset="utf-8" />
@@ -22,6 +22,10 @@
 <body>
     <Routes @rendermode="RenderModeForPage" />
     <ReconnectModal />
+    @if (Localizer.IsBengali)
+    {
+        <script>window.IOMS_I18N = @((MarkupString)Localizer.GetClientCatalogJson());</script>
+    }
     <script src="@Assets["_framework/blazor.web.js"]"></script>
     <script src="@Assets["Components/Account/Shared/PasskeySubmit.razor.js"]" type="module"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
@@ -29,9 +33,14 @@
     <script src="js/richtexteditor.js"></script>
     <script src="@Assets["js/printdocument.js"]"></script>
     <script src="@Assets["js/table-height.js"]"></script>
+    @if (Localizer.IsBengali)
+    {
+        <script src="@Assets["js/dom-localizer.js"]"></script>
+    }
 
 </body>
 
+@inject AppLocalizer Localizer
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 @code {
     private IComponentRenderMode? RenderModeForPage => HttpContextAccessor.HttpContext.Request.Path.StartsWithSegments("/Account") ? null : InteractiveServer;

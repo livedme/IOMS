@@ -13,6 +13,7 @@
 @inject IEmailSender<ApplicationUser> EmailSender
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
+@inject TenantCultureService LanguageService
 @inject ILogger<ExternalLogin> Logger
 
 <PageTitle>Register</PageTitle>
@@ -116,6 +117,14 @@
 
         if (result.Succeeded)
         {
+            var signedInUser = await UserManager.FindByLoginAsync(
+                externalLoginInfo.LoginProvider,
+                externalLoginInfo.ProviderKey);
+            if (signedInUser is not null)
+            {
+                await LanguageService.ApplyCultureAsync(HttpContext, signedInUser.TenantId);
+            }
+
             Logger.LogInformation(
                 "{Name} logged in with {LoginProvider} provider.",
                 externalLoginInfo.Principal.Identity?.Name,
@@ -175,6 +184,7 @@
                 else
                 {
                     await SignInManager.SignInAsync(user, isPersistent: false, externalLoginInfo.LoginProvider);
+                    await LanguageService.ApplyCultureAsync(HttpContext, user.TenantId);
                     RedirectManager.RedirectTo(ReturnUrl);
                 }
             }
