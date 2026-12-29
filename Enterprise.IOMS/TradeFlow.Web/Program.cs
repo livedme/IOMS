@@ -89,7 +89,7 @@ builder.Services.AddAuthorization(options =>
 
     options.AddPolicy(AuthorizationPolicies.Manager, policy => policy
         .RequireAuthenticatedUser()
-        .RequireRole(Roles.TenantAdmin, Roles.SystemAdmin, Roles.SuperAdmin, Roles.Manager, Roles.FinanceManager));
+        .RequireRole(Roles.TenantAdmin, Roles.SystemAdmin, Roles.SuperAdmin, Roles.SystemManager, Roles.SystemFinanceManager));
 });
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter(); 

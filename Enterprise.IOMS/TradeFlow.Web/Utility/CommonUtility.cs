@@ -2,6 +2,7 @@
 using MudBlazor;
 using System.ComponentModel.DataAnnotations;
 using System.Reflection;
+using System.Text.RegularExpressions;
 
 namespace TradeFlow.Web.Utility
 {
@@ -209,6 +210,14 @@ namespace TradeFlow.Web.Utility
             "Cancelled" => Color.Error,
             _ => Color.Default
         };
+        public static string FormatRole(string? role)
+        {
+            if (string.IsNullOrWhiteSpace(role))
+                return string.Empty;
+
+            return Regex.Replace(role.Trim(), "(?<=[a-z])(?=[A-Z])", " ");
+        }
+
         public static string FormatStatus(string status) => status switch
         {
             "InActive" or "Inactive" => "Inactive",

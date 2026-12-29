@@ -25,7 +25,7 @@
         </HeaderContent>
         <RowTemplate>
             <MudTd>
-                <MudChip T="string" Color="Color.Primary" Size="Size.Small">@context</MudChip>
+                <MudChip T="string" Color="Color.Primary" Size="Size.Small">@CommonUtility.FormatRole(context)</MudChip>
             </MudTd>
             <MudTd>
                 <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
@@ -48,7 +48,7 @@
             <MudSelect @bind-Value="_selectedRole" Label="Select Role" Variant="Variant.Outlined" Margin="Margin.Dense">
                 @foreach (var role in _assignableRoles)
                 {
-                    <MudSelectItem Value="@role">@role</MudSelectItem>
+                    <MudSelectItem Value="@role">@CommonUtility.FormatRole(role)</MudSelectItem>
                 }
             </MudSelect>
         </MudItem>
@@ -66,7 +66,7 @@
         <MudChipSet T="string" Class="mt-1">
             @foreach (var role in _userRoles)
             {
-                <MudChip T="string" Color="Color.Info" Size="Size.Small">@role</MudChip>
+                <MudChip T="string" Color="Color.Info" Size="Size.Small">@CommonUtility.FormatRole(role)</MudChip>
             }
         </MudChipSet>
     }
@@ -115,7 +115,7 @@
 
     private async Task DeleteRole(string roleName)
     {
-        var confirm = await DialogService.ShowMessageBoxAsync("Confirm Delete", $"Delete role '{roleName}'?", "Delete", "Cancel");
+        var confirm = await DialogService.ShowMessageBoxAsync("Confirm Delete", $"Delete role '{CommonUtility.FormatRole(roleName)}'?", "Delete", "Cancel");
         if (confirm == true)
         {
             try
@@ -141,7 +141,7 @@
         {
             await UserService.AssignRole(_selectedUser.Id, _selectedRole);
             _userRoles = await UserService.GetUserRoles(_selectedUser.Id);
-            Snackbar.Add($"Role '{_selectedRole}' assigned to {_selectedUser.FullName}", Severity.Success);
+            Snackbar.Add($"Role '{CommonUtility.FormatRole(_selectedRole)}' assigned to {_selectedUser.FullName}", Severity.Success);
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
     }
@@ -153,7 +153,7 @@
         {
             await UserService.RemoveRole(_selectedUser.Id, _selectedRole);
             _userRoles = await UserService.GetUserRoles(_selectedUser.Id);
-            Snackbar.Add($"Role '{_selectedRole}' removed from {_selectedUser.FullName}", Severity.Success);
+            Snackbar.Add($"Role '{CommonUtility.FormatRole(_selectedRole)}' removed from {_selectedUser.FullName}", Severity.Success);
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
     }

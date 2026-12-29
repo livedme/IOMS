@@ -56,6 +56,16 @@
 
     public enum SubscriptionStatus
     {
+        //Base = 0,              // base tenant for control everything default status
+        //Active = 1,              // Free trial period
+        //Pending = 2,            // Created but awaiting payment or activation
+        //InActive = 3,             // Currently active
+        //Deleted = 4,        // Expired but still accessible for a limited time
+        //Cancelled = 5,          // Cancelled by customer or admin
+        //Trial = 6,           // Trial period
+        //PastDue = 7,         // Payment failed but still accessible
+        //Suspended = 8            // Suspended by platform ad
+        Base = 0,
         Trial = 1,
         Active = 2,
         Expired = 3,

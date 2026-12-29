@@ -1,0 +1,157 @@
+@using MudBlazor
+@using TradeFlow.Application.DTOs
+
+<MudDialog>
+    <DialogContent>
+        @if (!string.IsNullOrWhiteSpace(_errorMessage))
+        {
+            <MudAlert Severity="Severity.Error" Class="mb-3">@_errorMessage</MudAlert>
+        }
+        <MudForm @ref="_form">
+            <MudGrid>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_fullName" Label="Full name" Required="true"
+                                  ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_email" Label="Email" InputType="InputType.Email" Required="true"
+                                  ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_password" Label="Temporary password" InputType="InputType.Password"
+                                  Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_confirmPassword" Label="Confirm password" InputType="InputType.Password"
+                                  Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_department" Label="Department"
+                                  ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+
+                @if (Tenants.Count > 0)
+                {
+                    <MudItem xs="12" sm="6">
+                        <MudSelect T="Guid?" @bind-Value="_tenantId" @bind-Value:after="OnTenantChanged"
+                                   Label="Tenant" Required="true"
+                                   ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                            @foreach (var tenant in Tenants)
+                            {
+                                <MudSelectItem T="Guid?" Value="@((Guid?)tenant.Id)">
+                                    @tenant.CompanyName (@tenant.CompanyCode)
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                }
+
+                <MudItem xs="12" sm="6">
+                    <MudSelect T="string" @bind-Value="_role" Label="Role" Required="true"
+                               ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        @foreach (var role in CurrentRoles)
+                        {
+                            <MudSelectItem Value="@role">@CommonUtility.FormatRole(role)</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+            </MudGrid>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Create user</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public List<string> AllowedRoles { get; set; } = new();
+    [Parameter] public List<TenantOptionDto> Tenants { get; set; } = new();
+
+    private MudForm _form = default!;
+    private string? _errorMessage;
+    private string _fullName = "";
+    private string _email = "";
+    private string _password = "";
+    private string _confirmPassword = "";
+    private string? _department;
+    private string _role = "";
+    private Guid? _tenantId;
+
+    private IEnumerable<string> CurrentRoles
+    {
+        get
+        {
+            if (Tenants.Count == 0 || _tenantId is null)
+            {
+                return AllowedRoles;
+            }
+
+            var tenant = Tenants.FirstOrDefault(t => t.Id == _tenantId.Value);
+            if (tenant is null)
+            {
+                return AllowedRoles;
+            }
+
+            return tenant.TenantStatus == 0 ? Roles.PlatformRelatedRoles : Roles.TenantRelatedRoles;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _tenantId = Tenants.FirstOrDefault()?.Id;
+        _role = CurrentRoles.FirstOrDefault() ?? "";
+    }
+
+    private void OnTenantChanged()
+    {
+        _role = CurrentRoles.FirstOrDefault() ?? "";
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        _errorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(_fullName) ||
+            string.IsNullOrWhiteSpace(_email) ||
+            string.IsNullOrWhiteSpace(_password) ||
+            string.IsNullOrWhiteSpace(_role))
+        {
+            _errorMessage = "Fill in the required fields.";
+            return;
+        }
+
+        if (!CurrentRoles.Contains(_role, StringComparer.Ordinal))
+        {
+            _errorMessage = "Select a valid role for the selected tenant.";
+            return;
+        }
+
+        if (_password != _confirmPassword)
+        {
+            _errorMessage = "Passwords do not match.";
+            return;
+        }
+
+        if (Tenants.Count > 0 && _tenantId is null)
+        {
+            _errorMessage = "Select a tenant.";
+            return;
+        }
+
+        await _form.ValidateAsync();
+        if (!_form.IsValid)
+            return;
+
+        MudDialog.Close(DialogResult.Ok(new CreateUserDto(
+            _fullName.Trim(),
+            _email.Trim(),
+            _password,
+            _department,
+            _role,
+            _tenantId)));
+    }
+}

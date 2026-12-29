@@ -25,13 +25,16 @@ namespace Avancer.License.Models
     }
     public enum RecordStatus
     {
-        Pending = 1,
+        Base = 0,
+        Trial = 1,
         Active = 2,
-        InActive = 3,
-        Expired = 4,
-        Suspended = 5,
-        Revoked = 6,
-        Cancelled = 7
+        Expired = 3,
+        Suspended = 4,
+        Revoked = 5,
+        Pending = 6,
+        PastDue = 7,
+        Cancelled = 8,
+        Inactive = 9
     }
     public enum BillingCycle
     {

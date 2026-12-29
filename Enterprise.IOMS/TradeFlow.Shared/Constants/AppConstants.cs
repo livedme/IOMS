@@ -17,53 +17,59 @@ public static class Roles
 
     /// <summary>Platform-wide administrator with access to every tenant and system feature.</summary>
     public const string SuperAdmin = "SuperAdmin";
-    public const string Manager = "Manager";
-    public const string FinanceManager = "FinanceManager";
+    public const string SystemManager = "Manager";
+    public const string SystemFinanceManager = "FinanceManager";
 
     /// <summary>
     /// Administrator of a single tenant/workspace. Created automatically for the first user
     /// who registers a workspace.
     /// </summary>
     public const string TenantAdmin = "TenantAdmin";
-
-    /// <summary>
-    /// Legacy platform-administrator alias. Existing platform-level checks use this name; it
-    /// resolves to <see cref="SystemAdmin"/> so those checks never grant tenant admins
-    /// cross-tenant access.
-    /// </summary>    
+    public const string TenantManager = "TenantManager";
+    public const string AccountManager = "AccountManager";    
     public const string SalesManager = "SalesManager";
     public const string SalesStaff = "SalesStaff";
+    public const string PurchasingManager = "PurchasingManager";
+    public const string PurchasingStaff = "PurchasingStaff";
+    public const string WarehouseManager = "WarehouseManager";
     public const string Staff = "Staff";
-    public const string AccountManager = "AccountManager";
-
-    // Legacy roles retained for existing users and seeded data.
-    public const string Sales = "Sales";
-    public const string Purchasing = "Purchasing";
-    public const string WarehouseStaff = "WarehouseStaff";
     public const string Viewer = "Viewer";
 
     public static readonly string[] All =
     [
         SystemAdmin, SuperAdmin, TenantAdmin,
-        Manager, FinanceManager, SalesManager, SalesStaff, Staff, AccountManager,
-        Sales, Purchasing, WarehouseStaff, Viewer
+        SystemManager, SystemFinanceManager, SalesManager, SalesStaff, Staff, AccountManager,
+        PurchasingManager, PurchasingStaff, WarehouseManager, Viewer
     ];
 
     /// <summary>Roles that grant platform-wide access across every tenant.</summary>
     public static readonly string[] PlatformAdministrators = [SystemAdmin, SuperAdmin];
+    /// <summary>Roles a platform administrator can assign when creating a user.</summary>
+    public static readonly string[] PlatformManagedRoles = [SystemManager, SystemFinanceManager];
+
+
+    /// <summary>Roles a tenant administrator can assign to users in their own tenant.</summary> 
+    public static readonly string[] TenantAdministrativeRoles = [TenantAdmin, TenantManager];
+    public static readonly string[] TenantManagedRoles = [SalesManager, SalesStaff, Staff, AccountManager];
 
     /// <summary>Roles scoped to a single tenant; they can only see their own tenant's data.</summary>
     public static readonly string[] TenantScopedRoles =
     [
-        TenantAdmin, WarehouseStaff, Sales, Purchasing, Manager, FinanceManager,
-        SalesManager, SalesStaff, Staff, AccountManager, Viewer
+        TenantAdmin,TenantManager,AccountManager, SalesManager,SalesStaff, PurchasingManager, PurchasingStaff, WarehouseManager,  Viewer
     ];
 
-    /// <summary>Roles a platform administrator can assign when creating a user.</summary>
-    public static readonly string[] PlatformManagedRoles = [Manager, FinanceManager];
+    /// <summary>Roles assigned to users of the platform (base) tenant.</summary>
+    public static readonly string[] PlatformRelatedRoles =
+    [
+        SystemAdmin, SuperAdmin, SystemManager, SystemFinanceManager
+    ];
 
-    /// <summary>Roles a tenant administrator can assign to users in their own tenant.</summary>
-    public static readonly string[] TenantManagedRoles = [SalesManager, SalesStaff, Staff, AccountManager];
+    /// <summary>Roles assigned to users of a customer tenant.</summary>
+    public static readonly string[] TenantRelatedRoles =
+    [
+        TenantAdmin, TenantManager,AccountManager, SalesManager, SalesStaff,
+        PurchasingManager, PurchasingStaff, WarehouseManager, Staff,  Viewer
+    ];
 
     public static bool IsPlatformAdmin(ClaimsPrincipal? principal)
         => principal?.IsInRole(SystemAdmin) == true || principal?.IsInRole(SuperAdmin) == true;

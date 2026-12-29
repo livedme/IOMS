@@ -1,4 +1,4 @@
-@page "/admin/users11/{UserId}"
+@page "/admin/users/{UserId}"
 @rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.Administrator)]
 
@@ -9,8 +9,7 @@
 <PageTitle>User Details - IOMS</PageTitle>
 
 <MudStack Row="true" Class="align-center mb-4">
-    <MudText Typo="Typo.h4">User Profile</MudText>
-    
+    <MudText Typo="Typo.h4">User Profile</MudText>    
     <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack"
                OnClick="BackToList">
         Users

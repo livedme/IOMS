@@ -251,14 +251,14 @@ public static class SeedData
 
         var users = new (string Name, string Role, string Department, string Phone, bool IsActive)[]
         {
-            ("Sofia Anderson", Roles.Manager, "Operations", "+1-555-3101", true),
-            ("Marcus Chen", Roles.Manager, "Sales", "+1-555-3102", true),
-            ("Emily Rodriguez", Roles.Sales, "Sales", "+1-555-3103", true),
-            ("David Okafor", Roles.Sales, "Sales", "+1-555-3104", true),
-            ("Lena Petrova", Roles.Purchasing, "Procurement", "+1-555-3105", true),
-            ("James Whitfield", Roles.Purchasing, "Procurement", "+1-555-3106", false),
-            ("Aisha Khan", Roles.WarehouseStaff, "Warehouse", "+1-555-3107", true),
-            ("Tomasz Nowak", Roles.WarehouseStaff, "Warehouse", "+1-555-3108", true),
+            ("Sofia Anderson", Roles.SystemManager, "Operations", "+1-555-3101", true),
+            ("Marcus Chen", Roles.SystemManager, "Sales", "+1-555-3102", true),
+            ("Emily Rodriguez", Roles.SalesManager, "Sales", "+1-555-3103", true),
+            ("David Okafor", Roles.SalesManager, "Sales", "+1-555-3104", true),
+            ("Lena Petrova", Roles.PurchasingManager, "Procurement", "+1-555-3105", true),
+            ("James Whitfield", Roles.PurchasingManager, "Procurement", "+1-555-3106", false),
+            ("Aisha Khan", Roles.WarehouseManager, "Warehouse", "+1-555-3107", true),
+            ("Tomasz Nowak", Roles.WarehouseManager, "Warehouse", "+1-555-3108", true),
             ("Grace Lin", Roles.Viewer, "Finance", "+1-555-3109", true),
             ("Daniel Mensah", Roles.Viewer, "Support", "+1-555-3110", true)
         };

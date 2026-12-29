@@ -177,7 +177,7 @@ namespace Avancer.License.Wrapper
             {
                 RecordStatus.Pending => SubscriptionStatus.Pending,
                 RecordStatus.Active => SubscriptionStatus.Active,
-                RecordStatus.InActive => SubscriptionStatus.Inactive,
+                RecordStatus.Inactive => SubscriptionStatus.Inactive,
                 RecordStatus.Expired => SubscriptionStatus.Expired,
                 RecordStatus.Suspended => SubscriptionStatus.Suspended,
                 RecordStatus.Revoked => SubscriptionStatus.Revoked,

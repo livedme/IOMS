@@ -145,7 +145,7 @@ else
                 <MudPaper Class="pa-4" Style="border:1px solid var(--mud-palette-error);">
                     <MudText Typo="Typo.h6" Color="Color.Error" Class="mb-1">@Localizer["Clear Data"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        @Localizer["Select the data tables to delete. User and tenant tables are always preserved."]
+                        @Localizer["Select the data tables to delete. Base tenant data and SystemAdmin/SuperAdmin roles and users are preserved."]
                     </MudText>
 
                     @if (_tablesLoading)
@@ -158,16 +158,16 @@ else
                     }
                     else
                     {
-                         <div class="tm-card tm-table-card">
-                            <div class="tm-table-wrap row" style="max-height:clamp(220px, calc(100vh - 380px), 70vh);overflow-y:auto;">
+                        <div class="tm-card" style="overflow-y:auto !important;overflow-x: hidden;padding: 5px 12px;">
+                            <div class="row" style="max-height:clamp(220px, calc(100vh - 380px), 70vh);overflow-y:auto;">
                                 @foreach (var _table in _tables)
                                 {
-                                    <div class="col-md-3 d-flex align-items-center justify-content-between">
+                                    <div class="col-md-3 d-flex align-items-center justify-content-between fs-6">
                                         <span class="d-flex">
-                                            <MudCheckBox T="bool?" Value="@(IsSelected(_table.TableName))"                                             ValueChanged="@(v => ToggleTable(_table.TableName, v))" Dense="true" />                                        
-                                            <span>@_table.TableName</span>
+                                            <MudCheckBox T="bool?" Size="Size.Small" Value="@(IsSelected(_table.TableName))" Dense="true" Color="Color.Primary" CheckedIcon="@Icons.Material.Filled.CheckBox" UncheckedIcon="@Icons.Material.Outlined.CheckBoxOutlineBlank" ValueChanged="@(v => ToggleTable(_table.TableName, v))" />
+                                            <span style="padding-top: 3px;">@_table.TableName</span>
                                         </span>
-                                        <span style="text-align:right;">@_table.RowCount.ToString("N0")</span>
+                                        <span style="text-align:right;padding-top: 3px;">@_table.RowCount.ToString("N0")</span>
                                     </div>
                                 }
                             </div>

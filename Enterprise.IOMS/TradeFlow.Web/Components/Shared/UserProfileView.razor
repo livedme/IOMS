@@ -21,7 +21,7 @@
         <MudStack Row="true" Spacing="2" Class="align-center">
             @foreach (var role in Profile.Roles)
             {
-                <MudChip T="string" Color="Color.Info" Size="Size.Small">@role</MudChip>
+                <MudChip T="string" Color="Color.Info" Size="Size.Small">@CommonUtility.FormatRole(role)</MudChip>
             }
             <MudChip T="string" Color="@(Profile.IsActive ? Color.Success : Color.Error)" Size="Size.Small">
                 @(Profile.IsActive ? "Active" : "Inactive")
@@ -156,7 +156,7 @@
     private string ProfileInitial =>
         string.IsNullOrWhiteSpace(Profile?.FullName) ? "?" : Profile.FullName[0].ToString().ToUpperInvariant();
 
-    private string RolesText => Profile is null ? string.Empty : string.Join(", ", Profile.Roles);
+    private string RolesText => Profile is null ? string.Empty : string.Join(", ", Profile.Roles.Select(CommonUtility.FormatRole));
 
     private static string ValueOrDash(object? value)
     {

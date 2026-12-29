@@ -23,6 +23,7 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
             (N'AspNetUserTokens'),
             (N'AspNetRoleClaims'),
             (N'Tenants'),
+            (N'TenantSetting'),
             (N'__EFMigrationsHistory');
 
         DECLARE @deleteSql nvarchar(max) = N'';
@@ -34,6 +35,43 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
           AND NOT EXISTS (SELECT 1 FROM @keep k WHERE k.table_name = t.name);
 
         EXEC sp_executesql @deleteSql;
+
+        DELETE FROM [TenantSetting]
+        WHERE [TenantId] NOT IN (SELECT [Id] FROM [Tenants] WHERE [TenantStatus] = 0);
+
+        DELETE FROM [Tenants] WHERE [TenantStatus] <> 0;
+
+        DELETE FROM [AspNetUserRoles]
+        WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetUserClaims]
+        WHERE [UserId] NOT IN (
+            SELECT ur.[UserId] FROM [AspNetUserRoles] ur
+            JOIN [AspNetRoles] r ON r.[Id] = ur.[RoleId]
+            WHERE r.[Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetUserLogins]
+        WHERE [UserId] NOT IN (
+            SELECT ur.[UserId] FROM [AspNetUserRoles] ur
+            JOIN [AspNetRoles] r ON r.[Id] = ur.[RoleId]
+            WHERE r.[Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetUserTokens]
+        WHERE [UserId] NOT IN (
+            SELECT ur.[UserId] FROM [AspNetUserRoles] ur
+            JOIN [AspNetRoles] r ON r.[Id] = ur.[RoleId]
+            WHERE r.[Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetUsers]
+        WHERE [Id] NOT IN (
+            SELECT ur.[UserId] FROM [AspNetUserRoles] ur
+            JOIN [AspNetRoles] r ON r.[Id] = ur.[RoleId]
+            WHERE r.[Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetRoleClaims]
+        WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+
+        DELETE FROM [AspNetRoles] WHERE [Name] NOT IN (N'SystemAdmin', N'SuperAdmin');
         """;
 
     private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
@@ -142,14 +180,6 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
         LEFT JOIN sys.partitions p ON p.object_id = t.object_id AND p.index_id IN (0, 1)
         WHERE t.is_ms_shipped = 0
           AND t.name NOT IN (
-              N'AspNetUsers',
-              N'AspNetRoles',
-              N'AspNetUserRoles',
-              N'AspNetUserClaims',
-              N'AspNetUserLogins',
-              N'AspNetUserTokens',
-              N'AspNetRoleClaims',
-              N'Tenants',
               N'__EFMigrationsHistory')
         GROUP BY t.name
         ORDER BY t.name;
@@ -219,7 +249,7 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
             return;
 
         var deleteStatements = string.Join(Environment.NewLine,
-            targets.Select(name => $"DELETE FROM [{name.Replace("]", "]]")}];"));
+            targets.Select(BuildDeleteStatement));
 
         await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
         db.DisableAuditLogging = true;
@@ -239,6 +269,62 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
         }
 
         await _tenantCache.ClearAllAsync(cancellationToken);
+    }
+
+    private const string PreservedUserIdsSql = """
+        SELECT ur.[UserId] FROM [AspNetUserRoles] ur
+        JOIN [AspNetRoles] r ON r.[Id] = ur.[RoleId]
+        WHERE r.[Name] IN (N'SystemAdmin', N'SuperAdmin')
+        """;
+
+    private static string BuildDeleteStatement(string tableName)
+    {
+        if (tableName.Equals("Tenants", StringComparison.OrdinalIgnoreCase))
+            return "DELETE FROM [Tenants] WHERE [TenantStatus] <> 0;";
+
+        if (tableName.Equals("TenantSetting", StringComparison.OrdinalIgnoreCase))
+            return "DELETE FROM [TenantSetting] WHERE [TenantId] NOT IN (SELECT [Id] FROM [Tenants] WHERE [TenantStatus] = 0);";
+
+        if (tableName.Equals("AspNetUsers", StringComparison.OrdinalIgnoreCase))
+            return $"""
+                DELETE FROM [AspNetUserRoles] WHERE [UserId] NOT IN ({PreservedUserIdsSql});
+                DELETE FROM [AspNetUserClaims] WHERE [UserId] NOT IN ({PreservedUserIdsSql});
+                DELETE FROM [AspNetUserLogins] WHERE [UserId] NOT IN ({PreservedUserIdsSql});
+                DELETE FROM [AspNetUserTokens] WHERE [UserId] NOT IN ({PreservedUserIdsSql});
+                DELETE FROM [AspNetUsers] WHERE [Id] NOT IN ({PreservedUserIdsSql});
+                """;
+
+        if (tableName.Equals("AspNetRoles", StringComparison.OrdinalIgnoreCase))
+            return """
+                DELETE FROM [AspNetUserRoles]
+                WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+                DELETE FROM [AspNetRoleClaims]
+                WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+                DELETE FROM [AspNetRoles] WHERE [Name] NOT IN (N'SystemAdmin', N'SuperAdmin');
+                """;
+
+        if (tableName.Equals("AspNetUserRoles", StringComparison.OrdinalIgnoreCase))
+            return """
+                DELETE FROM [AspNetUserRoles]
+                WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+                """;
+
+        if (tableName.Equals("AspNetRoleClaims", StringComparison.OrdinalIgnoreCase))
+            return """
+                DELETE FROM [AspNetRoleClaims]
+                WHERE [RoleId] NOT IN (SELECT [Id] FROM [AspNetRoles] WHERE [Name] IN (N'SystemAdmin', N'SuperAdmin'));
+                """;
+
+        if (tableName.Equals("AspNetUserClaims", StringComparison.OrdinalIgnoreCase))
+            return $"DELETE FROM [AspNetUserClaims] WHERE [UserId] NOT IN ({PreservedUserIdsSql});";
+
+        if (tableName.Equals("AspNetUserLogins", StringComparison.OrdinalIgnoreCase))
+            return $"DELETE FROM [AspNetUserLogins] WHERE [UserId] NOT IN ({PreservedUserIdsSql});";
+
+        if (tableName.Equals("AspNetUserTokens", StringComparison.OrdinalIgnoreCase))
+            return $"DELETE FROM [AspNetUserTokens] WHERE [UserId] NOT IN ({PreservedUserIdsSql});";
+
+        return $"DELETE FROM [{tableName.Replace("]", "]]")}];";
     }
 
     private const string ChartOfAccountsKey = "chart-of-accounts";

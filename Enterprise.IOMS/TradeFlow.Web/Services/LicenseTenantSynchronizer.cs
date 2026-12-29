@@ -152,7 +152,9 @@ public sealed class LicenseTenantSynchronizer
         tenant.LicenseAmount = response.Amount;
         tenant.LicenseGracePeriod = response.GracePeriod;
 
-        tenant.TenantStatus = MapTenantStatus(status);
+        if (tenant.TenantStatus != TenantStatus.Base)
+            tenant.TenantStatus = MapTenantStatus(status);
+
         tenant.ActivatedAt = tenant.LicenseActivatedAt;
         tenant.StatusReason = result.Message;
         tenant.UpdatedAt = DateTime.UtcNow;
@@ -182,9 +184,19 @@ public sealed class LicenseTenantSynchronizer
 
     private static LicenseSubscriptionStatus ParseStatus(RecordStatus status) => status switch
     {
+        //Base = 0,              // base tenant for control everything default status
+        //Active = 1,              // Free trial period
+        //Pending = 2,            // Created but awaiting payment or activation
+        //InActive = 3,             // Currently active
+        //Deleted = 4,        // Expired but still accessible for a limited time
+        //Cancelled = 5,          // Cancelled by customer or admin
+        //Trial = 6,           // Trial period
+        //PastDue = 7,         // Payment failed but still accessible
+        //Suspended = 8            // Suspended by platform admin
+
         RecordStatus.Pending => LicenseSubscriptionStatus.Pending,
         RecordStatus.Active => LicenseSubscriptionStatus.Active,
-        RecordStatus.InActive => LicenseSubscriptionStatus.Inactive,
+        RecordStatus.Inactive => LicenseSubscriptionStatus.Inactive,
         RecordStatus.Expired => LicenseSubscriptionStatus.Expired,
         RecordStatus.Suspended => LicenseSubscriptionStatus.Suspended,
         RecordStatus.Revoked => LicenseSubscriptionStatus.Revoked,
@@ -194,6 +206,7 @@ public sealed class LicenseTenantSynchronizer
 
     private static TenantStatus MapTenantStatus(LicenseSubscriptionStatus status) => status switch
     {
+        LicenseSubscriptionStatus.Base => TenantStatus.Base,
         LicenseSubscriptionStatus.Trial => TenantStatus.Trial,
         LicenseSubscriptionStatus.Active => TenantStatus.Active,
         LicenseSubscriptionStatus.Pending => TenantStatus.Pending,

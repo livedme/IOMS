@@ -48,11 +48,16 @@ namespace TradeFlow.Infrastructure.Services
                 query = query.Where(u => u.FullName.Contains(search) || u.Email!.Contains(search));
 
             var users = await query.OrderBy(u => u.FullName).ToListAsync();
+            var tenants = await LoadTenantsAsync(users.Select(u => u.TenantId).Distinct().ToList());
             var result = new List<UserDto>();
             foreach (var user in users)
             {
                 var roles = await _userManager.GetRolesAsync(user);
-                result.Add(new UserDto(user.Id, user.FullName, user.Email, user.Department, user.IsActive, user.CreatedAt, user.LastLoginAt, roles.ToList()));
+                tenants.TryGetValue(user.TenantId, out var tenant);
+                result.Add(new UserDto(
+                    user.Id, user.FullName, user.Email, user.Department, user.IsActive,
+                    user.CreatedAt, user.LastLoginAt, roles.ToList(),
+                    user.TenantId, tenant?.CompanyName, tenant?.CompanyCode));
             }
             return result;
         }
@@ -67,7 +72,31 @@ namespace TradeFlow.Infrastructure.Services
                 : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId());
             if (user == null) return null;
             var roles = await _userManager.GetRolesAsync(user);
-            return new UserDto(user.Id, user.FullName, user.Email, user.Department, user.IsActive, user.CreatedAt, user.LastLoginAt, roles.ToList());
+            var tenants = await LoadTenantsAsync([user.TenantId]);
+            tenants.TryGetValue(user.TenantId, out var tenant);
+            return new UserDto(
+                user.Id, user.FullName, user.Email, user.Department, user.IsActive,
+                user.CreatedAt, user.LastLoginAt, roles.ToList(),
+                user.TenantId, tenant?.CompanyName, tenant?.CompanyCode);
+        }
+
+        private sealed record TenantLookup(string CompanyName, string CompanyCode);
+
+        private async Task<Dictionary<Guid, TenantLookup?>> LoadTenantsAsync(List<Guid> tenantIds)
+        {
+            if (tenantIds.Count == 0)
+            {
+                return [];
+            }
+
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var tenants = await db.Tenants
+                .AsNoTracking()
+                .Where(t => tenantIds.Contains(t.Id) && !t.IsDeleted)
+                .Select(t => new { t.Id, t.CompanyName, t.CompanyCode })
+                .ToListAsync();
+
+            return tenants.ToDictionary(t => t.Id, t => (TenantLookup?)new TenantLookup(t.CompanyName, t.CompanyCode));
         }
 
         public async Task<UserProfileDto?> GetCurrentUserProfile()
@@ -218,7 +247,11 @@ namespace TradeFlow.Infrastructure.Services
                 .AsNoTracking()
                 .Where(tenant => !tenant.IsDeleted)
                 .OrderBy(tenant => tenant.CompanyName)
-                .Select(tenant => new TenantOptionDto(tenant.Id, tenant.CompanyName, tenant.CompanyCode))
+                .Select(tenant => new TenantOptionDto(
+                    tenant.Id,
+                    tenant.CompanyName,
+                    tenant.CompanyCode,
+                    (int)tenant.TenantStatus))
                 .ToListAsync();
         }
 
@@ -233,7 +266,7 @@ namespace TradeFlow.Infrastructure.Services
                 throw new UnauthorizedAccessException("You are not allowed to create users.");
             }
 
-            if (!allowedRoles.Contains(dto.Role, StringComparer.Ordinal))
+            if (!isPlatformAdmin && !allowedRoles.Contains(dto.Role, StringComparer.Ordinal))
             {
                 throw new UnauthorizedAccessException($"You cannot assign the '{dto.Role}' role.");
             }
@@ -249,10 +282,23 @@ namespace TradeFlow.Infrastructure.Services
                 tenantId = dto.TenantId ?? throw new InvalidOperationException("Select a tenant for the new user.");
 
                 await using var db = await _dbFactory.CreateDbContextAsync();
-                var tenantExists = await db.Tenants.AnyAsync(tenant => tenant.Id == tenantId && !tenant.IsDeleted);
-                if (!tenantExists)
+                var selectedTenant = await db.Tenants
+                    .AsNoTracking()
+                    .Where(tenant => tenant.Id == tenantId && !tenant.IsDeleted)
+                    .Select(tenant => new { tenant.TenantStatus })
+                    .FirstOrDefaultAsync();
+                if (selectedTenant is null)
                 {
                     throw new InvalidOperationException("The selected tenant no longer exists.");
+                }
+
+                var tenantRoles = (int)selectedTenant.TenantStatus == 0
+                    ? Roles.PlatformRelatedRoles
+                    : Roles.TenantRelatedRoles;
+                if (!tenantRoles.Contains(dto.Role, StringComparer.Ordinal))
+                {
+                    throw new UnauthorizedAccessException(
+                        $"Role '{dto.Role}' cannot be assigned to a user of this tenant.");
                 }
             }
             else
@@ -291,7 +337,12 @@ namespace TradeFlow.Infrastructure.Services
                 throw new InvalidOperationException(string.Join(" ", roleResult.Errors.Select(error => error.Description)));
             }
 
-            return new UserDto(user.Id, user.FullName, user.Email, user.Department, user.IsActive, user.CreatedAt, user.LastLoginAt, [dto.Role]);
+            var tenants = await LoadTenantsAsync([user.TenantId]);
+            tenants.TryGetValue(user.TenantId, out var tenant);
+            return new UserDto(
+                user.Id, user.FullName, user.Email, user.Department, user.IsActive,
+                user.CreatedAt, user.LastLoginAt, [dto.Role],
+                user.TenantId, tenant?.CompanyName, tenant?.CompanyCode);
         }
 
         private async Task<ClaimsPrincipal> GetPrincipalAsync()
@@ -310,7 +361,7 @@ namespace TradeFlow.Infrastructure.Services
         {
             if (Roles.IsPlatformAdmin(principal))
             {
-                return [.. Roles.PlatformManagedRoles];
+                return [.. Roles.PlatformAdministrators, .. Roles.PlatformManagedRoles, .. Roles.TenantAdministrativeRoles];
             }
 
             if (Roles.IsTenantAdmin(principal))

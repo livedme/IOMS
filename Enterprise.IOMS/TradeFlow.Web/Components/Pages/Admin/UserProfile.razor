@@ -50,7 +50,7 @@ else if (_profile is not null)
             <MudStack Row="true" Spacing="2" Class="align-center">
                 @foreach (var role in _profile.Roles)
                 {
-                    <MudChip T="string" Color="Color.Info" Size="Size.Small">@role</MudChip>
+                    <MudChip T="string" Color="Color.Info" Size="Size.Small">@CommonUtility.FormatRole(role)</MudChip>
                 }
                 <MudChip T="string" Color="@(_profile.IsActive ? Color.Success : Color.Error)" Size="Size.Small">
                     @(_profile.IsActive ? "Active" : "Inactive")
@@ -178,7 +178,7 @@ else if (_profile is not null)
     private string ProfileInitial =>
         string.IsNullOrWhiteSpace(_profile?.FullName) ? "?" : _profile.FullName[0].ToString().ToUpperInvariant();
 
-    private string RolesText => _profile is null ? string.Empty : string.Join(", ", _profile.Roles);
+    private string RolesText => _profile is null ? string.Empty : string.Join(", ", _profile.Roles.Select(CommonUtility.FormatRole));
 
     protected override Task OnInitializedAsync() => LoadAsync();
 
