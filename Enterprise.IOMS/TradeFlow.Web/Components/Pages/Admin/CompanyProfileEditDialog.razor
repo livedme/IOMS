@@ -3,87 +3,100 @@
 
 <MudDialog>
     <DialogContent>
-        <MudForm @ref="_form"><MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pt-3">
-            <MudTabPanel Text="Company details">
+        <MudForm @ref="_form">
+            @* <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-5 mt-5">
+                <MudTabPanel Text="Company details"> *@
+            @if (_activeTab == 0)
+            {
                 <MudGrid>
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="_model.CompanyName" Label="Company name" Required="true"
-                                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudTextField @bind-Value="_model.LegalName" Label="Legal name" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudTextField @bind-Value="_model.Industry" Label="Industry" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="8">
-                            <MudTextField @bind-Value="_model.Website" Label="Website" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="4">
-                            <MudTextField @bind-Value="_model.CountryCode" Label="Country code" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="_model.Address" Label="Address" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudTextField @bind-Value="_model.City" Label="City" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudTextField @bind-Value="_model.State" Label="State / Division" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="6">
-                            <MudTextField @bind-Value="_model.Country" Label="Country" ShrinkLabel="true"
-                                          Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                    </MudGrid>
-                </MudTabPanel>
-            <MudTabPanel Text="Contact">
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.CompanyName" Label="Company name" Required="true"
+                                      ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.LegalName" Label="Legal name" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.Industry" Label="Industry" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Website" Label="Website" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                   
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="_model.Address" Label="Address" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.City" Label="City" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.State" Label="State / Division" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.Country" Label="Country" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.CountryCode" Label="Country code" ShrinkLabel="true"
+                                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                </MudGrid>
+            }
+            @* </MudTabPanel>
+                <MudTabPanel Text="Contact"> *@
+            @if (_activeTab == 1)
+            {
                 <MudGrid>
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="_model.PrimaryContactEmail" Label="Primary email"
-                                          InputType="InputType.Email" ShrinkLabel="true" Variant="Variant.Outlined"
-                                          Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="_model.PrimaryContactPhone" Label="Primary phone"
-                                          InputType="InputType.Telephone" ShrinkLabel="true" Variant="Variant.Outlined"
-                                          Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12">
-                            <MudTextField @bind-Value="_model.BillingEmail" Label="Billing email"
-                                          InputType="InputType.Email" ShrinkLabel="true" Variant="Variant.Outlined"
-                                          Margin="Margin.Dense" />
-                        </MudItem>
-                    </MudGrid>
-                </MudTabPanel>
-            <MudTabPanel Text="Regional settings">
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.PrimaryContactEmail" Label="Primary email"
+                                      InputType="InputType.Email" ShrinkLabel="true" Variant="Variant.Outlined"
+                                      Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.PrimaryContactPhone" Label="Primary phone"
+                                      InputType="InputType.Telephone" ShrinkLabel="true" Variant="Variant.Outlined"
+                                      Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.BillingEmail" Label="Billing email"
+                                      InputType="InputType.Email" ShrinkLabel="true" Variant="Variant.Outlined"
+                                      Margin="Margin.Dense" />
+                    </MudItem>
+                </MudGrid>
+            }
+            @* </MudTabPanel>
+                <MudTabPanel Text="Regional settings"> *@
+            @if (_activeTab == 2)
+            {
                 <MudGrid>
-                        <MudItem xs="12" sm="4">
-                            <MudTextField @bind-Value="_model.CountryCode" Label="Country"
-                                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="4">
-                            <MudTextField @bind-Value="_model.DefaultCurrencyCode" Label="Currency code"
-                                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="4">
-                            <MudTextField @bind-Value="_model.DefaultTimeZone" Label="Time zone"
-                                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                        <MudItem xs="12" sm="4">
-                            <MudTextField @bind-Value="_model.DefaultCulture" Label="Culture"
-                                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
-                        </MudItem>
-                    </MudGrid>
-                </MudTabPanel>
-        </MudTabs></MudForm>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.CountryCode" Label="Country"
+                                      ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.DefaultTimeZone" Label="Time zone"
+                                      ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+
+                        <MudTextField @bind-Value="_model.DefaultCurrencyCode" Label="Currency code"
+                                      ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                    <MudItem xs="12" sm="6">
+                        <MudTextField @bind-Value="_model.DefaultCulture" Label="Culture"
+                                      ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                </MudGrid>
+            }
+            @*     </MudTabPanel>
+            </MudTabs> *@
+        </MudForm>
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>

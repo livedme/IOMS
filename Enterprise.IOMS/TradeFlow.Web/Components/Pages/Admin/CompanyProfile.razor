@@ -65,19 +65,22 @@ else if (_tenant is not null)
     </MudPaper>
 
     <MudPaper Class="pa-0 mb-4">
-        <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" PanelClass="pa-4">
-            <MudTabPanel Text="Company details" Icon="@Icons.Material.Outlined.Business">
-                <MudStack Row="true" Class="align-center mb-3">
-                    @* <MudText Typo="Typo.h6">Company details</MudText> *@
-                    <MudSpacer />
-                    <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
-                               StartIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(0))">
-                        Edit
-                    </MudButton>
-                </MudStack>
+        <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-5 mt-5">
+            <MudTabPanel Text="Company details" Icon="@Icons.Material.Outlined.Business" class="align-center">
                 <MudGrid>
                     <MudItem xs="12" md="6" Class="pa-4">
-                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card pa-4 shadow">
+                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                            <thead>
+                                <tr>
+                                    <th>
+                                     </th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;" 
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(0))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead> 
                             <tbody>
                                 <tr><td>Legal name</td><td>@ValueOrDash(_tenant.LegalName)</td></tr>
                                 <tr><td>Industry</td><td>@ValueOrDash(_tenant.Industry)</td></tr>
@@ -146,17 +149,21 @@ else if (_tenant is not null)
             </MudTabPanel>
 
             <MudTabPanel Text="Contact" Icon="@Icons.Material.Outlined.ContactMail">
-                <MudStack Row="true" Class="align-center mb-3">
-                    @* <MudText Typo="Typo.h6">Contact</MudText> *@
-                    <MudSpacer />
-                    <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
-                               StartIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(1))">
-                        Edit
-                    </MudButton>
-                </MudStack>
+              
                 <MudGrid>
                     <MudItem xs="12" md="6" Class="pa-4">
-                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card pa-4 shadow">
+                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                            <thead>
+                                <tr>
+                                    <th>
+                                    </th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;"
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(1))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead>
                             <tbody>
                                 <tr>
                                     <td>Primary email</td>
@@ -203,18 +210,21 @@ else if (_tenant is not null)
                 </MudGrid>
             </MudTabPanel>
 
-            <MudTabPanel Text="Regional settings" Icon="@Icons.Material.Outlined.Public">
-                <MudStack Row="true" Class="align-center mb-3">
-                    @* <MudText Typo="Typo.h6">Regional settings</MudText> *@
-                    <MudSpacer />
-                    <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
-                               StartIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(2))">
-                        Edit
-                    </MudButton>
-                </MudStack>
+            <MudTabPanel Text="Regional settings" Icon="@Icons.Material.Outlined.Public">              
                 <MudGrid>
                     <MudItem xs="12" md="6" Class="pa-4">
-                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card pa-4 shadow">
+                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                            <thead>
+                                <tr>
+                                    <th>
+                                    </th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;"
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditAsync(2))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead>
                             <tbody>
                                 <tr><td>Country</td><td>@ValueOrDash(_tenant.CountryCode)</td></tr>
                                 <tr><td>Currency</td><td>@_tenant.DefaultCurrencyCode</td></tr>
@@ -239,7 +249,7 @@ else if (_tenant is not null)
                 </MudStack>
                 <MudGrid>
                     <MudItem xs="12" md="6" Class="pa-4">
-                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card pa-4 shadow">
+                        <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
                             <tbody>
                                 <tr><td>Application domain</td><td>@ValueOrDash(_tenant.ApplicationDomain)</td></tr>
                                 <tr>
@@ -353,7 +363,7 @@ else if (_tenant is not null)
         };
 
         var dialog = await DialogService.ShowAsync<CompanyProfileEditDialog>(
-            "Edit company profile",
+            initialTab==0? "Edit company profile" : initialTab==1? "Edit contact information" : "Edit regional settings",
             parameters,
             new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
 
@@ -364,7 +374,7 @@ else if (_tenant is not null)
         try
         {
             _tenant = await TenantService.UpdateCurrentTenantAsync(dto);
-            Snackbar.Add("Company profile updated", Severity.Success);
+            Snackbar.Add(initialTab == 0 ? "Company profile updated" : initialTab == 1 ? "Contact information updated" : "Regional settings updated", Severity.Success);
         }
         catch (Exception ex)
         {
