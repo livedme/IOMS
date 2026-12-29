@@ -1,8 +1,13 @@
+using System.Linq.Expressions;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using TradeFlow.Application.DTOs;
 using TradeFlow.Application.Interfaces;
 using TradeFlow.Domain.Entities;
 using TradeFlow.Infrastructure.Data;
+using TradeFlow.Shared.Constants;
 
 namespace TradeFlow.Infrastructure.Services;
 
@@ -11,15 +16,21 @@ public class TenantService : ITenantService
     private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
     private readonly TenantContext _tenantContext;
     private readonly ITenantProvider _tenantProvider;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly AuthenticationStateProvider _authenticationStateProvider;
 
     public TenantService(
         IDbContextFactory<ApplicationDbContext> dbFactory,
         TenantContext tenantContext,
-        ITenantProvider tenantProvider)
+        ITenantProvider tenantProvider,
+        IHttpContextAccessor httpContextAccessor,
+        AuthenticationStateProvider authenticationStateProvider)
     {
         _dbFactory = dbFactory;
         _tenantContext = tenantContext;
         _tenantProvider = tenantProvider;
+        _httpContextAccessor = httpContextAccessor;
+        _authenticationStateProvider = authenticationStateProvider;
     }
 
     public async Task<bool> CompanyCodeExistsAsync(string companyCode, CancellationToken cancellationToken = default)
@@ -42,52 +53,72 @@ public class TenantService : ITenantService
         return await db.Tenants
             .AsNoTracking()
             .Where(tenant => tenant.Id == tenantId && !tenant.IsDeleted)
-            .Select(tenant => new TenantProfileDto(
+            .Select(ProfileProjection)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    public async Task<List<TenantListItemDto>> GetTenantsAsync(
+        string? search = null,
+        CancellationToken cancellationToken = default)
+    {
+        var principal = await GetPrincipalAsync();
+        var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
+
+        await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
+        var query = db.Tenants
+            .AsNoTracking()
+            .Where(tenant => !tenant.IsDeleted);
+
+        if (!isPlatformAdmin)
+        {
+            var currentTenantId = _tenantProvider.GetTenantId();
+            query = query.Where(tenant => tenant.Id == currentTenantId);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            query = query.Where(tenant =>
+                tenant.CompanyName.Contains(term) ||
+                tenant.CompanyCode.Contains(term) ||
+                (tenant.LegalName != null && tenant.LegalName.Contains(term)) ||
+                (tenant.PrimaryContactEmail != null && tenant.PrimaryContactEmail.Contains(term)));
+        }
+
+        return await query
+            .OrderBy(tenant => tenant.CompanyName)
+            .Select(tenant => new TenantListItemDto(
                 tenant.Id,
                 tenant.CompanyCode,
                 tenant.CompanyName,
                 tenant.LegalName,
-                tenant.LogoUrl,
-                tenant.Industry,
-                tenant.Website,
-                tenant.PrimaryContactEmail,
-                tenant.PrimaryContactPhone,
-                tenant.BillingEmail,
-                tenant.Address,
-                tenant.City,
-                tenant.State,
-                tenant.Country,
-                tenant.CountryCode,
-                tenant.DefaultCurrencyCode,
-                tenant.DefaultTimeZone,
-                tenant.DefaultCulture,
-                tenant.ApplicationDomain,
                 tenant.TenantStatus.ToString(),
-                tenant.StatusReason,
                 tenant.OnboardingStatus.ToString(),
-                tenant.TrialEndsAt,
-                tenant.ActivatedAt,
-                tenant.SuspendedAt,
-                tenant.CancelledAt,
-                tenant.CreatedAt,
-                tenant.UpdatedAt,
-                tenant.OnboardingCompletedAt,
-                tenant.LicenseId,
-                tenant.SubscriptionId,
-                tenant.SubscriptionNumber,
-                tenant.SubscriptionName,
-                tenant.LicensePlan,
-                tenant.LicenseBillingCycle,
-                tenant.LicenseStatus,
-                tenant.LicenseProjectId,
-                tenant.LicenseProjectName,
-                tenant.LicenseKey,
-                tenant.LicenseActivatedAt,
-                tenant.LicenseValidFrom,
-                tenant.LicenseValidUntil,
-                tenant.LicenseCheckedAtUtc,
-                tenant.LicenseAmount,
-                tenant.LicenseGracePeriod))
+                tenant.PrimaryContactEmail,
+                tenant.Country,
+                tenant.CreatedAt))
+            .ToListAsync(cancellationToken);
+    }
+
+    public async Task<TenantProfileDto?> GetTenantByIdAsync(
+        Guid tenantId,
+        CancellationToken cancellationToken = default)
+    {
+        var principal = await GetPrincipalAsync();
+        if (!Roles.IsPlatformAdmin(principal))
+        {
+            var currentTenantId = _tenantProvider.GetTenantId();
+            if (tenantId == Guid.Empty || tenantId != currentTenantId)
+            {
+                throw new UnauthorizedAccessException("You can only view your own tenant profile.");
+            }
+        }
+
+        await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
+        return await db.Tenants
+            .AsNoTracking()
+            .Where(tenant => tenant.Id == tenantId && !tenant.IsDeleted)
+            .Select(ProfileProjection)
             .FirstOrDefaultAsync(cancellationToken);
     }
 
@@ -213,6 +244,66 @@ public class TenantService : ITenantService
 
         db.Tenants.Remove(tenant);
         await db.SaveChangesAsync(cancellationToken);
+    }
+
+    private static readonly Expression<Func<Tenant, TenantProfileDto>> ProfileProjection = tenant =>
+        new TenantProfileDto(
+            tenant.Id,
+            tenant.CompanyCode,
+            tenant.CompanyName,
+            tenant.LegalName,
+            tenant.LogoUrl,
+            tenant.Industry,
+            tenant.Website,
+            tenant.PrimaryContactEmail,
+            tenant.PrimaryContactPhone,
+            tenant.BillingEmail,
+            tenant.Address,
+            tenant.City,
+            tenant.State,
+            tenant.Country,
+            tenant.CountryCode,
+            tenant.DefaultCurrencyCode,
+            tenant.DefaultTimeZone,
+            tenant.DefaultCulture,
+            tenant.ApplicationDomain,
+            tenant.TenantStatus.ToString(),
+            tenant.StatusReason,
+            tenant.OnboardingStatus.ToString(),
+            tenant.TrialEndsAt,
+            tenant.ActivatedAt,
+            tenant.SuspendedAt,
+            tenant.CancelledAt,
+            tenant.CreatedAt,
+            tenant.UpdatedAt,
+            tenant.OnboardingCompletedAt,
+            tenant.LicenseId,
+            tenant.SubscriptionId,
+            tenant.SubscriptionNumber,
+            tenant.SubscriptionName,
+            tenant.LicensePlan,
+            tenant.LicenseBillingCycle,
+            tenant.LicenseStatus,
+            tenant.LicenseProjectId,
+            tenant.LicenseProjectName,
+            tenant.LicenseKey,
+            tenant.LicenseActivatedAt,
+            tenant.LicenseValidFrom,
+            tenant.LicenseValidUntil,
+            tenant.LicenseCheckedAtUtc,
+            tenant.LicenseAmount,
+            tenant.LicenseGracePeriod);
+
+    private async Task<ClaimsPrincipal> GetPrincipalAsync()
+    {
+        var httpUser = _httpContextAccessor.HttpContext?.User;
+        if (httpUser?.Identity?.IsAuthenticated == true)
+        {
+            return httpUser;
+        }
+
+        var authenticationState = await _authenticationStateProvider.GetAuthenticationStateAsync();
+        return authenticationState.User;
     }
 
     private static string? TrimOrNull(string? value)

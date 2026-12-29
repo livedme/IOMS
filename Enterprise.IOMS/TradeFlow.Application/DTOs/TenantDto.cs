@@ -7,6 +7,17 @@ namespace TradeFlow.Application.DTOs
         string TenantStatus,
         DateTime CreatedAt);
 
+    public record TenantListItemDto(
+        Guid Id,
+        string CompanyCode,
+        string CompanyName,
+        string? LegalName,
+        string TenantStatus,
+        string OnboardingStatus,
+        string? PrimaryContactEmail,
+        string? Country,
+        DateTime CreatedAt);
+
     public record TenantProfileDto(
         Guid Id,
         string CompanyCode,

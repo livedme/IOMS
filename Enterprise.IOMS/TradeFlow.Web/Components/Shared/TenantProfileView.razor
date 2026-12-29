@@ -1,0 +1,295 @@
+@using MudBlazor
+@using TradeFlow.Application.DTOs
+@using TradeFlow.Web.Utility
+
+<MudPaper Class="pa-0 mb-4">
+    <MudTabs @bind-ActivePanelIndex="_activeTab" Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-5 mt-5">
+        <MudTabPanel Text="Company details" Icon="@Icons.Material.Outlined.Business">
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        @if (ShowEditActions)
+                        {
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;"
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OnEdit.InvokeAsync(0))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead>
+                        }
+                        <tbody>
+                            <tr><td>Legal name</td><td>@ValueOrDash(Tenant.LegalName)</td></tr>
+                            <tr><td>Industry</td><td>@ValueOrDash(Tenant.Industry)</td></tr>
+                            <tr>
+                                <td>Website</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Tenant.Website))
+                                    {
+                                        <a href="@WebsiteHref" target="_blank" rel="noopener">@Tenant.Website</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr><td>Address</td><td>@ValueOrDash(Tenant.Address)</td></tr>
+                            <tr><td>City</td><td>@ValueOrDash(Tenant.City)</td></tr>
+                            <tr><td>State</td><td>@ValueOrDash(Tenant.State)</td></tr>
+                            <tr><td>Country</td><td>@ValueOrDash(Tenant.Country)</td></tr>
+                            <tr><td>Country code</td><td>@ValueOrDash(Tenant.CountryCode)</td></tr>
+                            <tr><td>Tenant ID</td><td><code>@Tenant.Id</code></td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <div class="card pa-4 shadow">
+                        <MudText Typo="Typo.h6" Class="mb-3">Lifecycle</MudText>
+                        <MudGrid>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
+                                <MudText>@CommonUtility.FormatStatus(Tenant.TenantStatus)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Onboarding</MudText>
+                                <MudText>@CommonUtility.FormatStatus(Tenant.OnboardingStatus)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Created</MudText>
+                                <MudText>@FormatDate(Tenant.CreatedAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Activated</MudText>
+                                <MudText>@FormatDate(Tenant.ActivatedAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Onboarding completed</MudText>
+                                <MudText>@FormatDate(Tenant.OnboardingCompletedAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Trial ends</MudText>
+                                <MudText>@FormatDate(Tenant.TrialEndsAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Suspended</MudText>
+                                <MudText>@FormatDate(Tenant.SuspendedAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6" md="4">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Cancelled</MudText>
+                                <MudText>@FormatDate(Tenant.CancelledAt)</MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </div>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        <MudTabPanel Text="Contact" Icon="@Icons.Material.Outlined.ContactMail">
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        @if (ShowEditActions)
+                        {
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;"
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OnEdit.InvokeAsync(1))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead>
+                        }
+                        <tbody>
+                            <tr>
+                                <td>Primary email</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Tenant.PrimaryContactEmail))
+                                    {
+                                        <a href="mailto:@Tenant.PrimaryContactEmail">@Tenant.PrimaryContactEmail</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Primary phone</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Tenant.PrimaryContactPhone))
+                                    {
+                                        <a href="tel:@Tenant.PrimaryContactPhone">@Tenant.PrimaryContactPhone</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Billing email</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Tenant.BillingEmail))
+                                    {
+                                        <a href="mailto:@Tenant.BillingEmail">@Tenant.BillingEmail</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        <MudTabPanel Text="Regional settings" Icon="@Icons.Material.Outlined.Public">
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        @if (ShowEditActions)
+                        {
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th class="d-flex justify-content-end">
+                                        <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary" Style="min-width: 30px;"
+                                                   EndIcon="@Icons.Material.Outlined.Edit" OnClick="@(() => OnEdit.InvokeAsync(2))">
+                                        </MudButton>
+                                    </th>
+                                </tr>
+                            </thead>
+                        }
+                        <tbody>
+                            <tr><td>Country</td><td>@ValueOrDash(Tenant.CountryCode)</td></tr>
+                            <tr><td>Currency</td><td>@Tenant.DefaultCurrencyCode</td></tr>
+                            <tr><td>Time zone</td><td>@Tenant.DefaultTimeZone</td></tr>
+                            <tr><td>Culture</td><td>@Tenant.DefaultCulture</td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        <MudTabPanel Text="Workspace access" Icon="@Icons.Material.Outlined.Key">
+            <MudStack Row="true" Class="align-center mb-3">
+                <MudSpacer />
+                @if (!string.IsNullOrWhiteSpace(Tenant.LicenseStatus))
+                {
+                    <MudChip T="string" Color="@CommonUtility.StatusColor(Tenant.LicenseStatus)" Size="Size.Small">
+                        @CommonUtility.FormatStatus(Tenant.LicenseStatus)
+                    </MudChip>
+                }
+            </MudStack>
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        <tbody>
+                            <tr><td>Application domain</td><td>@ValueOrDash(Tenant.ApplicationDomain)</td></tr>
+                            <tr>
+                                <td>License key</td>
+                                <td>
+                                    <MudStack Row="true" Spacing="2" Class="align-center">
+                                        <code>@DisplayLicenseKey</code>
+                                        @if (!string.IsNullOrWhiteSpace(Tenant.LicenseKey))
+                                        {
+                                            <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
+                                                       OnClick="() => _showLicenseKey = !_showLicenseKey">
+                                                @(_showLicenseKey ? "Hide" : "Show")
+                                            </MudButton>
+                                        }
+                                    </MudStack>
+                                </td>
+                            </tr>
+                            <tr><td>Project</td><td>@ValueOrDash(Tenant.LicenseProjectName)</td></tr>
+                            <tr><td>Subscription ID</td><td>@ValueOrDash(Tenant.SubscriptionId)</td></tr>
+                            <tr><td>Subscription</td><td>@ValueOrDash(Tenant.SubscriptionName)</td></tr>
+                            <tr><td>Subscription no.</td><td>@ValueOrDash(Tenant.SubscriptionNumber)</td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card pa-4 shadow">
+                        <tbody>
+                            <tr><td>License ID</td><td>@ValueOrDash(Tenant.LicenseId)</td></tr>
+                            <tr><td>Plan</td><td>@ValueOrDash(Tenant.LicensePlan)</td></tr>
+                            <tr><td>Billing cycle</td><td>@ValueOrDash(Tenant.LicenseBillingCycle)</td></tr>
+                            <tr><td>Amount</td><td>@FormatAmount(Tenant.LicenseAmount) / Month</td></tr>
+                            <tr><td>Activated</td><td>@FormatDate(Tenant.LicenseActivatedAt)</td></tr>
+                            <tr><td>Valid from</td><td>@FormatDate(Tenant.LicenseValidFrom)</td></tr>
+                            <tr><td>Valid until</td><td>@FormatDate(Tenant.LicenseValidUntil)</td></tr>
+                            <tr><td>Last checked</td><td>@FormatDate(Tenant.LicenseCheckedAtUtc)</td></tr>
+                            <tr><td>Grace period</td><td>@Tenant.LicenseGracePeriod day(s)</td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+                @if (!string.IsNullOrWhiteSpace(Tenant.StatusReason))
+                {
+                    <MudItem xs="12">
+                        <MudDivider Class="my-4" />
+                        <MudText Class="text-danger">@Tenant.StatusReason</MudText>
+                    </MudItem>
+                }
+            </MudGrid>
+        </MudTabPanel>
+    </MudTabs>
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired]
+    public TenantProfileDto Tenant { get; set; } = default!;
+
+    [Parameter]
+    public bool ShowEditActions { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnEdit { get; set; }
+
+    private bool _showLicenseKey;
+    private int _activeTab;
+
+    private string DisplayLicenseKey
+    {
+        get
+        {
+            var key = Tenant.LicenseKey;
+            if (string.IsNullOrWhiteSpace(key))
+                return "—";
+
+            if (_showLicenseKey)
+                return key;
+
+            var maskedLength = Math.Min(12, Math.Max(0, key.Length - 4));
+            return new string('•', maskedLength) + (key.Length > 4 ? key[^4..] : string.Empty);
+        }
+    }
+
+    private string WebsiteHref =>
+        Tenant.Website?.StartsWith("http", StringComparison.OrdinalIgnoreCase) == true
+            ? Tenant.Website
+            : $"https://{Tenant.Website}";
+
+    private static string ValueOrDash(object? value)
+    {
+        if (value is Guid guid && guid == Guid.Empty)
+            return "—";
+
+        var text = value?.ToString();
+        return string.IsNullOrWhiteSpace(text) ? "—" : text;
+    }
+
+    private static string FormatAmount(decimal amount) => amount == 0 ? "—" : $"৳{amount:N2}";
+
+    private static string FormatDate(DateTime? value) =>
+        value is null
+            ? "—"
+            : DateTime.SpecifyKind(value.Value, DateTimeKind.Utc).ToLocalTime().ToString("dd MMM yyyy, HH:mm");
+}

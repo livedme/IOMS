@@ -11,6 +11,22 @@ public record CreateUserDto(
     string Role,
     Guid? TenantId);
 
+public record UserProfileDto(
+    string Id,
+    string FullName,
+    string? Email,
+    string? PhoneNumber,
+    string? Department,
+    bool IsActive,
+    DateTime CreatedAt,
+    DateTime? LastLoginAt,
+    List<string> Roles,
+    Guid TenantId,
+    string? TenantName,
+    string? TenantCode,
+    string? TenantLegalName,
+    string? TenantStatus);
+
 public record TenantOptionDto(Guid Id, string CompanyName, string CompanyCode);
 
 public record FilterItem(Guid Id, string Name, bool IsSelect);

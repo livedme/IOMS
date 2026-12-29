@@ -6,6 +6,15 @@ public interface IUserManagementService
 {
     Task<List<UserDto>> GetUsers(string? search);
     Task<UserDto?> GetUserById(string userId);
+
+    /// <summary>Returns the profile of the signed-in user, including their workspace details.</summary>
+    Task<UserProfileDto?> GetCurrentUserProfile();
+
+    /// <summary>
+    /// Returns a user's profile with workspace details. Platform administrators can view any
+    /// user; other callers can only view users within their own tenant.
+    /// </summary>
+    Task<UserProfileDto?> GetUserProfileById(string userId);
     Task ToggleUserActive(string userId);
     Task<List<string>> GetRoles();
     Task<List<string>> GetUserRoles(string userId);

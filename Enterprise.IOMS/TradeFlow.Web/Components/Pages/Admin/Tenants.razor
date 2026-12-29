@@ -1,0 +1,163 @@
+@page "/admin/tenants"
+@page "/admin/tenant"
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+@inject ITenantService TenantService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+
+<PageTitle>Tenants - IOMS</PageTitle>
+
+<MudStack Row="true" Class="align-center mb-4">
+    <MudStack Spacing="0">
+        <MudText Typo="Typo.h4">Tenants</MudText>
+        <MudText Typo="Typo.body2" Color="Color.Secondary">View company profiles across the platform.</MudText>
+    </MudStack>
+    <MudSpacer />
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Refresh"
+               OnClick="LoadAsync" Disabled="_loading">
+        Refresh
+    </MudButton>
+</MudStack>
+
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4">@_error</MudAlert>
+}
+
+<MudPaper Class="pa-4 mb-4">
+    <MudGrid Class="align-center">
+        <MudItem xs="12" md="8">
+            <MudTextField T="string" @bind-Value="_search" Label="Search tenants" Immediate="true"
+                          Placeholder="Company name, code, legal name or email"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                          OnKeyUp="@(async _ => await LoadAsync())"
+                          ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+        <MudItem xs="12" md="4" Class="d-flex justify-md-end gap-2">
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Search"
+                       OnClick="LoadAsync" Disabled="_loading">
+                Search
+            </MudButton>
+            @if (!string.IsNullOrWhiteSpace(_search))
+            {
+                <MudButton Variant="Variant.Text" OnClick="ClearSearchAsync" Disabled="_loading">
+                    Clear
+                </MudButton>
+            }
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Class="mb-4" />
+}
+
+<MudTable Items="_tenants" Hover="true" Striped="true" Loading="_loading" Dense="true" Elevation="1">
+    <HeaderContent>
+        <MudTh>Company</MudTh>
+        <MudTh>Code</MudTh>
+        <MudTh>Contact</MudTh>
+        <MudTh>Country</MudTh>
+        <MudTh>Status</MudTh>
+        <MudTh>Onboarding</MudTh>
+        <MudTh>Created</MudTh>
+        <MudTh>Actions</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Company">
+            <MudText Typo="Typo.body2" Style="font-weight:600;">@context.CompanyName</MudText>
+            @if (!string.IsNullOrWhiteSpace(context.LegalName) && context.LegalName != context.CompanyName)
+            {
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@context.LegalName</MudText>
+            }
+        </MudTd>
+        <MudTd DataLabel="Code"><code>@context.CompanyCode</code></MudTd>
+        <MudTd DataLabel="Contact">
+            @if (!string.IsNullOrWhiteSpace(context.PrimaryContactEmail))
+            {
+                <a href="mailto:@context.PrimaryContactEmail">@context.PrimaryContactEmail</a>
+            }
+            else
+            {
+                <span>&mdash;</span>
+            }
+        </MudTd>
+        <MudTd DataLabel="Country">@(string.IsNullOrWhiteSpace(context.Country) ? "—" : context.Country)</MudTd>
+        <MudTd DataLabel="Status">
+            <MudChip T="string" Color="@CommonUtility.StatusColor(context.TenantStatus)" Size="Size.Small">
+                @CommonUtility.FormatStatus(context.TenantStatus)
+            </MudChip>
+        </MudTd>
+        <MudTd DataLabel="Onboarding">
+            <MudChip T="string" Color="Color.Default" Size="Size.Small">
+                @CommonUtility.FormatStatus(context.OnboardingStatus)
+            </MudChip>
+        </MudTd>
+        <MudTd DataLabel="Created">@FormatDate(context.CreatedAt)</MudTd>
+        <MudTd DataLabel="Actions">
+            <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
+                       EndIcon="@Icons.Material.Outlined.ArrowForward"
+                       OnClick="@(() => ViewTenant(context.Id))">
+                View
+            </MudButton>
+        </MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="pa-4">
+            @(string.IsNullOrWhiteSpace(_search) ? "No tenants found." : "No tenants match your search.")
+        </MudText>
+    </NoRecordsContent>
+</MudTable>
+
+@if (!_loading)
+{
+    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-2">
+        @_tenants.Count tenant(s)
+    </MudText>
+}
+
+@code {
+    private List<TenantListItemDto> _tenants = new();
+    private string? _search;
+    private string? _error;
+    private bool _loading = true;
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _tenants = await TenantService.GetTenantsAsync(_search);
+        }
+        catch (Exception ex)
+        {
+            _tenants = new();
+            _error = ex.Message;
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private Task ClearSearchAsync()
+    {
+        _search = null;
+        return LoadAsync();
+    }
+
+    private void ViewTenant(Guid tenantId)
+    {
+        NavigationManager.NavigateTo($"/admin/tenants/{tenantId}");
+    }
+
+    private static string FormatDate(DateTime value) =>
+        DateTime.SpecifyKind(value, DateTimeKind.Utc).ToLocalTime().ToString("dd MMM yyyy");
+}

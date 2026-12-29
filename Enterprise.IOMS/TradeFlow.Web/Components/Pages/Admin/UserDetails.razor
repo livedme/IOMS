@@ -1,0 +1,79 @@
+@page "/admin/users11/{UserId}"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.Administrator)]
+
+@inject IUserManagementService UserManagementService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+
+<PageTitle>User Details - IOMS</PageTitle>
+
+<MudStack Row="true" Class="align-center mb-4">
+    <MudText Typo="Typo.h4">User Profile</MudText>
+    
+    <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack"
+               OnClick="BackToList">
+        Users
+    </MudButton>
+    <MudSpacer />
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Refresh"
+               OnClick="LoadAsync" Disabled="_loading">
+        Refresh
+    </MudButton>
+</MudStack>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Class="mb-4" />
+}
+
+@if (!_loading && _profile is null)
+{
+    <MudAlert Severity="Severity.Warning">
+        @(_error ?? "User profile could not be found.")
+    </MudAlert>
+}
+else if (_profile is not null)
+{
+    <UserProfileView Profile="_profile" />
+}
+
+@code {
+    [Parameter]
+    public string UserId { get; set; } = string.Empty;
+
+    private UserProfileDto? _profile;
+    private string? _error;
+    private bool _loading = true;
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _profile = await UserManagementService.GetUserProfileById(UserId);
+            if (_profile is null)
+            {
+                _error = "User profile could not be found.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _profile = null;
+            _error = ex.Message;
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void BackToList()
+    {
+        NavigationManager.NavigateTo("/admin/users");
+    }
+}

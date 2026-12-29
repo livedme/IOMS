@@ -1,0 +1,171 @@
+@using MudBlazor
+@using TradeFlow.Application.DTOs
+@using TradeFlow.Web.Utility
+
+<MudPaper Class="pa-5 mb-4">
+    <MudStack Row="true" Class="align-center" Spacing="3">
+        <MudAvatar Color="Color.Primary" Size="Size.Large" Style="font-size:1.4rem;font-weight:700;">
+            @ProfileInitial
+        </MudAvatar>
+        <MudStack Spacing="0">
+            <MudText Typo="Typo.h5">@Profile.FullName</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                @Profile.Email
+                @if (!string.IsNullOrWhiteSpace(Profile.Department))
+                {
+                    <span> &middot; @Profile.Department</span>
+                }
+            </MudText>
+        </MudStack>
+        <MudSpacer />
+        <MudStack Row="true" Spacing="2" Class="align-center">
+            @foreach (var role in Profile.Roles)
+            {
+                <MudChip T="string" Color="Color.Info" Size="Size.Small">@role</MudChip>
+            }
+            <MudChip T="string" Color="@(Profile.IsActive ? Color.Success : Color.Error)" Size="Size.Small">
+                @(Profile.IsActive ? "Active" : "Inactive")
+            </MudChip>
+        </MudStack>
+    </MudStack>
+</MudPaper>
+
+<MudPaper Class="pa-0 mb-4">
+    <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-5 mt-5">
+        <MudTabPanel Text="Account details" Icon="@Icons.Material.Outlined.Person">
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        <tbody>
+                            <tr><td>Full name</td><td>@ValueOrDash(Profile.FullName)</td></tr>
+                            <tr>
+                                <td>Email</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Profile.Email))
+                                    {
+                                        <a href="mailto:@Profile.Email">@Profile.Email</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Phone</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Profile.PhoneNumber))
+                                    {
+                                        <a href="tel:@Profile.PhoneNumber">@Profile.PhoneNumber</a>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr><td>Department</td><td>@ValueOrDash(Profile.Department)</td></tr>
+                            <tr><td>User ID</td><td><code>@Profile.Id</code></td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <div class="card pa-4 shadow">
+                        <MudText Typo="Typo.h6" Class="mb-3">Activity</MudText>
+                        <MudGrid>
+                            <MudItem xs="12" sm="6">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
+                                <MudText>@(Profile.IsActive ? "Active" : "Inactive")</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Roles</MudText>
+                                <MudText>@(string.IsNullOrWhiteSpace(RolesText) ? "—" : RolesText)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Created</MudText>
+                                <MudText>@FormatDate(Profile.CreatedAt)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="6">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Last login</MudText>
+                                <MudText>@FormatDate(Profile.LastLoginAt)</MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </div>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        <MudTabPanel Text="Workspace" Icon="@Icons.Material.Outlined.Apartment">
+            <MudGrid>
+                <MudItem xs="12" md="6" Class="pa-4">
+                    <MudSimpleTable Dense="true" Elevation="0" Class="company-profile-table card px-4 shadow">
+                        <tbody>
+                            <tr><td>Company</td><td>@ValueOrDash(Profile.TenantName)</td></tr>
+                            <tr><td>Legal name</td><td>@ValueOrDash(Profile.TenantLegalName)</td></tr>
+                            <tr><td>Company code</td><td>@ValueOrDash(Profile.TenantCode)</td></tr>
+                            <tr>
+                                <td>Status</td>
+                                <td>
+                                    @if (!string.IsNullOrWhiteSpace(Profile.TenantStatus))
+                                    {
+                                        <MudChip T="string" Color="@CommonUtility.StatusColor(Profile.TenantStatus)" Size="Size.Small">
+                                            @CommonUtility.FormatStatus(Profile.TenantStatus)
+                                        </MudChip>
+                                    }
+                                    else
+                                    {
+                                        <span>&mdash;</span>
+                                    }
+                                </td>
+                            </tr>
+                            <tr><td>Tenant ID</td><td><code>@Profile.TenantId</code></td></tr>
+                        </tbody>
+                    </MudSimpleTable>
+                </MudItem>
+            </MudGrid>
+        </MudTabPanel>
+
+        @if (ShowSecurityActions)
+        {
+            <MudTabPanel Text="Security" Icon="@Icons.Material.Outlined.Security">
+                <MudStack Row="true" Spacing="2">
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Email"
+                               OnClick="@(() => OnSecurityAction.InvokeAsync("email"))">
+                        Change email
+                    </MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Lock"
+                               OnClick="@(() => OnSecurityAction.InvokeAsync("password"))">
+                        Change password
+                    </MudButton>
+                </MudStack>
+            </MudTabPanel>
+        }
+    </MudTabs>
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired]
+    public UserProfileDto Profile { get; set; } = default!;
+
+    [Parameter]
+    public bool ShowSecurityActions { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnSecurityAction { get; set; }
+
+    private string ProfileInitial =>
+        string.IsNullOrWhiteSpace(Profile?.FullName) ? "?" : Profile.FullName[0].ToString().ToUpperInvariant();
+
+    private string RolesText => Profile is null ? string.Empty : string.Join(", ", Profile.Roles);
+
+    private static string ValueOrDash(object? value)
+    {
+        var text = value?.ToString();
+        return string.IsNullOrWhiteSpace(text) ? "—" : text;
+    }
+
+    private static string FormatDate(DateTime? value) =>
+        value is null
+            ? "—"
+            : DateTime.SpecifyKind(value.Value, DateTimeKind.Utc).ToLocalTime().ToString("dd MMM yyyy, HH:mm");
+}

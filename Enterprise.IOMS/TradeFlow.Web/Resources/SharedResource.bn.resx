@@ -4494,6 +4494,9 @@
   <data name="Tenant ID" xml:space="preserve">
     <value>টেন্যান্ট আইডি</value>
   </data>
+  <data name="Tenants" xml:space="preserve">
+    <value>টেন্যান্টসমূহ</value>
+  </data>
   <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
     <value>ডিপ্লয় করা অ্যাপ্লিকেশনের জন্য উন্নয়ন পরিবেশ চালু রাখা উচিত নয়।</value>
   </data>

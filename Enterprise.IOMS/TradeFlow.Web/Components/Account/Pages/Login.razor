@@ -204,61 +204,69 @@
 
     public async Task LoginUser()
     {
-        if (!string.IsNullOrEmpty(Input.Passkey?.Error))
+        try
         {
-            errorMessage = $"Error: {Input.Passkey.Error}";
-            return;
-        }
-
-        SignInResult result;
-        if (!string.IsNullOrEmpty(Input.Passkey?.CredentialJson))
-        {
-            // When performing passkey sign-in, don't perform form validation.
-            result = await SignInManager.PasskeySignInAsync(Input.Passkey.CredentialJson);
-        }
-        else
-        {
-            // If doing a password sign-in, validate the form.
-            if (!editContext.Validate())
+            if (!string.IsNullOrEmpty(Input.Passkey?.Error))
             {
+                errorMessage = $"Error: {Input.Passkey.Error}";
                 return;
             }
 
-            // This doesn't count login failures towards account lockout
-            // To enable password failures to trigger account lockout, set lockoutOnFailure: true
-            result = await SignInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
-        }
+            SignInResult result;
+            if (!string.IsNullOrEmpty(Input.Passkey?.CredentialJson))
+            {
+                // When performing passkey sign-in, don't perform form validation.
+                result = await SignInManager.PasskeySignInAsync(Input.Passkey.CredentialJson);
+            }
+            else
+            {
+                // If doing a password sign-in, validate the form.
+                if (!editContext.Validate())
+                {
+                    return;
+                }
 
-        if (result.Succeeded)
-        {
-            var signedInUser = !string.IsNullOrWhiteSpace(Input.Email)
-                ? await UserManager.FindByEmailAsync(Input.Email)
-                : null;
-            if (signedInUser is null && HttpContext.User.Identity?.IsAuthenticated == true)
-            {
-                signedInUser = await UserManager.GetUserAsync(HttpContext.User);
+                // This doesn't count login failures towards account lockout
+                // To enable password failures to trigger account lockout, set lockoutOnFailure: true
+                result = await SignInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
             }
-            if (signedInUser is not null)
+
+            if (result.Succeeded)
             {
-                await LanguageService.ApplyCultureAsync(HttpContext, signedInUser.TenantId);
+                var signedInUser = !string.IsNullOrWhiteSpace(Input.Email)
+                    ? await UserManager.FindByEmailAsync(Input.Email)
+                    : null;
+                if (signedInUser is null && HttpContext.User.Identity?.IsAuthenticated == true)
+                {
+                    signedInUser = await UserManager.GetUserAsync(HttpContext.User);
+                }
+                if (signedInUser is not null)
+                {
+                    await LanguageService.ApplyCultureAsync(HttpContext, signedInUser.TenantId);
+                }
+                Logger.LogInformation("User logged in.");
+                RedirectManager.RedirectTo("/");
             }
-            Logger.LogInformation("User logged in.");
-            RedirectManager.RedirectTo("/");
+            else if (result.RequiresTwoFactor)
+            {
+                RedirectManager.RedirectTo(
+                    "Account/LoginWith2fa",
+                    new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
+            }
+            else if (result.IsLockedOut)
+            {
+                Logger.LogWarning("User account locked out.");
+                RedirectManager.RedirectTo("Account/Lockout");
+            }
+            else
+            {
+                errorMessage = "Error: Invalid login attempt.";
+            }
         }
-        else if (result.RequiresTwoFactor)
+        catch (Exception ex)
         {
-            RedirectManager.RedirectTo(
-                "Account/LoginWith2fa",
-                new() { ["returnUrl"] = ReturnUrl, ["rememberMe"] = Input.RememberMe });
-        }
-        else if (result.IsLockedOut)
-        {
-            Logger.LogWarning("User account locked out.");
-            RedirectManager.RedirectTo("Account/Lockout");
-        }
-        else
-        {
-            errorMessage = "Error: Invalid login attempt.";
+            Logger.LogError(ex, "Error occurred during login.");
+            errorMessage = $"Error: {ex.Message}";
         }
     }
 

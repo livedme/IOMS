@@ -16,6 +16,15 @@ public interface ITenantService
     /// <summary>Returns the tenant profile for the signed-in user's workspace.</summary>
     Task<TenantProfileDto?> GetCurrentTenantAsync(CancellationToken cancellationToken = default);
 
+    /// <summary>Returns all non-deleted tenants. Restricted to platform administrators.</summary>
+    Task<List<TenantListItemDto>> GetTenantsAsync(string? search = null, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Returns a single tenant profile. Platform administrators can view any tenant; other
+    /// callers can only view their own tenant.
+    /// </summary>
+    Task<TenantProfileDto?> GetTenantByIdAsync(Guid tenantId, CancellationToken cancellationToken = default);
+
     /// <summary>Updates the editable company and contact details of the current workspace.</summary>
     Task<TenantProfileDto> UpdateCurrentTenantAsync(UpdateTenantProfileDto dto, CancellationToken cancellationToken = default);
 

@@ -4494,6 +4494,9 @@
   <data name="Tenant ID" xml:space="preserve">
     <value>Tenant ID</value>
   </data>
+  <data name="Tenants" xml:space="preserve">
+    <value>Tenants</value>
+  </data>
   <data name="The Development environment shouldn't be enabled for deployed applications." xml:space="preserve">
     <value>The Development environment shouldn't be enabled for deployed applications.</value>
   </data>

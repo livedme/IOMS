@@ -70,6 +70,55 @@ namespace TradeFlow.Infrastructure.Services
             return new UserDto(user.Id, user.FullName, user.Email, user.Department, user.IsActive, user.CreatedAt, user.LastLoginAt, roles.ToList());
         }
 
+        public async Task<UserProfileDto?> GetCurrentUserProfile()
+        {
+            var principal = await GetPrincipalAsync();
+            var userId = principal.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return null;
+            }
+
+            return await GetUserProfileById(userId);
+        }
+
+        public async Task<UserProfileDto?> GetUserProfileById(string userId)
+        {
+            var principal = await GetPrincipalAsync();
+            var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
+
+            var user = isPlatformAdmin
+                ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId());
+            if (user is null)
+            {
+                return null;
+            }
+
+            var roles = (await _userManager.GetRolesAsync(user)).ToList();
+
+            await using var db = await _dbFactory.CreateDbContextAsync();
+            var tenant = await db.Tenants
+                .AsNoTracking()
+                .FirstOrDefaultAsync(t => t.Id == user.TenantId && !t.IsDeleted);
+
+            return new UserProfileDto(
+                user.Id,
+                user.FullName,
+                user.Email,
+                user.PhoneNumber,
+                user.Department,
+                user.IsActive,
+                user.CreatedAt,
+                user.LastLoginAt,
+                roles,
+                user.TenantId,
+                tenant?.CompanyName,
+                tenant?.CompanyCode,
+                tenant?.LegalName,
+                tenant?.TenantStatus.ToString());
+        }
+
         public async Task ToggleUserActive(string userId)
         {
             var principal = await GetPrincipalAsync();

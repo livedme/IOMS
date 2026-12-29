@@ -12,6 +12,7 @@
         <MudNavLink Href="/search" Icon="@Icons.Material.Outlined.Search" Title="@(Localizer["Global Search"])" Class="top-menu">
             @Localizer["Global Search"]
         </MudNavLink>
+       
         <MudDivider Class="mt-2 mb-1" />
         <div class="left-nav-menu-scroll">
             <HoverNavGroup Title="@(Localizer["Products"])" Icon="@Icons.Material.Outlined.Shop" Match="/products,/product/" Class="top-menu">
@@ -66,6 +67,7 @@
                 <MudNavLink Href="/accounting/customer-ledger" Icon="@Icons.Material.Outlined.ReceiptLong">@Localizer["Customer Ledger"]</MudNavLink>
                 <MudNavLink Href="/accounting/supplier-ledger" Icon="@Icons.Material.Outlined.LocalShipping">@Localizer["Supplier Ledger"]</MudNavLink>
                 <MudNavLink Href="/accounting/reconciliation" Icon="@Icons.Material.Outlined.CompareArrows">@Localizer["Bank Reconciliation"]</MudNavLink>
+                <MudNavLink Href="/settings/tax" Icon="@Icons.Material.Outlined.Receipt">@Localizer["Tax Rates"]</MudNavLink>
             </HoverNavGroup>
 
             @* <HoverNavGroup Title="Approvals" Icon="@Icons.Material.Outlined.ThumbUp" Match="/approvals" Class="top-menu">
@@ -118,20 +120,25 @@
             <MudNavLink Href="/settings/scheduled-reports" Icon="@Icons.Material.Outlined.Schedule">Scheduled Reports</MudNavLink>
         </HoverNavGroup> *@
         
-            <HoverNavGroup Title="@(Localizer["Nav_Administration"])" Icon="@Icons.Material.Outlined.AdminPanelSettings" Match="/admin" Class="top-menu">
-                <MudNavLink Href="/admin/company" Icon="@Icons.Material.Outlined.Business">@Localizer["Company Profile"]</MudNavLink>
-                <MudNavLink Href="/settings/tax" Icon="@Icons.Material.Outlined.Receipt">@Localizer["Tax Rates"]</MudNavLink>
-                <MudNavLink Href="/admin/users" Icon="@Icons.Material.Outlined.Group">@Localizer["User Management"]</MudNavLink>
-                <AuthorizeView Roles="@PlatformRoles">
-                    <MudNavLink Href="/admin/roles" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Role Management"]</MudNavLink>
-                </AuthorizeView>
-                <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">@Localizer["Audit Logs"]</MudNavLink>
-                <MudNavLink Href="/admin/settings" Icon="@Icons.Material.Outlined.History">@Localizer["System Settings"]</MudNavLink>
-                @* <MudNavLink Href="/admin/import" Icon="@Icons.Material.Outlined.Upload">Bulk Import</MudNavLink>
-            <MudNavLink Href="/admin/export" Icon="@Icons.Material.Outlined.Download">Bulk Export</MudNavLink>
-            <MudNavLink Href="/admin/data-privacy" Icon="@Icons.Material.Outlined.Security">Data Privacy</MudNavLink>
-            <MudNavLink Href="/admin/archival" Icon="@Icons.Material.Outlined.Archive">Data Archival</MudNavLink> *@
-            </HoverNavGroup>
+            <AuthorizeView Roles="@AdminRoles" Context="adminAuth">
+                <HoverNavGroup Title="@(Localizer["Nav_Administration"])" Icon="@Icons.Material.Outlined.AdminPanelSettings" Match="/admin" Class="top-menu">
+                    <MudNavLink Href="/admin/company" Icon="@Icons.Material.Outlined.Business">@Localizer["Company Profile"]</MudNavLink>
+                    <MudNavLink Href="/admin/users" Icon="@Icons.Material.Outlined.Group">@Localizer["User Management"]</MudNavLink>
+                    <AuthorizeView Roles="@PlatformRoles" Context="platformRolesAuth">
+                        <MudNavLink Href="/admin/roles" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Role Management"]</MudNavLink>
+                        <MudNavLink Href="/admin/tenants" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Company List"]</MudNavLink>
+                        @* <MudNavLink Href="/admin/tenants" Icon="@Icons.Material.Outlined.Apartment" Title="@(Localizer["Tenants"])" Class="top-menu">
+                            @Localizer["Tenants"]
+                        </MudNavLink> *@
+                    </AuthorizeView>
+                    <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">@Localizer["Audit Logs"]</MudNavLink>
+                    <MudNavLink Href="/admin/settings" Icon="@Icons.Material.Outlined.History">@Localizer["System Settings"]</MudNavLink>
+                    @* <MudNavLink Href="/admin/import" Icon="@Icons.Material.Outlined.Upload">Bulk Import</MudNavLink>
+                <MudNavLink Href="/admin/export" Icon="@Icons.Material.Outlined.Download">Bulk Export</MudNavLink>
+                <MudNavLink Href="/admin/data-privacy" Icon="@Icons.Material.Outlined.Security">Data Privacy</MudNavLink>
+                <MudNavLink Href="/admin/archival" Icon="@Icons.Material.Outlined.Archive">Data Archival</MudNavLink> *@
+                </HoverNavGroup>
+            </AuthorizeView>
         </div>
        
 
@@ -159,6 +166,11 @@
 
 @code {
     private const string PlatformRoles = Roles.SystemAdmin + "," + Roles.SuperAdmin;
+    private const string AdminRoles = Roles.TenantAdmin + "," + Roles.SystemAdmin + "," + Roles.SuperAdmin;
+    // private const string TenantViewRoles = Roles.TenantAdmin + "," + Roles.WarehouseStaff + "," + Roles.Sales + ","
+    //     + Roles.Purchasing + "," + Roles.Manager + "," + Roles.FinanceManager + "," + Roles.SalesManager + ","
+    //     + Roles.SalesStaff + "," + Roles.Staff + "," + Roles.AccountManager + "," + Roles.Viewer + ","
+    //     + Roles.SystemAdmin + "," + Roles.SuperAdmin;
 
     private string? currentUrl;
     private string? _tenantName;

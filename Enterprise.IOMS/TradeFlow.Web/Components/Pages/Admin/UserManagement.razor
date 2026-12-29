@@ -3,6 +3,7 @@
 @attribute [Authorize(Policy = AuthorizationPolicies.Administrator)]
 
 @inject IUserManagementService UserManagementService
+@inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
 
@@ -111,7 +112,9 @@
         <MudTh>Actions</MudTh>
     </HeaderContent>
     <RowTemplate>
-        <MudTd DataLabel="Full Name">@context.FullName</MudTd>
+        <MudTd DataLabel="Full Name">
+            <MudLink Href="@($"/admin/users/{context.Id}")" Typo="Typo.body2">@context.FullName</MudLink>
+        </MudTd>
         <MudTd DataLabel="Email">@context.Email</MudTd>
         <MudTd DataLabel="Department">@context.Department</MudTd>
         <MudTd DataLabel="Roles">
@@ -128,6 +131,8 @@
         <MudTd DataLabel="Created">@context.CreatedAt.ToShortDateString()</MudTd>
         <MudTd DataLabel="Last Login">@(context.LastLoginAt?.ToShortDateString() ?? "Never")</MudTd>
         <MudTd DataLabel="Actions">
+            <MudIconButton Icon="@Icons.Material.Outlined.Visibility" Color="Color.Primary" Size="Size.Small"
+                           OnClick="@(() => ViewUser(context))" Title="View details" />
             <MudIconButton Icon="@(context.IsActive ? Icons.Material.Filled.Block : Icons.Material.Filled.CheckCircle)"
                            Color="@(context.IsActive ? Color.Error : Color.Success)" Size="Size.Small"
                            OnClick="@(() => ToggleActive(context))"
@@ -236,6 +241,11 @@
         }
         catch (Exception ex) { Snackbar.Add(ex.Message, Severity.Error); }
         finally { _saving = false; }
+    }
+
+    private void ViewUser(UserDto user)
+    {
+        NavigationManager.NavigateTo($"/admin/users/{user.Id}");
     }
 
     private async Task ToggleActive(UserDto user)

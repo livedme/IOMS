@@ -1,0 +1,116 @@
+@page "/admin/tenants/{TenantId:guid}"
+@page "/admin/tenant/{TenantId:guid}"
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+@inject ITenantService TenantService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+
+<PageTitle>Tenant Details - IOMS</PageTitle>
+
+<MudStack Row="true" Class="align-center mb-4">
+    <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack"
+               OnClick="BackToList">
+        Tenants
+    </MudButton>
+    <MudSpacer />
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Refresh"
+               OnClick="LoadAsync" Disabled="_loading">
+        Refresh
+    </MudButton>
+</MudStack>
+
+@if (_loading)
+{
+    <MudProgressLinear Indeterminate="true" Class="mb-4" />
+}
+
+@if (!_loading && _tenant is null)
+{
+    <MudAlert Severity="Severity.Warning">
+        @(_error ?? "Tenant profile could not be found.")
+    </MudAlert>
+}
+else if (_tenant is not null)
+{
+    <MudPaper Class="pa-5 mb-4">
+        <MudStack Row="true" Class="align-center" Spacing="3">
+            @if (!string.IsNullOrWhiteSpace(_tenant.LogoUrl))
+            {
+                <MudAvatar Image="@_tenant.LogoUrl" Size="Size.Large" Square="true" />
+            }
+            else
+            {
+                <MudAvatar Color="Color.Primary" Size="Size.Large" Style="font-size:1.4rem;font-weight:700;">
+                    @CompanyInitial
+                </MudAvatar>
+            }
+            <MudStack Spacing="0">
+                <MudText Typo="Typo.h5">@_tenant.CompanyName</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Company code: <strong>@_tenant.CompanyCode</strong>
+                    @if (!string.IsNullOrWhiteSpace(_tenant.LegalName))
+                    {
+                        <span> &middot; @_tenant.LegalName</span>
+                    }
+                </MudText>
+            </MudStack>
+            <MudSpacer />
+            <MudStack Row="true" Spacing="2" Class="align-center">
+                <MudChip T="string" Color="Color.Default" Size="Size.Small">Read-only</MudChip>
+                <MudChip T="string" Color="@CommonUtility.StatusColor(_tenant.TenantStatus)" Size="Size.Small">
+                    @CommonUtility.FormatStatus(_tenant.TenantStatus)
+                </MudChip>
+                <MudChip T="string" Color="Color.Default" Size="Size.Small">
+                    Onboarding: @CommonUtility.FormatStatus(_tenant.OnboardingStatus)
+                </MudChip>
+            </MudStack>
+        </MudStack>
+    </MudPaper>
+
+    <TenantProfileView Tenant="_tenant" />
+}
+
+@code {
+    [Parameter]
+    public Guid TenantId { get; set; }
+
+    private TenantProfileDto? _tenant;
+    private string? _error;
+    private bool _loading = true;
+
+    private string CompanyInitial =>
+        string.IsNullOrWhiteSpace(_tenant?.CompanyName) ? "?" : _tenant.CompanyName[0].ToString().ToUpperInvariant();
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _error = null;
+        try
+        {
+            _tenant = await TenantService.GetTenantByIdAsync(TenantId);
+            if (_tenant is null)
+            {
+                _error = "Tenant profile could not be found.";
+            }
+        }
+        catch (Exception ex)
+        {
+            _tenant = null;
+            _error = ex.Message;
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private void BackToList()
+    {
+        NavigationManager.NavigateTo("/admin/tenants");
+    }
+}

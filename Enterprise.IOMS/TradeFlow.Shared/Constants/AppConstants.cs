@@ -52,6 +52,13 @@ public static class Roles
     /// <summary>Roles that grant platform-wide access across every tenant.</summary>
     public static readonly string[] PlatformAdministrators = [SystemAdmin, SuperAdmin];
 
+    /// <summary>Roles scoped to a single tenant; they can only see their own tenant's data.</summary>
+    public static readonly string[] TenantScopedRoles =
+    [
+        TenantAdmin, WarehouseStaff, Sales, Purchasing, Manager, FinanceManager,
+        SalesManager, SalesStaff, Staff, AccountManager, Viewer
+    ];
+
     /// <summary>Roles a platform administrator can assign when creating a user.</summary>
     public static readonly string[] PlatformManagedRoles = [Manager, FinanceManager];
 
