@@ -10,6 +10,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using TradeFlow.Infrastructure.Data;
+using TradeFlow.Infrastructure.Services;
 using TradeFlow.Shared.Constants;
 using TradeFlow.Web.Services;
 using LicenseSubscriptionStatus = Avancer.License.Models.SubscriptionStatus;
@@ -531,7 +532,7 @@ public sealed class LicenseMiddleware
             var tenantProvider = context.RequestServices.GetService<ITenantProvider>();
             await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
 
-            Guid? tenantId = tenantProvider?.TryGetTenantId();
+            Guid? tenantId = await tenantProvider?.TryGetTenantId();
 
             if (tenantId is { } resolvedId && resolvedId != Guid.Empty)
             {
@@ -639,6 +640,7 @@ public sealed class LicenseMiddleware
 
         if (value.StartsWith("/_framework", StringComparison.OrdinalIgnoreCase) ||
             value.StartsWith("/_content", StringComparison.OrdinalIgnoreCase) ||
+            value.StartsWith("/_blazor", StringComparison.OrdinalIgnoreCase) ||
             value.StartsWith("/Account/", StringComparison.OrdinalIgnoreCase) ||
             value.StartsWith("/culture/", StringComparison.OrdinalIgnoreCase) ||
             value.Equals("/not-found", StringComparison.OrdinalIgnoreCase) ||

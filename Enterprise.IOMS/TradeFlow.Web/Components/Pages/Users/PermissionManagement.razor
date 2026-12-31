@@ -1,0 +1,256 @@
+@using Microsoft.AspNetCore.Identity
+<div class="pa-4">
+    <div class="d-flex flex-wrap gap-4">
+            <div class="table-card pa-3 role-permision" style="min-width: 260px; max-width:320px;">
+                <MudText Typo="Typo.subtitle1" Style="font-weight:700; color:#1e293b;" Class="mb-2">@L["Txt_SelectRole"]</MudText>
+                @if (_userRoleManagementDto.Roles.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Style="color:#64748b;">@L["Txt_NoRolesAvailable."]</MudText>
+                }
+                else
+                        {
+                            var roleGroups = _userRoleManagementDto.Roles.GroupBy(r => r.TenantId).OrderBy(g => g.Key).ToList();
+                            @foreach (var rg in roleGroups)
+                            {
+                                var groupRoles = _userRoleManagementDto.Roles.Where(x => x.TenantId == rg.Key).ToList();
+                                <span>@groupRoles.FirstOrDefault()?.TenantName</span>
+                                @foreach (var role in groupRoles)
+                                {
+                                    <MudButton Variant="@(role.Id == _selectedRoleId ? Variant.Filled : Variant.Text)" Color="Color.Primary" Style="@(role.Id==_selectedRoleId ? "background:#2563eb;" : "")"
+                                    Class="mb-2 d-block" FullWidth="true" OnClick="@(() => SelectRole(role))">
+                                        @role.Name
+                                    </MudButton>
+                                }
+                            }
+                        }
+            </div>
+
+            <div class="table-card pa-3 flex-grow-1" style="overflow:auto;width:auto;">
+                @if (string.IsNullOrWhiteSpace(_selectedRoleId))
+                {
+                    <MudText Typo="Typo.body1" Style="color:#64748b;">@L["Txt_ChooseARoleToManageItsPermissions."]</MudText>
+                }
+                else
+                {
+
+                    <div class="d-flex justify-space-between align-center mb-3 flex-wrap gap-2">
+                        <MudText Typo="Typo.subtitle1" Style="font-weight:700; color:#1e293b;">@L["Txt_PermissionsFor"] @_selectedRoleName</MudText>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Style="border-radius:8px; text-transform:none; background:#2563eb;" OnClick="SavePermissionsAsync">
+                            @L["Txt_SaveChanges"]
+                        </MudButton>
+                    </div>
+
+                var keys = _userRoleManagementDto.PermissionItems.GroupBy(x => x.FeatureGroup).OrderBy(x => x.Key).ToList();
+                    <div style="overflow-x:auto;">
+                    <table class="html-table tbl-permission">
+                        <thead>
+                            <tr>
+                                <th style="padding-left:12px;">@L["Txt_Features"]</th>
+                                <th style="text-align:center;">@L["Txt_View"]</th>
+                                <th style="text-align:center;">@L["Txt_Create"]</th>
+                                <th style="text-align:center;">@L["Txt_Edit"]</th>
+                                <th style="text-align:center;">@L["Txt_Delete"]</th>
+                                <th style="text-align:center;">@L["Txt_ExportImport"]</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (IGrouping<FeatureGroup, PermissionItemDto> key in keys)
+                            {
+                                var items = key.ToList().OrderBy(x => x.Id).GroupBy(x => x.Resource).ToList();
+                                <tr style="background:#e9e9e9;">
+                                    <td class="fw-bold" style="font-weight:700; color:#1e293b;">@key.Key</td>
+                                     <td></td>
+                                      <td></td>
+                                       <td></td>
+                                        <td></td>
+                                         <td></td>
+
+                                    </tr>
+                                foreach (var item in items)
+                                {
+                                    var actions = item.ToList().OrderBy(x => x.PermissionOrder).ToList();
+                                    var count = 5 - actions.Count;
+                                    <tr>
+                                        <td style="font-weight:600; color:#334155;">@item.Key</td>
+                                        @for (var i = 1; i <= 5; i++)
+                                        {
+                                            var action = actions.Where(x => x.PermissionOrder == i).FirstOrDefault();
+                                            if (action != null)
+                                            {
+                                                <td style="text-align:center;">
+                                                    <MudCheckBox T="bool" Class="p-0 m-0 flex-column align-content-around flex-wrap" icon Value="@action.IsAssigned" ValueChanged="@((bool value) => TogglePermission(action, value))" />
+                                                </td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                        }
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                    </div>
+                }
+            </div>
+        </div>
+        </div>
+
+@inject IPermissionService PermissionService
+@inject IRoleService RoleService
+
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<ApplicationRole> RoleManager
+@code {
+
+    [Parameter]
+    public UserRoleManagementDto _userRoleManagementDto { get; set; }    
+    [Parameter]
+    public ISnackbar Snackbar { get; set; }
+    [Parameter]
+    public IDialogService DialogService { get; set; }
+
+    private bool _loading = true;
+    private string _userSearch = string.Empty;
+    private string _roleSearch = string.Empty;
+
+    private Guid _tenantId;
+    private string? _selectedRoleId;
+    private string? _selectedRoleName;
+
+    // Roles pagination/sorting
+    int _rolePage = 0;
+    int _rolePageSize = 10;
+    string _roleSortColumn = "Name";
+    bool _roleSortAsc = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+       // RoleManager.getr
+        var firstRole = _userRoleManagementDto.Roles.FirstOrDefault();
+        if (firstRole != null)
+        {
+            _selectedRoleId = firstRole.Id;
+            _selectedRoleName = firstRole.Name;
+            _tenantId = firstRole.TenantId;
+        }
+        await LoadPermissionsForSelectedRoleAsync();
+    }
+
+    private async Task LoadPermissionsForSelectedRoleAsync()
+    {
+        if (_userRoleManagementDto.Roles.Count == 0)
+        {
+            _selectedRoleId = null;
+            _selectedRoleName = null;
+            _userRoleManagementDto.PermissionItems = new List<PermissionItemDto>();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_selectedRoleId))
+        {
+            _selectedRoleId = _userRoleManagementDto.Roles[0].Id;
+        }
+
+        var selectedRole = _userRoleManagementDto.Roles.FirstOrDefault(r => r.Id == _selectedRoleId);
+        if (selectedRole is null)
+        {
+            _selectedRoleId = _userRoleManagementDto.Roles[0].Id;
+            selectedRole = _userRoleManagementDto.Roles[0];
+        }
+
+        _selectedRoleName = selectedRole.Name;
+        // Use fresh DbContext for permission queries to avoid sharing scoped context concurrently        
+        var allPermissions = await PermissionService.GetAllPermissionsAsync();
+        if (_userRoleManagementDto.CurrentTenantStatus != TenantStatus.Base && _userRoleManagementDto.CurrentTenantId != Guid.Empty)
+        {
+            allPermissions = await PermissionService.GetPermissionsByTenantAsync(selectedRole.TenantId);
+        }
+
+        
+        // var assignedPermissionIds = await db.RolePermissions.AsNoTracking()
+        //     .Where(rp => rp.RoleId == selectedRole.Id)
+        //     .Select(rp => rp.PermissionId)
+        //     .ToListAsync();
+
+        var assignedPermissions = await PermissionService.GetPermissionsByRoleAsync(selectedRole.Id);
+
+       var assignedPermissionIds = assignedPermissions.Select(rp => rp.Id).ToList();
+
+        var assignedSet = assignedPermissionIds.ToHashSet();
+
+        _userRoleManagementDto.PermissionItems = allPermissions.Select(permission => new PermissionItemDto
+        {
+            Id = permission.Id,
+            Code = permission.Code,
+            Name = permission.Name,
+            Resource = permission.Resource,
+            Action = permission.Action,
+            PermissionOrder = permission.PermissionOrder,
+            IsAssigned = assignedSet.Contains(permission.Id),
+            FeatureGroup = permission.FeatureGroup
+        }).ToList();
+        _userRoleManagementDto.PermissionItems = _userRoleManagementDto.PermissionItems.OrderBy(x => x.FeatureGroup).ThenBy(x => x.Resource).ToList();
+    }
+
+    private async Task SelectRole(RoleItemDto role)
+    {
+        _selectedRoleId = role.Id;
+        _selectedRoleName = role.Name;
+        _tenantId = role.TenantId;
+        await LoadPermissionsForSelectedRoleAsync();
+    }
+
+    private void TogglePermission(PermissionItemDto permission, bool isAssigned)
+    {
+        var item = _userRoleManagementDto.PermissionItems.FirstOrDefault(x => x.Id == permission.Id);
+        if (item is not null)
+        {
+            item.IsAssigned = isAssigned;
+        }
+    }
+
+    private async Task SavePermissionsAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_selectedRoleId))
+        {
+            Snackbar.Add(L["Txt_SelectARoleBeforeSavingPermissions"], Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            var selectedPermissionIds = _userRoleManagementDto.PermissionItems
+                .Where(x => x.IsAssigned)
+                .Select(x => x.Id)
+                .ToList();
+
+            var currentlyAssignedIds = (await PermissionService.GetPermissionsByRoleAsync(_selectedRoleId))
+                .Select(p => p.Id)
+                .ToList();
+
+            var toRemove = currentlyAssignedIds.Except(selectedPermissionIds).ToList();
+            //var toAdd = selectedPermissionIds.Except(currentlyAssignedIds).ToList();
+
+            if (toRemove.Count > 0)
+            {
+                await RoleService.RemovePermissionsFromRoleAsync(_selectedRoleId, toRemove);
+            }
+
+            if (selectedPermissionIds.Count > 0)
+            {
+                await RoleService.AssignPermissionsToRoleAsync(_selectedRoleId, selectedPermissionIds);
+            }
+
+            Snackbar.Add(L["Txt_PermissionsUpdated"], Severity.Success);
+            await LoadPermissionsForSelectedRoleAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error saving permissions: {ex.Message}", Severity.Error);
+        }
+    }
+
+}

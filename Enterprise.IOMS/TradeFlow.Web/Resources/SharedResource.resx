@@ -4935,4 +4935,133 @@
   <data name="Enter a valid 3-letter currency code." xml:space="preserve">
     <value>Enter a valid 3-letter currency code.</value>
   </data>
+  <data name="Login_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Txt_UsersRoleManagement" xml:space="preserve">
+    <value>Users &amp; Role Management</value>
+  </data>
+  <data name="Txt_UsersRoles-Fleetflow" xml:space="preserve">
+    <value>Users &amp; Roles - Fleetflow</value>
+  </data>
+  <data name="Txt_ManageUsersRolesAndPermissions" xml:space="preserve">
+    <value>Manage users, roles, and permissions</value>
+  </data>
+  <data name="Txt_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Txt_Roles" xml:space="preserve">
+    <value>Roles</value>
+  </data>
+  <data name="Txt_Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="Txt_SearchUsersByNameEmailRole" xml:space="preserve">
+    <value>Search users by name, email, or role...</value>
+  </data>
+  <data name="Txt_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Txt_AddUser" xml:space="preserve">
+    <value>Add User</value>
+  </data>
+  <data name="Txt_LoadingUsers..." xml:space="preserve">
+    <value>Loading users...</value>
+  </data>
+  <data name="Txt_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Txt_Tenant" xml:space="preserve">
+    <value>Tenant</value>
+  </data>
+  <data name="Txt_Status_2" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Txt_Actions" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="Txt_NoUsersFound" xml:space="preserve">
+    <value>No users found</value>
+  </data>
+  <data name="Txt_ClearFilters" xml:space="preserve">
+    <value>Clear Filters</value>
+  </data>
+  <data name="Txt_UpdateUser" xml:space="preserve">
+    <value>Update User</value>
+  </data>
+  <data name="Txt_PasswordMustBeAtLeast8Characters" xml:space="preserve">
+    <value>Password must be at least 8 characters</value>
+  </data>
+  <data name="Txt_UserNotFound" xml:space="preserve">
+    <value>User not found</value>
+  </data>
+  <data name="Txt_UserCreated" xml:space="preserve">
+    <value>User created successfully</value>
+  </data>
+  <data name="Txt_UserUpdated" xml:space="preserve">
+    <value>User updated successfully</value>
+  </data>
+  <data name="Txt_UserDeleted" xml:space="preserve">
+    <value>User deleted successfully</value>
+  </data>
+  <data name="Txt_SearchRolesByName" xml:space="preserve">
+    <value>Search roles by name...</value>
+  </data>
+  <data name="Txt_AddRole" xml:space="preserve">
+    <value>Add Role</value>
+  </data>
+  <data name="Txt_LoadingRoles..." xml:space="preserve">
+    <value>Loading roles...</value>
+  </data>
+  <data name="Txt_NoRolesFound" xml:space="preserve">
+    <value>No roles found</value>
+  </data>
+  <data name="Txt_EditRole" xml:space="preserve">
+    <value>Edit Role</value>
+  </data>
+  <data name="Txt_RoleNameIsRequired" xml:space="preserve">
+    <value>Role name is required</value>
+  </data>
+  <data name="Txt_RoleAlreadyExists" xml:space="preserve">
+    <value>Role already exists</value>
+  </data>
+  <data name="Txt_RoleNotFound" xml:space="preserve">
+    <value>Role not found</value>
+  </data>
+  <data name="Txt_RoleNameAlreadyExists" xml:space="preserve">
+    <value>Role name already exists</value>
+  </data>
+  <data name="Txt_RoleCreated" xml:space="preserve">
+    <value>Role created successfully</value>
+  </data>
+  <data name="Txt_RoleUpdated" xml:space="preserve">
+    <value>Role updated successfully</value>
+  </data>
+  <data name="Txt_CannotDeleteARoleThatStillHasAssignedUsers" xml:space="preserve">
+    <value>Cannot delete a role that still has assigned users</value>
+  </data>
+  <data name="Txt_RoleDeleted" xml:space="preserve">
+    <value>Role deleted successfully</value>
+  </data>
+  <data name="Txt_RoleName" xml:space="preserve">
+    <value>Role Name</value>
+  </data>
+  <data name="Txt_RoleDescription" xml:space="preserve">
+    <value>Role Description</value>
+  </data>
+  <data name="Txt_RoleLevel" xml:space="preserve">
+    <value>Role Level</value>
+  </data>
+  <data name="Txt_Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Txt_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Txt_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Txt_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
 </root>

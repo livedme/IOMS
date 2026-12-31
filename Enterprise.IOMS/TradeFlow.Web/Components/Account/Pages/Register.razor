@@ -5,11 +5,13 @@
 
 @inject UserManager<ApplicationUser> UserManager
 @inject SignInManager<ApplicationUser> SignInManager
+@inject RoleManager<ApplicationRole> RoleManager
 @inject ITenantService TenantService
 @inject TenantCultureService LanguageService
 @inject NavigationManager NavigationManager
 @inject IdentityRedirectManager RedirectManager
 @inject ILogger<Register> Logger
+@inject IRoleService _RoleService
 
 <PageTitle>Create your workspace</PageTitle>
 
@@ -654,6 +656,7 @@
                 CompanyName = Input.CompanyName.Trim(),
                 CompanyCode = companyCode,
                 CreatedBy = email,
+                UpdatedBy = email,
                 LegalName = Input.LegalName.Trim(),
                 Industry = Input.Industry.Trim(),
                 Website = Input.Website.Trim(),
@@ -664,11 +667,6 @@
                 City = Input.City.Trim(),
                 State = Input.State.Trim(),
                 Country = Input.Country.Trim()
-                //CountryCode = Input.CountryCode.Trim(),
-                //Subdomain = subdomain,
-                //DefaultCurrencyCode = Input.DefaultCurrencyCode.Trim(),
-                //DefaultTimeZone = Input.DefaultTimeZone.Trim(),
-                //DefaultCulture = Input.DefaultCulture.Trim()
             });
         }
         catch (Exception ex)
@@ -699,17 +697,64 @@
             return;
         }
 
-        // The first user of a workspace owns it and becomes its Tenant Admin
-        // (SuperAdmin remains the platform-wide role).
-        var roleResult = await UserManager.AddToRoleAsync(user, Roles.TenantAdmin);
-        if (!roleResult.Succeeded)
+
+        // create tenant Roles and assign the user to the TenantAdministrator role
+        var createRoleResult = await RoleManager.CreateAsync(new ApplicationRole
+                {
+            Name = Roles.TenantAdmin,
+            TenantId = tenantId,
+                    NormalizedName = Roles.TenantAdmin.ToUpperInvariant(),
+                    Description = $"{Roles.TenantAdmin} - full operational, financial, and administrative access within the tenant",
+                    IsSystemRole = false,
+                    IsActive = true,                    
+                    CreatedAt = DateTime.UtcNow ,
+                    RoleLevel = RoleLevel.Admin
+                });
+
+
+        if (createRoleResult.Succeeded)
         {
-            generalError = string.Join(" ", roleResult.Errors.Select(error => error.Description));
+            await _RoleService.AddUserToTenantRoleAsync(user, tenantId, Roles.TenantAdmin);
+        }
+        else
+        {
+            generalError = string.Join(" ", createRoleResult.Errors.Select(error => error.Description));
             await UserManager.DeleteAsync(user);
             await RollBackTenantAsync(tenantId);
             Input.Step = 2;
             return;
+            
         }
+
+       // Add Claim for the users and tenant
+        // if (tenantId > 0)
+        // {
+        //     var claims = new Dictionary<string, string>();
+        //     claims.Add("TenantId", tenantId.ToString());
+        //     claims.Add("TenantName", tenantResponse.CompanyName.ToString());
+        //     claims.Add("TenantStatus", tenantResponse.TenantStatus.ToString());
+        //     await Common.AddClaimIfMissingAsync(UserManager, user, claims);
+
+        //     await TenantContext.SetTenantIdAsync(tenantId);
+        //     await TenantContext.SetTenantNameAsync(tenantResponse.CompanyName);
+        //     await TenantContext.SetTenantStatusAsync(tenantResponse.TenantStatus);
+        // }    
+
+
+        //await SignInManager.SignInAsync(user, isPersistent: false);
+       // RedirectManager.RedirectTo(ReturnUrl);    
+
+        // The first user of a workspace owns it and becomes its Tenant Admin
+        // (SuperAdmin remains the platform-wide role).
+        // var roleResult = await UserManager.AddToRoleAsync(user, Roles.TenantAdmin);
+        // if (!roleResult.Succeeded)
+        // {
+        //     generalError = string.Join(" ", roleResult.Errors.Select(error => error.Description));
+        //     await UserManager.DeleteAsync(user);
+        //     await RollBackTenantAsync(tenantId);
+        //     Input.Step = 2;
+        //     return;
+        // }
 
         Logger.LogInformation("Workspace {CompanyCode} registered for {Email}.", companyCode, email);
 

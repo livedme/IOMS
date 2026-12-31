@@ -1064,7 +1064,7 @@ public class DashboardService : IDashboardService
         // tenant must therefore be applied explicitly here. Anything reading the audit log without
         // this predicate returns every tenant's change history, including the serialised old and new
         // values of every record they touched.
-        var tenantId = _tenantProvider.GetTenantId();
+        var tenantId = await _tenantProvider.GetTenantId();
 
         var rows = await context.AuditLogs
             .AsNoTracking()

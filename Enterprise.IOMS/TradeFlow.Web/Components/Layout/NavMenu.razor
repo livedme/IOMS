@@ -124,15 +124,13 @@
                 <HoverNavGroup Title="@(Localizer["Nav_Administration"])" Icon="@Icons.Material.Outlined.AdminPanelSettings" Match="/admin" Class="top-menu">
                     <MudNavLink Href="/admin/company" Icon="@Icons.Material.Outlined.Business">@Localizer["Company Profile"]</MudNavLink>
                     <MudNavLink Href="/admin/users" Icon="@Icons.Material.Outlined.Group">@Localizer["User Management"]</MudNavLink>
-                    <AuthorizeView Roles="@PlatformRoles" Context="platformRolesAuth">
-                        <MudNavLink Href="/admin/roles" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Role Management"]</MudNavLink>
-                        <MudNavLink Href="/admin/tenants" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Company List"]</MudNavLink>
-                        @* <MudNavLink Href="/admin/tenants" Icon="@Icons.Material.Outlined.Apartment" Title="@(Localizer["Tenants"])" Class="top-menu">
-                            @Localizer["Tenants"]
-                        </MudNavLink> *@
+                    <AuthorizeView Roles="@PlatformRoles" Context="platformRolesAuth">                        
+                        <MudNavLink Href="/admin/tenants" Icon="@Icons.Material.Outlined.AdminPanelSettings">@Localizer["Company List"]</MudNavLink>                                                
                     </AuthorizeView>
-                    <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">@Localizer["Audit Logs"]</MudNavLink>
                     <MudNavLink Href="/admin/settings" Icon="@Icons.Material.Outlined.History">@Localizer["System Settings"]</MudNavLink>
+                    <AuthorizeView Roles="@PlatformRoles" Context="platformRolesAuth">
+                        <MudNavLink Href="/admin/audit-logs" Icon="@Icons.Material.Outlined.History">@Localizer["Audit Logs"]</MudNavLink>
+                    </AuthorizeView>
                     @* <MudNavLink Href="/admin/import" Icon="@Icons.Material.Outlined.Upload">Bulk Import</MudNavLink>
                 <MudNavLink Href="/admin/export" Icon="@Icons.Material.Outlined.Download">Bulk Export</MudNavLink>
                 <MudNavLink Href="/admin/data-privacy" Icon="@Icons.Material.Outlined.Security">Data Privacy</MudNavLink>

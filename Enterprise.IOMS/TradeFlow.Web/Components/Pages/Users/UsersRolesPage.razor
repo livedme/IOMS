@@ -1,0 +1,240 @@
+@page "/admin/users"
+@using Microsoft.AspNetCore.Authorization
+@using TradeFlow.Infrastructure.Services
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.EntityFrameworkCore
+@attribute [Authorize]
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<ApplicationRole> RoleManager
+@inject IBranchService BranchService
+@* @inject IPermissionService PermissionService *@
+@inject IRoleService RoleService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject ITenantProvider _tenantProvider;
+@inject AppLocalizer Localizer
+
+<PageTitle>@Localizer["Txt_UsersRoles-Fleetflow"]</PageTitle>
+
+
+<div class="page-wrap">
+    
+<!-- Header -->
+<div class="tm-card tm-header">
+    <div class="tm-header-left">
+        <div class="tm-header-icon">📦</div>
+        <div>
+            <h2 class="tm-title">@Localizer["Txt_UsersRoleManagement"]</h2>
+            <p class="tm-subtitle">@Localizer["Txt_ManageUsersRolesAndPermissions"]</p>
+        </div>
+    </div>
+</div>
+
+  @*   <div class="page-header">
+        <div class="page-header-left">
+            <div class="page-title-icon">
+                <MudIcon Icon="@Icons.Material.Filled.People" Size="Size.Medium" />
+            </div>
+            <div>
+                <MudText Typo="Typo.h6" Style="font-weight:700; line-height:1.1; color:#1e293b;">@Localizer["Txt_UsersRoleManagement"]</MudText>
+                <MudText Typo="Typo.caption" Style="color:#64748b;">@Localizer["Txt_ManageUsersRolesAndPermissions"]</MudText>
+            </div>
+        </div>
+    </div> *@
+
+    <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true"Style="background:#fff; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.06); overflow:hidden;">
+        <MudTabPanel Text="@Localizer["Txt_Users"]" Icon="@Icons.Material.Filled.People">
+            <UsersManagement _userRoleManagementDto=userRoleManagementDto TenantList="tenantList" Snackbar=Snackbar DialogService=DialogService OnActionTriggered="RefreshAll" />
+        </MudTabPanel>
+
+        <MudTabPanel Text="@Localizer["Txt_Roles"]" Icon="@Icons.Material.Filled.Security">
+            <RolesManagement _userRoleManagementDto=userRoleManagementDto TenantList="tenantList" Snackbar=Snackbar DialogService=DialogService OnActionTriggered="RefreshAll" />
+        </MudTabPanel>
+
+        <MudTabPanel Text="@Localizer["Txt_Permissions"]" Icon="@Icons.Material.Filled.LockPerson">
+             @* <PermissionManagement _userRoleManagementDto=userRoleManagementDto Snackbar=Snackbar DialogService=DialogService /> *@
+        </MudTabPanel>
+    </MudTabs>
+</div>
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor _httpAccessor
+@inject ITenantService _tenantService
+
+@code {
+
+    private UserRoleManagementDto userRoleManagementDto = new UserRoleManagementDto();
+    private List<TenantListItemDto> tenantList = new();
+
+    //  private List<UserItemDto> _users = new();
+    //private List<RoleItemDto> _roles = new();
+    //private List<BranchDto> _branches = new();
+    //private List<string> _roleNames = new();
+    //private List<PermissionItemDto> _permissionItems = new();
+
+    private bool _loading = true;
+    private Guid _currentTenantId = Guid.Empty;
+    private string? _currentTenantName = string.Empty;
+    private TenantStatus? _currentTenantStatus;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadBranches();
+        await LoadAll();
+    }
+
+    private async Task LoadAll()
+    {
+        _loading = true;
+        try
+        {
+            _currentTenantId = await _tenantProvider.GetTenantId();
+            tenantList = await _tenantService.GetTenantsAsync();
+            var tenant = tenantList.FirstOrDefault(t => t.Id == _currentTenantId);
+
+            _currentTenantName = tenant.LegalName?.Trim() ?? tenant.CompanyName?.Trim() ?? string.Empty;
+            _currentTenantStatus = tenant.TenantStatus;
+
+            // if (_currentTenantId == Guid.Empty)
+            // {
+            //     _currentTenantId = Common.GetTenantId(_httpAccessor);
+            // }
+
+            userRoleManagementDto.CurrentTenantId = _currentTenantId;
+            userRoleManagementDto.CurrentTenantName = _currentTenantName ?? string.Empty;
+            userRoleManagementDto.CurrentTenantStatus = _currentTenantStatus ?? TenantStatus.Base;
+
+            await LoadRoles();
+            await LoadUsers();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load users/roles: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task LoadBranches()
+    {
+        try
+        {
+           // userRoleManagementDto.Branches = await BranchService.GetAllBranchesAsync();
+        }
+        catch
+        {
+            userRoleManagementDto.Branches = new List<BranchDto>();
+        }
+    }
+
+    private async Task LoadRoles()
+    {
+        var roles = new List<ApplicationRole>();
+        var users = new List<ApplicationUser>();
+
+        if (_currentTenantStatus == TenantStatus.Base || _currentTenantId == Guid.Empty)
+        {
+            roles = await RoleManager.Roles.AsNoTracking().OrderBy(r => r.Name).ToListAsync();
+            users = await UserManager.Users.AsNoTracking().ToListAsync();
+        }
+        else
+        {
+            roles = await RoleManager.Roles.AsNoTracking().Where(u => u.TenantId == _currentTenantId).OrderBy(r => r.Name).ToListAsync();
+            users = await UserManager.Users.AsNoTracking().Where(u => u.TenantId == _currentTenantId).ToListAsync();
+        }
+
+        var roleItems = new List<RoleItemDto>();
+        foreach (var role in roles)
+        {
+            var count = 0;
+            foreach (var user in users)
+            {
+                var userRoles = await UserManager.GetRolesAsync(user);
+
+                if (userRoles.Where(x => x == role.Name).FirstOrDefault() != null)
+                    count++;
+            }
+
+            var tenant = await _tenantService.GetTenantByIdAsync((Guid)role.TenantId);
+
+
+            roleItems.Add(new RoleItemDto
+                {
+                    Id = role.Id,
+                    Name = role.Name ?? string.Empty,
+                    UsersCount = count,
+                    IsActive = role.IsActive,
+                    IsSystemRole = role.IsSystemRole,
+                    Description = role.Description,
+                    RoleLevel = role.RoleLevel,
+                    TenantId = role.TenantId,
+                    CreatedAt = role.CreatedAt,
+                    UpdatedAt = role.UpdatedAt,
+                    NormalizedName = role.NormalizedName ?? string.Empty,
+                    ConcurrencyStamp = role.ConcurrencyStamp ?? string.Empty,
+                    TenantName = tenant?.CompanyName ?? string.Empty,
+                TenantCode = tenant?.CompanyCode ?? string.Empty,
+                });
+        }
+
+        userRoleManagementDto.Roles = roleItems.OrderBy(x => x.TenantId).ThenBy(x => x.RoleLevel).ThenBy(x => x.CreatedAt).ToList();
+    }
+
+    private async Task LoadUsers()
+    {
+        var users = new List<ApplicationUser>();
+        if (_currentTenantStatus == TenantStatus.Base || _currentTenantId == Guid.Empty)
+        {
+            users = await UserManager.Users.AsNoTracking().ToListAsync();
+        }
+        else
+        {
+            users = await UserManager.Users.AsNoTracking().Where(u => u.TenantId == _currentTenantId).OrderBy(u => u.Email).ToListAsync();
+        }
+
+        var branchesMap = userRoleManagementDto.Branches.ToDictionary(b => b.Id, b => b.Name);
+       
+
+        var list = new List<UserItemDto>();
+        foreach (var user in users)
+        {
+            var roles = (await UserManager.GetRolesAsync(user)).ToList();
+            var branchName = "-";
+            // if (user.BranchId.HasValue && branchesMap.TryGetValue(user.BranchId.Value, out var resolvedBranchName))
+            // {
+            //     branchName = resolvedBranchName;
+            // }
+             var tenant = await _tenantService.GetTenantByIdAsync(user.TenantId);
+            //_roles
+            var roleLevel= userRoleManagementDto.Roles.Where(x => roles.Contains(x.Name) && x.TenantId == user.TenantId).OrderBy(x => x.RoleLevel).FirstOrDefault()?.RoleLevel;
+
+            list.Add(new UserItemDto
+            {
+                Id =Guid.Parse(user.Id.ToString()),
+                FullName = string.IsNullOrWhiteSpace(user.FullName) ? user.UserName ?? string.Empty : user.FullName,
+                Email = user.Email ?? string.Empty,
+                Roles = roles,
+                Department = user.Department ?? string.Empty,
+                BranchName = branchName,
+                EmailConfirmed = user.EmailConfirmed,
+                RoleLevel =roleLevel ?? RoleLevel.Staff,
+                TenantId = user.TenantId,
+                TenantName = tenant?.CompanyName ?? string.Empty,
+                TenantCode = tenant?.CompanyCode ?? string.Empty,
+                IsActive = user.IsActive
+            });
+        }
+
+        userRoleManagementDto.Users = list.OrderBy(x => x.TenantId).ThenBy(x => x.RoleLevel).ToList();
+    } 
+    private async Task RefreshAll(bool isFlag)
+    {
+
+        if (isFlag)
+        {
+             await LoadAll();
+        }        
+    }   
+}

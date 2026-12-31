@@ -14,7 +14,7 @@ namespace TradeFlow.Infrastructure.Services
     public class UserManagementService : IUserManagementService
     {
         private readonly UserManager<ApplicationUser> _userManager;
-        private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly RoleManager<ApplicationRole> _roleManager;
         private readonly ITenantProvider _tenantProvider;
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly AuthenticationStateProvider _authenticationStateProvider;
@@ -22,7 +22,7 @@ namespace TradeFlow.Infrastructure.Services
 
         public UserManagementService(
             UserManager<ApplicationUser> userManager,
-            RoleManager<IdentityRole> roleManager,
+            RoleManager<ApplicationRole> roleManager,
             ITenantProvider tenantProvider,
             IHttpContextAccessor httpContextAccessor,
             AuthenticationStateProvider authenticationStateProvider,
@@ -40,10 +40,10 @@ namespace TradeFlow.Infrastructure.Services
         {
             var principal = await GetPrincipalAsync();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var query = isPlatformAdmin
                 ? _userManager.Users.AsQueryable()
-                : _userManager.Users.Where(u => u.TenantId == _tenantProvider.GetTenantId()).AsQueryable();
+                : _userManager.Users.Where(u => u.TenantId == tenantId).AsQueryable();
             if (!string.IsNullOrWhiteSpace(search))
                 query = query.Where(u => u.FullName.Contains(search) || u.Email!.Contains(search));
 
@@ -66,10 +66,10 @@ namespace TradeFlow.Infrastructure.Services
         {
             var principal = await GetPrincipalAsync();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var user = isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId());
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId);
             if (user == null) return null;
             var roles = await _userManager.GetRolesAsync(user);
             var tenants = await LoadTenantsAsync([user.TenantId]);
@@ -115,10 +115,10 @@ namespace TradeFlow.Infrastructure.Services
         {
             var principal = await GetPrincipalAsync();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var user = isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId());
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId);
             if (user is null)
             {
                 return null;
@@ -152,10 +152,10 @@ namespace TradeFlow.Infrastructure.Services
         {
             var principal = await GetPrincipalAsync();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var user = (isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId()))
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
             user.IsActive = !user.IsActive;
             await _userManager.UpdateAsync(user);
@@ -167,10 +167,10 @@ namespace TradeFlow.Infrastructure.Services
         {
             var principal = await GetPrincipalAsync();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var user = (isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId()))
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
             return (await _userManager.GetRolesAsync(user)).ToList();
         }
@@ -185,9 +185,10 @@ namespace TradeFlow.Infrastructure.Services
             }
 
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
+            var tenantId = await _tenantProvider.GetTenantId();
             var user = (isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId()))
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
             if (!await _roleManager.RoleExistsAsync(role)) throw new InvalidOperationException($"Role '{role}' does not exist");
             await _userManager.AddToRoleAsync(user, role);
@@ -201,11 +202,11 @@ namespace TradeFlow.Infrastructure.Services
             {
                 throw new UnauthorizedAccessException($"You cannot remove the '{role}' role.");
             }
-
+            var tenantId = await _tenantProvider.GetTenantId();
             var isPlatformAdmin = Roles.IsPlatformAdmin(principal);
             var user = (isPlatformAdmin
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
-                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == _tenantProvider.GetTenantId()))
+                : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
             await _userManager.RemoveFromRoleAsync(user, role);
         }
@@ -216,7 +217,15 @@ namespace TradeFlow.Infrastructure.Services
             EnsurePlatformAdministrator(principal);
 
             if (await _roleManager.RoleExistsAsync(roleName)) throw new InvalidOperationException($"Role '{roleName}' already exists");
-            await _roleManager.CreateAsync(new IdentityRole(roleName));
+            await _roleManager.CreateAsync(new ApplicationRole
+            {
+                Name = roleName,
+                NormalizedName = _roleManager.NormalizeKey(roleName),
+                IsActive = true,
+                IsSystemRole = false,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            });
         }
 
         public async Task DeleteRole(string roleName)
@@ -266,14 +275,14 @@ namespace TradeFlow.Infrastructure.Services
                 throw new UnauthorizedAccessException("You are not allowed to create users.");
             }
 
-            if (!isPlatformAdmin && !allowedRoles.Contains(dto.Role, StringComparer.Ordinal))
+            if (!isPlatformAdmin && !allowedRoles.Contains(dto.Roles.FirstOrDefault(), StringComparer.Ordinal))
             {
-                throw new UnauthorizedAccessException($"You cannot assign the '{dto.Role}' role.");
+                throw new UnauthorizedAccessException($"You cannot assign the '{dto.Roles.FirstOrDefault()}' role.");
             }
 
-            if (!await _roleManager.RoleExistsAsync(dto.Role))
+            if (!await _roleManager.RoleExistsAsync(dto.Roles.FirstOrDefault()))
             {
-                throw new InvalidOperationException($"Role '{dto.Role}' does not exist.");
+                throw new InvalidOperationException($"Role '{dto.Roles.FirstOrDefault()}' does not exist.");
             }
 
             Guid tenantId;
@@ -295,15 +304,15 @@ namespace TradeFlow.Infrastructure.Services
                 var tenantRoles = (int)selectedTenant.TenantStatus == 0
                     ? Roles.PlatformRelatedRoles
                     : Roles.TenantRelatedRoles;
-                if (!tenantRoles.Contains(dto.Role, StringComparer.Ordinal))
+                if (!tenantRoles.Contains(dto.Roles.FirstOrDefault(), StringComparer.Ordinal))
                 {
                     throw new UnauthorizedAccessException(
-                        $"Role '{dto.Role}' cannot be assigned to a user of this tenant.");
+                        $"Role '{dto.Roles.FirstOrDefault()}' cannot be assigned to a user of this tenant.");
                 }
             }
             else
             {
-                tenantId = _tenantProvider.GetTenantId();
+                tenantId = await _tenantProvider.GetTenantId();
             }
 
             var email = dto.Email.Trim();
@@ -330,7 +339,7 @@ namespace TradeFlow.Infrastructure.Services
                 throw new InvalidOperationException(string.Join(" ", createResult.Errors.Select(error => error.Description)));
             }
 
-            var roleResult = await _userManager.AddToRoleAsync(user, dto.Role);
+            var roleResult = await _userManager.AddToRoleAsync(user, dto.Roles.FirstOrDefault());
             if (!roleResult.Succeeded)
             {
                 await _userManager.DeleteAsync(user);
@@ -341,7 +350,7 @@ namespace TradeFlow.Infrastructure.Services
             tenants.TryGetValue(user.TenantId, out var tenant);
             return new UserDto(
                 user.Id, user.FullName, user.Email, user.Department, user.IsActive,
-                user.CreatedAt, user.LastLoginAt, [dto.Role],
+                user.CreatedAt, user.LastLoginAt, dto.Roles ,
                 user.TenantId, tenant?.CompanyName, tenant?.CompanyCode);
         }
 

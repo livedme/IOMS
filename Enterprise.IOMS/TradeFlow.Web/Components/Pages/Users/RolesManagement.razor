@@ -1,0 +1,391 @@
+@using Microsoft.AspNetCore.Identity
+@inject AppLocalizer Localizer
+<div class="pa-4">
+    @* <div class="filter-bar">
+            <div class="search-input">
+                <MudTextField T="string" Value="_roleSearch" ValueChanged="OnRoleSearchChanged" Placeholder="@Localizer["Txt_SearchRolesByName"]" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true" Style="background:#fff;" />
+            </div>
+            <MudButton Variant="Variant.Outlined" Color="Color.Default" Style="border-radius:8px; text-transform:none; background:#fff; border-color:#e2e8f0; color:#64748b;" OnClick="ResetRoleFilters">@Localizer["Txt_Reset"]</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" Style="border-radius:8px; text-transform:none; font-weight:600; padding:8px 18px; background:#2563eb;" OnClick="(() => OpenCreateRoleDialog())">@Localizer["Txt_AddRole"]</MudButton>
+        </div> *@
+         <MudPaper Class="pa-4 mb-4">
+        <MudGrid Class="align-center">
+            <MudItem xs="12" sm="7">
+                <MudTextField @bind-Value="_roleSearch" Label="Search roles" Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Search" Immediate="true"
+                              ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+            @if (_userRoleManagementDto.Roles.Count > 0)
+            {
+                <MudItem xs="12" sm="5" Class="d-flex justify-sm-end">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.PersonAdd"
+                               OnClick="(() => OpenCreateRoleDialog())">
+                        @Localizer["Txt_AddRole"]
+                    </MudButton>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudPaper>
+
+
+        <div class="table-card">
+            @if (_loading)
+            {
+                <div class="pa-6 text-center">
+                    <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+                    <MudText Typo="Typo.body2" Class="mt-2" Color="Color.Secondary">@Localizer["Txt_LoadingRoles..."]</MudText>
+                </div>
+            }
+            else
+            {
+                
+            <MudTable Items="@PaginatedRoles" Dense="true" Hover="true" Striped="true" Loading="@_loading" Elevation="0">
+                <HeaderContent>
+                    <MudTh>Role Name</MudTh>
+                    <MudTh>@Localizer["Txt_Users"]</MudTh>
+                    <MudTh>@Localizer["Txt_Tenant"]</MudTh>
+                    <MudTh>@Localizer["Txt_Actions"]</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd>
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">@CommonUtility.FormatRole(context.Name)</MudChip>
+                    </MudTd>
+                    <MudTd>
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">@context.UsersCount</MudChip>
+                    </MudTd>
+                    <MudTd>
+                        <MudChip T="string" Color="Color.Primary" Size="Size.Small">@CommonUtility.FormatRole(context.TenantName)</MudChip>
+                    </MudTd>
+                    <MudTd>
+                        @if (context.Name != "Tenant Admin" && context.Name != "TenantAdmin")
+                        {
+                            <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Style="color:#2563eb;" OnClick="@(() => OpenEditRoleDialog(context))" />
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Style="color:#ef4444;" OnClick="@(() => DeleteRole(context))" Disabled="@(context.UsersCount > 0)" />
+                        }
+                    </MudTd>
+                </RowTemplate>
+            </MudTable>        
+
+                @* <div style="overflow-x:auto; width:100%;">
+                    <table class="html-table">
+                        <thead>
+                            <tr>
+                                <th style="padding-left:16px;">
+                                    <span style="display:flex; align-items:center; gap:6px;">
+                                        <MudIcon Icon="@Icons.Material.Filled.Security" Size="Size.Small" Style="color:#2563eb;" /> Role Name
+                                     </span>
+                                </th>
+                                <th>@Localizer["Txt_Users"]</th>
+                                <th>@Localizer["Txt_Tenant"]</th>
+                                <th style="text-align:center;">@Localizer["Txt_Actions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!PaginatedRoles.Any())
+                            {
+                                <tr>
+                                    <td colspan="4" style="text-align:center; padding:40px;">
+                                        <MudIcon Icon="@Icons.Material.Filled.SearchOff" Size="Size.Large" Style="color:#94a3b8;" Class="mb-2" />
+                                        <div style="color:#64748b;">@Localizer["Txt_NoRolesFound"]</div>
+                                        @if (!string.IsNullOrWhiteSpace(_roleSearch))
+                                        {
+                                            <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" OnClick="ResetRoleFilters" Class="mt-2">@Localizer["Txt_ClearFilters"]</MudButton>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var row in PaginatedRoles)
+                                {
+                                    <tr>
+                                        <td>
+                                            <div class="cell">
+                                                <div class="thumb" style="background:#fef3c7; color:#d97706;"><MudIcon Icon="@Icons.Material.Filled.Security" Size="Size.Small" Style="font-size:18px;" /></div>
+                                                <span style="font-weight:600; color:#1e293b;">@row.Name</span>
+                                            </div>
+                                        </td>
+                                        <td style="color:#475569;">@row.UsersCount</td>
+                                        <td style="color:#475569;">@row.TenantName</td>
+                                        <td>
+                                            <div style="display:flex; gap:2px; justify-content:center; align-items:center;">
+                                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Style="color:#2563eb;" OnClick="@(() => OpenEditRoleDialog(row))" />
+                                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Style="color:#ef4444;" OnClick="@(() => DeleteRole(row))" Disabled="@(row.UsersCount > 0)" />
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div> *@
+
+                @* <PaginationFooter CurrentPage="_rolePage" PageSize="_rolePageSize" TotalCount="_roleTotalCount" TotalPages="_roleTotalPages" ItemLabel="@Localizer["Txt_Roles"]" OnGoToPage="GoToRolePage" OnPrev="PrevRolePage" OnNext="NextRolePage" OnPageSizeChanged="OnRolePageSizeChanged" /> *@
+            }
+        </div>
+        </div>
+   
+@inject Microsoft.AspNetCore.Http.IHttpContextAccessor _httpAccessor
+
+@inject ITenantService _tenantService
+
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<ApplicationRole> RoleManager
+
+@code {
+    [Parameter]
+    public UserRoleManagementDto _userRoleManagementDto { get; set; }    
+    [Parameter]
+    public List<TenantListItemDto> TenantList { get; set; }
+    [Parameter]
+    public ISnackbar Snackbar { get; set; }
+    [Parameter]
+    public IDialogService DialogService { get; set; }
+    [Parameter]
+    public EventCallback<bool> OnActionTriggered { get; set; }
+
+    private bool _loading = false;
+    private string _roleSearch = string.Empty;
+    // Roles pagination/sorting
+    int _rolePage = 0;
+    int _rolePageSize = 10;
+    string _roleSortColumn = "Name";
+    bool _roleSortAsc = true;    
+    private string? _editRoleId;
+    private string? _selectedRoleId;
+    private string? _selectedRoleName;
+    private string _newRoleName = string.Empty;
+
+    IEnumerable<RoleItemDto> FilteredRoles => _userRoleManagementDto.Roles.Where(FilterRole);
+
+    IEnumerable<RoleItemDto> PaginatedRoles => FilteredRoles.Skip(_rolePage * _rolePageSize).Take(_rolePageSize);
+    int _roleTotalCount => FilteredRoles.Count();
+    int _roleTotalPages => _roleTotalCount == 0 ? 1 : (int)Math.Ceiling(_roleTotalCount / (double)_rolePageSize);
+    RenderFragment RoleSortIcon(string col) => builder =>
+    {
+        if (_roleSortColumn != col) return;
+        builder.AddContent(0, _roleSortAsc ? " ▲" : " ▼");
+    };
+    void SortRolesBy(string col) { if (_roleSortColumn == col) _roleSortAsc = !_roleSortAsc; else { _roleSortColumn = col; _roleSortAsc = true; } }
+
+    private Task OnRoleSearchChanged(string v) { _roleSearch = v; _rolePage = 0; return Task.CompletedTask; }
+    private void ResetRoleFilters() { _roleSearch = string.Empty; _rolePage = 0; }
+    private void GoToRolePage(int page) { _rolePage = Math.Clamp(page, 0, _roleTotalPages - 1); }
+    private void PrevRolePage() { if (_rolePage > 0) _rolePage--; }
+    private void NextRolePage() { if (_rolePage < _roleTotalPages - 1) _rolePage++; }
+    private Task OnRolePageSizeChanged(ChangeEventArgs e) { if (int.TryParse(e.Value?.ToString(), out var ps)) { _rolePageSize = ps; _rolePage = 0; } return Task.CompletedTask; }
+    private string GetRoleShowingText()
+    {
+        var total = _roleTotalCount;
+        if (total == 0) return "0 roles";
+        var start = _rolePage * _rolePageSize + 1;
+        var end = Math.Min((_rolePage + 1) * _rolePageSize, total);
+        return $"{start} to {end} of {total} roles";
+    }
+
+
+    protected override async Task OnInitializedAsync()
+    {
+
+    }
+
+
+    private bool FilterRole(RoleItemDto role) =>
+        string.IsNullOrWhiteSpace(_roleSearch) ||
+        role.Name.Contains(_roleSearch, StringComparison.OrdinalIgnoreCase);
+
+
+
+    private async Task OpenCreateRoleDialog()
+    {
+        _newRoleName = string.Empty;
+
+        var parameters = new DialogParameters<AddEditRoleDialog>
+        {
+            { x => x.roleItemDto, new RoleItemDto { TenantId = _userRoleManagementDto.CurrentTenantId, Name = _newRoleName, IsActive = true, RoleLevel = RoleLevel.Admin } },
+            { x => x.IsEdit, false            },
+            { x => x.Status, _userRoleManagementDto.CurrentTenantStatus            },
+            { x => x.Tenants, TenantList }
+        };
+
+        var dialog = await DialogService.ShowAsync<AddEditRoleDialog>(Localizer["Txt_AddRole"], parameters, new DialogOptions
+        {
+            MaxWidth = MaxWidth.ExtraSmall,
+            FullWidth = true,
+            CloseButton = true
+        });
+
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is RoleItemDto roleItem)
+        {
+            await SaveRole(roleItem);
+        }
+    }
+
+    private async Task OpenEditRoleDialog(RoleItemDto role)
+    {
+        _editRoleId = role.Id;
+        _newRoleName = role.Name;
+
+        var parameters = new DialogParameters<AddEditRoleDialog>
+        {
+            { x => x.roleItemDto, role },
+            { x => x.IsEdit, true },
+            { x => x.Status, _userRoleManagementDto.CurrentTenantStatus            },
+            { x => x.Tenants, TenantList }
+        };
+
+        var dialog = await DialogService.ShowAsync<AddEditRoleDialog>(Localizer["Txt_EditRole"], parameters, new DialogOptions
+        {
+            MaxWidth = MaxWidth.ExtraSmall,
+            FullWidth = true,
+            CloseButton = true
+        });
+
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is RoleItemDto roleName)
+        {
+            await SaveRole(roleName);
+        }
+    }
+
+    private async Task SaveRole(RoleItemDto RoleItem)
+    {
+        var name = RoleItem.Name.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Snackbar.Add(Localizer["Txt_RoleNameIsRequired"], Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            if (_editRoleId is null)
+            {
+                // if (await RoleManager.RoleExistsAsync(name))
+                // {
+                //     Snackbar.Add(Localizer["Txt_RoleAlreadyExists"], Severity.Warning);
+                //     return;
+                // }
+
+
+
+                // create tenant Roles and assign the user to the TenantAdministrator role
+
+                var createResult = await RoleManager.CreateAsync(new ApplicationRole
+                {
+                    Name = RoleItem.Name,
+                    TenantId = RoleItem.TenantId,
+                    NormalizedName = RoleItem.Name.ToUpperInvariant(),
+                    Description = RoleItem.Description,
+                    IsSystemRole = RoleItem.RoleLevel == RoleLevel.System,
+                    IsActive = RoleItem.IsActive,
+                    CreatedAt = DateTime.UtcNow,
+                    RoleLevel = RoleItem.RoleLevel
+                });
+                if (!createResult.Succeeded)
+                {
+                    Snackbar.Add(string.Join("; ", createResult.Errors.Select(e => e.Description)), Severity.Error);
+                    return;
+                }
+            }
+            else
+            {
+                var role = await RoleManager.FindByIdAsync(_editRoleId);
+                if (role is null)
+                {
+                    Snackbar.Add(Localizer["Txt_RoleNotFound"], Severity.Warning);
+                    return;
+                }
+
+                var nameChanged = !string.Equals(role.Name, RoleItem.Name, StringComparison.OrdinalIgnoreCase);
+                if (nameChanged && await RoleManager.RoleExistsAsync(RoleItem.Name))
+                {
+                    Snackbar.Add(Localizer["Txt_RoleNameAlreadyExists"], Severity.Warning);
+                    return;
+                }
+
+                role.TenantId = RoleItem.TenantId;// _userRoleManagementDto.CurrentTenantId;
+                role.Name = RoleItem.Name;
+                role.NormalizedName = RoleItem.Name.ToUpperInvariant();
+                role.Description = RoleItem.Description;
+                role.RoleLevel = RoleItem.RoleLevel;
+                role.IsActive = RoleItem.IsActive;
+                role.IsSystemRole = RoleItem.RoleLevel == RoleLevel.System;
+
+                var updateResult = await RoleManager.UpdateAsync(role);
+                if (!updateResult.Succeeded)
+                {
+                    Snackbar.Add(string.Join("; ", updateResult.Errors.Select(e => e.Description)), Severity.Error);
+                    return;
+                }
+            }
+
+            Snackbar.Add(_editRoleId is null ? Localizer["Txt_RoleCreated"] : Localizer["Txt_RoleUpdated"], Severity.Success);
+              
+            // _userRoleManagementDto.Roles= await RoleManager.Roles.Where(r => r.TenantId == _userRoleManagementDto.CurrentTenantId).OrderBy(r => r.Name).Select(role => new RoleItemDto
+            // {
+            //         Id = role.Id,
+            //         Name = role.Name ?? string.Empty,
+            //         UsersCount =0,
+            //         IsActive = role.IsActive,
+            //         IsSystemRole = role.IsSystemRole,
+            //         Description = role.Description,
+            //         RoleLevel = role.RoleLevel,
+            //         TenantId = role.TenantId,
+            //         CreatedAt = role.CreatedAt,
+            //         UpdatedAt = role.UpdatedAt,
+            //         NormalizedName = role.NormalizedName ?? string.Empty,
+            //         ConcurrencyStamp = role.ConcurrencyStamp ?? string.Empty,
+            //         TenantName = _userRoleManagementDto.CurrentTenantName ?? string.Empty,
+            //         TenantCode = string.Empty,
+            // }).ToListAsync();
+
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+
+        await OnActionTriggered.InvokeAsync(true);
+    }
+
+    private async Task DeleteRole(RoleItemDto role)
+    {
+        var confirmed = await ConfirmDialogHelper.ConfirmDeleteAsync(DialogService, role.Name, Localizer);
+        if (!confirmed)
+            return;
+
+        if (role.UsersCount > 0)
+        {
+            Snackbar.Add(Localizer["Txt_CannotDeleteARoleThatStillHasAssignedUsers"], Severity.Warning);
+            return;
+        }
+
+        try
+        {
+            var identityRole = await RoleManager.FindByIdAsync(role.Id);
+            if (identityRole is null)
+            {
+                Snackbar.Add(Localizer["Txt_RoleNotFound"], Severity.Warning);
+                return;
+            }
+
+            var result = await RoleManager.DeleteAsync(identityRole);
+            if (!result.Succeeded)
+            {
+                Snackbar.Add(string.Join("; ", result.Errors.Select(e => e.Description)), Severity.Error);
+                return;
+            }
+
+            Snackbar.Add(Localizer["Txt_RoleDeleted"], Severity.Success);
+            //await LoadAll();
+
+             await OnActionTriggered.InvokeAsync(true);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

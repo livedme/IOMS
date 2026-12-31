@@ -55,7 +55,7 @@ public static class Roles
     /// <summary>Roles scoped to a single tenant; they can only see their own tenant's data.</summary>
     public static readonly string[] TenantScopedRoles =
     [
-        TenantAdmin,TenantManager,AccountManager, SalesManager,SalesStaff, PurchasingManager, PurchasingStaff, WarehouseManager,  Viewer
+        TenantAdmin,TenantManager,AccountManager,PurchasingManager, SalesManager, WarehouseManager, SalesStaff,  PurchasingStaff, Viewer
     ];
 
     /// <summary>Roles assigned to users of the platform (base) tenant.</summary>
@@ -67,8 +67,7 @@ public static class Roles
     /// <summary>Roles assigned to users of a customer tenant.</summary>
     public static readonly string[] TenantRelatedRoles =
     [
-        TenantAdmin, TenantManager,AccountManager, SalesManager, SalesStaff,
-        PurchasingManager, PurchasingStaff, WarehouseManager, Staff,  Viewer
+        TenantAdmin, TenantManager,AccountManager, SalesManager,PurchasingManager,WarehouseManager, SalesStaff, PurchasingStaff, Staff,  Viewer
     ];
 
     public static bool IsPlatformAdmin(ClaimsPrincipal? principal)

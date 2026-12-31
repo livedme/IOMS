@@ -43,11 +43,6 @@ public sealed class AppLocalizer
             return key ?? string.Empty;
         }
 
-        if (!IsBengali)
-        {
-            return key;
-        }
-
         var value = _localizer[key].Value;
         return string.IsNullOrWhiteSpace(value) ? key : value;
     }

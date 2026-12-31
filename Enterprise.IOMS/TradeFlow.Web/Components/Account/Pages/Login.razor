@@ -90,11 +90,11 @@
 
                 <div class="login-divider"><span>@Localizer["or"]</span></div>
 
-                <PasskeySubmit Operation="PasskeyOperation.Request" Name="Input.Passkey" EmailName="Input.Email"
+                @* <PasskeySubmit Operation="PasskeyOperation.Request" Name="Input.Passkey" EmailName="Input.Email"
                                class="btn-passkey">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="flex-shrink:0;"><path d="M12 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3z" /><path d="M12 13c-3.87 0-7 1.79-7 4v1h14v-1c0-2.21-3.13-4-7-4z" /><circle cx="17" cy="17" r="4" fill="none" /><line x1="20.5" y1="17" x2="20.5" y2="17.01" /></svg>
                     @Localizer["Sign in with a passkey"]
-                </PasskeySubmit>
+                </PasskeySubmit> *@
 
                 <hr style="border:none;border-top:1px solid #e8eaf0;margin:1.5rem 0;" />
 
@@ -103,13 +103,13 @@
                     <a href="@NavigationManager.GetUriWithQueryParameters("Account/Register", new Dictionary<string, object?> { ["ReturnUrl"] = ReturnUrl })"
                        class="login-link" style="font-weight:600;">@Localizer["Create an account"]</a>
                 </p>
-                <p>
+                @* <p>
                     <h2>@Localizer["Test user"]</h2>
                     <table class="table table-bordered w-100">
                         <tr><td>@Localizer["UserName"]</td><td>:</td><td>admin@ioms.local</td></tr>
                         <tr><td>@Localizer["Password"]</td><td>:</td><td>Admin@123!</td></tr>
                     </table>
-                </p>
+                </p> *@
             </EditForm>
         </div>
     </div>

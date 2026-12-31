@@ -567,7 +567,7 @@
                 Snackbar.Add("Sales created successfully", Severity.Success);
             }
 
-            if (orderId != null && orderId != Guid.Empty && dto.Status == OrderStatus.Sold)
+            if (orderId != Guid.Empty && dto.Status == OrderStatus.Sold)
             {
                 await OrderService.ApproveOrder(orderId);
             }

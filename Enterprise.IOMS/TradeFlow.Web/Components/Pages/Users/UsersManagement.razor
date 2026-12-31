@@ -1,0 +1,402 @@
+@using Microsoft.AspNetCore.Identity
+@inject AppLocalizer Localizer
+<div class="pa-4">
+    @* <div class="filter-bar">
+        <div class="search-input">
+            <MudTextField T="string" Value="_userSearch" ValueChanged="OnUserSearchChanged" Placeholder="@Localizer["Txt_SearchUsersByNameEmailRole"]" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true" Style="background:#fff;" />
+        </div>
+        <MudButton Variant="Variant.Outlined" Color="Color.Default" Style="border-radius:8px; text-transform:none; background:#fff; border-color:#e2e8f0; color:#64748b;" OnClick="ResetUserFilters">@Localizer["Txt_Reset"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" Style="border-radius:8px; text-transform:none; font-weight:600; padding:8px 18px; background:#2563eb;" OnClick="(() => OpenCreateUserDialog())">@Localizer["Txt_AddUser"]</MudButton>
+    </div> *@
+    
+    <MudPaper Class="pa-4 mb-4">
+        <MudGrid Class="align-center">
+            <MudItem xs="12" sm="7">
+                <MudTextField @bind-Value="_userSearch" Label="Search users" Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Filled.Search" Immediate="true"
+                              ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+            </MudItem>
+            @if (_userRoleManagementDto.Roles.Count > 0)
+            {
+                <MudItem xs="12" sm="5" Class="d-flex justify-sm-end">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.PersonAdd"
+                               OnClick="(() => OpenCreateUserDialog())">
+                        Add user
+                    </MudButton>
+                </MudItem>
+            }
+        </MudGrid>
+    </MudPaper>
+    <div class="table-card">
+        @if (_loading)
+        {
+            <div class="pa-6 text-center">
+                <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+                <MudText Typo="Typo.body2" Class="mt-2" Color="Color.Secondary">@Localizer["Txt_LoadingUsers..."]</MudText>
+            </div>
+        }
+        else
+        {
+            
+            <MudTable Items="PaginatedUsers" Hover="true" Striped="true" Loading="_loading">
+    <HeaderContent>
+        <MudTh>Full Name</MudTh>
+        <MudTh>Email</MudTh>
+        <MudTh>Department</MudTh>
+        <MudTh>Tenant</MudTh>
+        <MudTh>Roles</MudTh>
+        <MudTh>Active</MudTh>
+        <MudTh>Created</MudTh>
+        <MudTh>Last Login</MudTh>
+        <MudTh>Actions</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Full Name">
+            <MudLink Href="@($"/admin/users/{context.Id}")" Typo="Typo.body2">@context.FullName</MudLink>
+        </MudTd>
+        <MudTd DataLabel="Email">@context.Email</MudTd>
+        <MudTd DataLabel="Department">@context.Department</MudTd>
+        <MudTd DataLabel="Tenant">
+            @if (!string.IsNullOrWhiteSpace(context.TenantName))
+            {
+                <MudText Typo="Typo.body2" Style="font-weight:600;">@context.TenantName</MudText>
+            }
+            @if (!string.IsNullOrWhiteSpace(context.TenantCode))
+            {
+                <MudText Typo="Typo.caption" Color="Color.Secondary">@context.TenantCode</MudText>
+            }
+            @if (string.IsNullOrWhiteSpace(context.TenantName) && string.IsNullOrWhiteSpace(context.TenantCode))
+            {
+                <span>&mdash;</span>
+            }
+        </MudTd>
+        <MudTd DataLabel="Roles">
+            @foreach (var role in context.Roles)
+            {
+                <MudChip T="string" Color="Color.Info" Size="Size.Small" Class="mr-1">@CommonUtility.FormatRole(role)</MudChip>
+            }
+        </MudTd>
+        <MudTd DataLabel="Active">
+            <MudChip T="string" Color="@(context.IsActive ? Color.Success : Color.Error)" Size="Size.Small">
+                @(context.IsActive ? "Active" : "Inactive")
+            </MudChip>
+        </MudTd>
+        <MudTd DataLabel="Created">@context.CreatedAt.ToShortDateString()</MudTd>
+        <MudTd DataLabel="Last Login">@(context.LastLoginAt?.ToShortDateString() ?? "Never")</MudTd>
+        <MudTd DataLabel="Actions">
+            <MudIconButton Icon="@Icons.Material.Outlined.Edit" Color="Color.Primary" Size="Size.Small" 
+                                       OnClick="@(() => OpenEditUserDialog(context))" Title="Edit User" />
+                                       
+            <MudIconButton Icon="@Icons.Material.Outlined.Visibility" Color="Color.Primary" Size="Size.Small" 
+                                       OnClick="@(() => ViewUser(context.Id))" Title="View details" />
+
+          @*   <MudIconButton Icon="@(context.IsActive ? Icons.Material.Filled.Block : Icons.Material.Filled.CheckCircle)"
+                           Color="@(context.IsActive ? Color.Error : Color.Success)" Size="Size.Small"
+                                       OnClick="@(() => OpenEditUserDialog(context))"
+                           Title="@(context.IsActive ? "Deactivate" : "Activate")" /> *@
+        </MudTd>
+    </RowTemplate>
+</MudTable>
+        }
+    </div>
+</div>
+
+@inject UserManager<ApplicationUser> UserManager
+@inject RoleManager<ApplicationRole> RoleManager
+@inject ITenantService _tenantService
+@inject IRoleService _RoleService
+@inject NavigationManager NavigationManager
+
+@code {
+
+    [Parameter]
+    public UserRoleManagementDto _userRoleManagementDto { get; set; }  
+    [Parameter]
+    public List<TenantListItemDto> TenantList { get; set; }
+
+    [Parameter]
+    public ISnackbar Snackbar { get; set; }
+    [Parameter]
+    public IDialogService DialogService { get; set; }
+    [Parameter]
+    public EventCallback<bool> OnActionTriggered { get; set; }
+
+    private bool _loading = false;
+    private string _userSearch = string.Empty;
+    //private string? _editUserId;
+
+    // Users pagination/sorting
+    int _userPage = 0;
+    int _userPageSize = 10;
+    string _userSortColumn = "FullName";
+    bool _userSortAsc = true;
+
+    IEnumerable<UserItemDto> FilteredUsers => _userRoleManagementDto.Users.Where(FilterUser);
+
+    IEnumerable<UserItemDto> PaginatedUsers => FilteredUsers.Skip(_userPage * _userPageSize).Take(_userPageSize);
+    int _userTotalCount => FilteredUsers.Count();
+    int _userTotalPages => _userTotalCount == 0 ? 1 : (int)Math.Ceiling(_userTotalCount / (double)_userPageSize);
+
+
+    RenderFragment UserSortIcon(string col) => builder =>
+    {
+        if (_userSortColumn != col) return;
+        builder.AddContent(0, _userSortAsc ? " ▲" : " ▼");
+    };
+
+    void SortUsersBy(string col) { if (_userSortColumn == col) _userSortAsc = !_userSortAsc; else { _userSortColumn = col; _userSortAsc = true; } }    
+
+    private Task OnUserSearchChanged(string v) { _userSearch = v; _userPage = 0; return Task.CompletedTask; }
+    private void ResetUserFilters() { _userSearch = string.Empty; _userPage = 0; }
+
+    private void GoToUserPage(int page) { _userPage = Math.Clamp(page, 0, _userTotalPages - 1); }
+    private void PrevUserPage() { if (_userPage > 0) _userPage--; }
+    private void NextUserPage() { if (_userPage < _userTotalPages - 1) _userPage++; }
+    private Task OnUserPageSizeChanged(ChangeEventArgs e) { if (int.TryParse(e.Value?.ToString(), out var ps)) { _userPageSize = ps; _userPage = 0; } return Task.CompletedTask; }
+    private string GetUserShowingText()
+    {
+        var total = _userTotalCount;
+        if (total == 0) return "0 users";
+        var start = _userPage * _userPageSize + 1;
+        var end = Math.Min((_userPage + 1) * _userPageSize, total);
+        return $"{start} to {end} of {total} users";
+    }
+    private bool FilterUser(UserItemDto user) =>
+        string.IsNullOrWhiteSpace(_userSearch) ||
+        user.FullName.Contains(_userSearch, StringComparison.OrdinalIgnoreCase) ||
+        user.Email.Contains(_userSearch, StringComparison.OrdinalIgnoreCase) ||
+        user.RolesDisplay.Contains(_userSearch, StringComparison.OrdinalIgnoreCase) ||
+        user.BranchName.Contains(_userSearch, StringComparison.OrdinalIgnoreCase);
+
+    protected override async Task OnInitializedAsync()
+    {
+        // await LoadUsers();
+    }
+
+
+    private void ViewUser(Guid userId)
+    {
+        //admin/users/{UserId}
+        NavigationManager.NavigateTo($"/admin/profile/{userId}");
+    }
+    private async Task OpenCreateUserDialog()
+    {
+        var parameters = new DialogParameters<AddEditUserDialog>
+        {
+            { x => x._UserModelDto, new UserModelDto() },
+            { x => x.AllowedRoles, _userRoleManagementDto.Roles.ToList() },
+            { x => x.Tenants, TenantList }
+        };
+
+        var dialog = await DialogService.ShowAsync<AddEditUserDialog>(Localizer["Txt_AddUser"], parameters, new DialogOptions
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true,
+            CloseButton = true
+        });
+
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is UserModelDto model)
+        {
+            await SaveUser(model);
+        }
+    }
+
+    private async Task OpenEditUserDialog(UserItemDto user)
+    {
+        //_editUserId = user.Id;
+        var userModel = new UserModelDto()
+        {
+            UserId = user.Id,
+            FullName = user.FullName,
+            Email = user.Email,
+            Roles = user.Roles,
+            BranchId = user.BranchId,
+            TenantId = user.TenantId,
+            TenantName = user.TenantName,
+            EmailConfirmed = user.EmailConfirmed,
+            RoleLevel = user.RoleLevel,
+            Department=user.Department,
+            IsActive=user.IsActive
+        };
+
+        var parameters = new DialogParameters<AddEditUserDialog>
+        {
+            { x => x._UserModelDto, userModel },
+            { x => x.AllowedRoles, _userRoleManagementDto.Roles.ToList() },
+            { x => x.Tenants, TenantList }
+        };
+
+        var dialog = await DialogService.ShowAsync<AddEditUserDialog>(Localizer["Txt_UpdateUser"], parameters, new DialogOptions
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true,
+            CloseButton = true
+        });
+
+
+        var result = await dialog.Result;
+        if (result != null && !result.Canceled && result.Data is UserModelDto model)
+        {
+            await SaveUser(model);
+        }
+    }
+
+    private async Task SaveUser(UserModelDto userModel)
+    {
+        try
+        {
+            if (userModel.UserId is null)
+            {
+                if (string.IsNullOrWhiteSpace(userModel.Password) || userModel.Password.Length < 8)
+                {
+                    Snackbar.Add(Localizer["Txt_PasswordMustBeAtLeast8Characters"], Severity.Warning);
+                    return;
+                }
+
+                var user = new ApplicationUser
+                {
+                    UserName = userModel.Email.Trim(),
+                    Email = userModel.Email.Trim(),
+                    FullName = userModel.FullName.Trim(),
+                    // BranchId = userModel.BranchId,
+                    EmailConfirmed = userModel.EmailConfirmed,
+                    Department = userModel.Department,
+                    TenantId =(Guid)userModel.TenantId, 
+                    IsActive=userModel.IsActive                   
+                };
+
+
+                var createResult = await UserManager.CreateAsync(user, userModel.Password);
+                if (!createResult.Succeeded)
+                {
+                    Snackbar.Add(string.Join("; ", createResult.Errors.Select(e => e.Description)), Severity.Error);
+                    return;
+                }
+
+                foreach (var roleName in userModel.Roles)
+                {
+                    if (!string.IsNullOrWhiteSpace(roleName) && await RoleManager.RoleExistsAsync(roleName))
+                    {
+                        await _RoleService.AddUserToTenantRoleAsync(user, _userRoleManagementDto.CurrentTenantId, roleName);
+
+                        // if (!await UserManager.IsInRoleAsync(user, roleName))
+                        //     await UserManager.AddToRoleAsync(user, roleName);
+                    }
+                }
+
+
+
+                if (_userRoleManagementDto.CurrentTenantId!=Guid.Empty)
+                {
+                    var claims = new Dictionary<string, string>();
+                    claims.Add("TenantId", _userRoleManagementDto.CurrentTenantId.ToString());
+                    claims.Add("TenantName",_userRoleManagementDto.CurrentTenantName.ToString());
+                    claims.Add("TenantStatus", _userRoleManagementDto.CurrentTenantStatus.ToString());
+                    //await Common.AddClaimIfMissingAsync(UserManager, user, claims);
+                }
+            }
+            else
+            {
+                var user = await UserManager.FindByIdAsync(userModel.UserId.ToString());
+                if (user is null)
+                {
+                    Snackbar.Add(Localizer["Txt_UserNotFound"], Severity.Error);
+                    return;
+                }
+
+                user.FullName = userModel.FullName.Trim();
+                user.Email = userModel.Email.Trim();
+                user.UserName = userModel.Email.Trim();
+                user.NormalizedEmail = userModel.Email.Trim().ToUpperInvariant();
+                user.NormalizedUserName = userModel.Email.Trim().ToUpperInvariant();
+                user.Department = userModel.Department;
+                user.EmailConfirmed = userModel.EmailConfirmed;
+                user.TenantId = (Guid)userModel.TenantId;
+                user.IsActive = userModel.IsActive;
+
+
+                var updateResult = await UserManager.UpdateAsync(user);
+                if (!updateResult.Succeeded)
+                {
+                    Snackbar.Add(string.Join("; ", updateResult.Errors.Select(e => e.Description)), Severity.Error);
+                    return;
+                }
+
+                var existingRoles = await UserManager.GetRolesAsync(user);
+                foreach (var roleName in existingRoles)
+                {
+                    var existingRolesResult = userModel.Roles.Where(x => x == roleName).FirstOrDefault();
+
+                    if (existingRolesResult == null)
+                    {
+                        await UserManager.RemoveFromRoleAsync(user, roleName);
+                    }
+                }
+
+                foreach (var roleName in userModel.Roles)
+                {
+                    if (!string.IsNullOrWhiteSpace(roleName) && await RoleManager.RoleExistsAsync(roleName))
+                    {
+                        await _RoleService.AddUserToTenantRoleAsync(user, (Guid)userModel.TenantId, roleName);
+                       
+                        // if (!await UserManager.IsInRoleAsync(user, roleName))
+                        //     await UserManager.AddToRoleAsync(user, roleName);
+                    }
+                }
+
+                if (userModel.TenantId != Guid.Empty)
+                {
+                    var tenant = await _tenantService.GetTenantByIdAsync((Guid)userModel.TenantId);
+                    var claims = new Dictionary<string, string>();
+                    claims.Add("TenantId", userModel.TenantId.ToString());
+                    claims.Add("TenantName", tenant?.CompanyName ?? string.Empty);
+                    claims.Add("TenantStatus", tenant?.TenantStatus.ToString() ?? string.Empty);
+                    //await Common.AddClaimIfMissingAsync(UserManager, user, claims);
+                }
+            }
+
+            Snackbar.Add(userModel.UserId is null ? Localizer["Txt_UserCreated"] : Localizer["Txt_UserUpdated"], Severity.Success);
+
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+
+        await OnActionTriggered.InvokeAsync(true);
+    }   
+
+    private async Task DeleteUser(UserItemDto user)
+    {
+        var confirmed = await ConfirmDialogHelper.ConfirmDeleteAsync(DialogService, user.Email, Localizer);
+        if (!confirmed)
+            return;
+
+        try
+        {
+            var identityUser = await UserManager.FindByIdAsync(user.Id.ToString());
+            if (identityUser is null)
+            {
+                Snackbar.Add(Localizer["Txt_UserNotFound"], Severity.Warning);
+                return;
+            }
+
+            var result = await UserManager.DeleteAsync(identityUser);
+            if (!result.Succeeded)
+            {
+                Snackbar.Add(string.Join("; ", result.Errors.Select(e => e.Description)), Severity.Error);
+                return;
+            }
+
+            Snackbar.Add(Localizer["Txt_UserDeleted"], Severity.Success);
+            //await LoadAll();
+
+             await OnActionTriggered.InvokeAsync(true);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

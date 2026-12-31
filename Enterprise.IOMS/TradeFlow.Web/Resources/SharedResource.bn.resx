@@ -4935,4 +4935,133 @@
   <data name="Enter a valid 3-letter currency code." xml:space="preserve">
     <value>বৈধ ৩-অক্ষরের মুদ্রা কোড লিখুন।</value>
   </data>
+  <data name="Login_Email" xml:space="preserve">
+    <value>ইমেইল</value>
+  </data>
+  <data name="Txt_UsersRoleManagement" xml:space="preserve">
+    <value>ব্যবহারকারী ও ভূমিকা ব্যবস্থাপনা</value>
+  </data>
+  <data name="Txt_UsersRoles-Fleetflow" xml:space="preserve">
+    <value>ব্যবহারকারী ও ভূমিকা - Fleetflow</value>
+  </data>
+  <data name="Txt_ManageUsersRolesAndPermissions" xml:space="preserve">
+    <value>ব্যবহারকারী, ভূমিকা ও অনুমতি পরিচালনা করুন</value>
+  </data>
+  <data name="Txt_Users" xml:space="preserve">
+    <value>ব্যবহারকারী</value>
+  </data>
+  <data name="Txt_Roles" xml:space="preserve">
+    <value>ভূমিকা</value>
+  </data>
+  <data name="Txt_Permissions" xml:space="preserve">
+    <value>অনুমতি</value>
+  </data>
+  <data name="Txt_SearchUsersByNameEmailRole" xml:space="preserve">
+    <value>নাম, ইমেইল বা ভূমিকা দিয়ে ব্যবহারকারী খুঁজুন...</value>
+  </data>
+  <data name="Txt_Reset" xml:space="preserve">
+    <value>রিসেট</value>
+  </data>
+  <data name="Txt_AddUser" xml:space="preserve">
+    <value>ব্যবহারকারী যোগ করুন</value>
+  </data>
+  <data name="Txt_LoadingUsers..." xml:space="preserve">
+    <value>ব্যবহারকারী লোড হচ্ছে...</value>
+  </data>
+  <data name="Txt_Name" xml:space="preserve">
+    <value>নাম</value>
+  </data>
+  <data name="Txt_Tenant" xml:space="preserve">
+    <value>টেন্যান্ট</value>
+  </data>
+  <data name="Txt_Status_2" xml:space="preserve">
+    <value>অবস্থা</value>
+  </data>
+  <data name="Txt_Actions" xml:space="preserve">
+    <value>কার্যক্রম</value>
+  </data>
+  <data name="Txt_NoUsersFound" xml:space="preserve">
+    <value>কোনো ব্যবহারকারী পাওয়া যায়নি</value>
+  </data>
+  <data name="Txt_ClearFilters" xml:space="preserve">
+    <value>ফিল্টার মুছুন</value>
+  </data>
+  <data name="Txt_UpdateUser" xml:space="preserve">
+    <value>ব্যবহারকারী হালনাগাদ করুন</value>
+  </data>
+  <data name="Txt_PasswordMustBeAtLeast8Characters" xml:space="preserve">
+    <value>পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে</value>
+  </data>
+  <data name="Txt_UserNotFound" xml:space="preserve">
+    <value>ব্যবহারকারী পাওয়া যায়নি</value>
+  </data>
+  <data name="Txt_UserCreated" xml:space="preserve">
+    <value>ব্যবহারকারী সফলভাবে তৈরি হয়েছে</value>
+  </data>
+  <data name="Txt_UserUpdated" xml:space="preserve">
+    <value>ব্যবহারকারী সফলভাবে হালনাগাদ হয়েছে</value>
+  </data>
+  <data name="Txt_UserDeleted" xml:space="preserve">
+    <value>ব্যবহারকারী সফলভাবে মুছে ফেলা হয়েছে</value>
+  </data>
+  <data name="Txt_SearchRolesByName" xml:space="preserve">
+    <value>নাম দিয়ে ভূমিকা খুঁজুন...</value>
+  </data>
+  <data name="Txt_AddRole" xml:space="preserve">
+    <value>ভূমিকা যোগ করুন</value>
+  </data>
+  <data name="Txt_LoadingRoles..." xml:space="preserve">
+    <value>ভূমিকা লোড হচ্ছে...</value>
+  </data>
+  <data name="Txt_NoRolesFound" xml:space="preserve">
+    <value>কোনো ভূমিকা পাওয়া যায়নি</value>
+  </data>
+  <data name="Txt_EditRole" xml:space="preserve">
+    <value>ভূমিকা সম্পাদনা করুন</value>
+  </data>
+  <data name="Txt_RoleNameIsRequired" xml:space="preserve">
+    <value>ভূমিকার নাম আবশ্যক</value>
+  </data>
+  <data name="Txt_RoleAlreadyExists" xml:space="preserve">
+    <value>ভূমিকা ইতিমধ্যে বিদ্যমান</value>
+  </data>
+  <data name="Txt_RoleNotFound" xml:space="preserve">
+    <value>ভূমিকা পাওয়া যায়নি</value>
+  </data>
+  <data name="Txt_RoleNameAlreadyExists" xml:space="preserve">
+    <value>ভূমিকার নাম ইতিমধ্যে বিদ্যমান</value>
+  </data>
+  <data name="Txt_RoleCreated" xml:space="preserve">
+    <value>ভূমিকা সফলভাবে তৈরি হয়েছে</value>
+  </data>
+  <data name="Txt_RoleUpdated" xml:space="preserve">
+    <value>ভূমিকা সফলভাবে হালনাগাদ হয়েছে</value>
+  </data>
+  <data name="Txt_CannotDeleteARoleThatStillHasAssignedUsers" xml:space="preserve">
+    <value>যে ভূমিকায় এখনও ব্যবহারকারী নিয়োগ করা আছে তা মুছে ফেলা যাবে না</value>
+  </data>
+  <data name="Txt_RoleDeleted" xml:space="preserve">
+    <value>ভূমিকা সফলভাবে মুছে ফেলা হয়েছে</value>
+  </data>
+  <data name="Txt_RoleName" xml:space="preserve">
+    <value>ভূমিকার নাম</value>
+  </data>
+  <data name="Txt_RoleDescription" xml:space="preserve">
+    <value>ভূমিকার বিবরণ</value>
+  </data>
+  <data name="Txt_RoleLevel" xml:space="preserve">
+    <value>ভূমিকার স্তর</value>
+  </data>
+  <data name="Txt_Active" xml:space="preserve">
+    <value>সক্রিয়</value>
+  </data>
+  <data name="Txt_Cancel" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Txt_Create" xml:space="preserve">
+    <value>তৈরি করুন</value>
+  </data>
+  <data name="Txt_Update" xml:space="preserve">
+    <value>হালনাগাদ করুন</value>
+  </data>
 </root>

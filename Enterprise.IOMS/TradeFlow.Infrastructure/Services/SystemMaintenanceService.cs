@@ -115,7 +115,7 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
 
     public async Task<IReadOnlyList<DefaultFeatureDto>> GetDefaultFeaturesAsync(CancellationToken cancellationToken = default)
     {
-        var tenantId = _tenantProvider.GetTenantId();
+        var tenantId = await _tenantProvider.GetTenantId();
         await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
 
         var accountCount = await db.ChartOfAccounts.IgnoreQueryFilters()
@@ -156,7 +156,7 @@ public sealed class SystemMaintenanceService : ISystemMaintenanceService
 
     public async Task<int> SetupDefaultFeatureAsync(string key, CancellationToken cancellationToken = default)
     {
-        var tenantId = _tenantProvider.GetTenantId();
+        var tenantId = await _tenantProvider.GetTenantId();
         await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
 
         var added = key switch

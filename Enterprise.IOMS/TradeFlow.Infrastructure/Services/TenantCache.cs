@@ -277,7 +277,7 @@ public sealed class TenantCache : ITenantCache
             return null;
         }
 
-        return $"{KeyPrefix}:{tenantId.Value:N}:{key}";
+        return $"{KeyPrefix}:{tenantId:N}:{key}";
     }
 
     private string? BuildPrefix(string prefix)
@@ -289,7 +289,7 @@ public sealed class TenantCache : ITenantCache
             return null;
         }
 
-        return $"{KeyPrefix}:{tenantId.Value:N}:{prefix}";
+        return $"{KeyPrefix}:{tenantId}:{prefix}";
     }
 
     private void LogHit<T>(string key, string level, T value)

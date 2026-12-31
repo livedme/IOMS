@@ -10,31 +10,30 @@
         <MudForm @ref="_form">
             <MudGrid>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_fullName" Label="Full name" Required="true"
+                    <MudTextField @bind-Value="_UserModelDto.FullName" Label="Full name" Required="true"
                                   ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_email" Label="Email" InputType="InputType.Email" Required="true"
+                    <MudTextField @bind-Value="_UserModelDto.Email" Label="Email" InputType="InputType.Email" Required="true"
                                   ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_password" Label="Temporary password" InputType="InputType.Password"
+                    <MudTextField @bind-Value="_UserModelDto.Password" Label="Temporary password" InputType="InputType.Password"
                                   Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_confirmPassword" Label="Confirm password" InputType="InputType.Password"
+                    <MudTextField @bind-Value="_UserModelDto.ConfirmPassword" Label="Confirm password" InputType="InputType.Password"
                                   Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_department" Label="Department"
+                    <MudTextField @bind-Value="_UserModelDto.Department" Label="Department"
                                   ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
 
                 @if (Tenants.Count > 0)
                 {
                     <MudItem xs="12" sm="6">
-                        <MudSelect T="Guid?" @bind-Value="_tenantId" @bind-Value:after="OnTenantChanged"
-                                   Label="Tenant" Required="true"
+                        <MudSelect T="Guid?" @bind-Value="_UserModelDto.TenantId" @bind-Value:after="OnTenantChanged" Label="Tenant" Required="true"
                                    ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
                             @foreach (var tenant in Tenants)
                             {
@@ -47,51 +46,48 @@
                 }
 
                 <MudItem xs="12" sm="6">
-                    <MudSelect T="string" @bind-Value="_role" Label="Role" Required="true"
-                               ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                    <MudSelect T="string" @bind-Value="_role" Label="Role" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" >
                         @foreach (var role in CurrentRoles)
                         {
                             <MudSelectItem Value="@role">@CommonUtility.FormatRole(role)</MudSelectItem>
                         }
                     </MudSelect>
                 </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudCheckBox @bind-Value="_UserModelDto.IsActive" Label="Txt_Active" Dense="true" Size="Size.Small" Color="Color.Primary" CheckedIcon="@Icons.Material.Filled.CheckBox" UncheckedIcon="@Icons.Material.Outlined.CheckBoxOutlineBlank" />
+                </MudItem>
             </MudGrid>
         </MudForm>
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Create user</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
     [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
-    [Parameter] public List<string> AllowedRoles { get; set; } = new();
-    [Parameter] public List<TenantOptionDto> Tenants { get; set; } = new();
+    [Parameter] public UserModelDto _UserModelDto { get; set; } = new();    
+    [Parameter] public List<RoleItemDto> AllowedRoles { get; set; } = new();
+    [Parameter] public List<TenantListItemDto> Tenants { get; set; } = new();
 
     private MudForm _form = default!;
     private string? _errorMessage;
-    private string _fullName = "";
-    private string _email = "";
-    private string _password = "";
-    private string _confirmPassword = "";
-    private string? _department;
-    private string _role = "";
-    private Guid? _tenantId;
+    private string? _role;
 
     private IEnumerable<string> CurrentRoles
     {
         get
         {
-            if (Tenants.Count == 0 || _tenantId is null)
+            if (Tenants.Count == 0 || _UserModelDto.TenantId==Guid.Empty)
             {
-                return AllowedRoles;
+                return AllowedRoles.Select(r => r.Name);
             }
 
-            var tenant = Tenants.FirstOrDefault(t => t.Id == _tenantId.Value);
+            var tenant = Tenants.FirstOrDefault(t => t.Id == _UserModelDto.TenantId);
             if (tenant is null)
             {
-                return AllowedRoles;
+                return AllowedRoles.Select(r => r.Name);
             }
 
             return tenant.TenantStatus == 0 ? Roles.PlatformRelatedRoles : Roles.TenantRelatedRoles;
@@ -100,13 +96,14 @@
 
     protected override void OnInitialized()
     {
-        _tenantId = Tenants.FirstOrDefault()?.Id;
-        _role = CurrentRoles.FirstOrDefault() ?? "";
+        //_UserModelDto.TenantId = Tenants.FirstOrDefault().Id;
+        //_UserModelDto.Roles = new List<string> { CurrentRoles.FirstOrDefault() ?? "" };
+        _role = _UserModelDto.Roles.FirstOrDefault();
     }
 
-    private void OnTenantChanged()
+    private async Task OnTenantChanged()
     {
-        _role = CurrentRoles.FirstOrDefault() ?? "";
+        //_UserModelDto.Roles = new List<string> { CurrentRoles.FirstOrDefault() ?? "" };
     }
 
     private void Cancel() => MudDialog.Cancel();
@@ -115,9 +112,9 @@
     {
         _errorMessage = null;
 
-        if (string.IsNullOrWhiteSpace(_fullName) ||
-            string.IsNullOrWhiteSpace(_email) ||
-            string.IsNullOrWhiteSpace(_password) ||
+        if (string.IsNullOrWhiteSpace(_UserModelDto.FullName) ||
+            string.IsNullOrWhiteSpace(_UserModelDto.Email) ||
+            string.IsNullOrWhiteSpace(_UserModelDto.Password) ||
             string.IsNullOrWhiteSpace(_role))
         {
             _errorMessage = "Fill in the required fields.";
@@ -130,13 +127,13 @@
             return;
         }
 
-        if (_password != _confirmPassword)
+        if (_UserModelDto.Password != _UserModelDto.ConfirmPassword)
         {
             _errorMessage = "Passwords do not match.";
             return;
         }
 
-        if (Tenants.Count > 0 && _tenantId is null)
+        if (Tenants.Count > 0 && _UserModelDto.TenantId == Guid.Empty)
         {
             _errorMessage = "Select a tenant.";
             return;
@@ -146,12 +143,8 @@
         if (!_form.IsValid)
             return;
 
-        MudDialog.Close(DialogResult.Ok(new CreateUserDto(
-            _fullName.Trim(),
-            _email.Trim(),
-            _password,
-            _department,
-            _role,
-            _tenantId)));
+        _UserModelDto.Roles = new List<string> { _role ?? "" };
+
+        MudDialog.Close(DialogResult.Ok(_UserModelDto));
     }
 }

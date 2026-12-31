@@ -25,6 +25,8 @@ public interface ITenantService
     /// </summary>
     Task<TenantProfileDto?> GetTenantByIdAsync(Guid tenantId, CancellationToken cancellationToken = default);
 
+    Task<TenantProfileDto> UpdateTenantAsync(UpdateTenantProfileDto dto, CancellationToken cancellationToken = default);
+
     /// <summary>Updates the editable company and contact details of the current workspace.</summary>
     Task<TenantProfileDto> UpdateCurrentTenantAsync(UpdateTenantProfileDto dto, CancellationToken cancellationToken = default);
 

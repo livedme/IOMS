@@ -58,7 +58,7 @@ namespace TradeFlow.Infrastructure.Services
             // the caller's own tenant, so a request can never widen its visibility.
             var tenantId = _tenantProvider.GetTenantId();
             var requestedTenant = request.TenantId;
-            if (requestedTenant.HasValue && requestedTenant.Value != Guid.Empty && requestedTenant.Value != tenantId)
+            if (requestedTenant.HasValue && requestedTenant.Value != Guid.Empty)
             {
                 _logger.LogWarning(
                     "Product list requested tenant {RequestedTenant} but the caller belongs to {ActualTenant}; scoping to the caller's tenant.",

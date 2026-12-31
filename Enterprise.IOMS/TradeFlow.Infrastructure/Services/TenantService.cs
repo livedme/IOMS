@@ -47,7 +47,7 @@ public class TenantService : ITenantService
 
     public async Task<TenantProfileDto?> GetCurrentTenantAsync(CancellationToken cancellationToken = default)
     {
-        var tenantId = _tenantProvider.GetTenantId();
+        var tenantId = await _tenantProvider.GetTenantId();
         await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
 
         return await db.Tenants
@@ -71,7 +71,7 @@ public class TenantService : ITenantService
 
         if (!isPlatformAdmin)
         {
-            var currentTenantId = _tenantProvider.GetTenantId();
+            var currentTenantId = await _tenantProvider.GetTenantId();
             query = query.Where(tenant => tenant.Id == currentTenantId);
         }
 
@@ -92,7 +92,7 @@ public class TenantService : ITenantService
                 tenant.CompanyCode,
                 tenant.CompanyName,
                 tenant.LegalName,
-                tenant.TenantStatus.ToString(),
+                tenant.TenantStatus,
                 tenant.OnboardingStatus.ToString(),
                 tenant.PrimaryContactEmail,
                 tenant.Country,
@@ -107,7 +107,7 @@ public class TenantService : ITenantService
         var principal = await GetPrincipalAsync();
         if (!Roles.IsPlatformAdmin(principal))
         {
-            var currentTenantId = _tenantProvider.GetTenantId();
+            var currentTenantId =await _tenantProvider.GetTenantId();
             if (tenantId == Guid.Empty || tenantId != currentTenantId)
             {
                 throw new UnauthorizedAccessException("You can only view your own tenant profile.");
@@ -122,15 +122,13 @@ public class TenantService : ITenantService
             .FirstOrDefaultAsync(cancellationToken);
     }
 
-    public async Task<TenantProfileDto> UpdateCurrentTenantAsync(
-        UpdateTenantProfileDto dto,
-        CancellationToken cancellationToken = default)
+
+    public async Task<TenantProfileDto> UpdateTenantAsync(UpdateTenantProfileDto dto, CancellationToken cancellationToken = default)
     {
-        var tenantId = _tenantProvider.GetTenantId();
+        //var tenantId = dto.TenantId;// await _tenantProvider.GetTenantId();
         await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
 
-        var tenant = await db.Tenants
-            .FirstOrDefaultAsync(t => t.Id == tenantId && !t.IsDeleted, cancellationToken);
+        var tenant = await db.Tenants.FirstOrDefaultAsync(t => t.Id == dto.TenantId && !t.IsDeleted, cancellationToken);
 
         if (tenant is null)
         {
@@ -152,7 +150,43 @@ public class TenantService : ITenantService
         tenant.DefaultCurrencyCode = Normalize(dto.DefaultCurrencyCode, "BDT").ToUpperInvariant();
         tenant.DefaultTimeZone = Normalize(dto.DefaultTimeZone, "Asia/Dhaka");
         tenant.DefaultCulture = Normalize(dto.DefaultCulture, "en-US");
+        tenant.TenantStatus = dto.TenantStatus;
         tenant.UpdatedAt = DateTime.UtcNow;
+
+        await db.SaveChangesAsync(cancellationToken);
+
+        return await GetTenantByIdAsync(dto.TenantId) ?? throw new InvalidOperationException("Company profile could not be reloaded.");
+    }
+
+    public async Task<TenantProfileDto> UpdateCurrentTenantAsync(UpdateTenantProfileDto dto, CancellationToken cancellationToken = default)
+    {
+        //var tenantId = dto.TenantId;// await _tenantProvider.GetTenantId();
+        await using var db = await _dbFactory.CreateDbContextAsync(cancellationToken);
+
+        var tenant = await db.Tenants.FirstOrDefaultAsync(t => t.Id == dto.TenantId && !t.IsDeleted, cancellationToken);
+
+        if (tenant is null)
+        {
+            throw new InvalidOperationException("Company profile could not be found.");
+        }
+
+        tenant.CompanyName = dto.CompanyName.Trim();
+        tenant.LegalName = TrimOrNull(dto.LegalName);
+        tenant.Industry = TrimOrNull(dto.Industry);
+        tenant.Website = TrimOrNull(dto.Website);
+        tenant.CountryCode = TrimOrNull(dto.CountryCode)?.ToUpperInvariant();
+        tenant.PrimaryContactEmail = TrimOrNull(dto.PrimaryContactEmail);
+        tenant.PrimaryContactPhone = TrimOrNull(dto.PrimaryContactPhone);
+        tenant.BillingEmail = TrimOrNull(dto.BillingEmail);
+        tenant.Address = TrimOrNull(dto.Address);
+        tenant.City = TrimOrNull(dto.City);
+        tenant.State = TrimOrNull(dto.State);
+        tenant.Country = TrimOrNull(dto.Country);
+        tenant.DefaultCurrencyCode = Normalize(dto.DefaultCurrencyCode, "BDT").ToUpperInvariant();
+        tenant.DefaultTimeZone = Normalize(dto.DefaultTimeZone, "Asia/Dhaka");
+        tenant.DefaultCulture = Normalize(dto.DefaultCulture, "en-US");
+        tenant.TenantStatus = dto.TenantStatus;
+        tenant.UpdatedAt = DateTime.UtcNow;        
 
         await db.SaveChangesAsync(cancellationToken);
 
@@ -211,7 +245,8 @@ public class TenantService : ITenantService
             OnboardingStatus = TenantOnboardingStatus.Completed,
             OnboardingCompletedAt = now,
             CreatedAt = now,
-            CreatedBy = dto.CreatedBy
+            CreatedBy = dto.CreatedBy,
+            UpdatedBy = dto.UpdatedBy,
         };
 
         // Registration runs before the administrator is signed in, so record the new tenant in
@@ -267,7 +302,7 @@ public class TenantService : ITenantService
             tenant.DefaultTimeZone,
             tenant.DefaultCulture,
             tenant.ApplicationDomain,
-            tenant.TenantStatus.ToString(),
+            tenant.TenantStatus,
             tenant.StatusReason,
             tenant.OnboardingStatus.ToString(),
             tenant.TrialEndsAt,

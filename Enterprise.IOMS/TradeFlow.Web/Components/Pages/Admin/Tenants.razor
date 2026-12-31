@@ -5,10 +5,24 @@
 
 @inject ITenantService TenantService
 @inject NavigationManager NavigationManager
+@inject IDialogService DialogService
 @inject ISnackbar Snackbar
+@inject AppLocalizer Localizer
 
 <PageTitle>Tenants - IOMS</PageTitle>
 
+
+<!-- Header -->
+<div class="tm-card tm-header">
+    <div class="tm-header-left">
+        <div class="tm-header-icon">📦</div>
+        <div>
+            <h2 class="tm-title">@Localizer["Txt_Tenants"]</h2>
+            <p class="tm-subtitle">@Localizer["Txt_ManageTenants"]</p>
+        </div>
+    </div>
+</div>
+@* 
 <MudStack Row="true" Class="align-center mb-4">
     <MudStack Spacing="0">
         <MudText Typo="Typo.h4">Tenants</MudText>
@@ -19,7 +33,7 @@
                OnClick="LoadAsync" Disabled="_loading">
         Refresh
     </MudButton>
-</MudStack>
+</MudStack> *@
 
 @if (!string.IsNullOrWhiteSpace(_error))
 {
@@ -87,8 +101,8 @@
         </MudTd>
         <MudTd DataLabel="Country">@(string.IsNullOrWhiteSpace(context.Country) ? "—" : context.Country)</MudTd>
         <MudTd DataLabel="Status">
-            <MudChip T="string" Color="@CommonUtility.StatusColor(context.TenantStatus)" Size="Size.Small">
-                @CommonUtility.FormatStatus(context.TenantStatus)
+            <MudChip T="string" Color="@CommonUtility.StatusColor(context.TenantStatus.ToString())" Size="Size.Small">
+                @CommonUtility.FormatStatus(context.TenantStatus.ToString())
             </MudChip>
         </MudTd>
         <MudTd DataLabel="Onboarding">
@@ -98,11 +112,17 @@
         </MudTd>
         <MudTd DataLabel="Created">@FormatDate(context.CreatedAt)</MudTd>
         <MudTd DataLabel="Actions">
-            <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
+            <MudIconButton Icon="@Icons.Material.Outlined.Edit" Color="Color.Primary" Size="Size.Small"
+                           OnClick="@(() => OpenEditAsync(context))" Title="Edit User" />
+                                       
+            <MudIconButton Icon="@Icons.Material.Outlined.Visibility" Color="Color.Primary" Size="Size.Small"
+                           OnClick="@(() => ViewTenant(context.Id))" Title="View details" />
+
+           @*  <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Primary"
                        EndIcon="@Icons.Material.Outlined.ArrowForward"
-                       OnClick="@(() => ViewTenant(context.Id))">
+                       OnClick="@(() => ViewTenant(context.Id))"> 
                 View
-            </MudButton>
+            </MudButton>*@
         </MudTd>
     </RowTemplate>
     <NoRecordsContent>
@@ -155,7 +175,42 @@
 
     private void ViewTenant(Guid tenantId)
     {
-        NavigationManager.NavigateTo($"/admin/tenants/{tenantId}");
+        NavigationManager.NavigateTo($"/admin/company/{tenantId}");
+    }
+
+    private async Task OpenEditAsync(TenantListItemDto tenant)
+    {
+        if (tenant is null)
+            return;
+
+        var tenantModel = await TenantService.GetTenantByIdAsync(tenant.Id);
+
+        var parameters = new DialogParameters<CompanyProfileEditDialog>
+        {
+            { x => x.Tenant, tenantModel },
+            { x => x.InitialTab, 0 }
+        };
+
+        var dialog = await DialogService.ShowAsync<CompanyProfileEditDialog>(
+            "Edit company profile",
+            parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
+
+        var result = await dialog.Result;
+        if (result is null || result.Canceled || result.Data is not UpdateTenantProfileDto dto)
+            return;
+
+        try
+        {
+            await TenantService.UpdateCurrentTenantAsync(dto);
+            Snackbar.Add("Company profile updated", Severity.Success);
+
+           await LoadAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
     }
 
     private static string FormatDate(DateTime value) =>

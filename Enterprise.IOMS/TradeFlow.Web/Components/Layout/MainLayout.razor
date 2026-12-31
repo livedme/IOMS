@@ -11,8 +11,6 @@
 
     <MudAppBar Style="border-bottom:1px solid var(--mud-palette-lines-default); backdrop-filter:blur(12px); background:rgba(255,255,255,0.85);height: 54px;">
         <MudIconButton Icon="@Icons.Material.Outlined.Menu" Color="Color.Default" Edge="Edge.Start" Class="me-2 icon-toggle" Style="color:#e5e7eb;" OnClick="@ToggleLeftMenu" />
-        @* <MudNavLink Href="/orders/sales" Icon="@Icons.Material.Outlined.ShoppingBag">Sales</MudNavLink>
-        <MudNavLink Href="/orders/purchase" Icon="@Icons.Material.Outlined.ShoppingBag">Purchase</MudNavLink> *@
           <div class="d-flex py-2">
                 <MudIcon Icon="@Icons.Material.Filled.Inventory2" Color="Color.Primary" Class="ml-2 mr-2" Style="font-size:1.9rem;margin-top: 4px;" />
                 <MudText Typo="Typo.h5" Style="font-weight:700;letter-spacing:-0.5px;margin-top: 6px;" Class="">IOMS</MudText>
@@ -33,7 +31,7 @@
                 <MudIcon Icon="@Icons.Material.Outlined.ArrowDropDown" Class="toggle-user-menu" @onclick="ToggleUserMenu"></MudIcon>
             </ActivatorContent>
             <ChildContent>
-                <MudMenuItem Icon="@Icons.Material.Outlined.Person" IconColor="Color.Primary" Href="/profile">
+                <MudMenuItem Icon="@Icons.Material.Outlined.Person" IconColor="Color.Primary" Href="/admin/profile/">
                     <MudStack Spacing="0">
                         <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Profile"]</MudText>
                     </MudStack>

@@ -12,4 +12,11 @@ public abstract class BaseEntity
     public bool IsDeleted { get; set; }
     public byte[] RowVersion { get; set; } = [];
 }
-
+public abstract class BaseEntityWithoutTenant
+{
+    public int Id { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? UpdatedAt { get; set; }
+    public string? CreatedBy { get; set; }
+    public bool IsDeleted { get; set; } = false;
+}

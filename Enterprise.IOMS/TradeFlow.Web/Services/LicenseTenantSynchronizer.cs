@@ -2,6 +2,7 @@ using Avancer.License.Models;
 using Microsoft.EntityFrameworkCore;
 using TradeFlow.Domain.Entities;
 using TradeFlow.Infrastructure.Data;
+using TradeFlow.Infrastructure.Services;
 using TradeFlow.Shared.Constants;
 using LicenseSubscriptionStatus = Avancer.License.Models.SubscriptionStatus;
 
@@ -102,7 +103,7 @@ public sealed class LicenseTenantSynchronizer
         string domain,
         CancellationToken cancellationToken)
     {
-        var authenticatedTenant = _tenantProvider.TryGetTenantId();
+        var authenticatedTenant =await _tenantProvider.TryGetTenantId();
         if (authenticatedTenant is { } tenantId && tenantId != Guid.Empty)
             return tenantId;
 

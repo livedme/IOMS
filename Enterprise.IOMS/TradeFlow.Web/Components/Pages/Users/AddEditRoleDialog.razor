@@ -1,0 +1,77 @@
+@inject AppLocalizer Localizer
+
+<MudDialog Options="new DialogOptions { MaxWidth = MaxWidth.ExtraSmall, FullWidth = true, CloseButton = true }">
+    <TitleContent>
+        <MudText Typo="Typo.h6">@(IsEdit ? Localizer["Txt_EditRole"] : Localizer["Txt_AddRole"])</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="_form">
+            <MudGrid>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="roleItemDto.Name" Label="@Localizer["Txt_RoleName"]" Required="true" Variant="Variant.Outlined" />
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="roleItemDto.Description" Label="@Localizer["Txt_RoleDescription"]" Required="true" Variant="Variant.Outlined" />
+                </MudItem>
+                @if (Status == TenantStatus.Base)
+                {
+                    <MudItem xs="12" sm="6">
+                        <MudSelect T="Guid" @bind-Value="roleItemDto.TenantId" Label="Tenant" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                            @foreach (var tenant in Tenants)
+                            {
+                                <MudSelectItem T="Guid" Value="@((Guid)tenant.Id)">
+                                    @tenant.CompanyName (@tenant.CompanyCode)
+                                </MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+                }
+
+                <MudItem xs="12">
+                    <MudSelect T="RoleLevel" @bind-Value="roleItemDto.RoleLevel" Label="@Localizer["Txt_RoleLevel"]" Required="true" Variant="Variant.Outlined">
+                        @foreach (var level in Enum.GetValues(typeof(RoleLevel)).Cast<RoleLevel>())
+                        {
+                            if (Status != TenantStatus.Base && level == RoleLevel.System)
+                            {
+                                continue;
+                            }
+
+                            <MudSelectItem Value="level">@level.ToString()</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudCheckBox @bind-Value="roleItemDto.IsActive" Label="@Localizer["Txt_Active"]" Dense="true" Size="Size.Small" Color="Color.Primary" CheckedIcon="@Icons.Material.Filled.CheckBox" UncheckedIcon="@Icons.Material.Outlined.CheckBoxOutlineBlank" />
+                </MudItem>
+            </MudGrid>
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancel">@Localizer["Txt_Cancel"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">
+            @(IsEdit ? Localizer["Txt_Update"] : Localizer["Txt_Create"])
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public RoleItemDto roleItemDto { get; set; } = new();
+    [Parameter] public bool IsEdit { get; set; }
+    [Parameter] public TenantStatus Status { get; set; }   
+    [Parameter] public List<TenantListItemDto> Tenants { get; set; } = new();
+
+    private MudForm _form = default!;
+
+    private async Task Cancel() => MudDialog.Cancel();
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+        if (!_form.IsValid)
+            return;
+
+        MudDialog.Close(DialogResult.Ok(roleItemDto));
+    }
+}

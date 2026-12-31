@@ -1,18 +1,17 @@
-@page "/admin/tenants/{TenantId:guid}"
-@page "/admin/tenant/{TenantId:guid}"
+
 @rendermode InteractiveServer
 @attribute [Authorize]
-
+@inject IDialogService DialogService
 @inject ITenantService TenantService
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Tenant Details - IOMS</PageTitle>
+<PageTitle>Company Details - IOMS</PageTitle>
 
 <MudStack Row="true" Class="align-center mb-4">
     <MudButton Variant="Variant.Text" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.ArrowBack"
                OnClick="BackToList">
-        Tenants
+        Companies
     </MudButton>
     <MudSpacer />
     <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Outlined.Refresh"
@@ -29,7 +28,7 @@
 @if (!_loading && _tenant is null)
 {
     <MudAlert Severity="Severity.Warning">
-        @(_error ?? "Tenant profile could not be found.")
+        @(_error ?? "Company profile could not be found.")
     </MudAlert>
 }
 else if (_tenant is not null)
@@ -59,17 +58,17 @@ else if (_tenant is not null)
             <MudSpacer />
             <MudStack Row="true" Spacing="2" Class="align-center">
                 <MudChip T="string" Color="Color.Default" Size="Size.Small">Read-only</MudChip>
-                <MudChip T="string" Color="@CommonUtility.StatusColor(_tenant.TenantStatus)" Size="Size.Small">
-                    @CommonUtility.FormatStatus(_tenant.TenantStatus)
+                <MudChip T="string" Color="@CommonUtility.StatusColor(_tenant.TenantStatus.ToString())" Size="Size.Small">
+                    @CommonUtility.FormatStatus(_tenant.TenantStatus.ToString())
                 </MudChip>
                 <MudChip T="string" Color="Color.Default" Size="Size.Small">
-                    Onboarding: @CommonUtility.FormatStatus(_tenant.OnboardingStatus)
+                    Onboarding: @CommonUtility.FormatStatus(_tenant.OnboardingStatus.ToString())
                 </MudChip>
             </MudStack>
         </MudStack>
     </MudPaper>
-
-    <TenantProfileView Tenant="_tenant" />
+     
+    <TenantProfileView Tenant="_tenant" ShowEditActions="true" OnEdit="OpenEditAsync" />
 }
 
 @code {
@@ -108,7 +107,37 @@ else if (_tenant is not null)
             _loading = false;
         }
     }
+    
+    private async Task OpenEditAsync(int initialTab)
+    {
+        if (_tenant is null)
+            return;
 
+        var parameters = new DialogParameters<CompanyProfileEditDialog>
+        {
+            { x => x.Tenant, _tenant },
+            { x => x.InitialTab, initialTab }
+        };
+
+        var dialog = await DialogService.ShowAsync<CompanyProfileEditDialog>(
+            initialTab == 0 ? "Edit company profile" : initialTab == 1 ? "Edit contact information" : "Edit regional settings",
+            parameters,
+            new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true });
+
+        var result = await dialog.Result;
+        if (result is null || result.Canceled || result.Data is not UpdateTenantProfileDto dto)
+            return;
+
+        try
+        {
+            _tenant = await TenantService.UpdateCurrentTenantAsync(dto);
+            Snackbar.Add(initialTab == 0 ? "Company profile updated" : initialTab == 1 ? "Contact information updated" : "Regional settings updated", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Error);
+        }
+    }
     private void BackToList()
     {
         NavigationManager.NavigateTo("/admin/tenants");

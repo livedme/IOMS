@@ -19,11 +19,11 @@
                 <MudSelectItem Value="@("PriceList")">Price List</MudSelectItem>
             </MudSelect>
             <MudFileUpload T="IBrowserFile" Accept=".csv,.xlsx" FilesChanged="OnFileSelected" >
-                <ActivatorContent>
-                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.CloudUpload">
+                <CustomContent Context="uploader">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.CloudUpload" OnClick="@uploader.OpenFilePickerAsync">
                         Select File (.csv, .xlsx)
                     </MudButton>
-                </ActivatorContent>
+                </CustomContent>
             </MudFileUpload>
             @if (_fileName != null)
             {

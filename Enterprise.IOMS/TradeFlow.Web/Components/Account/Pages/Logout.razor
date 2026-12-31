@@ -1,28 +1,59 @@
 @page "/Account/Logout"
+@using Microsoft.AspNetCore.Antiforgery
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.Extensions.Options
+@using TradeFlow.Infrastructure.Services
 @layout EmptyLayout
-<PageTitle>Signing out</PageTitle>
-<div style="min-height:70vh;display:flex;align-items:center;justify-content:center;">
-    <div style="text-align:center;">
-        <p style="color:var(--mud-palette-text-secondary,#7C7F93);">Signing out, please wait...</p>
-        @if (HttpContext.User.Identity?.IsAuthenticated == true)
-        {
-            <form method="post" action="/Account/Logout" id="auto-logout-form">
-                <AntiforgeryToken />
-            </form>
-            <noscript>
-                <form method="post" action="/Account/Logout">
-                    <AntiforgeryToken />
-                    <button type="submit" class="btn btn-primary">Sign out</button>
-                </form>
-            </noscript>
-            <script>
-                document.getElementById('auto-logout-form').submit();
-            </script>
-        }
-    </div>
-</div>
+@inject SignInManager<ApplicationUser> SignInManager
+@inject NavigationManager NavigationManager
+@inject IdentityRedirectManager RedirectManager
+@inject SignInManager<ApplicationUser> signInManager;
+@inject ITenantCache tenantCache;
+@inject IOptions<AntiforgeryOptions> antiforgeryOptions;
+
 
 @code {
     [CascadingParameter]
     private HttpContext HttpContext { get; set; } = default!;
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Evict every cached tenant entry while the principal is still resolvable; after
+        // SignOutAsync the tenant claim can no longer be trusted by TenantProvider.
+        await tenantCache.ClearAllAsync();
+
+        await signInManager.SignOutAsync();
+
+        // Full teardown: expire every cookie the browser sent except the antiforgery one,
+        // which must survive so the next request can still validate its tokens.
+        var antiforgeryPrefix = GetAntiforgeryCookiePrefix(antiforgeryOptions.Value);
+        foreach (var cookieName in HttpContext.Request.Cookies.Keys)
+        {
+            if (antiforgeryPrefix is not null
+                && cookieName.StartsWith(antiforgeryPrefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            HttpContext.Response.Cookies.Delete(cookieName);
+        }
+
+        //var redirectTo = string.IsNullOrEmpty(returnUrl) ? "~/" : $"~/{returnUrl.TrimStart('/')}";
+        //TypedResults.LocalRedirect(redirectTo);
+
+        // await SignInManager.SignOutAsync();
+         RedirectManager.RedirectTo("/");
+    }
+    private static string? GetAntiforgeryCookiePrefix(AntiforgeryOptions options)
+    {
+        var name = options.Cookie?.Name;
+        if (string.IsNullOrWhiteSpace(name))
+            return null;
+
+        var placeholder = name.IndexOf('{');
+        return placeholder > 0 ? name[..placeholder] : name;
+    }
 }
+   

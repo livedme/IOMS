@@ -1,3 +1,5 @@
+using TradeFlow.Domain.Entities;
+
 namespace TradeFlow.Application.DTOs
 {
     public record TenantDto(
@@ -12,7 +14,7 @@ namespace TradeFlow.Application.DTOs
         string CompanyCode,
         string CompanyName,
         string? LegalName,
-        string TenantStatus,
+        TenantStatus TenantStatus,
         string OnboardingStatus,
         string? PrimaryContactEmail,
         string? Country,
@@ -38,7 +40,7 @@ namespace TradeFlow.Application.DTOs
         string DefaultTimeZone,
         string DefaultCulture,        
         string? ApplicationDomain,
-        string TenantStatus,
+        TenantStatus TenantStatus,
         string? StatusReason,
         string OnboardingStatus,
         DateTime? TrialEndsAt,
@@ -67,6 +69,7 @@ namespace TradeFlow.Application.DTOs
 
     public record UpdateTenantProfileDto
     {
+        public Guid TenantId { get; set; }        
         public required string CompanyName { get; set; }
         public string? LegalName { get; set; }
         public string? Industry { get; set; }
@@ -82,6 +85,8 @@ namespace TradeFlow.Application.DTOs
         public string DefaultCurrencyCode { get; set; } = "BDT";
         public string DefaultTimeZone { get; set; } = "Asia/Dhaka";
         public string DefaultCulture { get; set; } = "en-US";
+        public TenantStatus TenantStatus { get; set; }
+        
     }
 
     public record CreateTenantDto
@@ -94,6 +99,7 @@ namespace TradeFlow.Application.DTOs
         public string? PrimaryContactEmail { get; init; }
         public string? PrimaryContactPhone { get; init; }
         public required string CreatedBy { get; init; }
+        public required string UpdatedBy { get; init; }
         public string? BillingEmail { get; init; }
         public string? Address { get; init; }
         public string? City { get; init; }

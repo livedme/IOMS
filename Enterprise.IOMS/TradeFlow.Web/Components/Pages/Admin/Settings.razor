@@ -164,7 +164,7 @@ else
                                 {
                                     <div class="col-md-3 d-flex align-items-center justify-content-between fs-6">
                                         <span class="d-flex">
-                                            <MudCheckBox T="bool?" Size="Size.Small" Value="@(IsSelected(_table.TableName))" Dense="true" Color="Color.Primary" CheckedIcon="@Icons.Material.Filled.CheckBox" UncheckedIcon="@Icons.Material.Outlined.CheckBoxOutlineBlank" ValueChanged="@(v => ToggleTable(_table.TableName, v))" />
+                                            <MudCheckBox T="bool?" Value="@(IsSelected(_table.TableName))" Dense="true" Size="Size.Small" Color="Color.Primary" CheckedIcon="@Icons.Material.Filled.CheckBox" UncheckedIcon="@Icons.Material.Outlined.CheckBoxOutlineBlank" ValueChanged="@(v => ToggleTable(_table.TableName, v))" />
                                             <span style="padding-top: 3px;">@_table.TableName</span>
                                         </span>
                                         <span style="text-align:right;padding-top: 3px;">@_table.RowCount.ToString("N0")</span>

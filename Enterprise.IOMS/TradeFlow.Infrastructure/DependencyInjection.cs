@@ -73,7 +73,7 @@ public static class DependencyInjection
         //    options.DefaultSignInScheme = IdentityConstants.ExternalScheme;
         //}).AddIdentityCookies();
 
-        services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+        services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
         {
             options.Password.RequiredLength = 8;
             options.Password.RequireUppercase = true;
@@ -147,6 +147,7 @@ public static class DependencyInjection
         services.AddScoped<ITenantService, TenantService>();
         services.AddScoped<ISystemMaintenanceService, SystemMaintenanceService>();
         services.AddScoped<IUserManagementService, UserManagementService>();
+        services.AddScoped<IRoleService, RoleService>();
         services.AddScoped<IReportsService, ReportsService>();
         services.AddSingleton<ISharedNumberGenerator, SharedNumberGenerator>();
 

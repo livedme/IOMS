@@ -25,7 +25,7 @@ public static class SeedData
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
 
         // Seeding runs outside an HTTP request/circuit: initialise the tenant context so audit
         // interception can stamp records with the default tenant.
@@ -43,7 +43,16 @@ public static class SeedData
         foreach (var role in Roles.All)
         {
             if (!await roleManager.RoleExistsAsync(role))
-                await roleManager.CreateAsync(new IdentityRole(role));
+                await roleManager.CreateAsync(new ApplicationRole
+                {
+                    Name = role,
+                    NormalizedName = roleManager.NormalizeKey(role),
+                    IsActive = true,
+                    IsSystemRole = true,
+                    RoleLevel = RoleLevel.System,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                });
         }
 
         // Ensure default tenant exists
@@ -188,7 +197,7 @@ public static class SeedData
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<ApplicationRole>>();
 
         // Seeding runs outside an HTTP request/circuit: initialise the tenant context so audit
         // interception can stamp records with the default tenant.
@@ -206,7 +215,7 @@ public static class SeedData
     /// removed.
     /// </summary>
     private static async Task MigrateLegacyAdminRoleAsync(
-        RoleManager<IdentityRole> roleManager,
+        RoleManager<ApplicationRole> roleManager,
         UserManager<ApplicationUser> userManager)
     {
         const string legacyRoleName = "Admin";

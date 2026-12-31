@@ -4,6 +4,27 @@ using System.ComponentModel.DataAnnotations;
 namespace TradeFlow.Domain.Enums
 {
 
+      //SystemAdmin, SuperAdmin, TenantAdmin,
+        //SystemManager, SystemFinanceManager, SalesManager, SalesStaff, Staff, AccountManager,
+        //PurchasingManager, PurchasingStaff, WarehouseManager, Viewer
+    public enum RoleLevel
+    {
+        System = 0, //
+        Admin = 1,              // Tenant Admin
+        Manager = 2,            // Manager        
+        Finance = 3,        // Expired but still accessible for a limited time
+        Operation = 4,             // Currently active
+        Staff = 5
+    }
+    public enum FeatureGroup
+    {
+        Dashboard = 0,
+        Management = 1,
+        Maintenance = 2,
+        Accounting = 3,
+        Reporting = 4,
+        Administration = 5
+    }
     public enum OrderStatus
     {
         Pending, Approved, Sold, Packed, Shipped, PartiallyShipped, Delivered, Cancelled
