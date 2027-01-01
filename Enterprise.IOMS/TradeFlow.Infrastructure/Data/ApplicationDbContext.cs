@@ -295,7 +295,27 @@ namespace TradeFlow.Infrastructure.Data
             builder.Entity<ApplicationRole>(entity =>
             {
                 entity.Property(r => r.Description).HasMaxLength(256);
-                entity.HasIndex(r => new { r.TenantId, r.NormalizedName }).IsUnique();
+
+                // Identity registers a global unique RoleNameIndex on NormalizedName, which stops
+                // two tenants from having roles with the same name. Replace it with a tenant-scoped
+                // unique index on (Name, TenantId) so a role name is unique per tenant only.
+                var identityRoleNameIndexes = entity.Metadata.GetIndexes()
+                    .Where(index => index.Properties.Any(property => property.Name == "NormalizedName"))
+                    .ToList();
+                foreach (var index in identityRoleNameIndexes)
+                    entity.Metadata.RemoveIndex(index);
+
+                entity.HasIndex(r => new { r.Name, r.TenantId })
+                    .IsUnique()
+                    .HasDatabaseName("RoleNameIndex")
+                    .HasFilter("[Name] IS NOT NULL");
+
+
+                //b.HasIndex("TenantId", "NormalizedName")
+                //       .IsUnique()
+                //       .HasFilter("[NormalizedName] IS NOT NULL");
+                //        .HasFilter("[Name] IS NOT NULL");
+
             });
 
             builder.Entity<Permission>(entity =>

@@ -131,6 +131,7 @@
 
 @inject UserManager<ApplicationUser> UserManager
 @inject RoleManager<ApplicationRole> RoleManager
+@inject IRoleService _RoleService
 
 @code {
     [Parameter]
@@ -299,7 +300,7 @@
                 }
 
                 var nameChanged = !string.Equals(role.Name, RoleItem.Name, StringComparison.OrdinalIgnoreCase);
-                if (nameChanged && await RoleManager.RoleExistsAsync(RoleItem.Name))
+                if (nameChanged && await _RoleService.RoleExistsAsync(RoleItem.TenantId, RoleItem.Name, role.Id))
                 {
                     Snackbar.Add(Localizer["Txt_RoleNameAlreadyExists"], Severity.Warning);
                     return;

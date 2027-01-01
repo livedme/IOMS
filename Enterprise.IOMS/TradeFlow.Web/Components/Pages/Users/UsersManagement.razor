@@ -246,7 +246,7 @@
     {
         try
         {
-            if (userModel.UserId is null)
+            if (userModel.UserId==Guid.Empty)
             {
                 if (string.IsNullOrWhiteSpace(userModel.Password) || userModel.Password.Length < 8)
                 {
@@ -276,9 +276,9 @@
 
                 foreach (var roleName in userModel.Roles)
                 {
-                    if (!string.IsNullOrWhiteSpace(roleName) && await RoleManager.RoleExistsAsync(roleName))
+                    if (!string.IsNullOrWhiteSpace(roleName) && await _RoleService.FindRoleByNameAsync((Guid)userModel.TenantId, roleName) is not null)
                     {
-                        await _RoleService.AddUserToTenantRoleAsync(user, _userRoleManagementDto.CurrentTenantId, roleName);
+                        await _RoleService.AddUserToTenantRoleAsync(user, (Guid)userModel.TenantId, roleName);
 
                         // if (!await UserManager.IsInRoleAsync(user, roleName))
                         //     await UserManager.AddToRoleAsync(user, roleName);
@@ -287,10 +287,10 @@
 
 
 
-                if (_userRoleManagementDto.CurrentTenantId!=Guid.Empty)
+                if (userModel.TenantId != Guid.Empty)
                 {
                     var claims = new Dictionary<string, string>();
-                    claims.Add("TenantId", _userRoleManagementDto.CurrentTenantId.ToString());
+                    claims.Add("TenantId", userModel.TenantId.ToString());
                     claims.Add("TenantName",_userRoleManagementDto.CurrentTenantName.ToString());
                     claims.Add("TenantStatus", _userRoleManagementDto.CurrentTenantStatus.ToString());
                     //await Common.AddClaimIfMissingAsync(UserManager, user, claims);
@@ -305,6 +305,7 @@
                     return;
                 }
 
+                var previousTenantId = user.TenantId;
                 user.FullName = userModel.FullName.Trim();
                 user.Email = userModel.Email.Trim();
                 user.UserName = userModel.Email.Trim();
@@ -330,13 +331,13 @@
 
                     if (existingRolesResult == null)
                     {
-                        await UserManager.RemoveFromRoleAsync(user, roleName);
+                        await _RoleService.RemoveUserFromTenantRoleAsync(user, previousTenantId, roleName);
                     }
                 }
 
                 foreach (var roleName in userModel.Roles)
                 {
-                    if (!string.IsNullOrWhiteSpace(roleName) && await RoleManager.RoleExistsAsync(roleName))
+                    if (!string.IsNullOrWhiteSpace(roleName) && await _RoleService.FindRoleByNameAsync((Guid)userModel.TenantId, roleName) is not null)
                     {
                         await _RoleService.AddUserToTenantRoleAsync(user, (Guid)userModel.TenantId, roleName);
                        

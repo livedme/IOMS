@@ -19,6 +19,7 @@ namespace TradeFlow.Infrastructure.Services
         private readonly IHttpContextAccessor _httpContextAccessor;
         private readonly AuthenticationStateProvider _authenticationStateProvider;
         private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+        private readonly IRoleService _roleService;
 
         public UserManagementService(
             UserManager<ApplicationUser> userManager,
@@ -26,7 +27,8 @@ namespace TradeFlow.Infrastructure.Services
             ITenantProvider tenantProvider,
             IHttpContextAccessor httpContextAccessor,
             AuthenticationStateProvider authenticationStateProvider,
-            IDbContextFactory<ApplicationDbContext> dbFactory)
+            IDbContextFactory<ApplicationDbContext> dbFactory,
+            IRoleService roleService)
         {
             _userManager = userManager;
             _roleManager = roleManager;
@@ -34,6 +36,7 @@ namespace TradeFlow.Infrastructure.Services
             _httpContextAccessor = httpContextAccessor;
             _authenticationStateProvider = authenticationStateProvider;
             _dbFactory = dbFactory;
+            _roleService = roleService;
         }
 
         public async Task<List<UserDto>> GetUsers(string? search)
@@ -190,8 +193,11 @@ namespace TradeFlow.Infrastructure.Services
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
                 : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
-            if (!await _roleManager.RoleExistsAsync(role)) throw new InvalidOperationException($"Role '{role}' does not exist");
-            await _userManager.AddToRoleAsync(user, role);
+            if (await _roleService.FindRoleByNameAsync(user.TenantId, role) is null)
+                throw new InvalidOperationException($"Role '{role}' does not exist");
+            var assignResult = await _roleService.AddUserToTenantRoleAsync(user, user.TenantId, role);
+            if (!assignResult.Succeeded)
+                throw new InvalidOperationException(string.Join(" ", assignResult.Errors.Select(error => error.Description)));
         }
 
         public async Task RemoveRole(string userId, string role)
@@ -208,7 +214,9 @@ namespace TradeFlow.Infrastructure.Services
                 ? await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId)
                 : await _userManager.Users.FirstOrDefaultAsync(u => u.Id == userId && u.TenantId == tenantId))
                 ?? throw new KeyNotFoundException("User not found");
-            await _userManager.RemoveFromRoleAsync(user, role);
+            var removeResult = await _roleService.RemoveUserFromTenantRoleAsync(user, user.TenantId, role);
+            if (!removeResult.Succeeded)
+                throw new InvalidOperationException(string.Join(" ", removeResult.Errors.Select(error => error.Description)));
         }
 
         public async Task CreateRole(string roleName)
@@ -216,16 +224,22 @@ namespace TradeFlow.Infrastructure.Services
             var principal = await GetPrincipalAsync();
             EnsurePlatformAdministrator(principal);
 
-            if (await _roleManager.RoleExistsAsync(roleName)) throw new InvalidOperationException($"Role '{roleName}' already exists");
-            await _roleManager.CreateAsync(new ApplicationRole
+            if (await _roleService.RoleExistsAsync(Guid.Empty, roleName))
+                throw new InvalidOperationException($"Role '{roleName}' already exists");
+
+            var role = new ApplicationRole
             {
                 Name = roleName,
                 NormalizedName = _roleManager.NormalizeKey(roleName),
+                TenantId = Guid.Empty,
                 IsActive = true,
                 IsSystemRole = false,
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
-            });
+            };
+            var createResult = await _roleManager.CreateAsync(role);
+            if (!createResult.Succeeded)
+                throw new InvalidOperationException(string.Join(" ", createResult.Errors.Select(error => error.Description)));
         }
 
         public async Task DeleteRole(string roleName)
@@ -233,7 +247,7 @@ namespace TradeFlow.Infrastructure.Services
             var principal = await GetPrincipalAsync();
             EnsurePlatformAdministrator(principal);
 
-            var role = await _roleManager.FindByNameAsync(roleName) ?? throw new KeyNotFoundException("Role not found");
+            var role = await _roleService.FindRoleByNameAsync(Guid.Empty, roleName) ?? throw new KeyNotFoundException("Role not found");
             await _roleManager.DeleteAsync(role);
         }
 
@@ -280,11 +294,6 @@ namespace TradeFlow.Infrastructure.Services
                 throw new UnauthorizedAccessException($"You cannot assign the '{dto.Roles.FirstOrDefault()}' role.");
             }
 
-            if (!await _roleManager.RoleExistsAsync(dto.Roles.FirstOrDefault()))
-            {
-                throw new InvalidOperationException($"Role '{dto.Roles.FirstOrDefault()}' does not exist.");
-            }
-
             Guid tenantId;
             if (isPlatformAdmin)
             {
@@ -315,6 +324,12 @@ namespace TradeFlow.Infrastructure.Services
                 tenantId = await _tenantProvider.GetTenantId();
             }
 
+            var requestedRole = dto.Roles.FirstOrDefault();
+            if (await _roleService.FindRoleByNameAsync(tenantId, requestedRole ?? string.Empty) is null)
+            {
+                throw new InvalidOperationException($"Role '{requestedRole}' does not exist.");
+            }
+
             var email = dto.Email.Trim();
             if (await _userManager.FindByEmailAsync(email) is not null)
             {
@@ -339,7 +354,7 @@ namespace TradeFlow.Infrastructure.Services
                 throw new InvalidOperationException(string.Join(" ", createResult.Errors.Select(error => error.Description)));
             }
 
-            var roleResult = await _userManager.AddToRoleAsync(user, dto.Roles.FirstOrDefault());
+            var roleResult = await _roleService.AddUserToTenantRoleAsync(user, tenantId, requestedRole!);
             if (!roleResult.Succeeded)
             {
                 await _userManager.DeleteAsync(user);

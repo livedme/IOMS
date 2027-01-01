@@ -37,16 +37,20 @@ public static class SeedData
 
         // The tenant-scoped administrator role used to be named "Admin". Rename it in place so
         // existing role assignments keep working, then remove any leftover duplicate.
-        await MigrateLegacyAdminRoleAsync(roleManager, userManager);
+        await MigrateLegacyAdminRoleAsync(context, roleManager);
 
         // Create roles
         foreach (var role in Roles.All)
         {
-            if (!await roleManager.RoleExistsAsync(role))
+            var normalizedRole = roleManager.NormalizeKey(role);
+            var exists = await context.Roles.AnyAsync(r =>
+                r.TenantId == Guid.Empty && r.NormalizedName == normalizedRole);
+            if (!exists)
                 await roleManager.CreateAsync(new ApplicationRole
                 {
+                    TenantId = Guid.Empty,
                     Name = role,
-                    NormalizedName = roleManager.NormalizeKey(role),
+                    NormalizedName = normalizedRole,
                     IsActive = true,
                     IsSystemRole = true,
                     RoleLevel = RoleLevel.System,
@@ -94,15 +98,12 @@ public static class SeedData
         {
             // The built-in administrator is both the default tenant's owner and a platform
             // administrator, so it can reach every tenant and manage platform-level data.
-            if (!await userManager.IsInRoleAsync(admin, Roles.TenantAdmin))
-                await userManager.AddToRoleAsync(admin, Roles.TenantAdmin);
-
-            if (!await userManager.IsInRoleAsync(admin, Roles.SystemAdmin))
-                await userManager.AddToRoleAsync(admin, Roles.SystemAdmin);
+            await EnsureUserInRoleAsync(context, admin, Roles.TenantAdmin);
+            await EnsureUserInRoleAsync(context, admin, Roles.SystemAdmin);
         }
 
         // Seed test users across all roles
-        await SeedUsersAsync(userManager, tenantId);
+        await SeedUsersAsync(context, userManager, tenantId);
 
         // Seed Chart of Accounts (ensure every required system account exists)
         await DefaultChartOfAccountSeeder.EnsureSeededAsync(context, tenantId);
@@ -215,22 +216,26 @@ public static class SeedData
     /// removed.
     /// </summary>
     private static async Task MigrateLegacyAdminRoleAsync(
-        RoleManager<ApplicationRole> roleManager,
-        UserManager<ApplicationUser> userManager)
+        ApplicationDbContext context,
+        RoleManager<ApplicationRole> roleManager)
     {
         const string legacyRoleName = "Admin";
+        var legacyNormalizedName = roleManager.NormalizeKey(legacyRoleName);
 
-        var legacyRole = await roleManager.FindByNameAsync(legacyRoleName);
+        var legacyRole = await context.Roles
+            .FirstOrDefaultAsync(r => r.NormalizedName == legacyNormalizedName);
         if (legacyRole is null)
         {
             return;
         }
 
-        var tenantAdminRole = await roleManager.FindByNameAsync(Roles.TenantAdmin);
+        var tenantAdminNormalizedName = roleManager.NormalizeKey(Roles.TenantAdmin);
+        var tenantAdminRole = await context.Roles
+            .FirstOrDefaultAsync(r => r.TenantId == Guid.Empty && r.NormalizedName == tenantAdminNormalizedName);
         if (tenantAdminRole is null)
         {
             legacyRole.Name = Roles.TenantAdmin;
-            legacyRole.NormalizedName = roleManager.NormalizeKey(Roles.TenantAdmin);
+            legacyRole.NormalizedName = tenantAdminNormalizedName;
             await roleManager.UpdateAsync(legacyRole);
             return;
         }
@@ -240,21 +245,58 @@ public static class SeedData
             return;
         }
 
-        var users = await userManager.GetUsersInRoleAsync(legacyRoleName);
-        foreach (var user in users)
+        var memberships = await context.UserRoles
+            .Where(ur => ur.RoleId == legacyRole.Id)
+            .ToListAsync();
+        foreach (var membership in memberships)
         {
-            if (!await userManager.IsInRoleAsync(user, Roles.TenantAdmin))
+            var alreadyAssigned = await context.UserRoles.AnyAsync(ur =>
+                ur.UserId == membership.UserId && ur.RoleId == tenantAdminRole.Id);
+            if (!alreadyAssigned)
             {
-                await userManager.AddToRoleAsync(user, Roles.TenantAdmin);
+                context.UserRoles.Add(new IdentityUserRole<string>
+                {
+                    UserId = membership.UserId,
+                    RoleId = tenantAdminRole.Id
+                });
             }
-
-            await userManager.RemoveFromRoleAsync(user, legacyRoleName);
         }
+
+        context.UserRoles.RemoveRange(memberships);
+        await context.SaveChangesAsync();
 
         await roleManager.DeleteAsync(legacyRole);
     }
 
-    private static async Task SeedUsersAsync(UserManager<ApplicationUser> userManager, Guid tenantId)
+    private static async Task EnsureUserInRoleAsync(
+        ApplicationDbContext context,
+        ApplicationUser user,
+        string roleName)
+    {
+        var normalizedName = roleName.ToUpperInvariant();
+        var role = await context.Roles
+            .Where(r => r.NormalizedName == normalizedName &&
+                        r.IsActive &&
+                        (r.TenantId == user.TenantId || r.TenantId == Guid.Empty))
+            .OrderByDescending(r => r.TenantId == user.TenantId)
+            .FirstOrDefaultAsync();
+        if (role is null)
+            return;
+
+        var alreadyAssigned = await context.UserRoles
+            .AnyAsync(ur => ur.UserId == user.Id && ur.RoleId == role.Id);
+        if (alreadyAssigned)
+            return;
+
+        context.UserRoles.Add(new IdentityUserRole<string>
+        {
+            UserId = user.Id,
+            RoleId = role.Id
+        });
+        await context.SaveChangesAsync();
+    }
+
+    private static async Task SeedUsersAsync(ApplicationDbContext context, UserManager<ApplicationUser> userManager, Guid tenantId)
     {
         const string password = "User@123!";
 
@@ -295,7 +337,7 @@ public static class SeedData
 
             var result = await userManager.CreateAsync(user, password);
             if (result.Succeeded && u.IsActive)
-                await userManager.AddToRoleAsync(user, u.Role);
+                await EnsureUserInRoleAsync(context, user, u.Role);
         }
     }
 

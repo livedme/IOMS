@@ -47,8 +47,9 @@
 
                 <MudItem xs="12" sm="6">
                     <MudSelect T="string" @bind-Value="_role" Label="Role" Required="true" ShrinkLabel="true" Variant="Variant.Outlined" Margin="Margin.Dense" >
-                        @foreach (var role in CurrentRoles)
+                        @foreach (var role in _roles)
                         {
+
                             <MudSelectItem Value="@role">@CommonUtility.FormatRole(role)</MudSelectItem>
                         }
                     </MudSelect>
@@ -74,35 +75,43 @@
     private MudForm _form = default!;
     private string? _errorMessage;
     private string? _role;
+    private List<string>? _roles;
 
-    private IEnumerable<string> CurrentRoles
+    private IEnumerable<string> CurrentRoles()
     {
-        get
+        var roles = AllowedRoles.Select(r => r.Name).ToList();
+
+        if (Tenants.Count == 0 || _UserModelDto.TenantId == Guid.Empty)
         {
-            if (Tenants.Count == 0 || _UserModelDto.TenantId==Guid.Empty)
-            {
-                return AllowedRoles.Select(r => r.Name);
-            }
+            return roles;
+        }
 
-            var tenant = Tenants.FirstOrDefault(t => t.Id == _UserModelDto.TenantId);
-            if (tenant is null)
-            {
-                return AllowedRoles.Select(r => r.Name);
-            }
-
+        var tenant = Tenants.FirstOrDefault(t => t.Id == _UserModelDto.TenantId);
+        // if (tenant is not null)
+        // {
+        roles = AllowedRoles.Where(x => x.TenantId == _UserModelDto.TenantId).Select(r => r.Name).ToList();
+        //}
+        if (roles.Count == 0 && tenant is not null)
+        {
             return tenant.TenantStatus == 0 ? Roles.PlatformRelatedRoles : Roles.TenantRelatedRoles;
         }
+
+        return roles;
     }
 
     protected override void OnInitialized()
     {
         //_UserModelDto.TenantId = Tenants.FirstOrDefault().Id;
         //_UserModelDto.Roles = new List<string> { CurrentRoles.FirstOrDefault() ?? "" };
-        _role = _UserModelDto.Roles.FirstOrDefault();
+         _roles = CurrentRoles().ToList();
+
+        _role = _roles.FirstOrDefault();
     }
 
     private async Task OnTenantChanged()
     {
+        _roles = CurrentRoles().ToList();
+
         //_UserModelDto.Roles = new List<string> { CurrentRoles.FirstOrDefault() ?? "" };
     }
 
@@ -121,7 +130,7 @@
             return;
         }
 
-        if (!CurrentRoles.Contains(_role, StringComparer.Ordinal))
+        if (!_roles.Contains(_role, StringComparer.Ordinal))
         {
             _errorMessage = "Select a valid role for the selected tenant.";
             return;

@@ -96,12 +96,8 @@ namespace TradeFlow.Infrastructure.Services
                 });
             }
 
-            var normalizedName = _roleManager.NormalizeKey(roleName);
-            var role = await _roleManager.Roles
-                .FirstOrDefaultAsync(x =>
-                    x.TenantId == tenantId &&
-                    x.NormalizedName == normalizedName &&
-                    x.IsActive);
+            await using var db = await _factory.CreateDbContextAsync();
+            var role = await ResolveRoleAsync(db, tenantId, roleName);
 
             if (role == null)
             {
@@ -112,7 +108,6 @@ namespace TradeFlow.Infrastructure.Services
                 });
             }
 
-            await using var db = await _factory.CreateDbContextAsync();
             var existing = await db.UserRoles
                 .AnyAsync(ur => ur.UserId == user.Id && ur.RoleId == role.Id);
 
@@ -127,6 +122,66 @@ namespace TradeFlow.Infrastructure.Services
             await db.SaveChangesAsync();
 
             return IdentityResult.Success;
+        }
+
+        public async Task<IdentityResult> RemoveUserFromTenantRoleAsync(ApplicationUser user, Guid tenantId, string roleName)
+        {
+            await using var db = await _factory.CreateDbContextAsync();
+            var normalizedName = _roleManager.NormalizeKey(roleName);
+            var roleIds = await db.Roles
+                .Where(r => r.NormalizedName == normalizedName &&
+                            (r.TenantId == tenantId || r.TenantId == Guid.Empty))
+                .Select(r => r.Id)
+                .ToListAsync();
+
+            if (roleIds.Count == 0)
+            {
+                return IdentityResult.Failed(new IdentityError
+                {
+                    Code = "RoleNotFound",
+                    Description = $"Role '{roleName}' does not exist for this tenant."
+                });
+            }
+
+            var memberships = await db.UserRoles
+                .Where(ur => ur.UserId == user.Id && roleIds.Contains(ur.RoleId))
+                .ToListAsync();
+
+            if (memberships.Count == 0)
+                return IdentityResult.Success;
+
+            db.UserRoles.RemoveRange(memberships);
+            await db.SaveChangesAsync();
+
+            return IdentityResult.Success;
+        }
+
+        public async Task<bool> RoleExistsAsync(Guid tenantId, string roleName, string? excludeRoleId = null)
+        {
+            var normalizedName = _roleManager.NormalizeKey(roleName);
+            await using var db = await _factory.CreateDbContextAsync();
+            return await db.Roles.AnyAsync(r =>
+                r.TenantId == tenantId &&
+                r.NormalizedName == normalizedName &&
+                (excludeRoleId == null || r.Id != excludeRoleId));
+        }
+
+        public async Task<ApplicationRole?> FindRoleByNameAsync(Guid tenantId, string roleName)
+        {
+            await using var db = await _factory.CreateDbContextAsync();
+            return await ResolveRoleAsync(db, tenantId, roleName);
+        }
+
+        private async Task<ApplicationRole?> ResolveRoleAsync(ApplicationDbContext db, Guid tenantId, string roleName)
+        {
+            var normalizedName = _roleManager.NormalizeKey(roleName);
+            var roles = await db.Roles
+                .Where(r => r.NormalizedName == normalizedName &&
+                            r.IsActive &&
+                            (r.TenantId == tenantId || r.TenantId == Guid.Empty))
+                .ToListAsync();
+
+            return roles.FirstOrDefault(r => r.TenantId == tenantId) ?? roles.FirstOrDefault();
         }
 
         public async Task AssignPermissionsToRoleAsync(string roleId, Guid tenantId, IEnumerable<int> permissionIds)

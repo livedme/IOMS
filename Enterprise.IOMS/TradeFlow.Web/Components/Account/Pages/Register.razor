@@ -700,16 +700,16 @@
 
         // create tenant Roles and assign the user to the TenantAdministrator role
         var createRoleResult = await RoleManager.CreateAsync(new ApplicationRole
-                {
-            Name = Roles.TenantAdmin,
-            TenantId = tenantId,
-                    NormalizedName = Roles.TenantAdmin.ToUpperInvariant(),
-                    Description = $"{Roles.TenantAdmin} - full operational, financial, and administrative access within the tenant",
-                    IsSystemRole = false,
-                    IsActive = true,                    
-                    CreatedAt = DateTime.UtcNow ,
-                    RoleLevel = RoleLevel.Admin
-                });
+            {
+                Name = Roles.TenantAdmin,
+                TenantId = tenantId,
+                NormalizedName = Roles.TenantAdmin.ToUpperInvariant(),
+                Description = $"{Roles.TenantAdmin} - full operational, financial, and administrative access within the tenant",
+                IsSystemRole = false,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow,
+                RoleLevel = RoleLevel.Admin
+            });
 
 
         if (createRoleResult.Succeeded)
